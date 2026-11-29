@@ -111,14 +111,14 @@ class WebsiteEditorTests(TestCase):
         response=self.client.post(reverse('website:update',args=['team',member.pk]),{'role':'teacher','full_name':member.full_name,'position':'Theory','order':0,'image-clear':'on','is_active':'on'})
         self.assertEqual(response.status_code,302);member.refresh_from_db();self.assertFalse(member.image)
 
-    def test_section_images_are_live_and_keep_the_opening_car(self):
+    def test_section_images_are_live_and_keep_the_school_car(self):
         response=self.client.post(reverse('website:edit',args=['images']),{'hero_background':photo(),'about_image':photo()})
         self.assertEqual(response.status_code,302)
         school=SchoolProfile.current()
         response=self.client.get('/uz/')
         self.assertContains(response,school.hero_background.url)
         self.assertContains(response,school.about_image.url)
-        self.assertContains(response,'site/drive/gentra.glb')
+        self.assertContains(response,'site/studio/img/vehicle-b.webp')
 
     def test_mutations_require_csrf(self):
         from django.test import Client
@@ -138,11 +138,11 @@ class WebsiteSectionsTests(TestCase):
     def setUp(self):
         self.client.force_login(self.owner)
 
-    def test_about_comes_right_after_the_drive_and_location_before_signup(self):
+    def test_homepage_sections_follow_the_visitor_journey(self):
         html = self.client.get('/uz/').content.decode()
-        order = [html.index(f'id="{name}"') for name in ('about', 'courses', 'team', 'results', 'location', 'apply') if f'id="{name}"' in html]
+        names = ('courses', 'experience', 'team', 'results', 'reviews', 'journey', 'online', 'location', 'apply')
+        order = [html.index(f'id="{name}"') for name in names]
         self.assertEqual(order, sorted(order))
-        self.assertLess(html.index('id="about"'), html.index('id="team"'))
         self.assertIn('google.com/maps?q=Chilonzor+1', html)
 
     def test_video_link_is_validated_and_shown_with_its_youtube_id(self):
@@ -174,6 +174,6 @@ class WebsiteSectionsTests(TestCase):
         TeamMember.objects.create(role='instructor', full_name='Hidden Three', position='B', is_active=False)
         GraduateAchievement.objects.create(full_name='Grad Four', category='B', achievement='Passed', graduated_on='2026-10-01', is_published=True)
         page = self.client.get('/uz/')
-        for text in ('Teacher One', 'Driver Two', 'Grad Four', 'data-filter="teacher"', 'data-count="90"'):
+        for text in ('Teacher One', 'Driver Two', 'Grad Four', 'data-filter="teacher"', '>90%<'):
             self.assertContains(page, text)
         self.assertNotContains(page, 'Hidden Three')

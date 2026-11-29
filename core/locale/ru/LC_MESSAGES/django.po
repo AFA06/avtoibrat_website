@@ -3175,3 +3175,270 @@ msgstr "лет"
 
 msgid "yutuq devorda"
 msgstr "на стене достижений"
+
+msgid "Ismingiz va telefoningizni qoldiring. Administrator qo‘ng‘iroq qilib, guruh, dars vaqti va to‘lovni tushuntiradi. Ariza sizni hech narsaga majburlamaydi."
+msgstr "Оставьте имя и телефон. Администратор перезвонит и расскажет о группах, расписании и оплате. Заявка ни к чему вас не обязывает."
+
+msgid "Yoki hoziroq qo‘ng‘iroq qiling"
+msgstr "Или позвоните прямо сейчас"
+
+msgid "Telefon raqamingiz faqat siz bilan bog‘lanish uchun ishlatiladi."
+msgstr "Номер телефона используется только для связи с вами."
+
+msgid "Yuborilmoqda…"
+msgstr "Отправляем…"
+
+msgid "Toifani tanlang"
+msgstr "Выберите категорию"
+
+msgid "Har bir kursga nazariya, instruktor bilan amaliy haydash va onlayn platformaga kirish kiradi. Narx va muddatni shu yerda solishtiring."
+msgstr "В каждый курс входят теория, практическое вождение с инструктором и доступ к онлайн-платформе. Сравните цены и сроки здесь."
+
+msgid "Davomiyligi"
+msgstr "Длительность"
+
+msgid "Kursga nimalar kiradi"
+msgstr "Что входит в курс"
+
+msgid "O‘qish qanday o‘tadi"
+msgstr "Как проходит обучение"
+
+msgid "Barcha kurslarni solishtirish"
+msgstr "Сравнить все курсы"
+
+msgid "Kurslar narxi va muddati"
+msgstr "Цены и сроки курсов"
+
+msgid "Kurs"
+msgstr "Курс"
+
+msgid "Muddati"
+msgstr "Срок"
+
+msgid "Narxi, so‘m"
+msgstr "Цена, сум"
+
+msgid "Transport rasmlari — illyustratsiya. Maktab avtoparki suratlari tez orada qo‘shiladi."
+msgstr "Изображения транспорта — иллюстрации. Фотографии автопарка школы скоро появятся."
+
+msgid "Haydovchilik toifalari"
+msgstr "Категории прав"
+
+msgid "Mototsikl"
+msgstr "Мотоцикл"
+
+msgid "Chevrolet Gentra o‘quv avtomobili"
+msgstr "Учебный автомобиль Chevrolet Gentra"
+
+msgid "Yengil avtomobil va yuk mashinasi"
+msgstr "Легковой автомобиль и грузовик"
+
+msgid "Isuzu yuk mashinasi"
+msgstr "Грузовик Isuzu"
+
+msgid "%(c)s toifa"
+msgstr "Категория %(c)s"
+
+msgid "%(c)s toifasiga yozilish"
+msgstr "Записаться на категорию %(c)s"
+
+msgid "AvtoIbratda o‘qish qanday kechadi"
+msgstr "Как проходит обучение в AvtoIbrat"
+
+msgid "Rulda — siz, yoningizda — instruktor"
+msgstr "За рулём — вы, рядом — инструктор"
+
+msgid "Amaliy darslar o‘quv maydonchasidan boshlanadi: joyidan qo‘zg‘alish, burilish, parkovka. Ishonch paydo bo‘lgach, instruktor bilan shahar ko‘chalariga chiqasiz."
+msgstr "Практика начинается на учебной площадке: трогание с места, повороты, парковка. Когда появится уверенность, вы с инструктором выезжаете в город."
+
+msgid "Sinfda qoidalarni tushunasiz"
+msgstr "В классе вы понимаете правила"
+
+msgid "O‘qituvchi yo‘l belgilarini, chorrahadan o‘tish tartibini va murakkab vaziyatlarni misollar bilan tushuntiradi. Savol berish — darsning bir qismi."
+msgstr "Преподаватель объясняет знаки, проезд перекрёстков и сложные ситуации на примерах. Задавать вопросы — часть урока."
+
+msgid "Uyda onlayn mashq qilasiz"
+msgstr "Дома тренируетесь онлайн"
+
+msgid "Shaxsiy kabinetda rasmiy imtihon savollari bilan test ishlaysiz, xatolaringizni ko‘rasiz va imtihonga tayyorligingizni kuzatasiz."
+msgstr "В личном кабинете вы решаете тесты по официальным экзаменационным вопросам, видите свои ошибки и следите за готовностью к экзамену."
+
+msgid "Platformani sinab ko‘rish"
+msgstr "Попробовать платформу"
+
+msgid "Qoidalarni sinfda tushunasiz, ularni instruktor bilan yo‘lda qo‘llaysiz, uyda esa onlayn platformada mustahkamlaysiz."
+msgstr "Вы понимаете правила в классе, применяете их на дороге с инструктором, а дома закрепляете на онлайн-платформе."
+
+msgid "Ular uddalashdi"
+msgstr "У них получилось"
+
+msgid "AvtoIbrat bitiruvchilari — kursni tugatgan kunlari va birinchi mustaqil yo‘llari. Har bir surat bitiruvchining roziligi bilan joylangan."
+msgstr "Выпускники AvtoIbrat — в день окончания курса и на первых самостоятельных поездках. Каждое фото опубликовано с согласия выпускника."
+
+msgid "Bitiruvchilarimiz suratlari va hikoyalari ularning roziligi bilan shu yerda e’lon qilinadi. Keyingi hikoya sizniki bo‘lishi mumkin."
+msgstr "Фотографии и истории выпускников будут публиковаться здесь с их согласия. Следующей может стать ваша история."
+
+msgid "Maktab beradigan kursni tugatganlik sertifikati haydovchilik guvohnomasi emas. Guvohnoma davlat imtihonlarini topshirgandan so‘ng vakolatli markazda rasmiylashtiriladi."
+msgstr "Сертификат школы об окончании курса — не водительское удостоверение. Удостоверение оформляется в уполномоченном центре после сдачи государственных экзаменов."
+
+msgid "%(n)s: batafsil"
+msgstr "%(n)s: подробнее"
+
+msgid "Yo‘l sizdan boshlanadi."
+msgstr "Дорога начинается с вас."
+
+msgid "Nazariya darslari, instruktor bilan amaliy haydash va onlayn imtihon mashqlari bir joyda."
+msgstr "Теория, практическое вождение с инструктором и онлайн-подготовка к экзамену в одном месте."
+
+msgid "Kursni tanlash"
+msgstr "Выбрать курс"
+
+msgid "Maktab bilan tanishish"
+msgstr "Познакомиться со школой"
+
+msgid "yildan beri o‘qitamiz"
+msgstr "лет обучаем водителей"
+
+msgid "bitiruvchilar davlat imtihonini birinchi urinishda topshirgan"
+msgstr "выпускников сдали государственный экзамен с первой попытки"
+
+msgid "Raqamlar namuna sifatida ko‘rsatilgan va tasdiqlanishi kerak."
+msgstr "Цифры показаны как пример и требуют подтверждения."
+
+msgid "AvtoIbrat o‘quv avtomobili"
+msgstr "Учебный автомобиль AvtoIbrat"
+
+msgid "AvtoIbrat logotipi tushirilgan Chevrolet Gentra o‘quv avtomobili"
+msgstr "Учебный Chevrolet Gentra с логотипом AvtoIbrat"
+
+msgid "Maktab haqida raqamlar"
+msgstr "Школа в цифрах"
+
+msgid "%(list)s toifalari. Nazariya darslari, instruktor bilan amaliy haydash va onlayn imtihon mashqlari — bir maktabda."
+msgstr "Категории %(list)s. Теория, практическое вождение с инструктором и онлайн-подготовка к экзамену — в одной школе."
+
+msgid "Yozilishdan guvohnomagacha"
+msgstr "От записи до удостоверения"
+
+msgid "Toifani tanlaysiz"
+msgstr "Выбираете категорию"
+
+msgid "Kurslar bo‘limida narx va muddatni solishtirasiz yoki maslahat so‘raysiz."
+msgstr "Сравниваете цены и сроки в разделе курсов или просите консультацию."
+
+msgid "Nazariyani o‘rganasiz"
+msgstr "Изучаете теорию"
+
+msgid "Instruktor bilan haydaysiz"
+msgstr "Водите с инструктором"
+
+msgid "O‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha."
+msgstr "На учебном автомобиле — от площадки до городских улиц."
+
+msgid "Kursni yakunlaysiz"
+msgstr "Завершаете курс"
+
+msgid "O‘quv dasturi va yakuniy baholashni tugatib, kurs hujjatlarini olasiz."
+msgstr "Проходите программу и итоговую оценку, получаете документы об окончании курса."
+
+msgid "Davlat imtihoniga borasiz"
+msgstr "Идёте на государственный экзамен"
+
+msgid "Vakolatli markazda nazariy va amaliy imtihonlarni topshirib, guvohnomani rasmiylashtirasiz."
+msgstr "Сдаёте теорию и практику в уполномоченном центре и оформляете удостоверение."
+
+msgid "Bizni qayerdan topasiz"
+msgstr "Как нас найти"
+
+msgid "Ijtimoiy tarmoqlar"
+msgstr "Соцсети"
+
+msgid "Yo‘nalishni ochish"
+msgstr "Открыть маршрут"
+
+msgid "Xaritani boshqarish uchun bosing"
+msgstr "Нажмите, чтобы управлять картой"
+
+msgid "Bilimingizni sinab ko‘ring"
+msgstr "Проверьте свои знания"
+
+msgid "O‘quvchilarimiz shaxsiy kabinetda rasmiy imtihon savollari bo‘yicha test ishlaydi, xatolar ustida ishlaydi va real imtihon rejimida o‘zini tekshiradi. Bu yerda — uchta yo‘l belgisi bo‘yicha qisqa namuna."
+msgstr "Наши ученики решают тесты по официальным вопросам в личном кабинете, разбирают ошибки и проверяют себя в режиме реального экзамена. Здесь — короткий пример из трёх дорожных знаков."
+
+msgid "Mavzular bo‘yicha savollar va real imtihon rejimi"
+msgstr "Вопросы по темам и режим реального экзамена"
+
+msgid "Xatolar tahlili va saqlangan savollar"
+msgstr "Разбор ошибок и сохранённые вопросы"
+
+msgid "Yo‘l belgilari ma’lumotnomasi"
+msgstr "Справочник дорожных знаков"
+
+msgid "Kabinet login va parolini maktab administratori beradi."
+msgstr "Логин и пароль от кабинета выдаёт администратор школы."
+
+msgid "Namuna test"
+msgstr "Пример теста"
+
+msgid "Sariq romb — «Asosiy yo‘l» belgisi (2.1)."
+msgstr "Жёлтый ромб — знак «Главная дорога» (2.1)."
+
+msgid "Javob berilgan savollar"
+msgstr "Отвеченные вопросы"
+
+msgid "O‘quvchilarimiz fikri"
+msgstr "Отзывы наших учеников"
+
+msgid "Bizda o‘qiganlar o‘z so‘zlari bilan: darslar, instruktorlar va birinchi mustaqil haydash haqida."
+msgstr "Наши выпускники своими словами: об уроках, инструкторах и первой самостоятельной поездке."
+
+msgid "Hozircha bu yerda fikrlar yo‘q. Bizda o‘qiganmisiz? Tajribangiz bilan bo‘lishing — u kimdir uchun birinchi qadamga yordam beradi."
+msgstr "Здесь пока нет отзывов. Учились у нас? Поделитесь опытом — он поможет кому-то сделать первый шаг."
+
+msgid "Oldingi fikr"
+msgstr "Предыдущий отзыв"
+
+msgid "Keyingi fikr"
+msgstr "Следующий отзыв"
+
+msgid "Baho: 5 dan %(r)s"
+msgstr "Оценка: %(r)s из 5"
+
+msgid "Sizni kim o‘qitadi"
+msgstr "Кто будет вас учить"
+
+msgid "Nazariya o‘qituvchilari va amaliy haydash instruktorlari. Darsga yozilishdan oldin ular bilan tanishing."
+msgstr "Преподаватели теории и инструкторы по вождению. Познакомьтесь с ними до записи."
+
+msgid "Instruktorlar va o‘qituvchilar profillari tez orada shu yerda bo‘ladi. Hozircha jamoa bilan ofisda yoki telefon orqali tanishishingiz mumkin."
+msgstr "Профили инструкторов и преподавателей скоро появятся здесь. Пока познакомиться с командой можно в офисе или по телефону."
+
+msgid "Ofis manzili"
+msgstr "Адрес офиса"
+
+msgid "Jamoa sahifasi"
+msgstr "Страница команды"
+
+msgid "qo‘ng‘iroq qilish"
+msgstr "позвонить"
+
+msgid "Instruktorlarimiz tushuntiradi"
+msgstr "Объясняют наши инструкторы"
+
+msgid "Murakkab chorrahalar, belgilar va amaliy maslahatlar qisqa videolarda."
+msgstr "Сложные перекрёстки, знаки и практические советы в коротких видео."
+
+msgid "YouTube kanalimiz"
+msgstr "Наш YouTube-канал"
+
+msgid "Toshkentdagi haydovchilik maktabi: nazariya, instruktor bilan amaliy haydash va onlayn imtihon mashqlari."
+msgstr "Автошкола в Ташкенте: теория, вождение с инструктором и онлайн-подготовка к экзамену."
+
+msgid "Sahifa boshiga"
+msgstr "Наверх"
+
+msgid "Til"
+msgstr "Язык"
+
+msgid "Sayt xaritasi"
+msgstr "Карта сайта"

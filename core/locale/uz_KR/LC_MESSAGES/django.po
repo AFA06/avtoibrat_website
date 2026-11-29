@@ -1523,7 +1523,7 @@ msgid "Ogʻir yuk avtomobili va tirkama: 1,0 mm dan kam boʻlmasin"
 msgstr "Оғир юк автомобили ва тиркама: 1,0 мм дан кам бўлмасин"
 
 msgid "Mototsikl va moped: 0,8 mm dan kam boʻlmasin"
-msgstr "Мототсикл ва мопед: 0,8 мм дан кам бўлмасин"
+msgstr "Мотоцикл ва мопед: 0,8 мм дан кам бўлмасин"
 
 msgid "Imtihon va foizlar"
 msgstr "Имтиҳон ва фоизлар"
@@ -3168,3 +3168,270 @@ msgstr "йиллик"
 
 msgid "yutuq devorda"
 msgstr "ютуқ деворда"
+
+msgid "Ismingiz va telefoningizni qoldiring. Administrator qo‘ng‘iroq qilib, guruh, dars vaqti va to‘lovni tushuntiradi. Ariza sizni hech narsaga majburlamaydi."
+msgstr "Исмингиз ва телефонингизни қолдиринг. Администратор қўнғироқ қилиб, гуруҳ, дарс вақти ва тўловни тушунтиради. Ариза сизни ҳеч нарсага мажбурламайди."
+
+msgid "Yoki hoziroq qo‘ng‘iroq qiling"
+msgstr "Ёки ҳозироқ қўнғироқ қилинг"
+
+msgid "Telefon raqamingiz faqat siz bilan bog‘lanish uchun ishlatiladi."
+msgstr "Телефон рақамингиз фақат сиз билан боғланиш учун ишлатилади."
+
+msgid "Yuborilmoqda…"
+msgstr "Юборилмоқда…"
+
+msgid "Toifani tanlang"
+msgstr "Тоифани танланг"
+
+msgid "Har bir kursga nazariya, instruktor bilan amaliy haydash va onlayn platformaga kirish kiradi. Narx va muddatni shu yerda solishtiring."
+msgstr "Ҳар бир курсга назария, инструктор билан амалий ҳайдаш ва онлайн платформага кириш киради. Нарх ва муддатни шу йерда солиштиринг."
+
+msgid "Davomiyligi"
+msgstr "Давомийлиги"
+
+msgid "Kursga nimalar kiradi"
+msgstr "Курсга нималар киради"
+
+msgid "O‘qish qanday o‘tadi"
+msgstr "Ўқиш қандай ўтади"
+
+msgid "Barcha kurslarni solishtirish"
+msgstr "Барча курсларни солиштириш"
+
+msgid "Kurslar narxi va muddati"
+msgstr "Курслар нархи ва муддати"
+
+msgid "Kurs"
+msgstr "Курс"
+
+msgid "Muddati"
+msgstr "Муддати"
+
+msgid "Narxi, so‘m"
+msgstr "Нархи, сўм"
+
+msgid "Transport rasmlari — illyustratsiya. Maktab avtoparki suratlari tez orada qo‘shiladi."
+msgstr "Транспорт расмлари — иллюстратсия. Мактаб автопарки суратлари тез орада қўшилади."
+
+msgid "Haydovchilik toifalari"
+msgstr "Ҳайдовчилик тоифалари"
+
+msgid "Mototsikl"
+msgstr "Мотоцикл"
+
+msgid "Chevrolet Gentra o‘quv avtomobili"
+msgstr "Chevrolet Gentra ўқув автомобили"
+
+msgid "Yengil avtomobil va yuk mashinasi"
+msgstr "Йенгил автомобил ва юк машинаси"
+
+msgid "Isuzu yuk mashinasi"
+msgstr "Isuzu юк машинаси"
+
+msgid "%(c)s toifa"
+msgstr "%(c)s тоифа"
+
+msgid "%(c)s toifasiga yozilish"
+msgstr "%(c)s тоифасига ёзилиш"
+
+msgid "AvtoIbratda o‘qish qanday kechadi"
+msgstr "AvtoIbratда ўқиш қандай кечади"
+
+msgid "Rulda — siz, yoningizda — instruktor"
+msgstr "Рулда — сиз, ёнингизда — инструктор"
+
+msgid "Amaliy darslar o‘quv maydonchasidan boshlanadi: joyidan qo‘zg‘alish, burilish, parkovka. Ishonch paydo bo‘lgach, instruktor bilan shahar ko‘chalariga chiqasiz."
+msgstr "Амалий дарслар ўқув майдончасидан бошланади: жойидан қўзғалиш, бурилиш, парковка. Ишонч пайдо бўлгач, инструктор билан шаҳар кўчаларига чиқасиз."
+
+msgid "Sinfda qoidalarni tushunasiz"
+msgstr "Синфда қоидаларни тушунасиз"
+
+msgid "O‘qituvchi yo‘l belgilarini, chorrahadan o‘tish tartibini va murakkab vaziyatlarni misollar bilan tushuntiradi. Savol berish — darsning bir qismi."
+msgstr "Ўқитувчи йўл белгиларини, чорраҳадан ўтиш тартибини ва мураккаб вазиятларни мисоллар билан тушунтиради. Савол бериш — дарснинг бир қисми."
+
+msgid "Uyda onlayn mashq qilasiz"
+msgstr "Уйда онлайн машқ қиласиз"
+
+msgid "Shaxsiy kabinetda rasmiy imtihon savollari bilan test ishlaysiz, xatolaringizni ko‘rasiz va imtihonga tayyorligingizni kuzatasiz."
+msgstr "Шахсий кабинетда расмий имтиҳон саволлари билан тест ишлайсиз, хатоларингизни кўрасиз ва имтиҳонга тайёрлигингизни кузатасиз."
+
+msgid "Platformani sinab ko‘rish"
+msgstr "Платформани синаб кўриш"
+
+msgid "Qoidalarni sinfda tushunasiz, ularni instruktor bilan yo‘lda qo‘llaysiz, uyda esa onlayn platformada mustahkamlaysiz."
+msgstr "Қоидаларни синфда тушунасиз, уларни инструктор билан йўлда қўллайсиз, уйда эса онлайн платформада мустаҳкамлайсиз."
+
+msgid "Ular uddalashdi"
+msgstr "Улар уддалашди"
+
+msgid "AvtoIbrat bitiruvchilari — kursni tugatgan kunlari va birinchi mustaqil yo‘llari. Har bir surat bitiruvchining roziligi bilan joylangan."
+msgstr "AvtoIbrat битирувчилари — курсни тугатган кунлари ва биринчи мустақил йўллари. Ҳар бир сурат битирувчининг розилиги билан жойланган."
+
+msgid "Bitiruvchilarimiz suratlari va hikoyalari ularning roziligi bilan shu yerda e’lon qilinadi. Keyingi hikoya sizniki bo‘lishi mumkin."
+msgstr "Битирувчиларимиз суратлари ва ҳикоялари уларнинг розилиги билан шу йерда эълон қилинади. Кейинги ҳикоя сизники бўлиши мумкин."
+
+msgid "Maktab beradigan kursni tugatganlik sertifikati haydovchilik guvohnomasi emas. Guvohnoma davlat imtihonlarini topshirgandan so‘ng vakolatli markazda rasmiylashtiriladi."
+msgstr "Мактаб берадиган курсни тугатганлик сертификати ҳайдовчилик гувоҳномаси эмас. Гувоҳнома давлат имтиҳонларини топширгандан сўнг ваколатли марказда расмийлаштирилади."
+
+msgid "%(n)s: batafsil"
+msgstr "%(n)s: батафсил"
+
+msgid "Yo‘l sizdan boshlanadi."
+msgstr "Йўл сиздан бошланади."
+
+msgid "Nazariya darslari, instruktor bilan amaliy haydash va onlayn imtihon mashqlari bir joyda."
+msgstr "Назария дарслари, инструктор билан амалий ҳайдаш ва онлайн имтиҳон машқлари бир жойда."
+
+msgid "Kursni tanlash"
+msgstr "Курсни танлаш"
+
+msgid "Maktab bilan tanishish"
+msgstr "Мактаб билан танишиш"
+
+msgid "yildan beri o‘qitamiz"
+msgstr "йилдан бери ўқитамиз"
+
+msgid "bitiruvchilar davlat imtihonini birinchi urinishda topshirgan"
+msgstr "битирувчилар давлат имтиҳонини биринчи уринишда топширган"
+
+msgid "Raqamlar namuna sifatida ko‘rsatilgan va tasdiqlanishi kerak."
+msgstr "Рақамлар намуна сифатида кўрсатилган ва тасдиқланиши керак."
+
+msgid "AvtoIbrat o‘quv avtomobili"
+msgstr "AvtoIbrat ўқув автомобили"
+
+msgid "AvtoIbrat logotipi tushirilgan Chevrolet Gentra o‘quv avtomobili"
+msgstr "AvtoIbrat логотипи туширилган Chevrolet Gentra ўқув автомобили"
+
+msgid "Maktab haqida raqamlar"
+msgstr "Мактаб ҳақида рақамлар"
+
+msgid "%(list)s toifalari. Nazariya darslari, instruktor bilan amaliy haydash va onlayn imtihon mashqlari — bir maktabda."
+msgstr "%(list)s тоифалари. Назария дарслари, инструктор билан амалий ҳайдаш ва онлайн имтиҳон машқлари — бир мактабда."
+
+msgid "Yozilishdan guvohnomagacha"
+msgstr "Ёзилишдан гувоҳномагача"
+
+msgid "Toifani tanlaysiz"
+msgstr "Тоифани танлайсиз"
+
+msgid "Kurslar bo‘limida narx va muddatni solishtirasiz yoki maslahat so‘raysiz."
+msgstr "Курслар бўлимида нарх ва муддатни солиштирасиз ёки маслаҳат сўрайсиз."
+
+msgid "Nazariyani o‘rganasiz"
+msgstr "Назарияни ўрганасиз"
+
+msgid "Instruktor bilan haydaysiz"
+msgstr "Инструктор билан ҳайдайсиз"
+
+msgid "O‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha."
+msgstr "Ўқув автомобилида — майдончадан шаҳар кўчаларигача."
+
+msgid "Kursni yakunlaysiz"
+msgstr "Курсни якунлайсиз"
+
+msgid "O‘quv dasturi va yakuniy baholashni tugatib, kurs hujjatlarini olasiz."
+msgstr "Ўқув дастури ва якуний баҳолашни тугатиб, курс ҳужжатларини оласиз."
+
+msgid "Davlat imtihoniga borasiz"
+msgstr "Давлат имтиҳонига борасиз"
+
+msgid "Vakolatli markazda nazariy va amaliy imtihonlarni topshirib, guvohnomani rasmiylashtirasiz."
+msgstr "Ваколатли марказда назарий ва амалий имтиҳонларни топшириб, гувоҳномани расмийлаштирасиз."
+
+msgid "Bizni qayerdan topasiz"
+msgstr "Бизни қайердан топасиз"
+
+msgid "Ijtimoiy tarmoqlar"
+msgstr "Ижтимоий тармоқлар"
+
+msgid "Yo‘nalishni ochish"
+msgstr "Йўналишни очиш"
+
+msgid "Xaritani boshqarish uchun bosing"
+msgstr "Харитани бошқариш учун босинг"
+
+msgid "Bilimingizni sinab ko‘ring"
+msgstr "Билимингизни синаб кўринг"
+
+msgid "O‘quvchilarimiz shaxsiy kabinetda rasmiy imtihon savollari bo‘yicha test ishlaydi, xatolar ustida ishlaydi va real imtihon rejimida o‘zini tekshiradi. Bu yerda — uchta yo‘l belgisi bo‘yicha qisqa namuna."
+msgstr "Ўқувчиларимиз шахсий кабинетда расмий имтиҳон саволлари бўйича тест ишлайди, хатолар устида ишлайди ва реал имтиҳон режимида ўзини текширади. Бу йерда — учта йўл белгиси бўйича қисқа намуна."
+
+msgid "Mavzular bo‘yicha savollar va real imtihon rejimi"
+msgstr "Мавзулар бўйича саволлар ва реал имтиҳон режими"
+
+msgid "Xatolar tahlili va saqlangan savollar"
+msgstr "Хатолар таҳлили ва сақланган саволлар"
+
+msgid "Yo‘l belgilari ma’lumotnomasi"
+msgstr "Йўл белгилари маълумотномаси"
+
+msgid "Kabinet login va parolini maktab administratori beradi."
+msgstr "Кабинет логин ва паролини мактаб администратори беради."
+
+msgid "Namuna test"
+msgstr "Намуна тест"
+
+msgid "Sariq romb — «Asosiy yo‘l» belgisi (2.1)."
+msgstr "Сариқ ромб — «Асосий йўл» белгиси (2.1)."
+
+msgid "Javob berilgan savollar"
+msgstr "Жавоб берилган саволлар"
+
+msgid "O‘quvchilarimiz fikri"
+msgstr "Ўқувчиларимиз фикри"
+
+msgid "Bizda o‘qiganlar o‘z so‘zlari bilan: darslar, instruktorlar va birinchi mustaqil haydash haqida."
+msgstr "Бизда ўқиганлар ўз сўзлари билан: дарслар, инструкторлар ва биринчи мустақил ҳайдаш ҳақида."
+
+msgid "Hozircha bu yerda fikrlar yo‘q. Bizda o‘qiganmisiz? Tajribangiz bilan bo‘lishing — u kimdir uchun birinchi qadamga yordam beradi."
+msgstr "Ҳозирча бу йерда фикрлар йўқ. Бизда ўқиганмисиз? Тажрибангиз билан бўлишинг — у кимдир учун биринчи қадамга ёрдам беради."
+
+msgid "Oldingi fikr"
+msgstr "Олдинги фикр"
+
+msgid "Keyingi fikr"
+msgstr "Кейинги фикр"
+
+msgid "Baho: 5 dan %(r)s"
+msgstr "Баҳо: 5 дан %(r)s"
+
+msgid "Sizni kim o‘qitadi"
+msgstr "Сизни ким ўқитади"
+
+msgid "Nazariya o‘qituvchilari va amaliy haydash instruktorlari. Darsga yozilishdan oldin ular bilan tanishing."
+msgstr "Назария ўқитувчилари ва амалий ҳайдаш инструкторлари. Дарсга ёзилишдан олдин улар билан танишинг."
+
+msgid "Instruktorlar va o‘qituvchilar profillari tez orada shu yerda bo‘ladi. Hozircha jamoa bilan ofisda yoki telefon orqali tanishishingiz mumkin."
+msgstr "Инструкторлар ва ўқитувчилар профиллари тез орада шу йерда бўлади. Ҳозирча жамоа билан офисда ёки телефон орқали танишишингиз мумкин."
+
+msgid "Ofis manzili"
+msgstr "Офис манзили"
+
+msgid "Jamoa sahifasi"
+msgstr "Жамоа саҳифаси"
+
+msgid "qo‘ng‘iroq qilish"
+msgstr "қўнғироқ қилиш"
+
+msgid "Instruktorlarimiz tushuntiradi"
+msgstr "Инструкторларимиз тушунтиради"
+
+msgid "Murakkab chorrahalar, belgilar va amaliy maslahatlar qisqa videolarda."
+msgstr "Мураккаб чорраҳалар, белгилар ва амалий маслаҳатлар қисқа видеоларда."
+
+msgid "YouTube kanalimiz"
+msgstr "YouTube каналимиз"
+
+msgid "Toshkentdagi haydovchilik maktabi: nazariya, instruktor bilan amaliy haydash va onlayn imtihon mashqlari."
+msgstr "Тошкентдаги ҳайдовчилик мактаби: назария, инструктор билан амалий ҳайдаш ва онлайн имтиҳон машқлари."
+
+msgid "Sahifa boshiga"
+msgstr "Саҳифа бошига"
+
+msgid "Til"
+msgstr "Тил"
+
+msgid "Sayt xaritasi"
+msgstr "Сайт харитаси"

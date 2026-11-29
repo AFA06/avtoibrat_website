@@ -1,0 +1,43 @@
+{% load i18n %}
+<section class="s-fame" id="results" aria-labelledby="fame-title">
+  <span id="graduates" class="s-anchor" aria-hidden="true"></span>
+  <div class="s-wrap">
+    <header class="s-head s-head--stack">
+      <h2 id="fame-title">{% trans "Ular uddalashdi" %}</h2>
+      <p>{% trans "AvtoIbrat bitiruvchilari — kursni tugatgan kunlari va birinchi mustaqil yo‘llari. Har bir surat bitiruvchining roziligi bilan joylangan." %}</p>
+    </header>
+    {% if graduates %}
+    <ul class="s-wall">
+      {% for g in graduates %}
+      <li class="s-shot{% if not g.image %} s-shot--plain{% endif %}">
+        <button type="button" class="s-shot__open" data-photo="{% if g.image %}{{ g.image.url }}{% endif %}" data-name="{{ g.full_name }}" data-meta="{% blocktrans with c=g.category %}{{ c }} toifa{% endblocktrans %}, {{ g.graduated_on|date:'F Y' }}" data-text="{{ g.achievement }}" data-quote="{{ g.quote }}" aria-label="{% blocktrans with n=g.full_name %}{{ n }}: batafsil{% endblocktrans %}">
+          {% if g.image %}<img src="{{ g.image.url }}" alt="{{ g.full_name }}" width="480" height="480" loading="lazy">{% else %}<span class="s-shot__initial" aria-hidden="true">{{ g.full_name|slice:":1" }}</span>{% endif %}
+        </button>
+        <div class="s-shot__cap">
+          <p class="s-shot__name">{{ g.full_name }} <span>{{ g.category }}</span></p>
+          {% if g.quote %}<p class="s-shot__quote">«{{ g.quote }}»</p>{% else %}<p class="s-shot__text">{{ g.achievement }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <dialog class="s-lightbox" aria-labelledby="lightbox-name">
+      <div class="s-lightbox__body">
+        <figure class="s-lightbox__photo"><img src="" alt=""></figure>
+        <div class="s-lightbox__text">
+          <p class="s-lightbox__meta"></p>
+          <h3 id="lightbox-name"></h3>
+          <p class="s-lightbox__achievement"></p>
+          <blockquote class="s-lightbox__quote"></blockquote>
+        </div>
+        <form method="dialog"><button class="sx-icon s-lightbox__close" aria-label="{% trans 'Yopish' %}"><i class="ti ti-x" aria-hidden="true"></i></button></form>
+      </div>
+    </dialog>
+    {% else %}
+    <div class="s-empty s-empty--wide">
+      <p>{% trans "Bitiruvchilarimiz suratlari va hikoyalari ularning roziligi bilan shu yerda e’lon qilinadi. Keyingi hikoya sizniki bo‘lishi mumkin." %}</p>
+      <a class="sx-btn sx-btn--primary" href="#apply">{% trans "Kursga yozilish" %}</a>
+    </div>
+    {% endif %}
+    <p class="s-note">{% trans "Maktab beradigan kursni tugatganlik sertifikati haydovchilik guvohnomasi emas. Guvohnoma davlat imtihonlarini topshirgandan so‘ng vakolatli markazda rasmiylashtiriladi." %}</p>
+  </div>
+</section>

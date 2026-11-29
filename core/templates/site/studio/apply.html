@@ -1,0 +1,43 @@
+{% load i18n %}
+<section class="s-apply" id="apply" aria-labelledby="apply-title">
+  <div class="s-wrap s-apply__grid">
+    <div class="s-apply__intro">
+      <h2 id="apply-title">{% trans "Kursga yozilish" %}</h2>
+      <p>{% trans "Ismingiz va telefoningizni qoldiring. Administrator qo‘ng‘iroq qilib, guruh, dars vaqti va to‘lovni tushuntiradi. Ariza sizni hech narsaga majburlamaydi." %}</p>
+      {% if school %}<p class="s-apply__call">{% trans "Yoki hoziroq qo‘ng‘iroq qiling" %}<a href="{{ school.phone_href }}">{{ school.phone }}</a></p>{% endif %}
+    </div>
+    <div class="s-form">
+      {% for message in messages %}<div class="s-alert s-alert--ok" role="status" tabindex="-1" data-focus><i class="ti ti-circle-check" aria-hidden="true"></i><span>{{ message }}</span></div>{% endfor %}
+      {% if form_errors.form %}<div class="s-alert s-alert--err" role="alert">{{ form_errors.form }}</div>{% endif %}
+      <form method="post" action="{% url 'home' %}#apply" novalidate data-apply>
+        {% csrf_token %}
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="s-field{% if form_errors.name %} has-error{% endif %}">
+          <label for="f-name">{% trans "Ismingiz" %}</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required value="{{ form_values.name }}"{% if form_errors.name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
+          {% if form_errors.name %}<small id="e-name">{{ form_errors.name }}</small>{% endif %}
+        </div>
+        <div class="s-field{% if form_errors.phone %} has-error{% endif %}">
+          <label for="f-phone">{% trans "Telefon" %}</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="30" required value="{{ form_values.phone }}"{% if form_errors.phone %} aria-invalid="true" aria-describedby="e-phone"{% endif %}>
+          {% if form_errors.phone %}<small id="e-phone">{{ form_errors.phone }}</small>{% endif %}
+        </div>
+        <fieldset class="s-field s-field--wide">
+          <legend>{% trans "Qaysi toifa?" %}</legend>
+          <div class="s-chips">
+            {% for cat in categories %}<label><input type="radio" name="category" value="{{ cat }}"{% if form_values.category == cat %} checked{% endif %}><span>{{ cat }}</span></label>{% endfor %}
+            <label><input type="radio" name="category" value=""{% if not form_values.category %} checked{% endif %}><span>{% trans "Hali bilmayman" %}</span></label>
+          </div>
+        </fieldset>
+        <div class="s-field s-field--wide">
+          <label for="f-message">{% trans "Izoh" %} <span>({% trans "ixtiyoriy" %})</span></label>
+          <textarea id="f-message" name="message" rows="3" maxlength="1000" placeholder="{% trans 'Masalan: kechki guruh kerak' %}">{{ form_values.message }}</textarea>
+        </div>
+        <div class="s-field--wide s-form__send">
+          <button type="submit" class="sx-btn sx-btn--primary" data-sending="{% trans 'Yuborilmoqda…' %}">{% trans "Ariza yuborish" %}</button>
+          <small>{% trans "Telefon raqamingiz faqat siz bilan bog‘lanish uchun ishlatiladi." %}</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

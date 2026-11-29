@@ -1,0 +1,30 @@
+{% load i18n %}
+{% if videos or school.youtube %}
+<section class="s-videos" id="videos" aria-labelledby="videos-title">
+  <div class="s-wrap">
+    <header class="s-head">
+      <h2 id="videos-title">{% trans "Instruktorlarimiz tushuntiradi" %}</h2>
+      <p>{% trans "Murakkab chorrahalar, belgilar va amaliy maslahatlar qisqa videolarda." %}</p>
+    </header>
+    {% if videos %}{% with first=videos.0 %}
+    <div class="s-cinema{% if videos|length == 1 %} s-cinema--single{% endif %}">
+      <div class="s-player" data-player>
+        <button type="button" class="s-player__poster" data-video="{{ first.youtube_id }}" aria-label="{% trans 'Videoni ijro etish' %}: {{ first.l_title }}">
+          <img src="https://i.ytimg.com/vi/{{ first.youtube_id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" referrerpolicy="no-referrer">
+          <span class="s-player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+        </button>
+        <p class="s-player__title">{{ first.l_title }}</p>
+      </div>
+      {% if videos|length > 1 %}
+      <ol class="s-playlist" aria-label="{% trans 'Boshqa videolar' %}">
+        {% for video in videos %}<li><button type="button" data-video="{{ video.youtube_id }}" data-title="{{ video.l_title }}"{% if forloop.first %} aria-current="true"{% endif %}>
+          <img src="https://i.ytimg.com/vi/{{ video.youtube_id }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"><span>{{ video.l_title }}</span>
+        </button></li>{% endfor %}
+      </ol>
+      {% endif %}
+    </div>
+    {% endwith %}{% endif %}
+    {% if school.youtube %}<p class="s-more"><a class="s-link" href="{{ school.youtube }}" target="_blank" rel="noopener">{% trans "YouTube kanalimiz" %}</a></p>{% endif %}
+  </div>
+</section>
+{% endif %}

@@ -82,7 +82,8 @@ class InnerPagesTests(TestCase):
     def test_every_public_page_uses_the_new_design(self):
         for url in ("/uz/", "/uz/contact/", "/uz/team/", "/uz/faq/", "/ru/contact/", "/uz-kr/faq/"):
             html = self.client.get(url).content.decode()
-            self.assertIn("site/site.css", html, url)
+            self.assertIn("site/studio/chrome.css", html, url)
+            self.assertIn("site/studio/studio.css" if url.endswith(("/uz/", "/ru/")) else "site/site.css", html, url)
             self.assertNotIn("tonatheme", html, url)
             self.assertNotIn("assets/css/style.css", html, url)
 

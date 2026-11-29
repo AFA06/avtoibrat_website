@@ -1,0 +1,59 @@
+{% load i18n static avto_extras %}
+{% if courses %}
+<section class="s-courses" id="courses" aria-labelledby="courses-title">
+  <div class="s-wrap">
+    <header class="s-head">
+      <h2 id="courses-title">{% trans "Toifani tanlang" %}</h2>
+      <p>{% trans "Har bir kursga nazariya, instruktor bilan amaliy haydash va onlayn platformaga kirish kiradi. Narx va muddatni shu yerda solishtiring." %}</p>
+    </header>
+
+    <div class="s-plates" role="tablist" aria-label="{% trans 'Haydovchilik toifalari' %}">
+      {% for course in courses %}
+      <button type="button" role="tab" id="plate-{{ course.category }}" aria-controls="course-{{ course.category }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if not forloop.first %} tabindex="-1"{% endif %} data-plate="{{ course.category }}">
+        <span class="s-plate__letter">{{ course.category }}</span>
+        <span class="s-plate__icon" aria-hidden="true">{% include "site/studio/pictogram.html" with category=course.category %}</span>
+        <span class="s-plate__name">{{ course.l_title }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    {% for course in courses %}
+    <article class="s-course" id="course-{{ course.category }}" role="tabpanel" aria-labelledby="plate-{{ course.category }}" data-course="{{ course.category }}">
+      <div class="s-course__stage">
+        {% if course.category == 'A' or course.category == 'B' or course.category == 'BC' or course.category == 'C' %}
+        <img src="{% static 'site/studio/img/vehicle-'|add:course.category|lower|add:'.webp' %}" width="1200" height="720" loading="lazy" alt="{% if course.category == 'A' %}{% trans 'Mototsikl' %}{% elif course.category == 'B' %}{% trans 'Chevrolet Gentra o‘quv avtomobili' %}{% elif course.category == 'BC' %}{% trans 'Yengil avtomobil va yuk mashinasi' %}{% else %}{% trans 'Isuzu yuk mashinasi' %}{% endif %}">
+        {% endif %}
+        <span class="s-course__big" aria-hidden="true">{{ course.category }}</span>
+      </div>
+      <div class="s-course__info">
+        <h3>{{ course.l_title }} <span>· {% blocktrans with c=course.category %}{{ c }} toifa{% endblocktrans %}</span></h3>
+        <p class="s-price"><strong>{{ course.price|som }}</strong> {% trans "so‘m" %}</p>
+        <p class="s-course__time"><i class="ti ti-calendar" aria-hidden="true"></i>{% trans "Davomiyligi" %}: {{ course.l_duration }}</p>
+        {% if course.feature_list %}
+        <h4>{% trans "Kursga nimalar kiradi" %}</h4>
+        <ul>{% for feature in course.feature_list %}<li>{{ feature }}</li>{% endfor %}</ul>
+        {% endif %}
+        <div class="s-course__actions">
+          <a class="sx-btn sx-btn--primary" href="#apply" data-category="{{ course.category }}">{% blocktrans with c=course.category %}{{ c }} toifasiga yozilish{% endblocktrans %}</a>
+          <a class="s-link" href="#journey">{% trans "O‘qish qanday o‘tadi" %}</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+
+    {% if courses|length > 1 %}
+    <details class="s-compare">
+      <summary>{% trans "Barcha kurslarni solishtirish" %}</summary>
+      <div class="s-compare__scroll">
+      <table>
+        <caption class="s-sr">{% trans "Kurslar narxi va muddati" %}</caption>
+        <thead><tr><th scope="col">{% trans "Toifa" %}</th><th scope="col">{% trans "Kurs" %}</th><th scope="col">{% trans "Muddati" %}</th><th scope="col" class="s-num">{% trans "Narxi, so‘m" %}</th><th scope="col"><span class="s-sr">{% trans "Yozilish" %}</span></th></tr></thead>
+        <tbody>{% for course in courses %}<tr><th scope="row">{{ course.category }}</th><td>{{ course.l_title }}</td><td>{{ course.l_duration }}</td><td class="s-num">{{ course.price|som }}</td><td><a class="s-link" href="#apply" data-category="{{ course.category }}">{% trans "Yozilish" %}</a></td></tr>{% endfor %}</tbody>
+      </table>
+      </div>
+    </details>
+    {% endif %}
+    {% if school.is_demo %}<p class="s-note">{% trans "Transport rasmlari — illyustratsiya. Maktab avtoparki suratlari tez orada qo‘shiladi." %}</p>{% endif %}
+  </div>
+</section>
+{% endif %}

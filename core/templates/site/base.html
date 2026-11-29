@@ -5,58 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}AvtoIbrat{% endblock %}</title>
     <meta name="description" content="{% block description %}{% trans 'AvtoIbrat — Toshkentdagi haydovchilik maktabi va o‘quvchilar uchun onlayn imtihon platformasi.' %}{% endblock %}">
-    <meta name="theme-color" content="#0b1f3b">
+    <meta name="theme-color" content="#eef0ef" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11181e" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
+    <link rel="preload" href="{% static 'site/studio/fonts/golos-text-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet">
+    {% block styles %}
     <link href="{% static 'site/site.css' %}" rel="stylesheet">
     <link href="{% static 'site/redesign.css' %}" rel="stylesheet">
     <link href="{% static 'site/atlas/atlas.css' %}" rel="stylesheet">
-    <script>(function(){try{var t=localStorage.getItem('avtoibrat.theme');if(t)document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}})()</script>
-<noscript><style>
-@media(max-width:960px){.atlas .top{position:relative}.atlas .top__inner{height:auto;min-height:70px;flex-wrap:wrap;padding-block:12px}.atlas .top__nav{position:static;order:3;width:100%;visibility:visible;opacity:1;transform:none;box-shadow:none;display:flex;flex-direction:row;flex-wrap:wrap;gap:14px;padding:0}.atlas .top__nav a{font-size:14px}.atlas .menu-btn,.atlas .top__nav-cta,.atlas #theme-toggle{display:none}}
-</style></noscript>
     <link href="{% static 'brand/brand.css' %}" rel="stylesheet">
+    {% endblock %}
+    <link href="{% static 'site/studio/chrome.css' %}" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('avtoibrat.theme');if(t)document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}})()</script>
 </head>
-<body class="st atlas">
-<div class="reading-progress" aria-hidden="true"></div>
-<a class="st-skip" href="#main">{% trans "Asosiy qismga o‘tish" %}</a>
+<body class="{% block body_class %}st atlas{% endblock %}">
+<a class="sx-skip" href="#main">{% trans "Asosiy qismga o‘tish" %}</a>
 
-<header class="top" id="top">
-    <div class="wrap top__inner">
-        <a class="top__brand" href="{% url 'home' %}" aria-label="AvtoIbrat — {% trans 'bosh sahifa' %}">
-            <span class="brand-logo"><img class="brand-logo__icon" src="{% static 'brand/icon.png' %}" alt="" width="38" height="38"><span class="brand-logo__word">Avto<b>Ibrat</b></span></span>
+<header class="sx-head" id="top">
+    <div class="sx-head__in">
+        <a class="sx-brand" href="{% url 'home' %}" aria-label="AvtoIbrat — {% trans 'bosh sahifa' %}">
+            <img src="{% static 'brand/icon.png' %}" alt="" width="34" height="34"><span>Avto<b>Ibrat</b></span>
         </a>
-
-        <nav class="top__nav" id="top-nav" aria-label="{% trans 'Asosiy menyu' %}">
-            <a href="{% url 'home' %}#about">{% trans "Maktab" %}</a>
+        <nav class="sx-nav" id="top-nav" aria-label="{% trans 'Asosiy menyu' %}">
             <a href="{% url 'home' %}#courses">{% trans "Kurslar" %}</a>
-            <a href="{% url 'home' %}#team"{% if here == 'team' %} aria-current="page"{% endif %}>{% trans "Jamoa" %}</a>
+            <a href="{% url 'home' %}#team"{% if here == 'team' %} aria-current="page"{% endif %}>{% trans "Instruktorlar" %}</a>
             <a href="{% url 'home' %}#results">{% trans "Natijalar" %}</a>
+            <a href="{% url 'home' %}#reviews">{% trans "Fikrlar" %}</a>
             <a href="{% url 'home' %}#location">{% trans "Manzil" %}</a>
             <a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>{% trans "Aloqa" %}</a>
-            <a class="btn btn--mark top__nav-cta" href="{% url 'home' %}#apply">{% trans "Kursga yozilish" %}</a>
+            <a class="sx-nav__extra" href="{% url 'faq' %}"{% if here == 'faq' %} aria-current="page"{% endif %}>{% trans "Savollar" %}</a>
+            <a class="sx-btn sx-btn--primary sx-nav__extra" href="{% url 'home' %}#apply">{% trans "Kursga yozilish" %}</a>
         </nav>
-
-        <div class="top__tools">
-            <details class="language-picker"><summary><i class="ti ti-world" aria-hidden="true"></i> {% if LANGUAGE_CODE == 'ru' %}RU{% elif LANGUAGE_CODE == 'uz-kr' %}ЎЗ{% else %}UZ{% endif %}</summary>
-            <form action="{% url 'set_language' %}" method="post" class="lang">
+        <div class="sx-tools">
+            <details class="sx-lang"><summary aria-label="{% trans 'Til' %}">{% if LANGUAGE_CODE == 'ru' %}RU{% elif LANGUAGE_CODE == 'uz-kr' %}ЎЗ{% else %}UZ{% endif %}<i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+            <form action="{% url 'set_language' %}" method="post">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button name="language" value="uz" class="{% if LANGUAGE_CODE == 'uz' %}is-active{% endif %}" lang="uz" title="O‘zbekcha">UZ</button>
-                <button name="language" value="uz-kr" class="{% if LANGUAGE_CODE == 'uz-kr' %}is-active{% endif %}" lang="uz-Cyrl" title="Ўзбекча">ЎЗ</button>
-                <button name="language" value="ru" class="{% if LANGUAGE_CODE == 'ru' %}is-active{% endif %}" lang="ru" title="Русский">RU</button>
+                <button name="language" value="uz"{% if LANGUAGE_CODE == 'uz' %} aria-current="true"{% endif %} lang="uz">O‘zbekcha</button>
+                <button name="language" value="uz-kr"{% if LANGUAGE_CODE == 'uz-kr' %} aria-current="true"{% endif %} lang="uz-Cyrl">Ўзбекча</button>
+                <button name="language" value="ru"{% if LANGUAGE_CODE == 'ru' %} aria-current="true"{% endif %} lang="ru">Русский</button>
             </form></details>
-            <button type="button" class="icon-btn" id="theme-toggle" aria-label="{% trans 'Yorug‘ yoki qorong‘i rejim' %}">
-                <i class="ti ti-moon theme-dark"></i><i class="ti ti-sun theme-light"></i>
+            <button type="button" class="sx-icon" id="theme-toggle" aria-label="{% trans 'Yorug‘ yoki qorong‘i rejim' %}">
+                <i class="ti ti-moon theme-dark" aria-hidden="true"></i><i class="ti ti-sun theme-light" aria-hidden="true"></i>
             </button>
             {% if user.is_authenticated %}
-            <a class="btn btn--line btn--sm" href="{% if user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'dashboard' %}{% endif %}"><i class="ti ti-home"></i><span>{% trans "Kabinet" %}</span></a>
+            <a class="sx-cabinet" href="{% if user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'dashboard' %}{% endif %}"><i class="ti ti-user" aria-hidden="true"></i><span>{% trans "Kabinet" %}</span></a>
             {% else %}
-            <a class="btn btn--line btn--sm" aria-label="{% trans 'Kirish' %}" href="{% url 'login' %}"><i class="ti ti-login"></i><span>{% trans "Kirish" %}</span></a>
+            <a class="sx-cabinet" href="{% url 'login' %}"><i class="ti ti-user" aria-hidden="true"></i><span>{% trans "Kabinet" %}</span></a>
             {% endif %}
-            <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-controls="top-nav" aria-expanded="false" aria-label="{% trans 'Menyu' %}">
-                <i class="ti ti-menu-2"></i>
-            </button>
+            <a class="sx-btn sx-btn--primary sx-tools__cta" href="{% url 'home' %}#apply">{% trans "Kursga yozilish" %}</a>
+            <button type="button" class="sx-icon sx-menu" id="menu-toggle" aria-controls="top-nav" aria-expanded="false" aria-label="{% trans 'Menyu' %}"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
         </div>
     </div>
 </header>
@@ -65,45 +64,38 @@
 {% block content %}{% endblock %}
 </main>
 
-<footer class="foot">
-    <div class="wrap">
-        <div class="foot__name">{{ school.brand_name|default:"Avtoibrat" }}.</div>
-        <div class="foot__grid">
-            <div class="foot__brand">
-
-                <p>{% trans "Toshkentdagi haydovchilik maktabi. O‘quvchilarimiz rasmiy imtihon savollari bilan onlayn mashq qiladi." %}</p>
-            </div>
-            <div>
-                <h4>{% trans "Maktab" %}</h4>
-                <ul>
-                    <li><a href="{% url 'home' %}#courses">{% trans "Kurslar va narxlar" %}</a></li>
-                    <li><a href="{% url 'team' %}">{% trans "Instruktorlar" %}</a></li>
-                    <li><a href="{% url 'faq' %}">{% trans "Savollar" %}</a></li>
-                    <li><a href="{% url 'contact' %}">{% trans "Aloqa" %}</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>{% trans "O‘quvchilarga" %}</h4>
-                <ul>
-                    <li><a href="{% url 'login' %}">{% trans "Kabinetga kirish" %}</a></li>
-                    <li><a href="{% url 'guide' %}">{% trans "Yo‘riqnoma" %}</a></li>
-                    <li><a href="{% url 'terms' %}">{% trans "Foydalanish shartlari" %}</a></li>
-                </ul>
-            </div>
-            {% if school %}
-            <div>
-                <h4>{% trans "Bog‘lanish" %}</h4>
-                <ul>
-                    <li><a class="foot__phone" href="{{ school.phone_href }}">{{ school.phone }}</a></li>
-                    {% if school.telegram %}<li><a href="{{ school.telegram }}" target="_blank" rel="noopener">Telegram</a></li>{% endif %}
-                    {% if school.instagram %}<li><a href="{{ school.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
-                </ul>
-            </div>
-            {% endif %}
+<footer class="sx-foot">
+    <div class="sx-foot__in">
+        <div class="sx-foot__lead">
+            <a class="sx-brand" href="{% url 'home' %}"><img src="{% static 'brand/icon.png' %}" alt="" width="34" height="34" loading="lazy"><span>Avto<b>Ibrat</b></span></a>
+            <p>{% trans "Toshkentdagi haydovchilik maktabi: nazariya, instruktor bilan amaliy haydash va onlayn imtihon mashqlari." %}</p>
+            {% if school %}<a class="sx-foot__phone" href="{{ school.phone_href }}">{{ school.phone }}</a>
+            <p class="sx-foot__addr">{{ school.l_address }}<br>{{ school.l_hours }}</p>{% endif %}
         </div>
-        <div class="foot__base">
+        <nav class="sx-foot__cols" aria-label="{% trans 'Sayt xaritasi' %}">
+            <div><h2>{% trans "Maktab" %}</h2><ul>
+                <li><a href="{% url 'home' %}#courses">{% trans "Kurslar va narxlar" %}</a></li>
+                <li><a href="{% url 'team' %}">{% trans "Instruktorlar" %}</a></li>
+                <li><a href="{% url 'home' %}#results">{% trans "Natijalar" %}</a></li>
+                <li><a href="{% url 'faq' %}">{% trans "Savollar" %}</a></li>
+                <li><a href="{% url 'contact' %}">{% trans "Aloqa" %}</a></li>
+            </ul></div>
+            <div><h2>{% trans "O‘quvchilarga" %}</h2><ul>
+                <li><a href="{% url 'login' %}">{% trans "Kabinetga kirish" %}</a></li>
+                <li><a href="{% url 'guide' %}">{% trans "Yo‘riqnoma" %}</a></li>
+                <li><a href="{% url 'terms' %}">{% trans "Foydalanish shartlari" %}</a></li>
+            </ul></div>
+            {% if school.telegram or school.instagram or school.youtube %}
+            <div><h2>{% trans "Ijtimoiy tarmoqlar" %}</h2><ul>
+                {% if school.telegram %}<li><a href="{{ school.telegram }}" target="_blank" rel="noopener">Telegram</a></li>{% endif %}
+                {% if school.instagram %}<li><a href="{{ school.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+                {% if school.youtube %}<li><a href="{{ school.youtube }}" target="_blank" rel="noopener">YouTube</a></li>{% endif %}
+            </ul></div>
+            {% endif %}
+        </nav>
+        <div class="sx-foot__base">
             <span>&copy; {% now "Y" %} {{ school.brand_name|default:"AvtoIbrat" }}</span>
-            {% if school %}<span>{{ school.l_address }}</span>{% endif %}
+            <a href="#top">{% trans "Sahifa boshiga" %}</a>
         </div>
     </div>
 </footer>

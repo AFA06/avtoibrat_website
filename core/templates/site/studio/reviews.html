@@ -1,0 +1,41 @@
+{% load i18n %}
+<section class="s-voices" id="reviews" aria-labelledby="voices-title">
+  <div class="s-wrap">
+    <div class="s-voices__grid">
+    <header class="s-voices__side">
+      <h2 id="voices-title">{% trans "O‘quvchilarimiz fikri" %}</h2>
+      <p>{% trans "Bizda o‘qiganlar o‘z so‘zlari bilan: darslar, instruktorlar va birinchi mustaqil haydash haqida." %}</p>
+      <a class="s-link" href="{% url 'contact' %}#write">{% trans "Fikr bildirish" %}</a>
+    </header>
+    {% if testimonials %}
+    <div class="s-voices__stage" data-voices>
+      {% for review in testimonials %}
+      <figure class="s-voice" id="voice-{{ forloop.counter }}"{% if not forloop.first %} data-rest{% endif %}>
+        <div class="s-voice__who">
+          {% if review.image %}<img src="{{ review.image.url }}" alt="" width="120" height="120" loading="lazy">{% else %}<span class="s-voice__initial" aria-hidden="true">{{ review.full_name|slice:":1" }}</span>{% endif %}
+          <figcaption><b>{{ review.full_name }}</b><span>{% if review.category %}{% blocktrans with c=review.category %}{{ c }} toifa{% endblocktrans %}{% if review.location %}, {% endif %}{% endif %}{{ review.location }}</span></figcaption>
+        </div>
+        <div class="s-voice__body">
+          {% if review.title %}<h3>{{ review.title }}</h3>{% endif %}
+          <blockquote>{{ review.text|linebreaksbr }}</blockquote>
+          <p class="s-voice__meta"><span aria-label="{% blocktrans with r=review.rating %}Baho: 5 dan {{ r }}{% endblocktrans %}"><span class="s-stars" aria-hidden="true">{% for _ in "12345" %}<b{% if forloop.counter <= review.rating %} class="on"{% endif %}>★</b>{% endfor %}</span></span>{{ review.created_at|date:"F Y" }}</p>
+        </div>
+      </figure>
+      {% endfor %}
+      {% if testimonials|length > 1 %}
+      <div class="s-voices__nav">
+        <button type="button" class="sx-icon" data-voice="prev" aria-label="{% trans 'Oldingi fikr' %}"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+        <span class="s-voices__count" aria-live="polite"><b>1</b> / {{ testimonials|length }}</span>
+        <button type="button" class="sx-icon" data-voice="next" aria-label="{% trans 'Keyingi fikr' %}"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="s-empty s-empty--wide">
+      <p>{% trans "Hozircha bu yerda fikrlar yo‘q. Bizda o‘qiganmisiz? Tajribangiz bilan bo‘lishing — u kimdir uchun birinchi qadamga yordam beradi." %}</p>
+      <a class="sx-btn sx-btn--line" href="{% url 'contact' %}#write">{% trans "Fikr bildirish" %}</a>
+    </div>
+    {% endif %}
+    </div>
+  </div>
+</section>

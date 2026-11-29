@@ -1,107 +1,24 @@
 {% extends "site/base.html" %}
 {% load i18n static avto_extras %}
 
-{% block title %}{{ school.brand_name|default:"AvtoIbrat" }} — {% trans "haydovchilik maktabi" %}{% endblock %}
+{% block title %}{{ school.brand_name|default:"AvtoIbrat" }} — {% trans "Toshkentdagi haydovchilik maktabi" %}{% endblock %}
+{% block body_class %}studio{% endblock %}
+{% block styles %}<link href="{% static 'site/studio/studio.css' %}" rel="stylesheet">{% endblock %}
 
 {% block content %}
-
-{# Story order: the drive → who we are → what we offer → who teaches → proof → watch → how it works → try it → voices → questions → where → sign up #}
-{% include "site/atlas/hero.html" %}
-{% include "site/atlas/about.html" %}
-{% include "site/atlas/courses.html" %}
-{% include "site/atlas/team.html" %}
-{% include "site/atlas/results.html" %}
-{% include "site/atlas/videos.html" %}
-{% include "site/atlas/roadmap.html" %}
-{% include "site/atlas/quiz.html" %}
-{% include "site/atlas/signs.html" %}
-{% include "site/atlas/reviews.html" %}
-
-{% if faqs %}
-<section class="sec" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq">
-        <div class="faq__aside">
-            <h2 id="faq-title">{% trans "Ko‘p so‘raladi" %}</h2>
-            <p>{% trans "Javob topa olmadingizmi? Qo‘ng‘iroq qiling yoki ariza qoldiring." %}</p>
-            <a class="link" href="{% url 'faq' %}">{% trans "Barcha savollar" %}</a>
-        </div>
-        <div class="qa">
-            {% for item in faqs %}
-            <details>
-                <summary>{% trans item.question %}</summary>
-                <div>{% trans item.answer as answer %}{{ answer|linebreaksbr }}</div>
-            </details>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
-
-{% include "site/atlas/location.html" %}
-
-<section class="sec enrollment" id="apply" aria-labelledby="apply-title">
-    <div class="wrap apply">
-        <div class="apply__intro">
-            <h2 id="apply-title">{% trans "Kursga yozilish" %}</h2>
-            <p>{% trans "Ma’lumotlaringizni qoldiring — administrator qo‘ng‘iroq qilib, guruh va to‘lovni tushuntiradi." %}</p>
-
-        </div>
-
-        <div class="form-card">
-
-            {% for message in messages %}<div class="alert alert--ok" role="status"><i class="ti ti-circle-check"></i><span>{{ message }}</span></div>{% endfor %}
-            {% if form_errors.form %}<div class="alert alert--err" role="alert">{{ form_errors.form }}</div>{% endif %}
-            <form method="post" action="{% url 'home' %}#apply" class="form" novalidate>
-                {% csrf_token %}
-                <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <div class="field{% if form_errors.name %} has-error{% endif %}">
-                    <label for="f-name">{% trans "Ismingiz" %}</label>
-                    <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required value="{{ form_values.name }}"{% if form_errors.name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
-                    {% if form_errors.name %}<small id="e-name">{{ form_errors.name }}</small>{% endif %}
-                </div>
-                <div class="field{% if form_errors.phone %} has-error{% endif %}">
-                    <label for="f-phone">{% trans "Telefon" %}</label>
-                    <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="30" required value="{{ form_values.phone }}"{% if form_errors.phone %} aria-invalid="true" aria-describedby="e-phone"{% endif %}>
-                    {% if form_errors.phone %}<small id="e-phone">{{ form_errors.phone }}</small>{% endif %}
-                </div>
-                <fieldset class="field field--wide">
-                    <legend>{% trans "Qaysi toifa?" %}</legend>
-                    <div class="chips cat-chips">
-                        {% for cat in categories %}<label><input type="radio" name="category" value="{{ cat }}"{% if form_values.category == cat %} checked{% endif %}><span>{{ cat }}</span></label>{% endfor %}
-                        <label><input type="radio" name="category" value=""{% if not form_values.category %} checked{% endif %}><span class="chips__none">{% trans "Hali bilmayman" %}</span></label>
-                    </div>
-                </fieldset>
-                <div class="field field--wide">
-                    <label for="f-message">{% trans "Izoh" %} <span>({% trans "ixtiyoriy" %})</span></label>
-                    <textarea id="f-message" name="message" rows="3" maxlength="1000" placeholder="{% trans 'Masalan: kechki guruh kerak' %}">{{ form_values.message }}</textarea>
-                </div>
-                <button type="submit" class="btn btn--ink">{% trans "Ariza yuborish" %}</button>
-            </form>
-        </div>
-        <div class="apply-contact">
-            {% if school %}
-            <ul class="reach">
-                <li><small>{% trans "Telefon" %}</small><a class="reach__phone" href="{{ school.phone_href }}">{{ school.phone }}</a></li>
-                <li><small>{% trans "Manzil" %}</small><span>{% if school.map_url %}<a href="{{ school.map_url }}" target="_blank" rel="noopener">{{ school.l_address }}</a>{% else %}{{ school.l_address }}{% endif %}</span></li>
-                <li><small>{% trans "Ish vaqti" %}</small><span>{{ school.l_hours }}</span></li>
-            </ul>
-            <div class="social">
-                {% if school.telegram %}<a class="btn btn--quiet" href="{{ school.telegram }}" target="_blank" rel="noopener"><i class="ti ti-brand-telegram"></i>Telegram</a>{% endif %}
-                {% if school.instagram %}<a class="btn btn--quiet" href="{{ school.instagram }}" target="_blank" rel="noopener"><i class="ti ti-brand-instagram"></i>Instagram</a>{% endif %}
-            </div>
-            {% endif %}
-        </div>
-    </div>
-</section>
-
+{# Visitor journey: what this is → which course → what learning feels like → who teaches → proof → voices → how it works → try it → questions → where → sign up #}
+{% include "site/studio/hero.html" %}
+{% include "site/studio/courses.html" %}
+{% include "site/studio/experience.html" %}
+{% include "site/studio/team.html" %}
+{% include "site/studio/fame.html" %}
+{% include "site/studio/reviews.html" %}
+{% include "site/studio/videos.html" %}
+{% include "site/studio/journey.html" %}
+{% include "site/studio/online.html" %}
+{% include "site/studio/faq.html" %}
+{% include "site/studio/location.html" %}
+{% include "site/studio/apply.html" %}
 {% endblock %}
 
-{% block motion %}
-<link rel="stylesheet" href="{% static 'site/atlas/sections.css' %}">
-<link rel="stylesheet" href="{% static 'site/drive/drive.css' %}">
-<script type="module" src="{% static 'site/drive/experience.js' %}"></script>
-<script defer src="{% static 'site/atlas/gsap.min.js' %}"></script>
-<script defer src="{% static 'site/atlas/ScrollTrigger.min.js' %}"></script>
-<script defer src="{% static 'site/atlas/atlas.js' %}"></script>
-<script defer src="{% static 'site/atlas/sections.js' %}"></script>
-{% endblock %}
+{% block motion %}<script src="{% static 'site/studio/studio.js' %}" defer></script>{% endblock %}

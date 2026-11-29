@@ -246,6 +246,7 @@ class Testimonial(models.Model):
     text = models.TextField()
     image = models.ImageField(upload_to="testimonials/", storage=WebsiteStorage(), blank=True)
     rating = models.PositiveSmallIntegerField(default=5, validators=[MinValueValidator(1), MaxValueValidator(5)])
+    category = models.CharField("Toifa", max_length=10, blank=True, help_text="Ixtiyoriy: o‘quvchi qaysi toifada o‘qigan.")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -259,6 +260,8 @@ class GraduateAchievement(models.Model):
     category = models.CharField("Toifa", max_length=10)
     achievement = models.CharField("Yutuq", max_length=180)
     graduated_on = models.DateField("Bitirgan sana")
+    quote = models.CharField("Bitiruvchi so‘zi", max_length=220, blank=True,
+                             help_text="Ixtiyoriy. Faqat bitiruvchi ruxsati bilan, o‘z so‘zlari.")
     is_published = models.BooleanField("Saytda ko‘rsatish (bitiruvchi roziligi bilan)", default=False)
     order = models.PositiveIntegerField("Tartib", default=0)
 

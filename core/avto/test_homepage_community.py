@@ -11,9 +11,8 @@ class HomepageCommunityTests(TestCase):
         self.assertEqual(response.status_code, 200)
         for section in ('roadmap', 'teachers', 'instructors', 'graduates', 'reviews'):
             self.assertContains(response, f'id="{section}"')
-        self.assertContains(response, 'site/drive/gentra.glb')
-        self.assertContains(response, 'site/drive/experience.js')
-        self.assertNotContains(response, 'class="voice-rating"')
+        self.assertContains(response, 'site/studio/img/gentra-hero.webp')
+        self.assertNotContains(response, 'data-voices')
 
     def test_only_explicitly_published_graduate_stories_are_public(self):
         fields = dict(image='graduates/example.jpg', category='B',
@@ -39,11 +38,11 @@ class HomepageCommunityTests(TestCase):
                                    text='An actual saved review', rating=4)
         response = self.client.get('/uz/')
         self.assertContains(response, 'An actual saved review')
-        self.assertContains(response, '4 / 5')
+        self.assertContains(response, 'Baho: 5 dan 4')
         self.assertContains(response, 'Review author')
 
     def test_new_headings_are_translated(self):
-        for lang, heading in (('ru', 'Результаты учеников'), ('uz-kr', 'Ўқувчилар натижалари')):
+        for lang, heading in (('ru', 'У них получилось'), ('uz-kr', 'Улар уддалашди')):
             self.assertContains(self.client.get(f'/{lang}/'), heading)
 
     def test_content_admin_pages_are_accessible_to_the_owner(self):
