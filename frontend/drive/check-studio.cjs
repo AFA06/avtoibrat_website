@@ -44,7 +44,7 @@ const ok = (name, cond, extra = '') => console.log((cond ? 'PASS ' : 'FAIL ') + 
   // double click protection
   await p.locator('#f-name').fill('Test'); await p.locator('#f-phone').fill('12');
   const posts = []; p.on('request', r => r.method() === 'POST' && r.url().startsWith('http://127.0.0.1') && posts.push(r.url()));
-  await p.locator('form[data-apply] button[type=submit]').dblclick(); await p.waitForLoadState('networkidle');
+  await Promise.all([p.waitForNavigation(), p.locator('form[data-apply] button[type=submit]').dblclick()]); await p.waitForTimeout(800);
   ok('double click sends one request', posts.length === 1, posts.length + ' POST');
   // theme toggle + menu on phone
   await p.setViewportSize({width: 390, height: 800}); await p.goto(URL, {waitUntil: 'networkidle'});
@@ -62,7 +62,7 @@ const ok = (name, cond, extra = '') => console.log((cond ? 'PASS ' : 'FAIL ') + 
   await tp.locator('[data-map-unlock]').tap(); ok('tap unlocks map', await tp.locator('.s-map.is-live').count() === 1);
   // language switch
   await p.locator('.sx-lang summary').click(); await Promise.all([p.waitForNavigation(), p.locator('.sx-lang button[value=ru]').click()]);
-  ok('language switch to Russian', p.url().includes('/ru/') && (await p.locator('h1').textContent()).includes('Дорога'));
+  ok('language switch to Russian', p.url().includes('/ru/') && (await p.locator('#exp-title').textContent()).includes('обучение'));
   // no-JS: content still there
   const nj = await b.newContext({javaScriptEnabled: false}); const np = await nj.newPage(); await np.goto(URL);
   ok('without JavaScript every course panel is readable', await np.locator('.s-course:visible').count() === await np.locator('.s-course').count());

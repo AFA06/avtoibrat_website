@@ -9,7 +9,8 @@ AvtoIbrat teaches people to read the road, so the site borrows its visual langua
 - **Concrete, asphalt, sign blue, lane yellow.** Cool concrete page (`#eef0ef`), asphalt text (`#18222b`), road-sign blue for every action (`#1557b0`), lane-marking yellow only as a small signal (selected category, focus ring, the lane line under the car). All values are tokens in `core/static/site/studio/chrome.css`, so the brand can change in one place.
 - **One typeface: Golos Text.** A grotesk drawn for city transport wayfinding, with full Uzbek Latin (o‘, g‘), Uzbek Cyrillic (ў, қ, ғ, ҳ) and Russian. Self-hosted, OFL licence alongside the files.
 - **One bold element: the category plates.** The course chooser is built like the category grid on a driving licence: the letter, a pictogram and the vehicle name. Everything else stays quiet.
-- **The real school car.** The hero and the B course show the school's own Chevrolet Gentra with the AvtoIbrat livery, rendered once to still images from the existing 3D model (`frontend/drive/render-stills.*`). Visitors download a 63 KB image instead of an 11 MB model and a WebGL scene.
+- **The opening driving film is kept exactly as it was** (owner's decision). It is wrapped in `.s-drive` and styled by `site/atlas/drive-hero.css`, which `frontend/drive/extract-hero-css.py` generates from the old stylesheets. That keeps the old site-wide CSS off the new sections. The header carries the `top` class on the homepage because the film measures it.
+- **The real school car in the course chooser.** The B course shows the school's own Chevrolet Gentra with the AvtoIbrat livery, rendered to a still image from the existing 3D model (`frontend/drive/render-stills.*`).
 
 Concepts considered:
 
@@ -24,16 +25,16 @@ Two scroll-driven scenes inflated the page:
 - the hero `drive` ScrollTrigger pinned the hero for 2,970 px of scrolling (3.3 screens);
 - the 3D course «universe» used a sticky stage with its own scroll track.
 
-The homepage was 13,916 px tall on desktop and 16,577 px on a phone. It is now about 11,600 px on desktop and 14,300 px on a phone, with no pinned or sticky sections. The homepage no longer loads GSAP, ScrollTrigger, three.js or the GLB models. Those files remain in the repository untouched.
+The 3D course universe was removed, with the course chooser replacing it. The hero film was restored at the owner's request, so its pinned scroll remains on purpose. After the film ends, the next section starts straight away, with no empty space.
 
 ## Page structure
 
 | # | Section | Anchor | Content source |
 |---|---|---|---|
 | 1 | Header | `#top` | static; language, theme, cabinet kept |
-| 2 | Hero and school figures | — | `SchoolProfile` (headline, stats, hero photo) |
-| 3 | Category plates and course details | `#courses` | `Course` (active only) |
-| 4 | Learning experience | `#experience`, `#about` | `SchoolProfile.intro`, about/teacher images |
+| 2 | Original driving film (unchanged) | — | `SchoolProfile` headline, hero photo |
+| 3 | About the school: how learning works | `#experience`, `#about` | `SchoolProfile.intro`, about/teacher images |
+| 4 | Category plates and course details | `#courses` | `Course` (active only) |
 | 5 | Instructors and teachers | `#team` | `TeamMember` (active only) |
 | 6 | Wall of fame «Ular uddalashdi» | `#results` | `GraduateAchievement` (published only) |
 | 7 | Student reviews | `#reviews` | `Testimonial` |
@@ -49,7 +50,7 @@ Old anchors still work: `#teachers`, `#instructors`, `#graduates`, `#roadmap`, `
 
 ## Findings that need an owner decision
 
-- **School figures** (12 years, 3,000+ graduates, 92%) come from the editable «Natijalar va raqamlar» settings, and `SchoolProfile.is_demo` is on. They are not verified. The site shows them once, with the note «Raqamlar namuna sifatida ko‘rsatilgan…» while `is_demo` is on. Untick «namuna» in the editor once the figures are confirmed.
+- **School figures** (12 years, 3,000+ graduates, 92%) come from the editable «Natijalar va raqamlar» settings, and `SchoolProfile.is_demo` is on, so they are not verified. The homepage no longer shows them (the stats row went with the replaced hero). They remain editable and appear on the team page.
 - **Category mismatch.** The course chooser lists the active courses (A, B, BC, C). The sign-up form offers `CATEGORIES = A, B, BC, C, D` from `public_site.py`, which also accepts D. Nothing was added or removed. Decide whether D is taught; if not, remove it from `CATEGORIES`.
 - **Category A image** is a sports motorcycle (the only motorcycle asset). Replace it with a photo of the school's real training motorcycle.
 

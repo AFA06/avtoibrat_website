@@ -11,7 +11,7 @@ class HomepageCommunityTests(TestCase):
         self.assertEqual(response.status_code, 200)
         for section in ('roadmap', 'teachers', 'instructors', 'graduates', 'reviews'):
             self.assertContains(response, f'id="{section}"')
-        self.assertContains(response, 'site/studio/img/gentra-hero.webp')
+        self.assertContains(response, 'site/drive/gentra.glb')
         self.assertNotContains(response, 'data-voices')
 
     def test_only_explicitly_published_graduate_stories_are_public(self):

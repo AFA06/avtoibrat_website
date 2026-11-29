@@ -17,12 +17,18 @@ class StudioHomepageTests(TestCase):
     def page(self, lang='uz'):
         return self.client.get(f'/{lang}/').content.decode()
 
-    def test_homepage_uses_only_the_new_stylesheet_and_no_scroll_pinned_film(self):
+    def test_homepage_keeps_the_original_driving_film_with_scoped_styles(self):
         html = self.page()
         self.assertIn('site/studio/studio.css', html)
-        self.assertNotIn('site/atlas/atlas.css', html)
-        self.assertNotIn('drive/experience.js', html)
-        self.assertNotIn('ScrollTrigger', html)
+        self.assertIn('site/atlas/drive-hero.css', html)
+        self.assertIn('site/drive/experience.js', html)
+        self.assertIn('site/drive/gentra.glb', html)
+        self.assertIn('class="s-drive"', html)
+        self.assertIn('class="sx-head top"', html)  # the film measures the header by its .top class
+        self.assertNotIn('site/atlas/atlas.css', html)  # the old site-wide styles stay off the new sections
+        self.assertNotIn('site/atlas/atlas.js', html)
+        self.assertLess(html.index('class="s-drive"'), html.index('id="experience"'))
+        self.assertLess(html.index('id="experience"'), html.index('id="courses"'))
 
     def test_inner_pages_keep_their_styles_and_get_the_new_header(self):
         html = self.client.get('/uz/contact/').content.decode()
@@ -40,12 +46,9 @@ class StudioHomepageTests(TestCase):
         hidden.save()
         self.assertNotIn(f'id="plate-{hidden.category}"', self.page())
 
-    def test_school_figures_appear_once_and_demo_figures_are_labelled(self):
-        html = self.page()
-        self.assertEqual(html.count('>90%<'), 1)
-        self.assertNotIn('namuna sifatida', html)
-        SchoolProfile.objects.update(is_demo=True)
-        self.assertIn('namuna sifatida', self.page())
+    def test_school_headline_from_the_editor_is_on_the_homepage(self):
+        SchoolProfile.objects.update(headline='Editor headline')
+        self.assertIn('Editor headline', self.page())
 
     def test_wall_of_fame_shows_only_consented_graduates_with_their_quote(self):
         GraduateAchievement.objects.create(full_name='Shown Grad', category='B', achievement='Passed', quote='Men uddaladim',
@@ -78,5 +81,5 @@ class StudioHomepageTests(TestCase):
         self.assertIn('value="C" checked', html)
 
     def test_translations_render_in_russian_and_cyrillic(self):
-        self.assertIn('Дорога начинается с вас.', self.page('ru'))
-        self.assertIn('Йўл сиздан бошланади.', self.page('uz-kr'))
+        self.assertIn('Как проходит обучение в AvtoIbrat', self.page('ru'))
+        self.assertIn('Улар уддалашди', self.page('uz-kr'))

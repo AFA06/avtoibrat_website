@@ -22,7 +22,7 @@
 <body class="{% block body_class %}st atlas{% endblock %}">
 <a class="sx-skip" href="#main">{% trans "Asosiy qismga o‘tish" %}</a>
 
-<header class="sx-head" id="top">
+<header class="sx-head{% block head_class %}{% endblock %}" id="top">
     <div class="sx-head__in">
         <a class="sx-brand" href="{% url 'home' %}" aria-label="AvtoIbrat — {% trans 'bosh sahifa' %}">
             <img src="{% static 'brand/icon.png' %}" alt="" width="34" height="34"><span>Avto<b>Ibrat</b></span>

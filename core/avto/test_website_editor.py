@@ -140,7 +140,7 @@ class WebsiteSectionsTests(TestCase):
 
     def test_homepage_sections_follow_the_visitor_journey(self):
         html = self.client.get('/uz/').content.decode()
-        names = ('courses', 'experience', 'team', 'results', 'reviews', 'journey', 'online', 'location', 'apply')
+        names = ('experience', 'courses', 'team', 'results', 'reviews', 'journey', 'online', 'location', 'apply')
         order = [html.index(f'id="{name}"') for name in names]
         self.assertEqual(order, sorted(order))
         self.assertIn('google.com/maps?q=Chilonzor+1', html)
@@ -174,6 +174,6 @@ class WebsiteSectionsTests(TestCase):
         TeamMember.objects.create(role='instructor', full_name='Hidden Three', position='B', is_active=False)
         GraduateAchievement.objects.create(full_name='Grad Four', category='B', achievement='Passed', graduated_on='2026-10-01', is_published=True)
         page = self.client.get('/uz/')
-        for text in ('Teacher One', 'Driver Two', 'Grad Four', 'data-filter="teacher"', '>90%<'):
+        for text in ('Teacher One', 'Driver Two', 'Grad Four', 'data-filter="teacher"'):
             self.assertContains(page, text)
         self.assertNotContains(page, 'Hidden Three')

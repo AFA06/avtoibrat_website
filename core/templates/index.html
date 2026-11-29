@@ -3,13 +3,16 @@
 
 {% block title %}{{ school.brand_name|default:"AvtoIbrat" }} — {% trans "Toshkentdagi haydovchilik maktabi" %}{% endblock %}
 {% block body_class %}studio{% endblock %}
-{% block styles %}<link href="{% static 'site/studio/studio.css' %}" rel="stylesheet">{% endblock %}
+{% block styles %}<link href="{% static 'site/studio/studio.css' %}" rel="stylesheet">
+<link href="{% static 'site/atlas/drive-hero.css' %}" rel="stylesheet">
+<link href="{% static 'site/drive/drive.css' %}" rel="stylesheet">{% endblock %}
+{% block head_class %} top{% endblock %}
 
 {% block content %}
-{# Visitor journey: what this is → which course → what learning feels like → who teaches → proof → voices → how it works → try it → questions → where → sign up #}
-{% include "site/studio/hero.html" %}
-{% include "site/studio/courses.html" %}
+{# Visitor journey: the drive film → who we are and how learning works → which course → who teaches → proof → voices → how it works → try it → questions → where → sign up #}
+<div class="s-drive">{% include "site/atlas/hero.html" %}</div>
 {% include "site/studio/experience.html" %}
+{% include "site/studio/courses.html" %}
 {% include "site/studio/team.html" %}
 {% include "site/studio/fame.html" %}
 {% include "site/studio/reviews.html" %}
@@ -21,4 +24,7 @@
 {% include "site/studio/apply.html" %}
 {% endblock %}
 
-{% block motion %}<script src="{% static 'site/studio/studio.js' %}" defer></script>{% endblock %}
+{% block motion %}<script src="{% static 'site/studio/studio.js' %}" defer></script>
+<script defer src="{% static 'site/atlas/gsap.min.js' %}"></script>
+<script defer src="{% static 'site/atlas/ScrollTrigger.min.js' %}"></script>
+<script type="module" src="{% static 'site/drive/experience.js' %}"></script>{% endblock %}
