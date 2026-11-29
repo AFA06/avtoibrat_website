@@ -24,7 +24,7 @@ export function makeDirector(hero,draw,signal){
  }
  cues.forEach(el=>el.addEventListener('click',()=>seek(Number(el.dataset.seek)),{signal}));
  hud.querySelector('.drive-next').addEventListener('click',()=>{
-  if(previous===5){document.getElementById('courses')?.scrollIntoView();return}
+  if(previous===5){document.getElementById('about')?.scrollIntoView();return}
   seek(Number(cues[previous+1].dataset.seek));
  },{signal});
  hud.hidden=false;frame();ScrollTrigger.refresh();

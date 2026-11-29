@@ -1,0 +1,31 @@
+{% load i18n %}
+{% if school %}
+<section class="lx-location" id="location" aria-labelledby="location-title">
+  <div class="wrap">
+    <header class="lx-head" data-reveal>
+      <div><div class="chapter">{% trans "Manzil" %}</div><h2 id="location-title">{% trans "Bizni toping." %}<br><em>{% trans "Birinchi dars shu yerda." %}</em></h2></div>
+      <p>{% trans "Ofisga keling: guruhlar, dars jadvali va to‘lov haqida administrator batafsil tushuntiradi." %}</p>
+    </header>
+    <div class="lx-map" data-reveal>
+      <div class="lx-map__frame">
+        <iframe src="{{ school.map_embed_url }}" title="{% trans 'Xaritada AvtoIbrat joylashuvi' %}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <aside class="lx-map__card">
+        <span class="lx-map__pin" aria-hidden="true"><i class="ti ti-map-pin"></i></span>
+        <h3>{{ school.brand_name|default:"AvtoIbrat" }}</h3>
+        <ul>
+          <li><i class="ti ti-map-2" aria-hidden="true"></i><div><small>{% trans "Manzil" %}</small><span>{{ school.l_address }}</span>{% if school.l_landmark %}<span class="lx-map__landmark">{% trans "Mo‘ljal" %}: {{ school.l_landmark }}</span>{% endif %}</div></li>
+          <li><i class="ti ti-clock" aria-hidden="true"></i><div><small>{% trans "Ish vaqti" %}</small><span>{{ school.l_hours }}</span></div></li>
+          <li><i class="ti ti-phone" aria-hidden="true"></i><div><small>{% trans "Telefon" %}</small><a href="{{ school.phone_href }}">{{ school.phone }}</a></div></li>
+        </ul>
+        <div class="lx-map__actions">
+          <a class="btn primary" href="{{ school.directions_url }}" target="_blank" rel="noopener"><i class="ti ti-route" aria-hidden="true"></i>{% trans "Yo‘l ko‘rsatish" %}</a>
+          <a class="lx-icon-btn" href="{{ school.phone_href }}" aria-label="{% trans 'Qo‘ng‘iroq qilish' %}"><i class="ti ti-phone" aria-hidden="true"></i></a>
+          {% if school.telegram %}<a class="lx-icon-btn" href="{{ school.telegram }}" target="_blank" rel="noopener" aria-label="Telegram"><i class="ti ti-brand-telegram" aria-hidden="true"></i></a>{% endif %}
+          {% if school.instagram %}<a class="lx-icon-btn" href="{{ school.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>{% endif %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endif %}

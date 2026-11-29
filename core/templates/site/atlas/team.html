@@ -1,0 +1,54 @@
+{% load i18n static %}
+<section class="lx-team" id="team" aria-labelledby="team-title">
+  <span id="teachers" class="lx-anchor" aria-hidden="true"></span><span id="instructors" class="lx-anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <header class="lx-head" data-reveal>
+      <div><div class="chapter">{% trans "Jamoa" %}</div><h2 id="team-title">{% trans "Sizni o‘qitadigan" %}<br><em>{% trans "insonlar." %}</em></h2></div>
+      <p>{% trans "Nazariya o‘qituvchilari qoidalarni tushuntiradi, instruktorlar esa rulda yoningizda bo‘ladi. Har biri sabrli, tajribali va natijaga yo‘naltirilgan." %}</p>
+    </header>
+
+    {% if team %}
+    {% if teachers and instructors %}
+    <div class="lx-filter" role="group" aria-label="{% trans 'Jamoani saralash' %}">
+      <button type="button" data-filter="all" aria-pressed="true">{% trans "Hammasi" %} <small>{{ team|length }}</small></button>
+      <button type="button" data-filter="teacher" aria-pressed="false">{% trans "O‘qituvchilar" %} <small>{{ teachers|length }}</small></button>
+      <button type="button" data-filter="instructor" aria-pressed="false">{% trans "Instruktorlar" %} <small>{{ instructors|length }}</small></button>
+    </div>
+    {% endif %}
+    <div class="lx-people">
+      {% for member in team %}
+      <article class="lx-person" data-role="{{ member.role }}" data-reveal>
+        <div class="lx-person__photo">
+          {% if member.image %}<img src="{{ member.image.url }}" alt="{{ member.full_name }}" width="360" height="300" loading="lazy">{% else %}<span class="lx-person__mono" aria-hidden="true">{{ member.full_name|slice:":1" }}</span>{% endif %}
+          <span class="lx-person__role">{% if member.role == 'teacher' %}<i class="ti ti-book" aria-hidden="true"></i>{% trans "O‘qituvchi" %}{% else %}<i class="ti ti-steering-wheel" aria-hidden="true"></i>{% trans "Instruktor" %}{% endif %}</span>
+        </div>
+        <div class="lx-person__body">
+          <h3>{{ member.full_name }}</h3>
+          <p>{{ member.position }}</p>
+          {% if member.location %}<p class="lx-person__meta"><i class="ti ti-map-pin" aria-hidden="true"></i>{{ member.location }}</p>{% endif %}
+          {% if member.phone or member.telegram or member.instagram %}
+          <div class="lx-person__links">
+            {% if member.phone %}<a href="tel:{{ member.phone|cut:' ' }}" aria-label="{{ member.full_name }} — {% trans 'Telefon' %}"><i class="ti ti-phone" aria-hidden="true"></i></a>{% endif %}
+            {% if member.telegram %}<a href="{{ member.telegram }}" target="_blank" rel="noopener" aria-label="{{ member.full_name }} — Telegram"><i class="ti ti-brand-telegram" aria-hidden="true"></i></a>{% endif %}
+            {% if member.instagram %}<a href="{{ member.instagram }}" target="_blank" rel="noopener" aria-label="{{ member.full_name }} — Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="lx-disciplines">
+      <a class="lx-discipline" href="{% url 'team' %}" data-reveal>
+        <img src="{% if school.teacher_image %}{{ school.teacher_image.url }}{% else %}{% static 'assets/images/resource/image-21.jpg' %}{% endif %}" width="570" height="500" loading="lazy" alt="{% trans 'Yo‘l belgilarini o‘rganish' %}">
+        <span class="lx-discipline__copy"><small>{% trans "Nazariya · O‘qituvchilar" %}</small><b>{% trans "Yodlashdan tushunishga." %}</b><span>{% trans "Avval tushunamiz. Keyin qo‘llaymiz." %}</span></span>
+      </a>
+      <a class="lx-discipline" href="{% url 'team' %}" data-reveal>
+        <img src="{% if school.instructor_image %}{{ school.instructor_image.url }}{% else %}{% static 'assets/images/resource/image-13.jpg' %}{% endif %}" width="570" height="500" loading="lazy" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}">
+        <span class="lx-discipline__copy"><small>{% trans "Amaliyot · Instruktorlar" %}</small><b>{% trans "Har bir burilishda ko‘proq ishonch." %}</b><span>{% trans "Yoningizda instruktor. Rulda esa siz." %}</span></span>
+      </a>
+    </div>
+    {% endif %}
+    <div class="lx-foot-link"><a class="lx-link" href="{% url 'team' %}">{% trans "Butun jamoa" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+</section>

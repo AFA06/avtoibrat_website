@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}AvtoIbrat{% endblock %}</title>
     <meta name="description" content="{% block description %}{% trans 'AvtoIbrat — Toshkentdagi haydovchilik maktabi va o‘quvchilar uchun onlayn imtihon platformasi.' %}{% endblock %}">
-    <meta name="theme-color" content="#161916">
+    <meta name="theme-color" content="#0b1f3b">
     <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
     <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet">
     <link href="{% static 'site/site.css' %}" rel="stylesheet">
@@ -15,6 +15,7 @@
 <noscript><style>
 @media(max-width:960px){.atlas .top{position:relative}.atlas .top__inner{height:auto;min-height:70px;flex-wrap:wrap;padding-block:12px}.atlas .top__nav{position:static;order:3;width:100%;visibility:visible;opacity:1;transform:none;box-shadow:none;display:flex;flex-direction:row;flex-wrap:wrap;gap:14px;padding:0}.atlas .top__nav a{font-size:14px}.atlas .menu-btn,.atlas .top__nav-cta,.atlas #theme-toggle{display:none}}
 </style></noscript>
+    <link href="{% static 'brand/brand.css' %}" rel="stylesheet">
 </head>
 <body class="st atlas">
 <div class="reading-progress" aria-hidden="true"></div>
@@ -23,13 +24,15 @@
 <header class="top" id="top">
     <div class="wrap top__inner">
         <a class="top__brand" href="{% url 'home' %}" aria-label="AvtoIbrat — {% trans 'bosh sahifa' %}">
-            <span class="brand-path" aria-hidden="true"></span><span class="atlas-word">{{ school.brand_name|default:"Avtoibrat" }}<span>.</span></span>
+            <span class="brand-logo"><img class="brand-logo__icon" src="{% static 'brand/icon.png' %}" alt="" width="38" height="38"><span class="brand-logo__word">Avto<b>Ibrat</b></span></span>
         </a>
 
         <nav class="top__nav" id="top-nav" aria-label="{% trans 'Asosiy menyu' %}">
+            <a href="{% url 'home' %}#about">{% trans "Maktab" %}</a>
             <a href="{% url 'home' %}#courses">{% trans "Kurslar" %}</a>
-            <a href="{% url 'team' %}"{% if here == 'team' %} aria-current="page"{% endif %}>{% trans "Instruktorlar" %}</a>
-            <a href="{% url 'faq' %}"{% if here == 'faq' %} aria-current="page"{% endif %}>{% trans "Savollar" %}</a>
+            <a href="{% url 'home' %}#team"{% if here == 'team' %} aria-current="page"{% endif %}>{% trans "Jamoa" %}</a>
+            <a href="{% url 'home' %}#results">{% trans "Natijalar" %}</a>
+            <a href="{% url 'home' %}#location">{% trans "Manzil" %}</a>
             <a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>{% trans "Aloqa" %}</a>
             <a class="btn btn--mark top__nav-cta" href="{% url 'home' %}#apply">{% trans "Kursga yozilish" %}</a>
         </nav>

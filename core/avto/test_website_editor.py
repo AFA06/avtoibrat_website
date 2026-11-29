@@ -7,7 +7,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
-from .models import SchoolProfile, Course, TeamMember, Testimonial, WebsiteUpload
+from .models import SchoolProfile, Course, TeamMember, Testimonial, WebsiteUpload, Video, GraduateAchievement
 
 
 def photo(name='test.jpg', size=(900, 700)):
@@ -43,7 +43,9 @@ class WebsiteEditorTests(TestCase):
         self.assertEqual(self.client.get(reverse('website:overview')).status_code,302)
 
     def test_edit_school_and_show_actual_public_values(self):
-        response = self.client.post(reverse('website:edit',args=['school']), {'brand_name':'Test School','phone':'90 123 45 67','address':'Test address','hours':'09:00–18:00','headline':'Test headline','intro':'Test introduction'})
+        response = self.client.post(reverse('website:edit',args=['school']), {'brand_name':'Test School','phone':'90 123 45 67','headline':'Test headline','intro':'Test introduction'})
+        self.assertEqual(response.status_code,302)
+        response = self.client.post(reverse('website:edit',args=['location']), {'address':'Test address','hours':'09:00–18:00'})
         self.assertEqual(response.status_code,302)
         school=SchoolProfile.current()
         self.assertEqual(school.phone,'+998901234567')
@@ -123,3 +125,55 @@ class WebsiteEditorTests(TestCase):
         client=Client(enforce_csrf_checks=True);client.force_login(self.owner)
         self.assertEqual(client.post(reverse('website:create',args=['team']),{'full_name':'CSRF blocked'}).status_code,403)
         self.assertFalse(TeamMember.objects.filter(full_name='CSRF blocked').exists())
+
+
+class WebsiteSectionsTests(TestCase):
+    """Homepage story order and the editor sections that feed it."""
+    @classmethod
+    def setUpTestData(cls):
+        cls.owner = get_user_model().objects.create_superuser(username='sections-owner', password='local-test-only')
+        SchoolProfile.objects.all().delete()  # a data migration seeds a demo profile
+        SchoolProfile.objects.create(brand_name='Test School', instructor_name='Owner', headline='H', intro='I', phone='+998901234567', address='Chilonzor 1', hours='9–18', years_experience=7, graduates=1200, pass_rate=90)
+
+    def setUp(self):
+        self.client.force_login(self.owner)
+
+    def test_about_comes_right_after_the_drive_and_location_before_signup(self):
+        html = self.client.get('/uz/').content.decode()
+        order = [html.index(f'id="{name}"') for name in ('about', 'courses', 'team', 'results', 'location', 'apply') if f'id="{name}"' in html]
+        self.assertEqual(order, sorted(order))
+        self.assertLess(html.index('id="about"'), html.index('id="team"'))
+        self.assertIn('google.com/maps?q=Chilonzor+1', html)
+
+    def test_video_link_is_validated_and_shown_with_its_youtube_id(self):
+        url = reverse('website:create', args=['videos'])
+        bad = self.client.post(url, {'title': 'Bad', 'url': 'https://example.com/clip', 'order': 1, 'is_active': 'on'})
+        self.assertEqual(bad.status_code, 200)
+        self.assertFalse(Video.objects.exists())
+        self.client.post(url, {'title': 'Chorraha', 'url': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5', 'order': 1, 'is_active': 'on'})
+        self.assertEqual(Video.objects.get().youtube_id, 'dQw4w9WgXcQ')
+        page = self.client.get('/uz/')
+        self.assertContains(page, 'id="videos"')
+        self.assertContains(page, 'data-video="dQw4w9WgXcQ"')
+        Video.objects.update(is_active=False)
+        self.assertNotContains(self.client.get('/uz/'), 'id="videos"')
+
+    def test_pasted_google_maps_link_fills_coordinates(self):
+        link = 'https://www.google.com/maps/place/School/@41.2995123,69.2401234,17z'
+        response = self.client.post(reverse('website:edit', args=['location']), {'address': 'Chilonzor 1', 'hours': '9–18', 'map_url': link})
+        self.assertEqual(response.status_code, 302)
+        school = SchoolProfile.current()
+        self.assertEqual(str(school.latitude), '41.299512')
+        self.assertIn('q=41.299512%2C69.240123', school.map_embed_url)
+        half = self.client.post(reverse('website:edit', args=['location']), {'address': 'A', 'hours': 'B', 'latitude': '41.3'})
+        self.assertEqual(half.status_code, 200)
+
+    def test_team_and_results_come_from_the_editor(self):
+        TeamMember.objects.create(role='teacher', full_name='Teacher One', position='Theory')
+        TeamMember.objects.create(role='instructor', full_name='Driver Two', position='B')
+        TeamMember.objects.create(role='instructor', full_name='Hidden Three', position='B', is_active=False)
+        GraduateAchievement.objects.create(full_name='Grad Four', category='B', achievement='Passed', graduated_on='2026-10-01', is_published=True)
+        page = self.client.get('/uz/')
+        for text in ('Teacher One', 'Driver Two', 'Grad Four', 'data-filter="teacher"', 'data-count="90"'):
+            self.assertContains(page, text)
+        self.assertNotContains(page, 'Hidden Three')

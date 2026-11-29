@@ -5,15 +5,16 @@
 
 {% block content %}
 
+{# Story order: the drive → who we are → what we offer → who teaches → proof → watch → how it works → try it → voices → questions → where → sign up #}
 {% include "site/atlas/hero.html" %}
+{% include "site/atlas/about.html" %}
 {% include "site/atlas/courses.html" %}
-{% include "site/atlas/freedom.html" %}
-{% include "site/atlas/lessons.html" %}
-{% include "site/atlas/signs.html" %}
-{% include "site/atlas/quiz.html" %}
+{% include "site/atlas/team.html" %}
+{% include "site/atlas/results.html" %}
+{% include "site/atlas/videos.html" %}
 {% include "site/atlas/roadmap.html" %}
-{% include "site/atlas/faculty.html" %}
-{% include "site/atlas/achievements.html" %}
+{% include "site/atlas/quiz.html" %}
+{% include "site/atlas/signs.html" %}
 {% include "site/atlas/reviews.html" %}
 
 {% if faqs %}
@@ -35,6 +36,8 @@
     </div>
 </section>
 {% endif %}
+
+{% include "site/atlas/location.html" %}
 
 <section class="sec enrollment" id="apply" aria-labelledby="apply-title">
     <div class="wrap apply">
@@ -94,9 +97,11 @@
 {% endblock %}
 
 {% block motion %}
+<link rel="stylesheet" href="{% static 'site/atlas/sections.css' %}">
 <link rel="stylesheet" href="{% static 'site/drive/drive.css' %}">
 <script type="module" src="{% static 'site/drive/experience.js' %}"></script>
 <script defer src="{% static 'site/atlas/gsap.min.js' %}"></script>
 <script defer src="{% static 'site/atlas/ScrollTrigger.min.js' %}"></script>
 <script defer src="{% static 'site/atlas/atlas.js' %}"></script>
+<script defer src="{% static 'site/atlas/sections.js' %}"></script>
 {% endblock %}

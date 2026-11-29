@@ -30,11 +30,9 @@ class HomepageCommunityTests(TestCase):
         TeamMember.objects.create(full_name='Driving instructor', position='Practice', role='instructor')
         response = self.client.get('/uz/')
         html = response.content.decode()
-        teacher_html, instructor_html = html.split('id="instructors"', 1)
-        self.assertIn('Theory teacher', teacher_html)
-        self.assertNotIn('Driving instructor', teacher_html)
-        self.assertIn('Driving instructor', instructor_html)
-        self.assertNotIn('Theory teacher', instructor_html)
+        import re
+        cards = dict(re.findall(r'data-role="(\w+)".*?<h3>([^<]+)</h3>', html, re.S))
+        self.assertEqual(cards, {'teacher': 'Theory teacher', 'instructor': 'Driving instructor'})
 
     def test_reviews_use_saved_text_and_rating(self):
         Testimonial.objects.create(full_name='Review author', location='Toshkent', title='My experience',
@@ -45,7 +43,7 @@ class HomepageCommunityTests(TestCase):
         self.assertContains(response, 'Review author')
 
     def test_new_headings_are_translated(self):
-        for lang, heading in (('ru', 'Стена достижений'), ('uz-kr', 'Ютуқлар девори')):
+        for lang, heading in (('ru', 'Результаты учеников'), ('uz-kr', 'Ўқувчилар натижалари')):
             self.assertContains(self.client.get(f'/{lang}/'), heading)
 
     def test_content_admin_pages_are_accessible_to_the_owner(self):

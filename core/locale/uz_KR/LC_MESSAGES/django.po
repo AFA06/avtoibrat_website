@@ -3072,3 +3072,99 @@ msgstr "Анимацияни тўхтатиш"
 #: templates/site/atlas/courses.html
 msgid "3D manbalar"
 msgstr "3D манбалар"
+
+msgid "AvtoIbrat — Toshkentdagi haydovchilik maktabi. Nazariyani tushunib o‘rganasiz, instruktor bilan haqiqiy yo‘llarda mashq qilasiz va onlayn platformada imtihonga tayyorlanasiz."
+msgstr "AvtoIbrat — Тошкентдаги ҳайдовчилик мактаби. Назарияни тушуниб ўрганасиз, инструктор билан ҳақиқий йўлларда машқ қиласиз ва онлайн платформада имтиҳонга тайёрланасиз."
+
+msgid "Birinchi dars shu yerda."
+msgstr "Биринчи дарс шу ерда."
+
+msgid "Bizni toping."
+msgstr "Бизни топинг."
+
+msgid "Boshqa videolar"
+msgstr "Бошқа видеолар"
+
+msgid "Butun jamoa"
+msgstr "Бутун жамоа"
+
+msgid "Darsni ko‘ring."
+msgstr "Дарсни кўринг."
+
+msgid "Hammasi"
+msgstr "Ҳаммаси"
+
+msgid "Har bir burilishda ko‘proq ishonch."
+msgstr "Ҳар бир бурилишда кўпроқ ишонч."
+
+msgid "Jamoani saralash"
+msgstr "Жамоани саралаш"
+
+msgid "Kanalga obuna bo‘lish"
+msgstr "Каналга обуна бўлиш"
+
+msgid "Keyin rulga o‘tiring."
+msgstr "Кейин рулга ўтиринг."
+
+msgid "Maktab haqida"
+msgstr "Мактаб ҳақида"
+
+msgid "Mo‘ljal"
+msgstr "Мўлжал"
+
+msgid "Nazariya o‘qituvchilari qoidalarni tushuntiradi, instruktorlar esa rulda yoningizda bo‘ladi. Har biri sabrli, tajribali va natijaga yo‘naltirilgan."
+msgstr "Назария ўқитувчилари қоидаларни тушунтиради, инструкторлар эса рулда ёнингизда бўлади. Ҳар бири сабрли, тажрибали ва натижага йўналтирилган."
+
+msgid "Ofisga keling: guruhlar, dars jadvali va to‘lov haqida administrator batafsil tushuntiradi."
+msgstr "Офисга келинг: гуруҳлар, дарс жадвали ва тўлов ҳақида администратор батафсил тушунтиради."
+
+msgid "O‘qituvchilar"
+msgstr "Ўқитувчилар"
+
+msgid "O‘quvchilar natijalari"
+msgstr "Ўқувчилар натижалари"
+
+msgid "Qo‘ng‘iroq qilish"
+msgstr "Қўнғироқ қилиш"
+
+msgid "Sizni o‘qitadigan"
+msgstr "Сизни ўқитадиган"
+
+msgid "insonlar."
+msgstr "инсонлар."
+
+msgid "Videolar"
+msgstr "Видеолар"
+
+msgid "Videoni ijro etish"
+msgstr "Видеони ижро этиш"
+
+msgid "Xaritada AvtoIbrat joylashuvi"
+msgstr "Харитада AvtoIbrat жойлашуви"
+
+msgid "Yangi videolar har hafta YouTube kanalimizda."
+msgstr "Янги видеолар ҳар ҳафта YouTube каналимизда."
+
+msgid "Yodlashdan tushunishga."
+msgstr "Ёдлашдан тушунишга."
+
+msgid "Yo‘l belgilarini o‘rganish"
+msgstr "Йўл белгиларини ўрганиш"
+
+msgid "Yo‘l ko‘rsatish"
+msgstr "Йўл кўрсатиш"
+
+msgid "Yo‘l qoidalari, murakkab chorrahalar va amaliy maslahatlar — instruktorlarimiz tushuntirib beradi."
+msgstr "Йўл қоидалари, мураккаб чорраҳалар ва амалий маслаҳатлар — инструкторларимиз тушунтириб беради."
+
+msgid "haydovchilik toifasi"
+msgstr "ҳайдовчилик тоифаси"
+
+msgid "tajriba"
+msgstr "тажриба"
+
+msgid "yillik"
+msgstr "йиллик"
+
+msgid "yutuq devorda"
+msgstr "ютуқ деворда"

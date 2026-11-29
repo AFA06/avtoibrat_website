@@ -87,7 +87,7 @@ class InnerPagesTests(TestCase):
             self.assertNotIn("assets/css/style.css", html, url)
 
     def test_current_page_is_marked_in_the_menu(self):
-        self.assertContains(self.client.get("/uz/faq/"), 'aria-current="page"')
+        self.assertContains(self.client.get("/uz/contact/"), 'aria-current="page"')
 
     def test_faq_page_lists_active_questions(self):
         from .models import FAQ

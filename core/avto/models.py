@@ -1,4 +1,5 @@
 import re
+from urllib.parse import urlencode
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import get_language
 
@@ -144,6 +145,12 @@ class SchoolProfile(models.Model):
     hours_kr = models.CharField("Ish vaqti (кирил)", max_length=120, blank=True)
     hours_ru = models.CharField("Ish vaqti (рус)", max_length=120, blank=True)
     map_url = models.URLField("Xarita havolasi", blank=True)
+    latitude = models.DecimalField("Kenglik (latitude)", max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField("Uzunlik (longitude)", max_digits=9, decimal_places=6, null=True, blank=True)
+    landmark = models.CharField("Mo‘ljal", max_length=160, blank=True)
+    landmark_kr = models.CharField("Mo‘ljal (кирил)", max_length=160, blank=True)
+    landmark_ru = models.CharField("Mo‘ljal (рус)", max_length=160, blank=True)
+    youtube = models.URLField("YouTube kanal", blank=True)
     is_demo = models.BooleanField(
         "Namuna ma’lumot", default=True,
         help_text="Haqiqiy ma’lumot kiritilgach belgini olib tashlang — saytdagi «namuna» belgisi yo‘qoladi.",
@@ -175,6 +182,24 @@ class SchoolProfile(models.Model):
 
     def l_hours(self):
         return _localized(self, "hours")
+
+    def l_landmark(self):
+        return _localized(self, "landmark")
+
+    @property
+    def map_query(self):
+        """What the embedded map points at: exact coordinates when known, otherwise the address."""
+        if self.latitude is not None and self.longitude is not None:
+            return f"{self.latitude},{self.longitude}"
+        return self.address
+
+    @property
+    def map_embed_url(self):
+        return "https://www.google.com/maps?" + urlencode({"q": self.map_query, "z": 16, "output": "embed"})
+
+    @property
+    def directions_url(self):
+        return self.map_url or "https://www.google.com/maps/dir/?" + urlencode({"api": 1, "destination": self.map_query})
 
 
 class Course(models.Model):
@@ -244,6 +269,44 @@ class GraduateAchievement(models.Model):
 
     def __str__(self):
         return self.full_name
+
+
+YOUTUBE_ID = re.compile(r"(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/))([A-Za-z0-9_-]{11})")
+
+
+def youtube_id(url):
+    match = YOUTUBE_ID.search(url or "")
+    return match.group(1) if match else None
+
+
+def validate_youtube(url):
+    if not youtube_id(url):
+        raise ValidationError("YouTube video havolasini kiriting. Masalan: https://youtu.be/xxxxxxxxxxx")
+
+
+class Video(models.Model):
+    """A YouTube video shown in the public «Videolar» section."""
+    title = models.CharField("Sarlavha", max_length=140)
+    title_kr = models.CharField("Sarlavha (кирил)", max_length=140, blank=True)
+    title_ru = models.CharField("Sarlavha (рус)", max_length=140, blank=True)
+    url = models.URLField("YouTube havolasi", validators=[validate_youtube])
+    is_active = models.BooleanField("Saytda ko‘rsatish", default=True)
+    order = models.PositiveIntegerField("Tartib", default=0)
+
+    class Meta:
+        ordering = ["order", "-pk"]
+        verbose_name = "Video"
+        verbose_name_plural = "Videolar"
+
+    def __str__(self):
+        return self.title
+
+    def l_title(self):
+        return _localized(self, "title")
+
+    @property
+    def youtube_id(self):
+        return youtube_id(self.url)
 
 
 class FAQ(models.Model):

@@ -1,0 +1,37 @@
+{% load i18n %}
+{% if videos or school.youtube %}
+<section class="lx-videos" id="videos" aria-labelledby="videos-title">
+  <div class="wrap">
+    <header class="lx-head" data-reveal>
+      <div><div class="chapter">{% trans "Videolar" %}</div><h2 id="videos-title">{% trans "Darsni ko‘ring." %}<br><em>{% trans "Keyin rulga o‘tiring." %}</em></h2></div>
+      <p>{% trans "Yo‘l qoidalari, murakkab chorrahalar va amaliy maslahatlar — instruktorlarimiz tushuntirib beradi." %}</p>
+    </header>
+    {% if videos %}
+    {% with first=videos.0 %}
+    <div class="lx-cinema{% if videos|length == 1 %} lx-cinema--single{% endif %}" data-reveal>
+      <div class="lx-player" data-player>
+        <button type="button" class="lx-player__poster" data-video="{{ first.youtube_id }}" aria-label="{% trans 'Videoni ijro etish' %}: {{ first.l_title }}">
+          <img src="https://i.ytimg.com/vi/{{ first.youtube_id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" referrerpolicy="no-referrer">
+          <span class="lx-player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg></span>
+        </button>
+        <p class="lx-player__title">{{ first.l_title }}</p>
+      </div>
+      {% if videos|length > 1 %}
+      <ol class="lx-playlist" aria-label="{% trans 'Boshqa videolar' %}">
+        {% for video in videos %}
+        <li><button type="button" data-video="{{ video.youtube_id }}" data-title="{{ video.l_title }}"{% if forloop.first %} aria-current="true"{% endif %}>
+          <span class="lx-playlist__thumb"><img src="https://i.ytimg.com/vi/{{ video.youtube_id }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"><i class="ti ti-player-play" aria-hidden="true"></i></span>
+          <span class="lx-playlist__title"><small>{{ forloop.counter|stringformat:"02d" }}</small>{{ video.l_title }}</span>
+        </button></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </div>
+    {% endwith %}
+    {% endif %}
+    {% if school.youtube %}
+    <div class="lx-channel" data-reveal><span><i class="ti ti-brand-youtube" aria-hidden="true"></i>{% trans "Yangi videolar har hafta YouTube kanalimizda." %}</span><a class="btn primary" href="{{ school.youtube }}" target="_blank" rel="noopener">{% trans "Kanalga obuna bo‘lish" %}</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

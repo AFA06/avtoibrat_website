@@ -1,3 +1,44 @@
-{% load i18n static avto_extras %}
-<section class="spread wrap" id="practice"><div class="practice"><img loading="lazy" src="{% static 'assets/images/resource/image-13.jpg' %}" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}" width="488" height="400"><div><h2>{% trans "Yoningizda instruktor" %}</h2><p>{% trans "Savol berishdan tortinmang. Harakatni tushunib, o‘z sur’atingizda mashq qiling." %}</p><a class="link" href="{% url 'team' %}">{% trans "Instruktorlar" %}</a></div></div></section>
-<section class="progress-band"><div class="wrap progress-note"><div><h2>{% trans "Natijalar va reyting" %}</h2></div><div><p>{% trans "Shaxsiy kabinetda test ishlang, xatolaringizni tahlil qiling va natijangizni kuzating." %}</p><a class="link" href="{% url 'login' %}">{% trans "Kabinetga kirish" %}</a></div></div></section>
+{% load i18n avto_extras %}
+<section class="lx-results" id="results" aria-labelledby="results-title">
+  <span id="graduates" class="lx-anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <header class="lx-head" data-reveal>
+      <div><div class="chapter">{% trans "O‘quvchilar natijalari" %}</div><h2 id="results-title">{% trans "Kecha o‘quvchi." %}<br><em>{% trans "Bugun haydovchi." %}</em></h2></div>
+      <p>{% trans "Har bir bitiruvchining ortida mehnat, mashq va o‘ziga bo‘lgan ishonch bor. Bu yer — ularning yutuqlari uchun." %}</p>
+    </header>
+
+    {% if school.pass_rate or school.graduates %}
+    <div class="lx-scoreboard" data-reveal>
+      {% if school.pass_rate %}
+      <div class="lx-ring" style="--value:{{ school.pass_rate }}">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" pathLength="100"/><circle class="lx-ring__arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+        <div><b><span data-count="{{ school.pass_rate }}">{{ school.pass_rate }}</span>%</b><small>{% trans "birinchi urinishda topshiradi" %}</small></div>
+      </div>
+      {% endif %}
+      <dl>
+        {% if school.graduates %}<div><dt>{% trans "bitiruvchi" %}</dt><dd><span data-count="{{ school.graduates }}">{{ school.graduates|som }}</span>+</dd></div>{% endif %}
+        {% if school.years_experience %}<div><dt>{% trans "yillik tajriba" %}</dt><dd><span data-count="{{ school.years_experience }}">{{ school.years_experience }}</span></dd></div>{% endif %}
+        {% if graduates %}<div><dt>{% trans "yutuq devorda" %}</dt><dd>{{ graduates|length }}</dd></div>{% endif %}
+      </dl>
+      <p class="lx-scoreboard__note"><i class="ti ti-certificate" aria-hidden="true"></i>{% trans "Sertifikat — bosib o‘tilgan yo‘l belgisi. Haqiqiy yutuq — xavfsiz va ishonchli haydash." %}</p>
+    </div>
+    {% endif %}
+
+    {% if graduates %}
+    <div class="lx-wall">
+      {% for graduate in graduates %}
+      <article class="lx-grad" data-reveal>
+        <div class="lx-grad__photo">{% if graduate.image %}<img src="{{ graduate.image.url }}" alt="{{ graduate.full_name }}" width="480" height="480" loading="lazy">{% else %}<span class="lx-person__mono" aria-hidden="true">{{ graduate.full_name|slice:":1" }}</span>{% endif %}<span class="lx-grad__cat">{{ graduate.category }}</span></div>
+        <div class="lx-grad__body"><time datetime="{{ graduate.graduated_on|date:'Y-m-d' }}">{{ graduate.graduated_on|date:"m.Y" }}</time><h3>{{ graduate.full_name }}</h3><p><i class="ti ti-award" aria-hidden="true"></i>{{ graduate.achievement }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="lx-invite" data-reveal>
+      <span class="lx-invite__emblem" aria-hidden="true"><i class="ti ti-award"></i></span>
+      <div><small>{% trans "Keyingi yutuq — sizniki" %}</small><h3>{% trans "Bu devorda sizning ham hikoyangiz bo‘lsin." %}</h3><p>{% trans "Bitiruvchilarimizning suratlari va sertifikat yutuqlari shu yerda e’lon qilinadi. O‘z yo‘lingizni bugun boshlang." %}</p></div>
+      <a class="btn primary" href="#apply">{% trans "Birinchi qadamni qo‘yish" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>

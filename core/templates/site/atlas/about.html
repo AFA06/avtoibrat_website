@@ -1,0 +1,33 @@
+{% load i18n static avto_extras %}
+<section class="lx-about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="lx-about__grid">
+      <div class="lx-about__copy" data-reveal>
+        <div class="chapter">{% trans "Maktab haqida" %}</div>
+        <h2 id="about-title">{% trans "Haydashni o‘rganish." %}<br><em>{% trans "O‘zingizga ishonish." %}</em></h2>
+        <p class="lx-lead">{{ school.l_intro|default:_("AvtoIbrat — Toshkentdagi haydovchilik maktabi. Nazariyani tushunib o‘rganasiz, instruktor bilan haqiqiy yo‘llarda mashq qilasiz va onlayn platformada imtihonga tayyorlanasiz.") }}</p>
+        <div class="lx-about__actions">
+          <a class="btn primary" href="#courses">{% trans "Kurslar va narxlar" %}</a>
+          <a class="lx-link" href="#team">{% trans "Jamoa bilan tanishing" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <figure class="lx-about__media lesson-film" data-reveal>
+        <img loading="lazy" src="{% if school.about_image %}{{ school.about_image.url }}{% else %}{% static 'assets/images/resource/image-25.jpg' %}{% endif %}" width="750" height="560" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}">
+        {% if school.years_experience %}<figcaption class="lx-about__badge"><b>{{ school.years_experience }}</b><span>{% trans "yillik" %}<br>{% trans "tajriba" %}</span></figcaption>{% endif %}
+      </figure>
+    </div>
+
+    <dl class="lx-stats" data-reveal>
+      {% if school.years_experience %}<div><dt>{% trans "yillik tajriba" %}</dt><dd><span data-count="{{ school.years_experience }}">{{ school.years_experience }}</span></dd></div>{% endif %}
+      {% if school.graduates %}<div><dt>{% trans "bitiruvchi" %}</dt><dd><span data-count="{{ school.graduates }}">{{ school.graduates|som }}</span><sup>+</sup></dd></div>{% endif %}
+      {% if school.pass_rate %}<div><dt>{% trans "birinchi urinishda topshiradi" %}</dt><dd><span data-count="{{ school.pass_rate }}">{{ school.pass_rate }}</span><sup>%</sup></dd></div>{% endif %}
+      {% if courses %}<div><dt>{% trans "haydovchilik toifasi" %}</dt><dd><span data-count="{{ courses|length }}">{{ courses|length }}</span></dd></div>{% endif %}
+    </dl>
+
+    <ol class="lx-pillars">
+      <li data-reveal><span class="lx-pillars__num">01</span><i class="ti ti-book" aria-hidden="true"></i><h3>{% trans "Nazariya" %}</h3><p>{% trans "Qoida ortidagi mantiqni anglang. Belgilar, chorrahalar va murakkab vaziyatlarni darsda birga tahlil qilamiz." %}</p></li>
+      <li data-reveal><span class="lx-pillars__num">02</span><i class="ti ti-steering-wheel" aria-hidden="true"></i><h3>{% trans "Amaliy haydash" %}</h3><p>{% trans "Instruktor bilan o‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha." %}</p></li>
+      <li data-reveal><span class="lx-pillars__num">03</span><i class="ti ti-device-laptop" aria-hidden="true"></i><h3>{% trans "Onlayn platforma" %}</h3><p>{% trans "Shaxsiy kabinetda test ishlang, xatolaringizni tahlil qiling va natijangizni kuzating." %}</p></li>
+    </ol>
+  </div>
+</section>

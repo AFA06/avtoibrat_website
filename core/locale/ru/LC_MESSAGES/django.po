@@ -3079,3 +3079,99 @@ msgstr "Приостановить анимацию"
 #: templates/site/atlas/courses.html
 msgid "3D manbalar"
 msgstr "Источники 3D"
+
+msgid "AvtoIbrat — Toshkentdagi haydovchilik maktabi. Nazariyani tushunib o‘rganasiz, instruktor bilan haqiqiy yo‘llarda mashq qilasiz va onlayn platformada imtihonga tayyorlanasiz."
+msgstr "AvtoIbrat — автошкола в Ташкенте. Вы понимаете теорию, а не зубрите её, тренируетесь с инструктором на настоящих дорогах и готовитесь к экзамену на онлайн-платформе."
+
+msgid "Birinchi dars shu yerda."
+msgstr "Первый урок — здесь."
+
+msgid "Bizni toping."
+msgstr "Найдите нас."
+
+msgid "Boshqa videolar"
+msgstr "Другие видео"
+
+msgid "Butun jamoa"
+msgstr "Вся команда"
+
+msgid "Darsni ko‘ring."
+msgstr "Посмотрите урок."
+
+msgid "Hammasi"
+msgstr "Все"
+
+msgid "Har bir burilishda ko‘proq ishonch."
+msgstr "С каждым поворотом — больше уверенности."
+
+msgid "Jamoani saralash"
+msgstr "Фильтр команды"
+
+msgid "Kanalga obuna bo‘lish"
+msgstr "Подписаться на канал"
+
+msgid "Keyin rulga o‘tiring."
+msgstr "Потом садитесь за руль."
+
+msgid "Maktab haqida"
+msgstr "О школе"
+
+msgid "Mo‘ljal"
+msgstr "Ориентир"
+
+msgid "Nazariya o‘qituvchilari qoidalarni tushuntiradi, instruktorlar esa rulda yoningizda bo‘ladi. Har biri sabrli, tajribali va natijaga yo‘naltirilgan."
+msgstr "Преподаватели теории объясняют правила, а инструкторы сидят рядом, пока вы за рулём. Каждый из них терпелив, опытен и нацелен на результат."
+
+msgid "Ofisga keling: guruhlar, dars jadvali va to‘lov haqida administrator batafsil tushuntiradi."
+msgstr "Приходите в офис: администратор подробно расскажет о группах, расписании и оплате."
+
+msgid "O‘qituvchilar"
+msgstr "Преподаватели"
+
+msgid "O‘quvchilar natijalari"
+msgstr "Результаты учеников"
+
+msgid "Qo‘ng‘iroq qilish"
+msgstr "Позвонить"
+
+msgid "Sizni o‘qitadigan"
+msgstr "Люди, которые"
+
+msgid "insonlar."
+msgstr "будут вас учить."
+
+msgid "Videolar"
+msgstr "Видео"
+
+msgid "Videoni ijro etish"
+msgstr "Воспроизвести видео"
+
+msgid "Xaritada AvtoIbrat joylashuvi"
+msgstr "AvtoIbrat на карте"
+
+msgid "Yangi videolar har hafta YouTube kanalimizda."
+msgstr "Новые видео каждую неделю на нашем YouTube-канале."
+
+msgid "Yodlashdan tushunishga."
+msgstr "От зубрёжки — к пониманию."
+
+msgid "Yo‘l belgilarini o‘rganish"
+msgstr "Изучение дорожных знаков"
+
+msgid "Yo‘l ko‘rsatish"
+msgstr "Проложить маршрут"
+
+msgid "Yo‘l qoidalari, murakkab chorrahalar va amaliy maslahatlar — instruktorlarimiz tushuntirib beradi."
+msgstr "Правила дорожного движения, сложные перекрёстки и практические советы — объясняют наши инструкторы."
+
+msgid "haydovchilik toifasi"
+msgstr "категории прав"
+
+msgid "tajriba"
+msgstr "опыта"
+
+msgid "yillik"
+msgstr "лет"
+
+msgid "yutuq devorda"
+msgstr "на стене достижений"

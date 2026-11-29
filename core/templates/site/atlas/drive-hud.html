@@ -1,6 +1,7 @@
 {% load i18n %}
 <div class="drive-hud" hidden>
   <div class="drive-links">
+    <a href="#about">{% trans "Maktab haqida" %}</a>
     <a href="#courses">{% trans "Kurslar va narxlar" %}</a>
     <a href="#apply">{% trans "Kursga yozilish" %}</a>
   </div>
@@ -16,7 +17,7 @@
       <div class="training-links"><button type="button" class="game-launch">{% trans "Haydab ko‘rish" %} ↗</button><a href="#signs">{% trans "Yo‘l belgilari" %}</a><a href="#platform">{% trans "O‘quv mashqi" %}</a><a href="#courses">{% trans "Kurslar" %}</a></div>
     </div>
   </div>
-  <div class="drive-controls"><button type="button" class="drive-next" data-finish="{% trans 'Kurslar va narxlar' %} ↓">{% trans "Haydash uchun pastga suring" %} ↓</button>
+  <div class="drive-controls"><button type="button" class="drive-next" data-finish="{% trans 'Maktab bilan tanishing' %} ↓">{% trans "Haydash uchun pastga suring" %} ↓</button>
     <nav class="drive-cues" aria-label="{% trans 'O‘quv yo‘li' %}">
       <button data-seek="0" aria-label="{% trans 'Birinchi dars.' %}">01</button>
       <button data-seek=".15" aria-label="{% trans 'Amaliy haydash' %}">02</button>
