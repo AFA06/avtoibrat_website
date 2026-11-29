@@ -96,3 +96,48 @@ git branch -D redesign/studio
 
 If the migration was applied anywhere, reverse it first with `python manage.py migrate avto 0047`.
 The previous homepage templates (`templates/site/atlas/*`), the 3D bundles and the GLB files were not deleted.
+
+---
+
+# Phase 2 — visual refinement (hero protected)
+
+## Hero protection
+
+The driving film is a protected component. Its files were never edited, and their SHA-256 hashes match before and after:
+`templates/site/atlas/hero.html`, `drive-hud.html`, `static/site/atlas/drive-hero.css`, `static/site/drive/{drive.css,experience.js,gentra.glb,decal.png}`, `static/site/atlas/{gsap.min.js,ScrollTrigger.min.js,summit*.webp}`.
+
+`frontend/drive/hero-fingerprint.cjs` records the computed styles of all 74 elements inside `.s-drive`, the ScrollTrigger distances and screenshots, at 1440/768/390 px in both themes. Result after phase 2:
+
+- computed-style differences: **0** in all 6 views;
+- ScrollTrigger start/end: identical (2970 / 3379 / 2785 px);
+- opening frames: pixel-identical in all 6 views. End-of-drive frames vary between runs of the same code (WebGL frame timing), which was confirmed by comparing two runs with no code change.
+
+Two leaks were found and closed during the work: the hero inherits `color` and (on phones) `font-size` from `<body>`. The «Hero guard» block at the top of `studio.css` pins the approved values, and the «Frozen base» block above it must not be edited. A regression test checks both.
+
+## Design decisions
+
+- **Tokens.** Light: refined neutral paper `#f4f4f1`, white surfaces, warm-grey rules, asphalt ink. Dark: charcoal `#121518` with raised surfaces `#191d21` / `#20252a`, off-white text and a lighter blue. Each course category has its own quiet stage tint (`--s-tint-A…D`) in both themes.
+- **Rhythm.** Light editorial (experience) → tinted showroom (courses) → paper portraits (team) → dark photographic band (wall of fame) → white (reviews) → dark cinema (videos) → paper road (journey) → white product (quiz) → compact FAQ → map → stone sign-up → footer. Section introductions differ: stacked, split, oversized and centred.
+- **Courses.** A full-width showroom stage per category: a large vehicle, a watermark letter and a lane line, with a sliding underline on the category tabs and a direction-aware vehicle entrance. A four-part spec strip (title · price · inclusions · actions) sits below. The comparison table is kept.
+- **Instructors.** 4:5 portraits, three or four per row depending on the count (CSS `:has`), with role, specialty, branch and contact actions always visible. Missing photos get a designed neutral fallback («Surat tez orada»). Hover zoom only on hover-capable devices.
+- **Wall of fame.** A count-aware grid: one featured photo plus a 2×2 block, then rows that always fill (1–8 items are all handled). More than 8 are behind «Barcha natijalar». The lightbox supports previous/next, arrow keys and Esc, returns focus and keeps the scroll position.
+- **Reviews.** One featured voice (large quote, 4:5 portrait, category, date, rating), switched by reviewer buttons or arrows with a short directional crossfade and smooth height.
+- **Videos.** A 16:9 featured player (click-to-load, no autoplay) with a numbered lesson playlist on a dark band.
+- **Journey.** A central road with six stops; the road fills as the section scrolls past (no pinning, no hijacking). On phones it becomes a vertical line at the left.
+- **Quiz.** Theme-aware card. ✓ / ✕ marks, so feedback does not depend on colour alone. Animated question change and a final score. Answers and scoring are unchanged.
+- **FAQ.** Smooth height animation on top of native `<details>`, so the keyboard and no-JS behaviour stay native.
+- **Location.** The map fills the frame, with the contact panel on the right (clear of Google's own place card). On touch screens a tap is needed before the map takes gestures.
+- **Sign-up.** A «what happens next» list, a spinner loading state, an error mark next to each message and a single submission.
+- **Motion.** Reveals are switched on by `studio.js` only (`.lx-on`), so content stays visible if scripts fail. Masked image reveals, short staggers (70 ms) and 180–650 ms easings; hover effects only under `(hover:hover)`; everything is off under `prefers-reduced-motion`.
+
+## Verification (phase 2)
+
+- Browser checks (`check-studio.cjs`): 31 checks pass, including lightbox navigation, keyboard FAQ, quiz ✓/✕ marks and final score, reviewer switching, single form submission and the no-JS fallback.
+- 360/390/430/768/1024/1440/1920 px × light/dark: no horizontal overflow, no page errors, no failed local requests.
+- Reduced motion: no content left hidden. Switching theme keeps the selected course, quiz answer and typed form values.
+- Anonymous `/uz/dashboard/` and `/admin/` redirect to login.
+- Django: 483 tests, the only failures are the 13 admin-panel tests that also fail on `main`.
+
+Development data: local records whose names start with «NAMUNA», and the sample YouTube links, exist only in the local SQLite database for layout review. They are not in the repository or production.
+
+Screenshots: `design-review/studio/phase2-before/` and `phase2-after/` (1440 and 390 px, light and dark, per section, plus hero baselines).

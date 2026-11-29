@@ -2,30 +2,34 @@
 <section class="s-exp" id="experience" aria-labelledby="exp-title">
   <span id="about" class="s-anchor" aria-hidden="true"></span>
   <div class="s-wrap">
-    <header class="s-exp__head">
-      <h2 id="exp-title">{% trans "AvtoIbratda o‘qish qanday kechadi" %}</h2>
-      <p>{{ school.l_intro|default:_("Qoidalarni sinfda tushunasiz, ularni instruktor bilan yo‘lda qo‘llaysiz, uyda esa onlayn platformada mustahkamlaysiz.") }}</p>
-    </header>
-    <div class="s-exp__grid">
-      <figure class="s-exp__photo s-exp__photo--main">
-        <img src="{% if school.about_image %}{{ school.about_image.url }}{% elif school.instructor_image %}{{ school.instructor_image.url }}{% else %}{% static 'assets/images/resource/image-25.jpg' %}{% endif %}" width="750" height="500" loading="lazy" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}">
-      </figure>
-      <div class="s-exp__text s-exp__text--drive">
+    <div class="s-exp__intro">
+      <h2 id="exp-title" data-reveal>{% trans "AvtoIbratda o‘qish qanday kechadi" %}</h2>
+      <p class="s-lead" data-reveal>{{ school.l_intro|default:_("Qoidalarni sinfda tushunasiz, ularni instruktor bilan yo‘lda qo‘llaysiz, uyda esa onlayn platformada mustahkamlaysiz.") }}</p>
+    </div>
+    <figure class="s-exp__feature" data-reveal="mask">
+      <img src="{% if school.about_image %}{{ school.about_image.url }}{% elif school.instructor_image %}{{ school.instructor_image.url }}{% else %}{% static 'assets/images/resource/image-25.jpg' %}{% endif %}" width="1500" height="1000" loading="lazy" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}">
+      <figcaption>{% trans "Amaliy dars: rulda o‘quvchi, yonida instruktor." %}</figcaption>
+    </figure>
+    <div class="s-exp__trio">
+      <article class="s-exp__item s-exp__item--drive" data-reveal>
         <h3>{% trans "Rulda — siz, yoningizda — instruktor" %}</h3>
         <p>{% trans "Amaliy darslar o‘quv maydonchasidan boshlanadi: joyidan qo‘zg‘alish, burilish, parkovka. Ishonch paydo bo‘lgach, instruktor bilan shahar ko‘chalariga chiqasiz." %}</p>
-      </div>
-      <div class="s-exp__text s-exp__text--class">
+      </article>
+      <article class="s-exp__item s-exp__item--class" data-reveal>
+        <figure class="s-exp__thumb" data-reveal="mask"><img src="{% if school.teacher_image %}{{ school.teacher_image.url }}{% else %}{% static 'assets/images/resource/image-21.jpg' %}{% endif %}" width="600" height="750" loading="lazy" alt="{% trans 'Yo‘l belgilarini o‘rganish' %}"></figure>
         <h3>{% trans "Sinfda qoidalarni tushunasiz" %}</h3>
         <p>{% trans "O‘qituvchi yo‘l belgilarini, chorrahadan o‘tish tartibini va murakkab vaziyatlarni misollar bilan tushuntiradi. Savol berish — darsning bir qismi." %}</p>
-      </div>
-      <figure class="s-exp__photo s-exp__photo--class">
-        <img src="{% if school.teacher_image %}{{ school.teacher_image.url }}{% else %}{% static 'assets/images/resource/image-21.jpg' %}{% endif %}" width="570" height="500" loading="lazy" alt="{% trans 'Yo‘l belgilarini o‘rganish' %}">
-      </figure>
-      <div class="s-exp__text s-exp__text--online">
+      </article>
+      <article class="s-exp__item s-exp__item--online" data-reveal>
+        <div class="s-exp__screen" aria-hidden="true">
+          <div class="s-exp__screen-top"><span></span><span></span><span></span></div>
+          <div class="s-exp__screen-body"><img src="{% static 'site/atlas/sign-2.4.webp' %}" alt="" width="72" height="72" loading="lazy"><div><i></i><i></i><i class="is-on"></i></div></div>
+          <div class="s-exp__screen-bar"><b style="width:65%"></b></div>
+        </div>
         <h3>{% trans "Uyda onlayn mashq qilasiz" %}</h3>
         <p>{% trans "Shaxsiy kabinetda rasmiy imtihon savollari bilan test ishlaysiz, xatolaringizni ko‘rasiz va imtihonga tayyorligingizni kuzatasiz." %}</p>
-        <a class="s-link s-link--light" href="#online">{% trans "Platformani sinab ko‘rish" %}</a>
-      </div>
+        <a class="s-arrow-link" href="#online">{% trans "Platformani sinab ko‘rish" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </article>
     </div>
   </div>
 </section>

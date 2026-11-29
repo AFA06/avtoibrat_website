@@ -3,7 +3,7 @@
   <span id="platform" class="s-anchor" aria-hidden="true"></span><span id="signs" class="s-anchor" aria-hidden="true"></span>
   <div class="s-wrap s-online__grid">
     <div class="s-online__copy">
-      <h2 id="online-title">{% trans "Bilimingizni sinab ko‘ring" %}</h2>
+      <h2 id="online-title" data-reveal>{% trans "Bilimingizni sinab ko‘ring" %}</h2>
       <p>{% trans "O‘quvchilarimiz shaxsiy kabinetda rasmiy imtihon savollari bo‘yicha test ishlaydi, xatolar ustida ishlaydi va real imtihon rejimida o‘zini tekshiradi. Bu yerda — uchta yo‘l belgisi bo‘yicha qisqa namuna." %}</p>
       <ul class="s-online__list">
         <li>{% trans "Mavzular bo‘yicha savollar va real imtihon rejimi" %}</li>
@@ -13,16 +13,17 @@
       <a class="sx-btn sx-btn--line" href="{% url 'login' %}">{% trans "Kabinetga kirish" %}</a>
       <p class="s-online__hint">{% trans "Kabinet login va parolini maktab administratori beradi." %}</p>
     </div>
-    <div class="s-quiz quiz" data-retry="{% trans 'Qayta boshlash' %}" data-next="{% trans 'Keyingi savol' %}">
+    <div class="s-quiz" data-reveal data-retry="{% trans 'Qayta boshlash' %}" data-next="{% trans 'Keyingi savol' %}">
       <div class="s-quiz__top"><span>{% trans "Namuna test" %}</span><output>1 / 3</output></div>
       <progress max="3" value="0" aria-label="{% trans 'Javob berilgan savollar' %}"></progress>
-      <div class="s-quiz__prompt quiz-prompt"><img alt="{% trans 'Sariq romb' %}" src="{% static 'site/atlas/sign-2.1.webp' %}" width="120" height="120"><h3>{% trans "Ushbu belgi nimani bildiradi?" %}</h3></div>
-      <div class="s-quiz__answers answers">
-        <button type="button" data-sign="2.4" data-src="{% static 'site/atlas/sign-2.4.webp' %}" data-shape="{% trans 'Qizil hoshiyali teskari uchburchak' %}"><b>F1</b><span>{% trans "Yo‘l bering" %}</span></button>
-        <button type="button" data-sign="2.1" data-src="{% static 'site/atlas/sign-2.1.webp' %}" data-shape="{% trans 'Sariq romb' %}"><b>F2</b><span>{% trans "Asosiy yo‘l" %}</span></button>
-        <button type="button" data-sign="2.2" data-src="{% static 'site/atlas/sign-2.2.webp' %}" data-shape="{% trans 'Diagonal chiziqli sariq romb' %}"><b>F3</b><span>{% trans "Asosiy yo‘lning oxiri" %}</span></button>
+      <div class="s-quiz__prompt"><img alt="{% trans 'Sariq romb' %}" src="{% static 'site/atlas/sign-2.1.webp' %}" width="120" height="120"><h3>{% trans "Ushbu belgi nimani bildiradi?" %}</h3></div>
+      <div class="s-quiz__answers">
+        <button type="button" data-sign="2.4" data-src="{% static 'site/atlas/sign-2.4.webp' %}" data-shape="{% trans 'Qizil hoshiyali teskari uchburchak' %}"><b>F1</b><span>{% trans "Yo‘l bering" %}</span><i class="s-quiz__mark" aria-hidden="true"></i></button>
+        <button type="button" data-sign="2.1" data-src="{% static 'site/atlas/sign-2.1.webp' %}" data-shape="{% trans 'Sariq romb' %}"><b>F2</b><span>{% trans "Asosiy yo‘l" %}</span><i class="s-quiz__mark" aria-hidden="true"></i></button>
+        <button type="button" data-sign="2.2" data-src="{% static 'site/atlas/sign-2.2.webp' %}" data-shape="{% trans 'Diagonal chiziqli sariq romb' %}"><b>F3</b><span>{% trans "Asosiy yo‘lning oxiri" %}</span><i class="s-quiz__mark" aria-hidden="true"></i></button>
       </div>
-      <div class="s-quiz__result"><p class="verdict" role="status" data-right="{% trans 'To‘g‘ri javob' %}" data-wrong="{% trans 'To‘g‘ri javob:' %}"></p><button type="button" class="advance sx-btn sx-btn--primary" disabled>{% trans "Keyingi savol" %}</button></div>
+      <div class="s-quiz__done" hidden><p class="s-quiz__score"></p><p>{% trans "Kabinetda rasmiy imtihon savollari va real imtihon rejimi sizni kutadi." %}</p></div>
+      <div class="s-quiz__result"><p class="verdict" role="status" data-right="{% trans 'To‘g‘ri javob' %}" data-wrong="{% trans 'To‘g‘ri javob:' %}" data-score="{% trans 'Natija' %}"></p><button type="button" class="advance sx-btn sx-btn--primary" disabled>{% trans "Keyingi savol" %}</button></div>
       <noscript><p>{% trans "Sariq romb — «Asosiy yo‘l» belgisi (2.1)." %}</p></noscript>
     </div>
   </div>

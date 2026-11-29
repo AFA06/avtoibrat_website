@@ -2,30 +2,38 @@
 <section class="s-team" id="team" aria-labelledby="team-title">
   <span id="teachers" class="s-anchor" aria-hidden="true"></span><span id="instructors" class="s-anchor" aria-hidden="true"></span>
   <div class="s-wrap">
-    <header class="s-head">
-      <h2 id="team-title">{% trans "Sizni kim o‘qitadi" %}</h2>
-      <p>{% trans "Nazariya o‘qituvchilari va amaliy haydash instruktorlari. Darsga yozilishdan oldin ular bilan tanishing." %}</p>
+    <header class="s-team__head">
+      <div>
+        <h2 id="team-title" data-reveal>{% trans "Sizni kim o‘qitadi" %}</h2>
+        <p data-reveal>{% trans "Nazariya o‘qituvchilari va amaliy haydash instruktorlari. Darsga yozilishdan oldin ular bilan tanishing." %}</p>
+      </div>
+      {% if teachers and instructors %}
+      <div class="s-tabs" role="group" aria-label="{% trans 'Jamoani saralash' %}">
+        <button type="button" data-filter="all" aria-pressed="true">{% trans "Hammasi" %} <span>{{ team|length }}</span></button>
+        <button type="button" data-filter="instructor" aria-pressed="false">{% trans "Instruktorlar" %} <span>{{ instructors|length }}</span></button>
+        <button type="button" data-filter="teacher" aria-pressed="false">{% trans "O‘qituvchilar" %} <span>{{ teachers|length }}</span></button>
+      </div>
+      {% endif %}
     </header>
     {% if team %}
-    {% if teachers and instructors %}
-    <div class="s-tabs" role="group" aria-label="{% trans 'Jamoani saralash' %}">
-      <button type="button" data-filter="all" aria-pressed="true">{% trans "Hammasi" %}</button>
-      <button type="button" data-filter="instructor" aria-pressed="false">{% trans "Instruktorlar" %} <span>{{ instructors|length }}</span></button>
-      <button type="button" data-filter="teacher" aria-pressed="false">{% trans "O‘qituvchilar" %} <span>{{ teachers|length }}</span></button>
-    </div>
-    {% endif %}
     <ul class="s-people">
       {% for member in team %}
-      <li class="s-person" data-role="{{ member.role }}">
-        <div class="s-person__photo">{% if member.image %}<img src="{{ member.image.url }}" alt="" width="360" height="300" loading="lazy">{% else %}<span aria-hidden="true">{{ member.full_name|slice:":1" }}</span>{% endif %}</div>
-        <h3>{{ member.full_name }}</h3>
-        <p class="s-person__role">{% if member.role == 'teacher' %}{% trans "O‘qituvchi" %}{% else %}{% trans "Instruktor" %}{% endif %}{% if member.position %}, {{ member.position }}{% endif %}</p>
-        {% if member.location %}<p class="s-person__meta">{{ member.location }}</p>{% endif %}
-        {% if member.phone or member.telegram or member.instagram %}<p class="s-person__links">
-          {% if member.phone %}<a href="tel:{{ member.phone|cut:' ' }}" aria-label="{{ member.full_name }}: {% trans 'qo‘ng‘iroq qilish' %}"><i class="ti ti-phone" aria-hidden="true"></i></a>{% endif %}
-          {% if member.telegram %}<a href="{{ member.telegram }}" target="_blank" rel="noopener" aria-label="{{ member.full_name }}: Telegram"><i class="ti ti-brand-telegram" aria-hidden="true"></i></a>{% endif %}
-          {% if member.instagram %}<a href="{{ member.instagram }}" target="_blank" rel="noopener" aria-label="{{ member.full_name }}: Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>{% endif %}
-        </p>{% endif %}
+      <li class="s-person" data-role="{{ member.role }}" data-reveal>
+        <div class="s-person__photo{% if not member.image %} s-person__photo--empty{% endif %}">
+          {% if member.image %}<img src="{{ member.image.url }}" alt="" width="480" height="600" loading="lazy">
+          {% else %}<span class="s-person__initials" aria-hidden="true">{{ member.full_name|slice:":1" }}</span><span class="s-person__soon">{% trans "Surat tez orada" %}</span>{% endif %}
+        </div>
+        <div class="s-person__text">
+          <p class="s-person__role">{% if member.role == 'teacher' %}{% trans "O‘qituvchi" %}{% else %}{% trans "Instruktor" %}{% endif %}</p>
+          <h3>{{ member.full_name }}</h3>
+          {% if member.position %}<p class="s-person__spec">{{ member.position }}</p>{% endif %}
+          {% if member.location %}<p class="s-person__meta"><i class="ti ti-map-pin" aria-hidden="true"></i>{{ member.location }}</p>{% endif %}
+          {% if member.phone or member.telegram or member.instagram %}<p class="s-person__links">
+            {% if member.phone %}<a href="tel:{{ member.phone|cut:' ' }}" aria-label="{{ member.full_name }}: {% trans 'qo‘ng‘iroq qilish' %}"><i class="ti ti-phone" aria-hidden="true"></i></a>{% endif %}
+            {% if member.telegram %}<a href="{{ member.telegram }}" target="_blank" rel="noopener" aria-label="{{ member.full_name }}: Telegram"><i class="ti ti-brand-telegram" aria-hidden="true"></i></a>{% endif %}
+            {% if member.instagram %}<a href="{{ member.instagram }}" target="_blank" rel="noopener" aria-label="{{ member.full_name }}: Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>{% endif %}
+          </p>{% endif %}
+        </div>
       </li>
       {% endfor %}
     </ul>
@@ -33,9 +41,9 @@
     <div class="s-empty s-empty--photo">
       <img src="{% if school.instructor_image %}{{ school.instructor_image.url }}{% else %}{% static 'assets/images/resource/image-13.jpg' %}{% endif %}" width="488" height="400" loading="lazy" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}">
       <p>{% trans "Instruktorlar va o‘qituvchilar profillari tez orada shu yerda bo‘ladi. Hozircha jamoa bilan ofisda yoki telefon orqali tanishishingiz mumkin." %}</p>
-      <a class="s-link" href="#location">{% trans "Ofis manzili" %}</a>
+      <a class="s-arrow-link" href="#location">{% trans "Ofis manzili" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
     {% endif %}
-    <p class="s-more"><a class="s-link" href="{% url 'team' %}">{% trans "Jamoa sahifasi" %}</a></p>
+    <p class="s-more"><a class="s-arrow-link" href="{% url 'team' %}">{% trans "Jamoa sahifasi" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
   </div>
 </section>

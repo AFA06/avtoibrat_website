@@ -3,15 +3,15 @@
 <section class="s-faq" id="faq" aria-labelledby="faq-title">
   <div class="s-wrap s-faq__grid">
     <div>
-      <h2 id="faq-title">{% trans "Ko‘p so‘raladigan savollar" %}</h2>
+      <h2 id="faq-title" data-reveal>{% trans "Ko‘p so‘raladigan savollar" %}</h2>
       <p>{% trans "Javob topa olmadingizmi? Qo‘ng‘iroq qiling yoki ariza qoldiring." %}</p>
-      <a class="s-link" href="{% url 'faq' %}">{% trans "Barcha savollar" %}</a>
+      <a class="s-arrow-link" href="{% url 'faq' %}">{% trans "Barcha savollar" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
-    <div class="s-qa">
+    <div class="s-qa" data-accordion>
       {% for item in faqs %}
       <details{% if forloop.first %} open{% endif %}>
         <summary>{% trans item.question %}<i class="ti ti-plus" aria-hidden="true"></i></summary>
-        <div>{% trans item.answer as answer %}{{ answer|linebreaksbr }}</div>
+        <div class="s-qa__a"><div>{% trans item.answer as answer %}{{ answer|linebreaksbr }}</div></div>
       </details>
       {% endfor %}
     </div>

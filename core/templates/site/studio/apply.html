@@ -2,11 +2,17 @@
 <section class="s-apply" id="apply" aria-labelledby="apply-title">
   <div class="s-wrap s-apply__grid">
     <div class="s-apply__intro">
-      <h2 id="apply-title">{% trans "Kursga yozilish" %}</h2>
+      <h2 id="apply-title" data-reveal>{% trans "Kursga yozilish" %}</h2>
       <p>{% trans "Ismingiz va telefoningizni qoldiring. Administrator qo‘ng‘iroq qilib, guruh, dars vaqti va to‘lovni tushuntiradi. Ariza sizni hech narsaga majburlamaydi." %}</p>
+      <h3 class="s-apply__next-title">{% trans "Ariza yuborgandan keyin" %}</h3>
+      <ol class="s-apply__next">
+        <li>{% trans "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi." %}</li>
+        <li>{% trans "Toifa, guruh va dars vaqtini birga tanlaysiz." %}</li>
+        <li>{% trans "To‘lov va hujjatlarni ofisda rasmiylashtirasiz." %}</li>
+      </ol>
       {% if school %}<p class="s-apply__call">{% trans "Yoki hoziroq qo‘ng‘iroq qiling" %}<a href="{{ school.phone_href }}">{{ school.phone }}</a></p>{% endif %}
     </div>
-    <div class="s-form">
+    <div class="s-form" data-reveal>
       {% for message in messages %}<div class="s-alert s-alert--ok" role="status" tabindex="-1" data-focus><i class="ti ti-circle-check" aria-hidden="true"></i><span>{{ message }}</span></div>{% endfor %}
       {% if form_errors.form %}<div class="s-alert s-alert--err" role="alert">{{ form_errors.form }}</div>{% endif %}
       <form method="post" action="{% url 'home' %}#apply" novalidate data-apply>

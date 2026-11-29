@@ -83,3 +83,35 @@ class StudioHomepageTests(TestCase):
     def test_translations_render_in_russian_and_cyrillic(self):
         self.assertIn('Как проходит обучение в AvtoIbrat', self.page('ru'))
         self.assertIn('Улар уддалашди', self.page('uz-kr'))
+
+    def test_wall_of_fame_shows_eight_then_offers_all_results(self):
+        for i in range(10):
+            GraduateAchievement.objects.create(full_name=f'Grad {i}', category='B', achievement='Passed',
+                                               graduated_on=datetime.date(2026, 10, 1), is_published=True, order=i)
+        html = self.page()
+        self.assertEqual(html.count(' data-more data-reveal'), 2)
+        self.assertIn('data-more-toggle', html)
+        self.assertIn('data-lb="next"', html)
+
+    def test_few_graduates_have_no_show_all_button(self):
+        GraduateAchievement.objects.create(full_name='Only Grad', category='B', achievement='Passed',
+                                           graduated_on=datetime.date(2026, 10, 1), is_published=True)
+        html = self.page()
+        self.assertIn('data-count="1"', html)
+        self.assertNotIn('data-more-toggle', html)
+
+    def test_quiz_result_and_signup_next_steps_are_present(self):
+        html = self.page()
+        self.assertIn('class="s-quiz__done" hidden', html)
+        self.assertIn('Ariza yuborgandan keyin', html)
+        if 'id="faq"' in html:
+            self.assertIn('data-accordion', html)
+
+    def test_hero_guard_pins_inherited_values_for_the_film(self):
+        from pathlib import Path
+        from django.conf import settings
+        css = Path(settings.BASE_DIR, 'static/site/studio/studio.css').read_text()
+        frozen, rest = css.split('/* ↑ Frozen base', 1)
+        self.assertIn('.studio h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.03em}', frozen)
+        self.assertIn('.s-drive{color:#18222b}', rest)
+        self.assertIn('@media (max-width:600px){body.studio{font-size:16px}}', rest)

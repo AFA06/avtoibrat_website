@@ -3435,3 +3435,45 @@ msgstr "Тил"
 
 msgid "Sayt xaritasi"
 msgstr "Сайт харитаси"
+
+msgid "Ariza yuborgandan keyin"
+msgstr "Ариза юборгандан кейин"
+
+msgid "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi."
+msgstr "Администратор иш вақтида сизга қўнғироқ қилади."
+
+msgid "Toifa, guruh va dars vaqtini birga tanlaysiz."
+msgstr "Тоифа, гуруҳ ва дарс вақтини бирга танлайсиз."
+
+msgid "To‘lov va hujjatlarni ofisda rasmiylashtirasiz."
+msgstr "Тўлов ва ҳужжатларни офисда расмийлаштирасиз."
+
+msgid "Narxi"
+msgstr "Нархи"
+
+msgid "Amaliy dars: rulda o‘quvchi, yonida instruktor."
+msgstr "Амалий дарс: рулда ўқувчи, ёнида инструктор."
+
+msgid "Barcha natijalar"
+msgstr "Барча натижалар"
+
+msgid "Oldingi bitiruvchi"
+msgstr "Олдинги битирувчи"
+
+msgid "Keyingi bitiruvchi"
+msgstr "Кейинги битирувчи"
+
+msgid "Kabinetda rasmiy imtihon savollari va real imtihon rejimi sizni kutadi."
+msgstr "Кабинетда расмий имтиҳон саволлари ва реал имтиҳон режими сизни кутади."
+
+msgid "Natija"
+msgstr "Натижа"
+
+msgid "Surat tez orada"
+msgstr "Сурат тез орада"
+
+msgid "Hozir"
+msgstr "Ҳозир"
+
+msgid "dars"
+msgstr "дарс"

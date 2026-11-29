@@ -3442,3 +3442,45 @@ msgstr "Язык"
 
 msgid "Sayt xaritasi"
 msgstr "Карта сайта"
+
+msgid "Ariza yuborgandan keyin"
+msgstr "После отправки заявки"
+
+msgid "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi."
+msgstr "Администратор позвонит вам в рабочее время."
+
+msgid "Toifa, guruh va dars vaqtini birga tanlaysiz."
+msgstr "Вместе выберете категорию, группу и время занятий."
+
+msgid "To‘lov va hujjatlarni ofisda rasmiylashtirasiz."
+msgstr "Оплату и документы оформите в офисе."
+
+msgid "Narxi"
+msgstr "Цена"
+
+msgid "Amaliy dars: rulda o‘quvchi, yonida instruktor."
+msgstr "Практическое занятие: за рулём ученик, рядом инструктор."
+
+msgid "Barcha natijalar"
+msgstr "Все результаты"
+
+msgid "Oldingi bitiruvchi"
+msgstr "Предыдущий выпускник"
+
+msgid "Keyingi bitiruvchi"
+msgstr "Следующий выпускник"
+
+msgid "Kabinetda rasmiy imtihon savollari va real imtihon rejimi sizni kutadi."
+msgstr "В кабинете вас ждут официальные экзаменационные вопросы и режим реального экзамена."
+
+msgid "Natija"
+msgstr "Результат"
+
+msgid "Surat tez orada"
+msgstr "Фото скоро появится"
+
+msgid "Hozir"
+msgstr "Сейчас"
+
+msgid "dars"
+msgstr "урок"

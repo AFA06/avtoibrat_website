@@ -2,17 +2,20 @@
 <section class="s-journey" id="journey" aria-labelledby="journey-title">
   <span id="roadmap" class="s-anchor" aria-hidden="true"></span>
   <div class="s-wrap">
-    <header class="s-head">
-      <h2 id="journey-title">{% trans "Yozilishdan guvohnomagacha" %}</h2>
-      <p>{% trans "Kursni tugatish va haydovchilik guvohnomasini olish — alohida bosqichlar. Talablar tanlangan toifaga bog‘liq." %} <a class="s-link" href="https://gov.uz/oz/advice/727/document/3388" target="_blank" rel="noopener">{% trans "Rasmiy tartib" %}</a></p>
+    <header class="s-journey__head">
+      <h2 id="journey-title" data-reveal>{% trans "Yozilishdan guvohnomagacha" %}</h2>
+      <p data-reveal>{% trans "Kursni tugatish va haydovchilik guvohnomasini olish — alohida bosqichlar. Talablar tanlangan toifaga bog‘liq." %} <a class="s-link" href="https://gov.uz/oz/advice/727/document/3388" target="_blank" rel="noopener">{% trans "Rasmiy tartib" %}</a></p>
     </header>
-    <ol class="s-steps">
-      <li><h3>{% trans "Toifani tanlaysiz" %}</h3><p>{% trans "Kurslar bo‘limida narx va muddatni solishtirasiz yoki maslahat so‘raysiz." %}</p></li>
-      <li><h3>{% trans "Yozilasiz" %}</h3><p>{% trans "Ariza qoldirasiz, administrator qo‘ng‘iroq qilib guruh va vaqtni kelishadi." %}</p></li>
-      <li><h3>{% trans "Nazariyani o‘rganasiz" %}</h3><p>{% trans "Darsda yo‘l qoidalarini o‘rganasiz, uyda esa platformada rasmiy savollar bilan mashq qilasiz." %}</p></li>
-      <li><h3>{% trans "Instruktor bilan haydaysiz" %}</h3><p>{% trans "O‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha." %}</p></li>
-      <li><h3>{% trans "Kursni yakunlaysiz" %}</h3><p>{% trans "O‘quv dasturi va yakuniy baholashni tugatib, kurs hujjatlarini olasiz." %}</p></li>
-      <li><h3>{% trans "Davlat imtihoniga borasiz" %}</h3><p>{% trans "Vakolatli markazda nazariy va amaliy imtihonlarni topshirib, guvohnomani rasmiylashtirasiz." %}</p></li>
-    </ol>
+    <div class="s-route" data-route>
+      <div class="s-route__road" aria-hidden="true"><span class="s-route__fill"></span></div>
+      <ol class="s-route__stops">
+        <li><span class="s-route__dot" aria-hidden="true"></span><div><p class="s-route__n">1</p><h3>{% trans "Toifani tanlaysiz" %}</h3><p>{% trans "Kurslar bo‘limida narx va muddatni solishtirasiz yoki maslahat so‘raysiz." %}</p></div></li>
+        <li><span class="s-route__dot" aria-hidden="true"></span><div><p class="s-route__n">2</p><h3>{% trans "Yozilasiz" %}</h3><p>{% trans "Ariza qoldirasiz, administrator qo‘ng‘iroq qilib guruh va vaqtni kelishadi." %}</p></div></li>
+        <li><span class="s-route__dot" aria-hidden="true"></span><div><p class="s-route__n">3</p><h3>{% trans "Nazariyani o‘rganasiz" %}</h3><p>{% trans "Darsda yo‘l qoidalarini o‘rganasiz, uyda esa platformada rasmiy savollar bilan mashq qilasiz." %}</p></div></li>
+        <li><span class="s-route__dot" aria-hidden="true"></span><div><p class="s-route__n">4</p><h3>{% trans "Instruktor bilan haydaysiz" %}</h3><p>{% trans "O‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha." %}</p></div></li>
+        <li><span class="s-route__dot" aria-hidden="true"></span><div><p class="s-route__n">5</p><h3>{% trans "Kursni yakunlaysiz" %}</h3><p>{% trans "O‘quv dasturi va yakuniy baholashni tugatib, kurs hujjatlarini olasiz." %}</p></div></li>
+        <li class="s-route__last"><span class="s-route__dot" aria-hidden="true"></span><div><p class="s-route__n">6</p><h3>{% trans "Davlat imtihoniga borasiz" %}</h3><p>{% trans "Vakolatli markazda nazariy va amaliy imtihonlarni topshirib, guvohnomani rasmiylashtirasiz." %}</p></div></li>
+      </ol>
+    </div>
   </div>
 </section>

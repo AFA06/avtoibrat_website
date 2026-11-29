@@ -1,20 +1,22 @@
 {% load i18n %}
 {% if school %}
 <section class="s-where" id="location" aria-labelledby="where-title">
-  <div class="s-wrap s-where__grid">
-    <div class="s-where__info">
-      <h2 id="where-title">{% trans "Bizni qayerdan topasiz" %}</h2>
-      <dl>
-        <div><dt>{% trans "Manzil" %}</dt><dd>{{ school.l_address }}{% if school.l_landmark %}<span>{% trans "Mo‘ljal" %}: {{ school.l_landmark }}</span>{% endif %}</dd></div>
-        <div><dt>{% trans "Ish vaqti" %}</dt><dd>{{ school.l_hours }}</dd></div>
-        <div><dt>{% trans "Telefon" %}</dt><dd><a href="{{ school.phone_href }}">{{ school.phone }}</a></dd></div>
-        {% if school.telegram or school.instagram %}<div><dt>{% trans "Ijtimoiy tarmoqlar" %}</dt><dd class="s-where__social">{% if school.telegram %}<a href="{{ school.telegram }}" target="_blank" rel="noopener">Telegram</a>{% endif %}{% if school.instagram %}<a href="{{ school.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}</dd></div>{% endif %}
-      </dl>
-      <a class="sx-btn sx-btn--primary" href="{{ school.directions_url }}" target="_blank" rel="noopener"><i class="ti ti-route" aria-hidden="true"></i>{% trans "Yo‘nalishni ochish" %}</a>
-    </div>
-    <div class="s-map" data-map>
-      <iframe src="{{ school.map_embed_url }}" title="{% trans 'Xaritada AvtoIbrat joylashuvi' %}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <button type="button" class="s-map__shield" data-map-unlock>{% trans "Xaritani boshqarish uchun bosing" %}</button>
+  <div class="s-wrap">
+    <div class="s-where__frame">
+      <div class="s-map" data-map>
+        <iframe src="{{ school.map_embed_url }}" title="{% trans 'Xaritada AvtoIbrat joylashuvi' %}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <button type="button" class="s-map__shield" data-map-unlock><span><i class="ti ti-hand-finger" aria-hidden="true"></i>{% trans "Xaritani boshqarish uchun bosing" %}</span></button>
+      </div>
+      <div class="s-where__panel" data-reveal>
+        <h2 id="where-title">{% trans "Bizni qayerdan topasiz" %}</h2>
+        <dl>
+          <div><dt>{% trans "Manzil" %}</dt><dd>{{ school.l_address }}{% if school.l_landmark %}<span>{% trans "Mo‘ljal" %}: {{ school.l_landmark }}</span>{% endif %}</dd></div>
+          <div><dt>{% trans "Ish vaqti" %}</dt><dd>{{ school.l_hours }}</dd></div>
+          <div><dt>{% trans "Telefon" %}</dt><dd><a class="s-where__phone" href="{{ school.phone_href }}">{{ school.phone }}</a></dd></div>
+          {% if school.telegram or school.instagram %}<div><dt>{% trans "Ijtimoiy tarmoqlar" %}</dt><dd class="s-where__social">{% if school.telegram %}<a href="{{ school.telegram }}" target="_blank" rel="noopener"><i class="ti ti-brand-telegram" aria-hidden="true"></i>Telegram</a>{% endif %}{% if school.instagram %}<a href="{{ school.instagram }}" target="_blank" rel="noopener"><i class="ti ti-brand-instagram" aria-hidden="true"></i>Instagram</a>{% endif %}</dd></div>{% endif %}
+        </dl>
+        <a class="sx-btn sx-btn--primary s-btn-lg" href="{{ school.directions_url }}" target="_blank" rel="noopener"><i class="ti ti-route" aria-hidden="true"></i>{% trans "Yo‘nalishni ochish" %}</a>
+      </div>
     </div>
   </div>
 </section>
