@@ -28,6 +28,9 @@ body.studio{background:#eef0ef}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.studio{background:#11181e}}
 :root[data-theme="dark"] .s-drive{color:#eef1f2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s-drive{color:#eef1f2}}
+/* While the 3D model downloads, show the scene's own opening frame (the canvas covers it once ready). */
+.s-drive .pass.driving .drive-view{background:#3a4048 url(../drive/poster-desktop.webp) 50% 50%/cover no-repeat}
+@media (max-width:650px){.s-drive .pass.driving .drive-view{background-image:url(../drive/poster-mobile.webp)}}
 
 /* ================= shared type & components ================= */
 .s-sec-title,.s-exp h2,.s-courses h2,.s-team h2,.s-fame h2,.s-voices h2,.s-videos h2,.s-journey h2,.s-online h2,.s-faq h2,.s-where h2,.s-apply h2{font-size:clamp(34px,3.7vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:620}

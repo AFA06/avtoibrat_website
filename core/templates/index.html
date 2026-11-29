@@ -5,7 +5,9 @@
 {% block body_class %}studio{% endblock %}
 {% block styles %}<link href="{% static 'site/studio/studio.css' %}" rel="stylesheet">
 <link href="{% static 'site/atlas/drive-hero.css' %}" rel="stylesheet">
-<link href="{% static 'site/drive/drive.css' %}" rel="stylesheet">{% endblock %}
+<link href="{% static 'site/drive/drive.css' %}" rel="stylesheet">
+<link rel="preload" as="image" href="{% static 'site/drive/poster-desktop.webp' %}" media="(min-width: 651px)">
+<link rel="preload" as="image" href="{% static 'site/drive/poster-mobile.webp' %}" media="(max-width: 650px)">{% endblock %}
 {% block head_class %} top{% endblock %}
 
 {% block content %}
