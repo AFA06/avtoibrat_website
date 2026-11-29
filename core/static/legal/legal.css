@@ -1,33 +1,33 @@
 /* Public documents: user guide and terms of use */
 :root {
-  --lg-bg: #f5f7fa;
+  --lg-bg: #fbf9f4;
   --lg-surface: #ffffff;
-  --lg-ink: #0f172a;
-  --lg-ink-2: #475569;
-  --lg-ink-3: #94a3b8;
-  --lg-line: #e6eaf2;
-  --lg-brand: #0f9d6e;
-  --lg-brand-ink: #0b8259;
-  --lg-brand-soft: #e8f7f1;
-  --lg-warn: #b54708;
-  --lg-warn-soft: #fffaeb;
+  --lg-ink: #091930;
+  --lg-ink-2: #bba14b;
+  --lg-ink-3: #dbcda0;
+  --lg-line: #faf6e9;
+  --lg-brand: #d2ac31;
+  --lg-brand-ink: #c19e2a;
+  --lg-brand-soft: #fbf8ee;
+  --lg-warn: #d4b03b;
+  --lg-warn-soft: #fcfaf2;
   --lg-danger: #c0392b;
-  --lg-danger-soft: #fef3f2;
+  --lg-danger-soft: #fbf9f5;
   --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --lg-bg: #0a101c; --lg-surface: #121a2b; --lg-ink: #e8edf7; --lg-ink-2: #a9b6cc; --lg-ink-3: #74839d;
-    --lg-line: #222e45; --lg-brand: #34d399; --lg-brand-ink: #34d399; --lg-brand-soft: rgba(52, 211, 153, 0.14);
-    --lg-warn: #f5b04c; --lg-warn-soft: rgba(245, 176, 76, 0.12); --lg-danger: #ff7a6b; --lg-danger-soft: rgba(255, 122, 107, 0.12);
+    --lg-bg: #061020; --lg-surface: #091a34; --lg-ink: #fbf8ee; --lg-ink-2: #e3d9b6; --lg-ink-3: #cfbc80;
+    --lg-line: #a98b25; --lg-brand: #dec369; --lg-brand-ink: #dec369; --lg-brand-soft: rgba(222, 195, 105, 0.14);
+    --lg-warn: #e6d18c; --lg-warn-soft: rgba(230, 209, 140, 0.12); --lg-danger: #ff7a6b; --lg-danger-soft: rgba(255, 122, 107, 0.12);
   }
 }
 
 :root[data-theme="dark"] {
-  --lg-bg: #0a101c; --lg-surface: #121a2b; --lg-ink: #e8edf7; --lg-ink-2: #a9b6cc; --lg-ink-3: #74839d;
-  --lg-line: #222e45; --lg-brand: #34d399; --lg-brand-ink: #34d399; --lg-brand-soft: rgba(52, 211, 153, 0.14);
-  --lg-warn: #f5b04c; --lg-warn-soft: rgba(245, 176, 76, 0.12); --lg-danger: #ff7a6b; --lg-danger-soft: rgba(255, 122, 107, 0.12);
+  --lg-bg: #061020; --lg-surface: #091a34; --lg-ink: #fbf8ee; --lg-ink-2: #e3d9b6; --lg-ink-3: #cfbc80;
+  --lg-line: #a98b25; --lg-brand: #dec369; --lg-brand-ink: #dec369; --lg-brand-soft: rgba(222, 195, 105, 0.14);
+  --lg-warn: #e6d18c; --lg-warn-soft: rgba(230, 209, 140, 0.12); --lg-danger: #ff7a6b; --lg-danger-soft: rgba(255, 122, 107, 0.12);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -67,7 +67,7 @@ body.lg {
   transition: background 0.2s var(--lg-ease), color 0.2s var(--lg-ease);
 }
 .lg-tabs a:hover { color: var(--lg-ink); }
-.lg-tabs a.is-active { background: var(--lg-surface); color: var(--lg-ink); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+.lg-tabs a.is-active { background: var(--lg-surface); color: var(--lg-ink); box-shadow: 0 1px 3px rgba(9, 25, 48, 0.08); }
 .lg-tabs i { font-size: 17px; }
 
 .lg-top__actions { display: flex; align-items: center; gap: 10px; }
@@ -80,9 +80,9 @@ body.lg {
 .lg-lang button.is-active { background: var(--lg-brand-soft); color: var(--lg-brand-ink); }
 .lg-btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
-  background: var(--lg-brand); color: #fff !important; font-size: 14px; font-weight: 600; text-decoration: none;
+  background: var(--lg-brand); color: #ffffff !important; font-size: 14px; font-weight: 600; text-decoration: none;
 }
-:root[data-theme="dark"] .lg-btn { color: #062b1f !important; }
+:root[data-theme="dark"] .lg-btn { color: #081529 !important; }
 .lg-btn:hover { filter: brightness(0.95); }
 
 /* ---------- Layout ---------- */
@@ -148,7 +148,7 @@ body.lg {
 .lg-up {
   position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-surface); color: var(--lg-ink-2);
-  font-size: 20px; box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.25); cursor: pointer;
+  font-size: 20px; box-shadow: 0 8px 24px -8px rgba(9, 25, 48, 0.25); cursor: pointer;
   opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.25s var(--lg-ease), transform 0.25s var(--lg-ease);
 }
 .lg-up.is-visible { opacity: 1; pointer-events: auto; transform: none; }

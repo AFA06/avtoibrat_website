@@ -1,10 +1,10 @@
 /* Leaderboard — shared by the student panel (theme tokens) and the admin panel (.lb--admin).
    Full-width layout: header, filters, my rank + podium side by side, then the ranked table. */
 .lb {
-  --lb-surface: var(--ai-surface, #fff); --lb-soft: var(--ai-bg, #f4f6f9); --lb-line: var(--ai-line, #e6eaf2);
-  --lb-ink: var(--ai-ink, #0f172a); --lb-muted: var(--ai-ink-2, #667085); --lb-brand: var(--ai-brand, #0f9d6e);
-  --lb-brand-soft: var(--ai-brand-50, #e8f7f1);
-  --lb-gold: #d99a1c; --lb-silver: #8b98ad; --lb-bronze: #c2763c;
+  --lb-surface: var(--ai-surface, #ffffff); --lb-soft: var(--ai-bg, #fbf9f4); --lb-line: var(--ai-line, #faf6e9);
+  --lb-ink: var(--ai-ink, #091930); --lb-muted: var(--ai-ink-2, #c7b16b); --lb-brand: var(--ai-brand, #d2ac31);
+  --lb-brand-soft: var(--ai-brand-50, #fbf8ee);
+  --lb-gold: #dcbe5e; --lb-silver: #d7c795; --lb-bronze: #ddc063;
   --lb-radius: 16px;
   --lb-cols: 56px minmax(0, 1fr) repeat(4, minmax(84px, 120px)) 96px;
   width: 100%; padding: 8px 0 40px; color: var(--lb-ink);
@@ -34,7 +34,7 @@
 .lb-search input:focus, .lb-bar select:focus { border-color: var(--lb-brand); box-shadow: 0 0 0 3px var(--lb-brand-soft); }
 .lb-seg { display: inline-flex; padding: 3px; border: 1px solid var(--lb-line); border-radius: 10px; background: var(--lb-surface); }
 .lb-seg button { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: var(--lb-muted); font-weight: 600; cursor: pointer; }
-.lb-seg button.is-on { background: var(--lb-brand); color: #fff; }
+.lb-seg button.is-on { background: var(--lb-brand); color: #ffffff; }
 
 /* My rank + podium */
 .lb-top { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
@@ -70,7 +70,7 @@
 .lb-pod__points small { font-size: 12px; font-weight: 600; }
 .lb-pod--1 { --ring: var(--lb-gold); padding-bottom: 12px; } .lb-pod--1 .lb-av--big { width: 96px; height: 96px; font-size: 34px; }
 .lb-pod--2 { --ring: var(--lb-silver); } .lb-pod--3 { --ring: var(--lb-bronze); }
-.lb-pod--1 .lb-pod__avatar { box-shadow: 0 0 0 7px rgba(217, 154, 28, .14); }
+.lb-pod--1 .lb-pod__avatar { box-shadow: 0 0 0 7px rgba(220, 190, 94, .14); }
 .lb-crown { position: absolute; top: -26px; font-size: 22px; color: var(--lb-gold); z-index: 1; }
 .lb-pod.is-me .lb-pod__name { color: var(--lb-brand); }
 
@@ -89,7 +89,7 @@
 .lb-row__who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
 .lb-row__who b a { color: inherit !important; }
 .lb-row__who span { color: var(--lb-muted); font-size: 12.5px; }
-.lb-you { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--lb-brand); color: #fff; font-size: 11px; font-style: normal; font-weight: 700; vertical-align: 2px; }
+.lb-you { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--lb-brand); color: #ffffff; font-size: 11px; font-style: normal; font-weight: 700; vertical-align: 2px; }
 .lb-stat { color: var(--lb-muted); font-size: 14px; }
 .lb-row__points { font-size: 18px; font-weight: 800; color: var(--lb-ink); }
 .lb-row form { margin: 0; justify-self: end; }
