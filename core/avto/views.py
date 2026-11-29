@@ -121,7 +121,9 @@ def index(request):
             messages.success(request, _("Rahmat! So‘rovingiz qabul qilindi — tez orada sizga qo‘ng‘iroq qilamiz."))
             return redirect(reverse("home") + "#apply")
 
-    courses = list(Course.objects.filter(is_active=True))
+    # Licence order (A, B, BC, C, D), whatever «order» numbers the courses have in the database.
+    courses = sorted(Course.objects.filter(is_active=True),
+                     key=lambda c: (CATEGORIES.index(c.category) if c.category in CATEGORIES else len(CATEGORIES), c.order, c.pk))
     teachers = list(TeamMember.objects.filter(role="teacher", is_active=True).order_by("order", "pk"))
     instructors = list(TeamMember.objects.filter(role="instructor", is_active=True).order_by("order", "pk"))
     return render(request, "index.html", {

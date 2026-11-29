@@ -115,3 +115,12 @@ class StudioHomepageTests(TestCase):
         self.assertIn('.studio h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.03em}', frozen)
         self.assertIn('.s-drive{color:#18222b}', rest)
         self.assertIn('@media (max-width:600px){body.studio{font-size:16px}}', rest)
+
+    def test_courses_follow_licence_order_not_the_order_field(self):
+        from .models import Course
+        Course.objects.all().delete()
+        for cat, order in (('C', 1), ('B', 2), ('BC', 3), ('A', 4)):
+            Course.objects.create(category=cat, title=f'Kurs {cat}', price=1000, duration='1 oy', features='x', order=order)
+        html = self.page()
+        positions = [html.index(f'id="plate-{cat}"') for cat in ('A', 'B', 'BC', 'C')]
+        self.assertEqual(positions, sorted(positions))
