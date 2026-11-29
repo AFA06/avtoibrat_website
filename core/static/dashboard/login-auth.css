@@ -416,48 +416,6 @@ body.login-auth {
   color: var(--login-warning);
 }
 
-/* Supported browsers */
-
-.login-browsers {
-  margin-top: 36px;
-  padding-top: 20px;
-  border-top: 1px solid var(--login-border);
-}
-
-.login-browsers p {
-  margin: 0 0 12px;
-  color: var(--login-muted);
-  font-size: 13px;
-}
-
-.login-browsers ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.login-browsers li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #a88f40;
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.login-browsers i {
-  font-size: 20px;
-}
-
-.login-browsers .fa-chrome { color: #e4ce86; }
-.login-browsers .fa-safari { color: #e0c774; }
-.login-browsers .fa-edge { color: #d7b649; }
-.login-browsers .fa-firefox { color: #e5cf87; }
-.login-browsers .fa-yandex { color: #fc3f1d; }
-
 /* ---------- Promo side ---------- */
 
 .login-promo {
