@@ -224,6 +224,43 @@ body.login-auth {
   text-decoration: underline;
 }
 
+/* «Orqaga»: a real button, so it is easy to see and tap */
+.login-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1.5px solid #dfe3ea;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--login-navy);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s, background-color 0.18s, color 0.18s;
+}
+
+.login-back i {
+  font-size: 14px;
+  transition: transform 0.18s;
+}
+
+.login-back:hover {
+  border-color: var(--login-brand);
+  background: var(--login-brand-tint);
+}
+
+.login-back:hover i {
+  transform: translateX(-3px);
+}
+
+.login-back:focus-visible {
+  outline: 3px solid var(--login-brand);
+  outline-offset: 2px;
+}
+
 /* Credential form */
 
 .login-form {
