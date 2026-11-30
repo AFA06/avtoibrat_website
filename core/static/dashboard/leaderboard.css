@@ -102,6 +102,11 @@
 
 @media (max-width: 1199px) {
   .lb-top { grid-template-columns: 1fr; }
+  /* Narrower stat columns leave the name column room on laptop screens. */
+  .lb { --lb-cols: 44px minmax(150px, 1fr) repeat(4, minmax(62px, 92px)) 70px; }
+  .lb-list--removable { --lb-cols: 44px minmax(150px, 1fr) repeat(4, minmax(62px, 92px)) 70px 44px; }
+  .lb-thead { font-size: 11px; letter-spacing: .02em; }
+  .lb-thead > *, .lb-row > * { min-width: 0; }
 }
 @media (max-width: 767px) {
   .lb-head { flex-direction: column; align-items: flex-start; }

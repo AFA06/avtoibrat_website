@@ -107,3 +107,11 @@
 .qs-hits i { font-size: 11px; opacity: 0.7; }
 .qs-hits li.is-correct { color: #15803d; }
 .dark-mode .qs-table mark { background: #b45309; color: #fff; }
+
+/* Keep the table inside the page: the "used in" line wraps and the two buttons stack. */
+.qs-table td.qs-uses { min-width: 110px; max-width: 240px; white-space: normal; }
+.qs-table td.qs-uses .sd-help { white-space: normal; font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; line-height: 1.45; }
+@media (max-width: 1199px) { .sd-panel:has(> .qs-table) { overflow-x: auto; } }
+.qs-table td.qs-actions { width: 1%; }
+.qs-table td.qs-actions .sd-row-actions { flex-direction: column; align-items: stretch; gap: 6px; }
+.qs-table td.qs-actions .sd-btn { justify-content: center; white-space: nowrap; }

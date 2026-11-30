@@ -125,6 +125,9 @@ a.sd-stat--link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10
   .sd-head { flex-direction: column; align-items: flex-start; }
   .sd-panel { overflow-x: auto; }
   .sd-table { min-width: 860px; }
+  /* Save bar: buttons wrap onto a second line instead of running off the screen. */
+  .sd-submit { flex-wrap: wrap; }
+  .sd-submit .sd-btn { flex: 1 1 auto; justify-content: center; }
 }
 
 /* Beat the admin theme's global link colours */
@@ -200,3 +203,9 @@ a.sd-stat--link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10
   padding: 10px 0; border-bottom: 1px solid rgba(127, 127, 127, .18); }
 .sd-device b { display: block; }
 .sd-device small, .sd-card h2 small { opacity: .65; font-weight: 400; }
+
+/* Smaller laptops: a wide table scrolls inside its panel instead of stretching the page.
+   Panels with row dropdown menus stay visible so the menus are never clipped. */
+@media (max-width: 1199px) {
+  .sd-panel:has(> .sd-table):not(:has(.sd-menu)) { overflow-x: auto; }
+}

@@ -144,7 +144,8 @@
 @keyframes cs-pop { 40% { transform: scale(1.35) rotate(-12deg); } 100% { transform: none; } }
 
 @media (max-width: 991px) {
-  .cs-layout { grid-template-columns: 1fr; gap: 0; }
+  .cs-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cs-side, .cs-main { min-width: 0; }
   .cs-side { top: var(--cs-sticky); z-index: 20; max-height: none; overflow: visible; margin: 0 0 18px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--ai-line); border-radius: 0; background: color-mix(in srgb, var(--ai-bg) 90%, transparent); backdrop-filter: blur(10px); }
   .cs-side__label { display: none; }
   .cs-nav { flex-direction: row; gap: 6px; overflow-x: auto; scrollbar-width: none; }

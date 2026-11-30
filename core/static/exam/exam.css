@@ -1222,3 +1222,31 @@ img {
 .exam-pause .exam-keyhint { position: static; color: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .45); }
 .exam--paused .exam-main, .exam--paused .exam-question-bar, .exam--paused .exam-navigator { visibility: hidden; }
 @keyframes exam-pause-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Phones: practice tests ----------
+   The page scrolls as a whole (question, picture, options), and the question numbers become
+   one row pinned to the bottom of the screen, so the options are never squeezed out of view. */
+@media (max-width: 640px) {
+  .exam--practice { height: auto; min-height: 100dvh; overflow: visible; }
+  .exam--practice .exam-question-bar { max-height: none; overflow: visible; }
+  .exam--practice .exam-main { flex: 0 0 auto; overflow: visible; padding: 14px 12px 12px; }
+  .exam--practice .exam-main__options { overflow: visible; padding: 2px; }
+  .exam--practice .exam-navigator,
+  .exam--practice.exam--many .exam-navigator {
+    position: sticky; bottom: 0; z-index: 20;
+    max-height: none; overflow: visible; align-items: center; gap: 8px;
+    margin: auto 0 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: var(--exam-bg); border-top: 1px solid var(--exam-border);
+    box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.08);
+  }
+  .exam--practice .exam-navgrid,
+  .exam--practice.exam--many .exam-navgrid {
+    flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 3px 2px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .exam--practice .exam-navgrid::-webkit-scrollbar { display: none; }
+  .exam--practice .exam-navcell,
+  .exam--practice.exam--many .exam-navcell { flex: 0 0 auto; width: 38px; height: 38px; font-size: 14px; }
+  .exam--practice .exam-navarrow,
+  .exam--practice.exam--many .exam-navarrow { position: static; flex: 0 0 auto; width: 36px; height: 36px; }
+}

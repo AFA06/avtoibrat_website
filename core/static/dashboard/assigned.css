@@ -70,3 +70,6 @@
 [data-theme="dark"] .tp-card.is-task-todo { box-shadow: inset 4px 0 0 #6b8cff; background: rgba(107, 140, 255, 0.1); }
 [data-theme="dark"] .popup-task, [data-theme="dark"] .tp-sheet__task { background: rgba(107, 140, 255, 0.14); color: var(--ai-ink); }
 [data-theme="dark"] .as-btn--ghost { border-color: transparent; }
+
+/* Started cards show % and time in the top corners: move them below the hanging tag. */
+.bilet-container > .topic-card.is-task .topic-card-meta { top: 30px; }

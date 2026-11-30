@@ -359,7 +359,10 @@
 
   // Scroll only the navigator itself, never the page, so the current question's cell stays in view.
   function keepCurrentCellVisible() {
-    const nav = els.navGrid.closest(".exam-navigator");
+    // On phones the number row itself scrolls sideways; elsewhere the navigator box scrolls.
+    const nav = [els.navGrid, els.navGrid.closest(".exam-navigator")].find(
+      (box) => box && (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1)
+    );
     const cell = navCells[currentIndex];
     if (!nav || !cell) return;
     const scrollsVertically = nav.scrollHeight > nav.clientHeight;
