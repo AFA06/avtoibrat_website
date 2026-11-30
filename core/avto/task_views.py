@@ -100,3 +100,50 @@ def start_task_item(request, pk, item_id):
             messages.error(request, "Bu testda hozir savollar yo‘q. O‘qituvchingizga murojaat qiling.")
             return redirect("task_detail", pk=assignment.pk)
     return redirect("test_page", session_id=session.pk)
+
+
+STATE_ORDER = {"ongoing": 0, "todo": 1, "done": 2}
+
+
+def assigned_map(user, content_type):
+    """Bilets ("bilet") or topics ("topic") the student must solve in their running tasks.
+
+    {item_id: {"state": "todo" | "ongoing" | "done", "assignment", "session", "end_date", "title"}}.
+    An item in several tasks shows the one that still needs work, the nearest deadline first.
+    """
+    today = timezone.localdate()
+    found = {}
+    for assignment in tasks_for(user, today):
+        if assignment.content_type != content_type or not assignment.students().filter(pk=user.pk).exists():
+            continue
+        for item in student_items(assignment, user):
+            if not item["available"]:
+                continue
+            state = "done" if item["completion"] else ("ongoing" if item["ongoing"] else "todo")
+            entry = {"state": state, "assignment": assignment, "session": item["ongoing"],
+                     "end_date": assignment.end_date, "title": assignment.title}
+            current = found.get(item["id"])
+            rank = (STATE_ORDER[state], entry["end_date"] or today.max)
+            if current is None or rank < (STATE_ORDER[current["state"]], current["end_date"] or today.max):
+                found[item["id"]] = entry
+    return found
+
+
+def assigned_summary(found):
+    done = sum(1 for e in found.values() if e["state"] == "done")
+    ends = [e["end_date"] for e in found.values() if e["state"] != "done" and e["end_date"]]
+    return {"total": len(found), "done": done, "left": len(found) - done, "deadline": min(ends) if ends else None}
+
+
+def start_assigned(user, kind, item_id):
+    """Resume or start the task attempt for an assigned, unfinished item; None when it is not assigned."""
+    entry = assigned_map(user, kind).get(item_id)
+    if entry is None or entry["state"] == "done":
+        return None
+    if entry["session"] is not None:
+        return entry["session"]
+    assignment = entry["assignment"]
+    if kind == "topic":
+        return topic_tests.start(user, assignment.topics.get(pk=item_id), "all", assignment=assignment)
+    from .views import _create_test_session
+    return _create_test_session(user, assignment.bilets.get(pk=item_id), "shablon", assignment=assignment)

@@ -3490,3 +3490,60 @@ msgstr "Показать пароль"
 
 msgid "Parolni yashirish"
 msgstr "Скрыть пароль"
+
+#, python-format
+msgid "Sizga %(n)s ta bilet vazifa qilib berilgan"
+msgstr "Вам задано билетов: %(n)s"
+
+#, python-format
+msgid "Sizga %(n)s ta mavzu vazifa qilib berilgan"
+msgstr "Вам задано тем: %(n)s"
+
+#, python-format
+msgid "%(n)s tasi qoldi"
+msgstr "осталось %(n)s"
+
+#, python-format
+msgid "%(n)s tasi bajarildi"
+msgstr "выполнено %(n)s"
+
+#, python-format
+msgid "Muddat: %(d)s"
+msgstr "Срок: %(d)s"
+
+#, python-format
+msgid "%(done)s / %(total)s bajarildi"
+msgstr "Выполнено %(done)s из %(total)s"
+
+msgid "Vazifa hisoblanishi uchun mavzuni «Barcha savollar» rejimida oxirigacha yeching."
+msgstr "Чтобы задание засчиталось, решите тему до конца в режиме «Все вопросы»."
+
+msgid "Faqat vazifadagilar"
+msgstr "Только задания"
+
+msgid "Vazifalarim"
+msgstr "Мои задания"
+
+msgid "Vazifa bajarildi"
+msgstr "Задание выполнено"
+
+msgid "Vazifa · davom etmoqda"
+msgstr "Задание · в процессе"
+
+msgid "Vazifa · bajarilmagan"
+msgstr "Задание · не выполнено"
+
+msgid "Bu bilet sizga vazifa qilib berilgan. Oxirigacha yechsangiz, vazifa bajarilgan hisoblanadi."
+msgstr "Этот билет задан вам как задание. Решите его до конца — и задание будет засчитано."
+
+msgid "Bu vazifani boshlagansiz — test qolgan joyidan davom etadi."
+msgstr "Вы уже начали это задание — тест продолжится с того же места."
+
+msgid "Bu vazifani bajargansiz. Endi oddiy mashq sifatida yechasiz."
+msgstr "Вы уже выполнили это задание. Теперь это обычная тренировка."
+
+msgid "Bu mavzu sizga vazifa qilib berilgan. «Barcha savollar»ni oxirigacha yechsangiz, vazifa bajarilgan hisoblanadi."
+msgstr "Эта тема задана вам как задание. Решите «Все вопросы» до конца — и задание будет засчитано."
+
+msgid "Bu vazifani boshlagansiz. «Barcha savollar» test qolgan joyidan davom etadi."
+msgstr "Вы уже начали это задание. Тест «Все вопросы» продолжится с того же места."

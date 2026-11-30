@@ -507,3 +507,72 @@ class SelectedAssignmentTests(AssignmentFixture):
         task.refresh_from_db()
         self.assertEqual(task.content_type, "bilet")
         self.assertEqual(progress(task, [self.ali])[0].completed, 0)
+
+
+class AssignedOnPracticePagesTests(SelectedAssignmentTests):
+    """Students see which bilets/topics were given to them on Shablon and Mavzulashtirilgan pages,
+    and an attempt opened there counts toward the task."""
+
+    def shablon_cards(self, user):
+        self.client.force_login(user)
+        response = self.client.get(reverse("shablon_test"))
+        return response, {card["id"]: card["assigned"] for card in response.context["kategoriyalar"]}
+
+    def test_assigned_bilet_is_marked_and_others_are_not(self):
+        task = self.create_task()
+        response, cards = self.shablon_cards(self.ali)
+        self.assertEqual(cards[self.category.pk]["state"], "todo")
+        self.assertEqual(cards[self.category.pk]["assignment"], task)
+        self.assertIsNone(cards[self.other.pk])
+        self.assertEqual(response.context["assigned_summary"], {"total": 1, "done": 0, "left": 1, "deadline": None})
+        self.assertContains(response, "Faqat vazifadagilar")
+        # Not a recipient: nothing is highlighted.
+        response, cards = self.shablon_cards(self.outsider)
+        self.assertIsNone(cards[self.category.pk])
+        self.assertNotContains(response, "Faqat vazifadagilar")
+
+    def test_starting_assigned_bilet_from_shablon_counts_and_resumes(self):
+        task = self.create_task()
+        self.client.force_login(self.ali)
+        response = self.client.get(reverse("start_shablon_test", args=[self.category.pk]))
+        session = TestSession.objects.get(pk=int(response.url.strip("/").split("/")[-1]))
+        self.assertEqual(session.assignment, task)
+        _, cards = self.shablon_cards(self.ali)
+        self.assertEqual(cards[self.category.pk]["state"], "ongoing")
+        # Opening it again continues the same attempt instead of starting a second one.
+        again = self.client.get(reverse("start_shablon_test", args=[self.category.pk]))
+        self.assertEqual(again.url, response.url)
+        self.finish(session)
+        self.assertTrue(AssignmentCompletion.objects.filter(assignment=task, user=self.ali).exists())
+        response, cards = self.shablon_cards(self.ali)
+        self.assertEqual(cards[self.category.pk]["state"], "done")
+        self.assertEqual(response.context["assigned_summary"]["left"], 0)
+        # After it is done the bilet is ordinary practice again.
+        self.client.force_login(self.ali)
+        practice = self.client.get(reverse("start_shablon_test", args=[self.category.pk]))
+        self.assertIsNone(TestSession.objects.get(pk=int(practice.url.strip("/").split("/")[-1])).assignment)
+
+    def test_unassigned_bilet_and_inactive_task_stay_plain_practice(self):
+        self.create_task(is_active="")
+        self.client.force_login(self.ali)
+        response = self.client.get(reverse("start_shablon_test", args=[self.category.pk]))
+        self.assertIsNone(TestSession.objects.get(pk=int(response.url.strip("/").split("/")[-1])).assignment)
+        _, cards = self.shablon_cards(self.ali)
+        self.assertIsNone(cards[self.category.pk])
+
+    def test_future_task_is_not_highlighted_yet(self):
+        self.create_task(start_date=(self.today + timedelta(days=2)).isoformat())
+        _, cards = self.shablon_cards(self.ali)
+        self.assertIsNone(cards[self.category.pk])
+
+    def test_assigned_topic_is_marked_and_only_all_questions_mode_counts(self):
+        task = self.create_task(content_type="topic", bilets=[], topics=[self.topic.pk])
+        self.client.force_login(self.ali)
+        response = self.client.get(reverse("mavzulashtirilgan"))
+        topics = {t["id"]: t for g in response.context["groups"] for t in g["topics"]}
+        self.assertEqual(topics[self.topic.pk]["assigned"]["state"], "todo")
+        self.assertEqual(response.context["assigned_summary"]["total"], 1)
+        quick = self.client.get(reverse("start_mavzu_test", args=[self.topic.pk]) + "?mode=quick")
+        self.assertIsNone(TestSession.objects.get(pk=int(quick.url.strip("/").split("/")[-1])).assignment)
+        full = self.client.get(reverse("start_mavzu_test", args=[self.topic.pk]) + "?mode=all")
+        self.assertEqual(TestSession.objects.get(pk=int(full.url.strip("/").split("/")[-1])).assignment, task)

@@ -22,6 +22,7 @@
          <link href="{% static 'dashboard/user-menu.css' %}" rel="stylesheet" type="text/css" />
      <link href="{% static 'dashboard/sidebar.css' %}" rel="stylesheet" type="text/css" />
      <link href="{% static 'dashboard/practice-list.css' %}" rel="stylesheet" type="text/css" />
+     <link href="{% static 'dashboard/assigned.css' %}" rel="stylesheet" type="text/css" />
      <script src="{% static 'dashboard/examlaunch.js' %}"></script>
      <script src="{% static 'dashboard/sidebar.js' %}"></script>
      <script src="{% static 'dashboard/protect.js' %}" defer></script>
@@ -160,9 +161,11 @@
                         });
                     </script>
 
+               {% include "dashboard/_assigned_summary.html" with s=assigned_summary kind="bilet" %}
                <div class="bilet-container">
                 {% for cat in kategoriyalar %}
-                    <div class="topic-card" data-category="{{ cat.id }}" data-title="{{ cat.nomi|escape }}" onclick="openPopup(this)">
+                    <div class="topic-card{% if cat.assigned %} is-task is-task-{{ cat.assigned.state }}{% endif %}" data-category="{{ cat.id }}" data-title="{{ cat.nomi|escape }}"{% if cat.assigned %} data-task="{{ cat.assigned.state }}" data-task-title="{{ cat.assigned.title }}"{% endif %} onclick="openPopup(this)">
+                        {% include "dashboard/_assigned_tag.html" with a=cat.assigned %}
                         {% if cat.has_started %}
                         <div class="topic-card-meta">
                             <span class="topic-percent">{{ cat.percent }}%</span>
@@ -209,6 +212,14 @@
                             selectedCategory = card.dataset.category;
                             selectedCategoryTitle = card.dataset.title || "";
                             document.getElementById("popupTestName").textContent = selectedCategoryTitle;
+                            var taskNote = document.getElementById("popupTask");
+                            if (taskNote) {
+                                var state = card.dataset.task;
+                                taskNote.hidden = !state;
+                                taskNote.textContent = state === "done" ? taskNote.dataset.done
+                                    : state === "ongoing" ? taskNote.dataset.ongoing
+                                    : state ? taskNote.dataset.todo : "";
+                            }
                             document.getElementById("popup").style.display = "flex";
                             document.getElementById("popup").setAttribute("aria-hidden", "false");
                             document.querySelector(".start-btn").focus();
@@ -260,6 +271,19 @@
                             });
                         });
                         </script>
+                    <script>
+                        (function () {
+                            var btn = document.querySelector("[data-task-only]");
+                            if (!btn) return;
+                            btn.addEventListener("click", function () {
+                                var on = btn.getAttribute("aria-pressed") !== "true";
+                                btn.setAttribute("aria-pressed", on ? "true" : "false");
+                                document.querySelectorAll(".bilet-container > .topic-card").forEach(function (card) {
+                                    card.hidden = on && !card.dataset.task;
+                                });
+                            });
+                        })();
+                    </script>
 
 
 
@@ -267,6 +291,10 @@
                         <div class="popup-content" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
                             <span class="popup-icon" aria-hidden="true"><i class="ti ti-player-play"></i></span>
                             <p class="popup-test-name" id="popupTestName"></p>
+                            <p class="popup-task" id="popupTask" hidden
+                               data-todo="{% trans 'Bu bilet sizga vazifa qilib berilgan. Oxirigacha yechsangiz, vazifa bajarilgan hisoblanadi.' %}"
+                               data-ongoing="{% trans 'Bu vazifani boshlagansiz — test qolgan joyidan davom etadi.' %}"
+                               data-done="{% trans 'Bu vazifani bajargansiz. Endi oddiy mashq sifatida yechasiz.' %}"></p>
                             <h3 id="popupTitle">{% trans "Testni boshlaysizmi?" %}</h3>
 
                             <div class="popup-buttons">

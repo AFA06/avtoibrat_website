@@ -1,0 +1,18 @@
+{% load i18n %}
+{% if s.total %}
+<section class="as-panel{% if not s.left %} is-complete{% endif %}" aria-label="{% trans 'Vazifalar' %}">
+  <span class="as-panel__icon" aria-hidden="true"><i class="ti {% if s.left %}ti-clipboard-list{% else %}ti-circle-check{% endif %}"></i></span>
+  <div class="as-panel__text">
+    <b>{% if kind == "topic" %}{% blocktrans with n=s.total %}Sizga {{ n }} ta mavzu vazifa qilib berilgan{% endblocktrans %}{% else %}{% blocktrans with n=s.total %}Sizga {{ n }} ta bilet vazifa qilib berilgan{% endblocktrans %}{% endif %}</b>
+    <span>
+      {% if s.left %}{% blocktrans with n=s.left %}{{ n }} tasi qoldi{% endblocktrans %} · {% endif %}{% blocktrans with n=s.done %}{{ n }} tasi bajarildi{% endblocktrans %}{% if s.deadline %} · {% blocktrans with d=s.deadline|date:"d.m.Y" %}Muddat: {{ d }}{% endblocktrans %}{% endif %}
+    </span>
+    <span class="as-bar" role="img" aria-label="{% blocktrans with done=s.done total=s.total %}{{ done }} / {{ total }} bajarildi{% endblocktrans %}"><i style="width: {% widthratio s.done s.total 100 %}%"></i></span>
+    {% if kind == "topic" and s.left %}<small>{% trans "Vazifa hisoblanishi uchun mavzuni «Barcha savollar» rejimida oxirigacha yeching." %}</small>{% endif %}
+  </div>
+  <div class="as-panel__actions">
+    <button type="button" class="as-btn" data-task-only aria-pressed="false"><i class="ti ti-filter" aria-hidden="true"></i><span>{% trans "Faqat vazifadagilar" %}</span></button>
+    <a class="as-btn as-btn--ghost" href="{% url 'tasks' %}">{% trans "Vazifalarim" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</section>
+{% endif %}

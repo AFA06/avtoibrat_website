@@ -3483,3 +3483,60 @@ msgstr "Паролни кўрсатиш"
 
 msgid "Parolni yashirish"
 msgstr "Паролни яшириш"
+
+#, python-format
+msgid "Sizga %(n)s ta bilet vazifa qilib berilgan"
+msgstr "Сизга %(n)s та билет вазифа қилиб берилган"
+
+#, python-format
+msgid "Sizga %(n)s ta mavzu vazifa qilib berilgan"
+msgstr "Сизга %(n)s та мавзу вазифа қилиб берилган"
+
+#, python-format
+msgid "%(n)s tasi qoldi"
+msgstr "%(n)s таси қолди"
+
+#, python-format
+msgid "%(n)s tasi bajarildi"
+msgstr "%(n)s таси бажарилди"
+
+#, python-format
+msgid "Muddat: %(d)s"
+msgstr "Муддат: %(d)s"
+
+#, python-format
+msgid "%(done)s / %(total)s bajarildi"
+msgstr "%(done)s / %(total)s бажарилди"
+
+msgid "Vazifa hisoblanishi uchun mavzuni «Barcha savollar» rejimida oxirigacha yeching."
+msgstr "Вазифа ҳисобланиши учун мавзуни «Барча саволлар» режимида охиригача ечинг."
+
+msgid "Faqat vazifadagilar"
+msgstr "Фақат вазифадагилар"
+
+msgid "Vazifalarim"
+msgstr "Вазифаларим"
+
+msgid "Vazifa bajarildi"
+msgstr "Вазифа бажарилди"
+
+msgid "Vazifa · davom etmoqda"
+msgstr "Вазифа · давом этмоқда"
+
+msgid "Vazifa · bajarilmagan"
+msgstr "Вазифа · бажарилмаган"
+
+msgid "Bu bilet sizga vazifa qilib berilgan. Oxirigacha yechsangiz, vazifa bajarilgan hisoblanadi."
+msgstr "Бу билет сизга вазифа қилиб берилган. Охиригача ечсангиз, вазифа бажарилган ҳисобланади."
+
+msgid "Bu vazifani boshlagansiz — test qolgan joyidan davom etadi."
+msgstr "Бу вазифани бошлагансиз — тест қолган жойидан давом этади."
+
+msgid "Bu vazifani bajargansiz. Endi oddiy mashq sifatida yechasiz."
+msgstr "Бу вазифани бажаргансиз. Энди оддий машқ сифатида ечасиз."
+
+msgid "Bu mavzu sizga vazifa qilib berilgan. «Barcha savollar»ni oxirigacha yechsangiz, vazifa bajarilgan hisoblanadi."
+msgstr "Бу мавзу сизга вазифа қилиб берилган. «Барча саволлар»ни охиригача ечсангиз, вазифа бажарилган ҳисобланади."
+
+msgid "Bu vazifani boshlagansiz. «Barcha savollar» test qolgan joyidan davom etadi."
+msgstr "Бу вазифани бошлагансиз. «Барча саволлар» тести қолган жойидан давом этади."

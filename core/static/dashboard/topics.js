@@ -44,6 +44,15 @@
   cards.forEach((card) => (card.dataset.search = normalize(card.dataset.name)));
 
   let activeGroup = "";
+  let onlyTasks = false;
+  const taskOnly = document.querySelector("[data-task-only]");
+  if (taskOnly) {
+    taskOnly.addEventListener("click", () => {
+      onlyTasks = !onlyTasks;
+      taskOnly.setAttribute("aria-pressed", String(onlyTasks));
+      applyFilter();
+    });
+  }
 
   function applyFilter() {
     const query = search ? normalize(search.value) : "";
@@ -52,7 +61,7 @@
       const groupMatches = !activeGroup || group.dataset.group === activeGroup;
       let visible = 0;
       group.querySelectorAll(".tp-card").forEach((card) => {
-        const match = groupMatches && (!query || card.dataset.search.includes(query));
+        const match = groupMatches && (!query || card.dataset.search.includes(query)) && (!onlyTasks || Boolean(card.dataset.task));
         card.hidden = !match;
         visible += match;
       });
@@ -119,6 +128,12 @@
     const url = card.dataset.url + "?mode=";
 
     sheet.querySelector("#tp-sheet-title").textContent = card.dataset.name;
+    const taskNote = sheet.querySelector("[data-sheet-task]");
+    const taskState = card.dataset.task || "";
+    if (taskNote) {
+      taskNote.hidden = !taskState;
+      taskNote.querySelector("span").textContent = taskState ? taskNote.dataset[taskState] : "";
+    }
     sheet.querySelector('[data-stat="total"]').textContent = total;
     sheet.querySelector('[data-stat="learned"]').textContent = card.dataset.learned;
     sheet.querySelector('[data-stat="mistakes"]').textContent = mistakes;
@@ -127,6 +142,7 @@
     setMode(modes.quick, url + "quick", total > config.quickSize ? config.quickSize : 0);
     setMode(modes.all, url + "all", total);
     setMode(modes.mistakes, url + "mistakes", mistakes);
+    Object.values(modes).forEach((link) => link.classList.toggle("is-task-mode", link.dataset.mode === "all" && (taskState === "todo" || taskState === "ongoing")));
     sheet.querySelector("[data-hint-some]").hidden = mistakes === 0;
     sheet.querySelector("[data-hint-none]").hidden = mistakes > 0;
 

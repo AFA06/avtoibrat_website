@@ -4,6 +4,7 @@
 {% block title %}{% trans "Mavzulashtirilgan testlar" %} - AvtoIbrat{% endblock %}
 {% block extra_css %}
 <link href="{% static 'dashboard/topics.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'dashboard/assigned.css' %}" rel="stylesheet" type="text/css" />
 {% endblock %}
 
 {% block content %}
@@ -31,6 +32,8 @@
       {% endif %}
     </div>
   </header>
+
+  {% include "dashboard/_assigned_summary.html" with s=assigned_summary kind="topic" %}
 
   {% if groups %}
   <div class="tp-toolbar">
@@ -71,7 +74,7 @@
     </header>
     <div class="tp-grid">
       {% for topic in group.topics %}
-      <button type="button" class="tp-card{% if topic.percent == 100 %} is-done{% endif %}"
+      <button type="button" class="tp-card{% if topic.percent == 100 %} is-done{% endif %}{% if topic.assigned %} is-task is-task-{{ topic.assigned.state }}{% endif %}"{% if topic.assigned %} data-task="{{ topic.assigned.state }}"{% endif %}
               data-name="{{ topic.name }}" data-total="{{ topic.total }}" data-learned="{{ topic.learned }}" data-mistakes="{{ topic.mistakes }}"
               data-url="{% url 'start_mavzu_test' topic.id %}">
         <span class="tp-card__num">{% if topic.percent == 100 %}<i class="ti ti-check" aria-hidden="true"></i>{% else %}{{ topic.number }}{% endif %}</span>
@@ -80,6 +83,7 @@
           <span class="tp-card__meta">
             <span>{% blocktrans with n=topic.total %}{{ n }} ta savol{% endblocktrans %}</span>
             {% if topic.mistakes %}<span class="tp-card__mistakes">{% blocktrans with n=topic.mistakes %}{{ n }} ta xato{% endblocktrans %}</span>{% endif %}
+            {% include "dashboard/_assigned_tag.html" with a=topic.assigned %}
           </span>
         </span>
         {% if topic.attempted %}
@@ -118,6 +122,10 @@
     <button type="button" class="tp-sheet__close" data-close aria-label="{% trans 'Yopish' %}"><i class="ti ti-x"></i></button>
     <span class="tp-sheet__kicker">{% trans "Mavzu" %}</span>
     <h3 id="tp-sheet-title"></h3>
+    <p class="tp-sheet__task" data-sheet-task hidden
+       data-todo="{% trans 'Bu mavzu sizga vazifa qilib berilgan. «Barcha savollar»ni oxirigacha yechsangiz, vazifa bajarilgan hisoblanadi.' %}"
+       data-ongoing="{% trans 'Bu vazifani boshlagansiz. «Barcha savollar» test qolgan joyidan davom etadi.' %}"
+       data-done="{% trans 'Bu vazifani bajargansiz. Endi oddiy mashq sifatida yechasiz.' %}"><i class="ti ti-clipboard-list" aria-hidden="true"></i><span></span></p>
 
     <div class="tp-sheet__stats">
       <div><b data-stat="total"></b><span>{% trans "Jami savollar" %}</span></div>

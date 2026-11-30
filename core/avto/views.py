@@ -560,9 +560,17 @@ def manular_view(request, pk):
 
 @login_required
 def mavzulashtirilgan(request):
+    from .task_views import assigned_map, assigned_summary
     groups = topic_tests.page_groups(request.user)
+    assigned = assigned_map(request.user, "topic")
+    shown = set()
+    for group in groups:
+        for topic in group["topics"]:
+            topic["assigned"] = assigned.get(topic["id"])
+            shown.add(topic["id"])
     return render(request, "dashboard/mavzulashtirilgan.html", {
         "groups": groups,
+        "assigned_summary": assigned_summary({k: v for k, v in assigned.items() if k in shown}),
         "summary": topic_tests.summary(groups),
         "quick_size": topic_tests.QUICK_SIZE,
         "minutes_per_question": MINUTES_PER_QUESTION,
@@ -720,6 +728,9 @@ def shablon_test(request):
 
     latest = _latest_practice_runs(request.user, categories)
 
+    from .task_views import assigned_map, assigned_summary
+    assigned = assigned_map(request.user, "bilet")
+
     kategoriyalar = []
     for cat in categories:
         has_started = cat.id in latest
@@ -740,10 +751,12 @@ def shablon_test(request):
             "empty": empty,
             "percent": percent,
             "duration_display": duration_display,
+            "assigned": assigned.get(cat.id),
         })
 
     return render(request, "dashboard/shablon-test.html", {
-        "kategoriyalar": kategoriyalar
+        "kategoriyalar": kategoriyalar,
+        "assigned_summary": assigned_summary({k: v for k, v in assigned.items() if k in {c.id for c in categories}}),
     })
 
 
@@ -818,7 +831,13 @@ def start_shablon_test(request, category_id):
         aktiv=True,
         show_in_shablon=True
     )
-    session = _create_test_session(request.user, category, "shablon", "shablon")
+    from .task_views import start_assigned
+    with transaction.atomic():
+        # An assigned bilet counts toward its task wherever the student opens it.
+        User.objects.select_for_update().get(pk=request.user.pk)
+        session = start_assigned(request.user, "bilet", category.id)
+    if session is None:
+        session = _create_test_session(request.user, category, "shablon", "shablon")
     if session is None:
         return redirect("journey" if request.GET.get("from") == "journey" else "shablon_test")
     if request.GET.get("from") == "journey":
@@ -830,8 +849,20 @@ def start_shablon_test(request, category_id):
 @login_required
 def start_mavzu_test(request, topic_id):
     topic = get_object_or_404(Topic, id=topic_id, aktiv=True)
+    mode = request.GET.get("mode", "quick")
+    if mode == "all":
+        # The whole topic is what a task asks for, so that attempt counts toward it.
+        from .task_views import start_assigned
+        with transaction.atomic():
+            User.objects.select_for_update().get(pk=request.user.pk)
+            try:
+                session = start_assigned(request.user, "topic", topic.id)
+            except ValueError:
+                session = None
+        if session is not None:
+            return redirect("test_page", session_id=session.id)
     try:
-        session = topic_tests.start(request.user, topic, request.GET.get("mode", "quick"))
+        session = topic_tests.start(request.user, topic, mode)
     except ValueError:
         return redirect("mavzulashtirilgan")
     return redirect("test_page", session_id=session.id)
