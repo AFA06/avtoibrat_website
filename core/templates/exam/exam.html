@@ -43,7 +43,7 @@
       <button type="button" class="exam-lang__btn" data-lang="{{ code }}" aria-pressed="false">{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
       {% endfor %}
     </div>
-    {% if practice and session.source == "shablon" %}
+    {% if practice %}
     <button type="button" class="exam-iconbtn exam-theme-toggle" id="examThemeToggle"
             aria-label="{% trans 'Tungi rejim' %}" aria-pressed="false"
             data-to-dark="{% trans 'Tungi rejim' %}" data-to-light="{% trans 'Kunduzgi rejim' %}">
