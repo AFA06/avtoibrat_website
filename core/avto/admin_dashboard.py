@@ -60,7 +60,7 @@ def dashboard_context(staff):
         "real_exams": finished.filter(test_kind="real").count(),
         "accuracy": round(correct * 100 / total_answers) if total_answers else None,
         "chart": _activity_chart(timezone.localdate(), finished),
-        "recent_tests": finished.select_related("user", "category").order_by("-finished_at")[:RECENT_LIMIT],
+        "recent_tests": finished.select_related("user", "category", "topic", "similar_group").order_by("-finished_at")[:RECENT_LIMIT],
     }
 
 

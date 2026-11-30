@@ -100,3 +100,20 @@ class AdminPanelTests(TestCase):
         }).status_code, 302)
         self.assertContains(self.client.get(reverse("questions:create")), "New topic")
         self.assertTrue(Topic.objects.filter(slug="new-topic", group=section).exists())
+
+
+class AdminRecentResultsTests(TestCase):
+    def test_real_exam_shows_as_real_exam_not_as_a_bilet(self):
+        from django.utils import timezone
+        from .models import Question, TestCategory, TestSession, TestType
+        owner = User.objects.create_superuser(username="owner2", password="x")
+        student = User.objects.create_user(username="s9", first_name="Sardor", unlimited=True)
+        kind = TestType.objects.create(nomi="B", vaqt_daqiqa=25, savollar_soni=20)
+        bilet = TestCategory.objects.create(nomi="Bilet 18")
+        q = Question.objects.create(test_turi=kind, kategoriya=bilet, matn_uzb="q")
+        TestSession.objects.create(user=student, category=bilet, test_kind="real", started_at=timezone.now(),
+                                   finished_at=timezone.now(), question_order=[q.pk] * 20)
+        self.client.force_login(owner)
+        response = self.client.get(reverse("admin:index"))
+        self.assertContains(response, "Real imtihon · 20 ta savol")
+        self.assertNotContains(response, '<td class="sd-muted">Bilet 18</td>')

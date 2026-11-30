@@ -54,7 +54,7 @@
         {% for s in recent_tests %}
           <tr>
             <td><a href="{% url 'monitoring:student' s.user_id %}">{{ s.user.get_full_name|default:s.user.username }}</a></td>
-            <td class="sd-muted">{{ s.category.nomi }}</td>
+            <td class="sd-muted">{{ s.title }}</td>
             <td><span class="dash-pill {% if s.test_kind == 'real' %}dash-pill--rose{% endif %}">{{ s.get_test_kind_display }}</span></td>
             <td class="sd-muted dash-right">{{ s.finished_at|date:"d.m H:i" }}</td>
           </tr>
