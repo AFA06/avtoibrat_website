@@ -16,6 +16,7 @@
     questionBar: document.getElementById("examQuestionBar"),
     questionText: document.getElementById("examQuestionText"),
     passStatus: document.getElementById("examPassStatus"),
+    questionNum: document.getElementById("examQuestionNum"),
     imageBox: document.getElementById("examImageBox"),
     optionsBox: document.getElementById("examOptions"),
     navGrid: document.getElementById("examNavGrid"),
@@ -343,9 +344,10 @@
     if (navCells.length !== questions.length) buildNav();
     const passReady = config.passingCorrect > 0 &&
       Object.values(answered).filter((result) => result.is_correct).length >= config.passingCorrect;
-    els.questionBar.classList.toggle(
-      "exam-question-bar--pass-ready", passReady && !answered[questions[currentIndex].id]
-    );
+    // Once the pass mark is reached the exam can no longer be failed: everything stays green to the end.
+    els.questionBar.classList.toggle("exam-question-bar--pass-ready", passReady);
+    document.body.classList.toggle("exam--passed", passReady);
+    if (els.questionNum) els.questionNum.textContent = String(currentIndex + 1);
     if (els.passStatus) els.passStatus.hidden = !passReady;
     navCells.forEach((cell, index) => {
       const result = answered[questions[index].id];
@@ -353,6 +355,7 @@
       cell.classList.toggle("exam-navcell--wrong", Boolean(result && !result.is_correct));
       cell.classList.toggle("exam-navcell--pass-ready", passReady && !result);
       cell.classList.toggle("exam-navcell--current", index === currentIndex);
+      if (index === currentIndex) cell.setAttribute("aria-current", "step"); else cell.removeAttribute("aria-current");
     });
     keepCurrentCellVisible();
   }

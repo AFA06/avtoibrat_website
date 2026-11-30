@@ -68,9 +68,14 @@
     requestAnimationFrame(frame);
   }
 
-  let resumeAt = 0;
+  let resumeAt = 0, celebrated = false;
+  function celebrate() {
+    if (celebrated || !window.realCelebrate) return;
+    celebrated = true;
+    window.realCelebrate();
+  }
   function impact() {
-    if (passed) { settle(false); return; }
+    if (passed) { settle(false); celebrate(); return; }
     road.classList.remove("rx-braking");
     road.classList.add("rx-hit");
     settle(true);
@@ -84,7 +89,7 @@
     page.classList.remove("rx-pass", "rx-fail");
     document.removeEventListener("keydown", onKey);
   }
-  function skip() { settle(!passed); cleanup(); }
+  function skip() { settle(!passed); if (passed) celebrate(); cleanup(); }
   function onKey(e) { if (e.key === "Escape") skip(); }
   document.addEventListener("keydown", onKey);
   requestAnimationFrame(frame);

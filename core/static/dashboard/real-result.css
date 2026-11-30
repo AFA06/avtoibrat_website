@@ -76,15 +76,69 @@
 .real-verdict h2 { margin: 14px 0 6px; font-size: 19px; overflow-wrap: anywhere; }
 .real-verdict p { margin: 0; color: var(--verdict-color); }
 
-.real-certificate { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
-.real-certificate > i { color: #34d399; font-size: 36px; }
-.real-certificate h2 { margin: 0 0 4px; color: #a7f3d0; font-size: 12px; letter-spacing: .06em; }
-.real-certificate .real-certificate__name {
-  color: #f0fdf4;
-  font-size: clamp(19px, 3vw, 27px);
-  font-weight: 750;
-  overflow-wrap: anywhere;
+.real-verdict__congrats { color: #f0fdf4; font-size: clamp(20px, 3vw, 26px) !important; }
+
+/* Licence-style certificate (ID-1 card proportions, numbered fields like the Uzbek driving licence). */
+.dl-card {
+  --dl-ink: #1d2a3a;
+  --dl-dim: #5b6b7d;
+  position: relative;
+  aspect-ratio: 85.6 / 54;
+  margin-top: 12px;
+  padding: 3.2% 4%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--dl-ink);
+  container-type: inline-size;
+  background:
+    radial-gradient(circle at 78% 64%, rgba(30, 136, 160, .16) 0 18%, transparent 19%),
+    repeating-radial-gradient(circle at 78% 64%, transparent 0 6px, rgba(30, 136, 160, .07) 6px 7px),
+    repeating-linear-gradient(115deg, rgba(214, 120, 150, .06) 0 2px, transparent 2px 9px),
+    linear-gradient(135deg, #f7eef1 0%, #e9f3f4 55%, #e3eef7 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .7);
+  animation: dl-in .9s .15s cubic-bezier(.2, 1.2, .4, 1) both;
 }
+.dl-card::after {   /* holographic sheen sweeping across once */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .65) 48%, rgba(160, 230, 255, .35) 52%, transparent 65%);
+  transform: translateX(-110%);
+  animation: dl-sheen 1.6s 1s ease-in-out both;
+  pointer-events: none;
+}
+.dl-card__head { display: flex; align-items: center; gap: 3cqw; }
+.dl-card__flag { display: grid; width: 9cqw; aspect-ratio: 2 / 1.3; overflow: hidden; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+.dl-card__flag i:nth-child(1) { background: #1eb1e7; }
+.dl-card__flag i:nth-child(2) { background: #fff; border-block: 1px solid #ce1126; }
+.dl-card__flag i:nth-child(3) { background: #1eb53a; }
+.dl-card__titles { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.15; }
+.dl-card__country { color: var(--dl-dim); font-size: 2.6cqw; font-weight: 700; letter-spacing: .08em; }
+.dl-card__title { color: #0f5e7a; font-size: 4.2cqw; font-weight: 800; letter-spacing: .02em; }
+.dl-card__sub { color: var(--dl-dim); font-size: 2.4cqw; letter-spacing: .14em; }
+.dl-card__uz { display: grid; place-items: center; width: 8.5cqw; aspect-ratio: 1; border-radius: 50%; background: #0f5e7a; color: #fff; font-size: 3.2cqw; font-weight: 800; }
+.dl-card__body { flex: 1; display: grid; grid-template-columns: 25% 1fr auto; gap: 4cqw; align-items: center; margin-top: 2cqw; }
+.dl-card__photo { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: linear-gradient(160deg, #cfdde8, #a9bccd); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.dl-card__photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
+.dl-card__photo span { color: #fff; font-size: 8cqw; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.dl-card__fields { margin: 0; display: grid; gap: .9cqw; min-width: 0; }
+.dl-card__row { display: flex; gap: 1.6cqw; align-items: baseline; min-width: 0; }
+.dl-card__row dt { width: 4.6cqw; flex: none; color: var(--dl-dim); font-size: 2.6cqw; font-weight: 600; }
+.dl-card__row dd { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 3.1cqw; font-weight: 650; font-variant-numeric: tabular-nums; }
+.dl-card__row--name dd { font-size: 3.9cqw; font-weight: 800; }
+.dl-card__number { color: #b0263f; letter-spacing: .06em; }
+.dl-card__cat { align-self: end; display: flex; flex-direction: column; align-items: center; gap: .5cqw; }
+.dl-card__cat span { color: var(--dl-dim); font-size: 2.6cqw; font-weight: 600; }
+.dl-card__cat b { display: grid; place-items: center; min-width: 10cqw; padding: 1cqw 1.6cqw; border: .5cqw solid #0f5e7a; border-radius: 8px; color: #0f5e7a; font-size: 6cqw; line-height: 1; }
+.dl-card__foot { margin-top: 1.6cqw; padding-top: 1.4cqw; border-top: 1px dashed rgba(15, 94, 122, .3); color: var(--dl-dim); font-size: 2.3cqw; letter-spacing: .03em; }
+
+@keyframes dl-in { from { opacity: 0; transform: perspective(700px) rotateX(24deg) translateY(18px) scale(.94); } }
+@keyframes dl-sheen { to { transform: translateX(110%); } }
+
+/* Celebration canvas for a passed exam. */
+.rx-celebrate { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; }
 
 .result-road {
   position: fixed;
@@ -136,5 +190,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .result-page--revealed :is(.real-verdict, .result-stats, .result-grid, .rw, .result-actions),
-  .result-road__car, .result-road__wheel, .result-road__line { animation: none; }
+  .result-road__car, .result-road__wheel, .result-road__line, .dl-card, .dl-card::after { animation: none; }
+  .dl-card::after { display: none; }
 }

@@ -2,4 +2,5 @@
 {% comment %}Real exam: before the result card shows, the car on the bottom road brakes and hits a barrier (failed)
 or crosses a finish line (passed). Plays once per exam; a click or Esc skips. The road keeps driving afterwards.{% endcomment %}
 <link href="{% static 'dashboard/real-crash.css' %}" rel="stylesheet" type="text/css" />
+{% if real_result.passed %}<script src="{% static 'dashboard/real-celebrate.js' %}"></script>{% endif %}
 <script src="{% static 'dashboard/real-crash.js' %}" data-id="{{ session.id }}" data-passed="{% if real_result.passed %}1{% endif %}"></script>

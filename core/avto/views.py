@@ -1172,6 +1172,14 @@ def _result_context(session):
         real_result = {
             "passed": real_exam.passed(size, wrong, answered),
             "name": user.first_name or user.get_full_name() or user.username,
+            "first_name": user.first_name or user.username,
+            "last_name": user.last_name,
+            "birth_date": user.birth_date,
+            "photo_url": user.photo.url if user.photo else "",
+            "initials": ((user.last_name[:1] + user.first_name[:1]) or user.username[:1]).upper(),
+            "category": user.group.category if user.group_id else "B",
+            "number": f"AI {session.pk:07d}",
+            "passed_on": session.finished_at,
             "allowed": real_exam.max_mistakes(size) - 1,
         }
         mistakes = review.mistakes(session, _content_language(user))

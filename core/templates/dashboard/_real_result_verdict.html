@@ -8,13 +8,37 @@
     {% endif %}
   </div>
   {% if real_result.passed %}
-  <div class="real-certificate">
-    <i class="ti ti-award" aria-hidden="true"></i>
-    <div>
-      <h2>{% trans "IMTIHON SERTIFIKATI" %}</h2>
-      <p class="real-certificate__name">{{ real_result.name }}</p>
+  <h2 class="real-verdict__congrats">{% blocktrans with name=real_result.first_name %}Tabriklaymiz, {{ name }}!{% endblocktrans %}</h2>
+  {# Training certificate styled after the Uzbek driving licence card (numbered fields as on the real card). #}
+  <article class="dl-card" aria-label="{% trans 'Imtihon sertifikati' %}">
+    <header class="dl-card__head">
+      <span class="dl-card__flag" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="dl-card__titles">
+        <span class="dl-card__country">{% trans "OʻZBEKISTON RESPUBLIKASI" %}</span>
+        <strong class="dl-card__title">{% trans "HAYDOVCHILIK GUVOHNOMASI" %}</strong>
+        <span class="dl-card__sub">DRIVING LICENCE</span>
+      </div>
+      <span class="dl-card__uz" aria-hidden="true">UZ</span>
+    </header>
+    <div class="dl-card__body">
+      <div class="dl-card__photo">
+        {% if real_result.photo_url %}<img src="{{ real_result.photo_url }}" alt="">{% else %}<span>{{ real_result.initials }}</span>{% endif %}
+      </div>
+      <dl class="dl-card__fields">
+        <div class="dl-card__row dl-card__row--name"><dt>1.</dt><dd>{{ real_result.last_name|default:"—"|upper }}</dd></div>
+        <div class="dl-card__row dl-card__row--name"><dt>2.</dt><dd>{{ real_result.first_name|upper }}</dd></div>
+        <div class="dl-card__row"><dt>3.</dt><dd>{% if real_result.birth_date %}{{ real_result.birth_date|date:"d.m.Y" }}{% else %}—{% endif %}</dd></div>
+        <div class="dl-card__row"><dt>4a.</dt><dd>{{ real_result.passed_on|date:"d.m.Y" }}</dd></div>
+        <div class="dl-card__row"><dt>4c.</dt><dd>AVTOIBRAT</dd></div>
+        <div class="dl-card__row"><dt>5.</dt><dd class="dl-card__number">{{ real_result.number }}</dd></div>
+      </dl>
+      <div class="dl-card__cat">
+        <span>9.</span>
+        <b>{{ real_result.category }}</b>
+      </div>
     </div>
-  </div>
+    <footer class="dl-card__foot">{% trans "Nazariy imtihon topshirildi · AvtoIbrat oʻquv sertifikati" %}</footer>
+  </article>
   {% else %}
   <h2>{% blocktrans with name=real_result.name %}Bu hali oxiri emas, {{ name }}{% endblocktrans %}</h2>
   <p>{% trans "Ruxsat etilgan xato" %} <strong>{{ real_result.allowed }}</strong></p>

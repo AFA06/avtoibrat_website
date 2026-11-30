@@ -1250,3 +1250,84 @@ img {
   .exam--practice .exam-navarrow,
   .exam--practice.exam--many .exam-navarrow { position: static; flex: 0 0 auto; width: 36px; height: 36px; }
 }
+
+/* ---------- Real exam: where am I — the current question stands out in the navigator ---------- */
+
+.exam-qnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1em;
+  height: 1.7em;
+  margin-right: 12px;
+  padding: 0 0.45em;
+  border-radius: 8px;
+  background: var(--exam-accent);
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.08em;
+  box-shadow: 0 4px 12px rgba(58, 111, 240, 0.35);
+}
+
+.exam--passed .exam-qnum {
+  background: #1e8f5f;
+  box-shadow: 0 4px 12px rgba(30, 143, 95, 0.4);
+}
+
+.exam--real .exam-navcell {
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.exam--real .exam-navcell--current,
+.exam--real .exam-navigator--two-rows .exam-navcell--current {
+  z-index: 1;
+  color: #fff;
+  font-weight: 750;
+  box-shadow: 0 0 0 2px #0b1a2a, 0 0 0 4px #9dbbff, 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Not answered yet: solid blue. Answered ones keep their green / red fill and only get the ring. */
+.exam--real .exam-navcell--current:not(.exam-navcell--correct):not(.exam-navcell--wrong) {
+  background: var(--exam-accent);
+  border-color: var(--exam-accent);
+}
+
+.exam--real .exam-navgrid .exam-navcell--current.exam-navcell--pass-ready {
+  background: #26a670;
+  border-color: #26a670;
+}
+
+.exam--real .exam-navgrid .exam-navcell--current.exam-navcell--pass-ready,
+.exam--real .exam-navgrid .exam-navcell--current.exam-navcell--correct {
+  box-shadow: 0 0 0 2px #0b1a2a, 0 0 0 4px #ffffff, 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.exam--real .exam-navgrid .exam-navcell--current.exam-navcell--wrong {
+  box-shadow: 0 0 0 2px #0b1a2a, 0 0 0 4px #ff9a8a, 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* One row of cells has room to lift the current one and put a marker under it. */
+.exam--real .exam-navigator:not(.exam-navigator--two-rows) .exam-navcell--current {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.exam--real .exam-navigator:not(.exam-navigator--two-rows) .exam-navcell--current::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 16px;
+  height: 3px;
+  margin-left: -8px;
+  border-radius: 2px;
+  background: #9dbbff;
+}
+
+.exam--passed.exam--real .exam-navigator:not(.exam-navigator--two-rows) .exam-navcell--current::after { background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .exam--real .exam-navcell { transition: none; }
+}
