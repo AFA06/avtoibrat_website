@@ -227,7 +227,7 @@ body {
 
 .exam-theme-toggle .ti-sun,
 [data-theme="dark"] .exam-theme-toggle .ti-moon { display: none; }
-[data-theme="dark"] .exam-theme-toggle .ti-sun { display: inline; color: #f5c542; }
+[data-theme="dark"] .exam-theme-toggle .ti-sun { display: inline; color: #e2e8f0; }
 
 .exam-iconbtn--danger i {
   color: #ff7a6e;
@@ -932,12 +932,12 @@ body {
 
 /* Save-question button */
 .exam-savebtn.is-saved {
-  border-color: #f5c542;
-  background: rgba(245, 197, 66, 0.12);
+  border-color: #1fa58b;
+  background: rgba(31, 165, 139, 0.12);
 }
 
 .exam-savebtn.is-saved i {
-  color: #f5c542;
+  color: #1fa58b;
 }
 
 /* ---------- Long sessions (marathon: hundreds of questions) ----------

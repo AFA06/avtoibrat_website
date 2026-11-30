@@ -77,8 +77,8 @@
 .real-verdict p { margin: 0; color: var(--verdict-color); }
 
 .real-certificate { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
-.real-certificate > i { color: #fbbf24; font-size: 36px; }
-.real-certificate h2 { margin: 0 0 4px; color: #fde68a; font-size: 12px; letter-spacing: .06em; }
+.real-certificate > i { color: #34d399; font-size: 36px; }
+.real-certificate h2 { margin: 0 0 4px; color: #a7f3d0; font-size: 12px; letter-spacing: .06em; }
 .real-certificate .real-certificate__name {
   color: #f0fdf4;
   font-size: clamp(19px, 3vw, 27px);

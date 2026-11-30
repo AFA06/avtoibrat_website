@@ -115,9 +115,9 @@
 .drive-animation__notice {
   margin: 0 0 10px;
   padding: 9px 11px;
-  border-left: 3px solid #f5c542;
+  border-left: 3px solid #1fa58b;
   border-radius: 6px;
-  background: rgba(245, 197, 66, .1);
+  background: rgba(31, 165, 139, .1);
   color: var(--exam-text);
   font-size: 12px;
 }

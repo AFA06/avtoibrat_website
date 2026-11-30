@@ -74,7 +74,7 @@
 .rw-sheet__kicker { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #96a0b5; }
 .rw-sheet h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 .rw-sheet__stars { font-size: 22px; letter-spacing: 2px; color: #3a4357; white-space: nowrap; }
-.rw-sheet__stars .is-on { color: #fcd34d; }
+.rw-sheet__stars .is-on { color: #34d399; }
 .rw-sheet__close { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; color: #96a0b5; background: transparent; cursor: pointer; }
 .rw-sheet__close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
 

@@ -22,7 +22,7 @@
 .rx-option__facts { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--rx-muted); font-size: 14px; }
 .rx-option__facts li { display: flex; align-items: center; gap: 8px; }
 .rx-option__facts i { color: var(--rx-brand); font-size: 18px; }
-.rx-option__note { margin: 0; color: #b45309; font-size: 13.5px; }
+.rx-option__note { margin: 0; color: #0369a1; font-size: 13.5px; }
 .rx-option.is-disabled { opacity: .55; }
 .rx-option.is-disabled:hover { transform: none; border-color: var(--rx-line); }
 
