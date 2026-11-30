@@ -56,3 +56,17 @@
 [hidden].topic-card, .tp-card[hidden] { display: none !important; }
 .as-none { margin: 8px 0 0; color: var(--ai-ink-2, #64748b); }
 .popup-task { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(59, 108, 246, 0.09); color: var(--ai-ink, #0f172a); font-size: 14px; line-height: 1.45; }
+
+/* Dark theme: the theme's own card border is more specific, so repeat ours with brighter colours. */
+[data-theme="dark"] .bilet-container > .topic-card.is-task-todo { border: 2px solid #6b8cff !important; box-shadow: 0 0 0 4px rgba(107, 140, 255, 0.18); }
+[data-theme="dark"] .bilet-container > .topic-card.is-task-ongoing { border: 2px solid #f0b04a !important; box-shadow: 0 0 0 4px rgba(240, 176, 74, 0.18); }
+[data-theme="dark"] .bilet-container > .topic-card.is-task-done { border: 2px solid #34d399 !important; }
+[data-theme="dark"] .as-tag { background: #4f74f5; }
+[data-theme="dark"] .as-tag--ongoing { background: #d9931f; }
+[data-theme="dark"] .as-tag--done { background: #0f9d6e; }
+[data-theme="dark"] .as-panel { background: rgba(107, 140, 255, 0.1); border-color: #6b8cff; color: var(--ai-ink); }
+[data-theme="dark"] .as-btn { background: transparent; border-color: #6b8cff; color: #9db4ff; }
+[data-theme="dark"] .as-btn[aria-pressed="true"] { background: #4f74f5; color: #fff; }
+[data-theme="dark"] .tp-card.is-task-todo { box-shadow: inset 4px 0 0 #6b8cff; background: rgba(107, 140, 255, 0.1); }
+[data-theme="dark"] .popup-task, [data-theme="dark"] .tp-sheet__task { background: rgba(107, 140, 255, 0.14); color: var(--ai-ink); }
+[data-theme="dark"] .as-btn--ghost { border-color: transparent; }
