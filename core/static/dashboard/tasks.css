@@ -1,8 +1,8 @@
 /* Student → Vazifalar (daily test tasks) */
 .tk {
   --tk-surface: var(--ai-surface, #fff); --tk-soft: var(--ai-bg, #f4f6f9); --tk-line: var(--ai-line, #e6eaf2);
-  --tk-ink: var(--ai-ink, #0f172a); --tk-muted: var(--ai-ink-2, #667085); --tk-brand: var(--ai-brand, #0f9d6e);
-  --tk-brand-soft: var(--ai-brand-50, #e8f7f1); --tk-amber: #0891b2;
+  --tk-ink: var(--ai-ink, #0f172a); --tk-muted: var(--ai-ink-2, #667085); --tk-brand: var(--ai-brand, #1d5fd1);
+  --tk-brand-soft: var(--ai-brand-50, #eaf1fd); --tk-amber: #0891b2;
   width: 100%; padding: 8px 0 48px; color: var(--tk-ink);
 }
 .tk-head h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
