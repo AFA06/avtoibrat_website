@@ -525,3 +525,17 @@ body.dark-topbar .left-sidebar .brand { background-color: #0b1f3b !important; bo
   background: linear-gradient(140deg, rgba(108, 162, 242, 0.18), rgba(108, 162, 242, 0.05)) !important;
   box-shadow: inset 0 0 0 1px rgba(108, 162, 242, 0.18);
 }
+
+/* Phones: the four number cards sit in a compact 2×2 grid instead of one long column. */
+@media (max-width: 680px) {
+  .ds-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .ds-kpi { padding: 14px 14px !important; }
+  .ds-kpi__icon, .ds-kpi__icon--green, .ds-kpi__icon--blue, .ds-kpi__icon--amber, .ds-kpi__icon--rose {
+    width: 32px !important; height: 32px !important; font-size: 17px !important; margin-bottom: 10px !important;
+  }
+  .ds-kpi__value { font-size: 24px !important; }
+  .ds-kpi__value--sm { font-size: 18px !important; }
+  .ds-kpi__label { font-size: 10.5px !important; letter-spacing: 0.04em; }
+  .ds-kpi__hint { font-size: 11.5px; }
+  .ds-hero { padding: 22px 18px !important; }
+}

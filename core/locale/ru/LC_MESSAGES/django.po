@@ -613,14 +613,14 @@ msgstr "Выберите профиль"
 msgid "Talaba"
 msgstr "Студент"
 
-msgid "Uy vazifangizni kompyuterda bajaring"
-msgstr "Выполняйте домашние задания на компьютере"
+msgid "Testlar, vazifalar va real imtihon"
+msgstr "Тесты, задания и пробный экзамен"
 
 msgid "Xodim"
 msgstr "Сотрудник"
 
-msgid "Avtomatlashtirilgan jarayonlar zanjiri"
-msgstr "Автоматизированная цепочка процессов"
+msgid "O‘qituvchi va administrator uchun"
+msgstr "Для преподавателей и администрации"
 
 msgid "Davlat kodi"
 msgstr "Код страны"

@@ -612,14 +612,14 @@ msgstr "Профилингизни танланг"
 msgid "Talaba"
 msgstr "Талаба"
 
-msgid "Uy vazifangizni kompyuterda bajaring"
-msgstr "Уй вазифангизни компьютерда бажаринг"
+msgid "Testlar, vazifalar va real imtihon"
+msgstr "Тестлар, вазифалар ва реал имтиҳон"
 
 msgid "Xodim"
 msgstr "Ходим"
 
-msgid "Avtomatlashtirilgan jarayonlar zanjiri"
-msgstr "Автоматлаштирилган жараёнлар занжири"
+msgid "O‘qituvchi va administrator uchun"
+msgstr "Ўқитувчи ва администратор учун"
 
 msgid "Davlat kodi"
 msgstr "Давлат коди"
