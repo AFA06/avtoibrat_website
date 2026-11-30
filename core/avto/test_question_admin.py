@@ -113,6 +113,14 @@ class QuestionAdminTests(TestCase):
         self.answers[1].refresh_from_db()
         self.assertEqual(self.answers[1].matn_uzb, "A2 yangi")
 
+    def test_edit_page_opens_when_a_built_in_similar_set_exists(self):
+        from .models import SimilarGroup
+        group = SimilarGroup.objects.create(collection="signs", signature="regression-signs")
+        group.questions.add(self.question)
+        self.assertIsInstance(str(group), str)
+        response = self.client.get(reverse("questions:edit", args=[self.question.pk]))
+        self.assertEqual(response.status_code, 200)
+
     def test_the_form_lists_answers_in_stored_order(self):
         response = self.client.get(reverse("questions:edit", args=[self.question.pk]))
         self.assertEqual([r["uz"] for r in response.context["uz_rows"][:2]], ["A1", "A2"])

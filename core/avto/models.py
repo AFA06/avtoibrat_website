@@ -952,7 +952,7 @@ class SimilarGroup(models.Model):
         return f"{topic} · {self.number}"
 
     def __str__(self):
-        return self.name("uz")
+        return str(self.name("uz"))
 
 
 class TestSession(models.Model):
