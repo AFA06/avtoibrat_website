@@ -38,10 +38,15 @@
       <div class="sd-field qs-extra">
         <label>{{ form.extra_topics.label }}</label>
         <p class="sd-help">{{ form.extra_topics.help_text }}</p>
-        <input type="search" class="qs-topic-filter" placeholder="Mavzuni qidirish…" data-topic-filter autocomplete="off">
+        <div class="qs-extra-head">
+          <input type="search" class="qs-topic-filter" placeholder="Mavzuni qidirish…" data-topic-filter autocomplete="off">
+          <span class="qs-extra-count" data-topic-count>0 ta tanlangan</span>
+          <button type="button" class="qs-extra-only" data-topic-only aria-pressed="false">Faqat tanlanganlar</button>
+        </div>
         <div class="qs-checks" data-topic-list>
           {% for box in form.extra_topics %}<label class="qs-check">{{ box.tag }}<span>{{ box.choice_label }}</span></label>{% endfor %}
         </div>
+        <p class="qs-extra-empty" data-topic-empty hidden>Bunday mavzu topilmadi.</p>
       </div>
       <div class="sd-grid">
         {% include "admin/students/_field.html" with f=form.order_scope %}

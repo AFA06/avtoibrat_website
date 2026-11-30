@@ -88,16 +88,39 @@
     });
   });
 
-  // --- Topic checkboxes: quick filter ---
+  // --- Topic checkboxes: search, "only ticked" view and a live count ---
   const filter = document.querySelector("[data-topic-filter]");
-  if (filter) {
-    filter.addEventListener("input", () => {
-      const needle = filter.value.trim().toLowerCase();
-      document.querySelectorAll("[data-topic-list] .qs-check").forEach((box) => {
-        box.hidden = needle && !box.textContent.toLowerCase().includes(needle);
-      });
+  const topicList = document.querySelector("[data-topic-list]");
+  const onlyBtn = document.querySelector("[data-topic-only]");
+  const countEl = document.querySelector("[data-topic-count]");
+  const emptyEl = document.querySelector("[data-topic-empty]");
+  function refreshTopics() {
+    if (!topicList) return;
+    const needle = filter ? filter.value.trim().toLowerCase() : "";
+    const only = onlyBtn && onlyBtn.getAttribute("aria-pressed") === "true";
+    let shown = 0, ticked = 0;
+    topicList.querySelectorAll(".qs-check").forEach((row) => {
+      const input = row.querySelector("input");
+      if (input.checked) ticked += 1;
+      const hide = (needle && !row.textContent.toLowerCase().includes(needle)) || (only && !input.checked);
+      row.hidden = Boolean(hide);
+      if (!hide) shown += 1;
     });
+    if (countEl) {
+      countEl.textContent = `${ticked} ta tanlangan`;
+      countEl.classList.toggle("is-on", ticked > 0);
+    }
+    if (emptyEl) {
+      emptyEl.textContent = only && !needle ? "Hali mavzu tanlanmagan." : "Bunday mavzu topilmadi.";
+      emptyEl.hidden = shown > 0;
+    }
   }
+  if (filter) filter.addEventListener("input", refreshTopics);
+  if (onlyBtn) onlyBtn.addEventListener("click", () => {
+    onlyBtn.setAttribute("aria-pressed", onlyBtn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    refreshTopics();
+  });
+  if (topicList) topicList.addEventListener("change", refreshTopics);
 
   // --- The main topic needs no second tick among the extra ones ---
   const main = document.getElementById("id_mavzu");
@@ -107,12 +130,25 @@
       const same = main && box.value === main.value;
       if (same) box.checked = false;
       box.disabled = Boolean(same);
-      box.closest(".qs-check").style.opacity = same ? ".45" : "";
+      const row = box.closest(".qs-check");
+      row.title = same ? "Bu asosiy mavzu sifatida tanlangan" : "";
+      let note = row.querySelector(".qs-check-note");
+      if (same && !note) {
+        note = document.createElement("small");
+        note.className = "qs-check-note";
+        note.textContent = "Asosiy mavzu";
+        row.querySelector("span").appendChild(note);
+      } else if (!same && note) {
+        note.remove();
+      }
     });
+    refreshTopics();
   }
   if (main) {
     main.addEventListener("change", syncMain);
     syncMain();
+  } else {
+    refreshTopics();
   }
 
   // --- Voice explanations: pick a file or record with the microphone (stops by itself after 20 s) ---
