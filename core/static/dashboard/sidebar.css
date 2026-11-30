@@ -90,7 +90,7 @@
   html.sidebar-collapsed .left-sidebar .brand .logo {
     display: block;
     height: 60px;
-    background: url("../assets_dashboard/images/favicon.png") center / 36px no-repeat;
+    background: url("../brand/icon.png") center / 36px no-repeat;
   }
 
   html.sidebar-collapsed .left-sidebar .brand .logo > span {
@@ -185,4 +185,29 @@
   .sidebar-backdrop {
     transition: none;
   }
+}
+
+/* New brand lockup (same as the public site): shield icon + «AvtoIbrat» wordmark. */
+.left-sidebar .brand .logo .ai-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.left-sidebar .brand .logo .ai-brand-lockup img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.ai-brand-lockup__word {
+  color: #fff;
+  font: 700 21px/1 "Golos Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.left-sidebar .brand .logo .ai-brand-lockup__word b {
+  font-weight: 700;
+  color: #6ca2f2 !important;
 }
