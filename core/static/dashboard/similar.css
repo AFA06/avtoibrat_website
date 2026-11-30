@@ -113,3 +113,7 @@
   .sq-item__progress { grid-column: 1 / -1; grid-row: auto; }
   .sq-item__start { grid-column: 1 / -1; grid-row: auto; height: 44px; }
 }
+
+/* «Matn bo‘yicha» gets its own colour so it is not mistaken for «Javoblar bo‘yicha». */
+.sq-kind--texts { background: #f5f3ff; color: #6d28d9; }
+[data-theme="dark"] .sq-kind--texts { background: rgba(167, 139, 250, .15); color: #c4b5fd; }

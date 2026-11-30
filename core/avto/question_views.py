@@ -192,13 +192,13 @@ class QuestionForm(forms.ModelForm):
             data = args[0].copy()
             instance = kwargs.get("instance")
             if instance and instance.pk:
-                data.setlist("collections", list(instance.similar_groups.filter(aktiv=True, collection__in=("signs", "images", "answers", "mixed")).values_list("pk", flat=True)))
+                data.setlist("collections", list(instance.similar_groups.filter(aktiv=True, collection__in=("signs", "images", "answers", "texts", "mixed")).values_list("pk", flat=True)))
             for key in ("use_in_bilet", "use_in_topics", "use_in_mixed", "auto_similar"):
                 if getattr(instance, key, True):
                     data[key] = "on"
             args = (data, *args[1:])
         super().__init__(*args, **kwargs)
-        self.fields["collections"].queryset = SimilarGroup.objects.filter(aktiv=True, collection__in=("signs", "images", "answers", "mixed"))
+        self.fields["collections"].queryset = SimilarGroup.objects.filter(aktiv=True, collection__in=("signs", "images", "answers", "texts", "mixed"))
         if self.instance.pk:
             self.fields["collections"].initial = self.instance.similar_groups.filter(aktiv=True)
         self.fields["kategoriya"].queryset = TestCategory.objects.order_by("tartib", "id")

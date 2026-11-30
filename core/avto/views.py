@@ -582,7 +582,7 @@ def mavzulashtirilgan(request):
 def ohshash_savollar(request):
     """Sets of look-alike questions (`avto.similar`); each row shows the result of its last finished attempt."""
     # «situations» sets are still built (old results stay readable) but no longer offered.
-    order = {"signs": 0, "images": 1, "answers": 2, "mixed": 3}
+    order = {"signs": 0, "images": 1, "answers": 2, "texts": 3, "mixed": 4}
     sets = sorted(SimilarGroup.objects.filter(aktiv=True, collection__in=order).select_related("topic"),
                   key=lambda g: (order[g.collection], g.number, g.id))
     latest = {}
@@ -611,6 +611,8 @@ def ohshash_savollar(request):
                        _("Bir xil rasm · Boshqa savol"), "ti-photo"),
             "answers": (_("Savollar har xil, javob variantlari esa bir xil — qaysi savolga qaysi javob to‘g‘ri ekanini farqlang."),
                         _("Bir xil javoblar · Boshqa savol"), "ti-list-check"),
+            "texts": (_("Savollar matni deyarli bir xil — bitta so‘z yoki raqam farq qiladi. Savolni oxirigacha o‘qing."),
+                      _("Bir xil matn · Boshqa so‘z"), "ti-letter-case"),
             "situations": (_("Svetofor, tartibga soluvchi, chorraha va boshqa yo‘l vaziyatlaridagi farqlarni toping."),
                            _("Svetofor · Tartibga soluvchi · Yo‘l vaziyatlari"), "ti-route"),
         }[g.collection]

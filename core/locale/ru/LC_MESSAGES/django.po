@@ -3547,3 +3547,12 @@ msgstr "Эта тема задана вам как задание. Решите 
 
 msgid "Bu vazifani boshlagansiz. «Barcha savollar» test qolgan joyidan davom etadi."
 msgstr "Вы уже начали это задание. Тест «Все вопросы» продолжится с того же места."
+
+msgid "Matn bo‘yicha o‘xshash savollar"
+msgstr "Похожие вопросы по тексту"
+
+msgid "Savollar matni deyarli bir xil — bitta so‘z yoki raqam farq qiladi. Savolni oxirigacha o‘qing."
+msgstr "Тексты вопросов почти одинаковы — отличается одно слово или число. Читайте вопрос до конца."
+
+msgid "Bir xil matn · Boshqa so‘z"
+msgstr "Похожий текст · Другое слово"

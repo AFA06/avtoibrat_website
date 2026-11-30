@@ -1,4 +1,4 @@
-"""Two focused similarity tests: road signs and road situations.
+"""Look-alike question tests: road signs, situations, same picture, same answers and same wording.
 
 Only questions with a verified image/wording match are included. Sign questions
 require matching pictures. Situation matches share a topic; distinct pictures
@@ -22,6 +22,8 @@ IMAGE_LOOKALIKE = 35     # same sign shape / colours / layout
 TEXT_WITH_IMAGE = 0.4
 TEXT_STYLE = 0.6
 MIN_WORDS = 5
+WORDING_ALIKE = 0.6      # «Matn bo‘yicha»: almost the same sentence
+_CODE = re.compile(r"\d|^[^\W\d_]\d")  # numbers and category codes such as 90, M2, N1
 HASH_SIZE = 16
 
 _WORD = re.compile(r"[a-z']{3,}|\d+")
@@ -143,7 +145,7 @@ class PlannedSet:
     def signature(self) -> str:
         ids = ",".join(map(str, sorted(self.question_ids)))
         # «images» and «answers» can hold the same questions as another set; older sets keep their original signature.
-        tagged = self.collection in ("images", "answers")
+        tagged = self.collection in ("images", "answers", "texts")
         return hashlib.sha1((f"{self.collection}:{ids}" if tagged else ids).encode()).hexdigest()
 
 
@@ -252,7 +254,62 @@ def plan(items: list[Item]) -> Plan:
     answers = _same_answers_set([i for i in items if i.id not in taken])
     if answers:
         result.sets.append(answers)
+        taken.update(answers.question_ids)
+    # «Matn bo‘yicha» likewise leaves out questions already asked in the three tests above.
+    texts = _same_wording_set([i for i in items if i.id not in taken])
+    if texts:
+        result.sets.append(texts)
     return result
+
+
+def _wording(text: str) -> list[str]:
+    """Normalized words; a plural «-lar» is not a difference in meaning."""
+    return [w[:-3] if w.endswith("lar") and len(w) > 5 else w for w in normalized_content(text)]
+
+
+def _wording_link(a: Item, b: Item) -> bool:
+    """Two almost identical sentences that ask different things. The difference has to be in the words:
+    with the same (or no) picture any changed word counts; with different pictures only a changed number
+    or category code (90 → 108 km/soat, M2 → N1) does, otherwise the picture is what tells them apart."""
+    wa, wb = _wording(a.text), _wording(b.text)
+    if wa == wb:
+        return False
+    d = distance(a.image, b.image)
+    if (a.image is None and b.image is None) or (d is not None and d <= IMAGE_LOOKALIKE):
+        return True
+    changed = (Counter(wa) - Counter(wb)) + (Counter(wb) - Counter(wa))
+    return any(_CODE.search(w) for w in changed)
+
+
+def _same_wording_set(items: list[Item]) -> PlannedSet | None:
+    """«Matn bo‘yicha»: questions whose sentences are nearly the same (a word or a number differs),
+    so the student has to read each one to the end. Short generic stems («Bu belgi nimani bildiradi?»)
+    are left out: they depend on the picture, not on the words."""
+    copies = [replace(i, collection="texts") for i in items]
+    duplicates = duplicate_ids(copies)
+    live = [i for i in copies if i.id not in duplicates and len(words(i.text)) >= MIN_WORDS]
+    by_id = {i.id: i for i in live}
+    sims = text_similarities(tfidf_vectors({i.id: words(i.text) for i in live}), WORDING_ALIKE)
+    parent = {i.id: i.id for i in live}
+
+    def root(q):
+        while parent[q] != q:
+            parent[q] = parent[parent[q]]
+            q = parent[q]
+        return q
+
+    matched = set()
+    for a, b in sorted(sims):
+        if _wording_link(by_id[a], by_id[b]):
+            parent[root(b)] = root(a)
+            matched.update((a, b))
+    families = defaultdict(list)
+    for qid in sorted(matched):
+        families[root(qid)].append(qid)
+    order = []
+    for family in sorted(families.values(), key=lambda ids: (_dominant_topic(ids, by_id) or 0, min(ids))):
+        order.extend(_ordered(family, by_id, sims))
+    return PlannedSet(order, None, "matn", "texts") if order else None
 
 
 _GENERIC_ANSWERS = {frozenset({("ha",), ("yoq",)})}

@@ -231,3 +231,73 @@ class DuplicateTests(TestCase):
         middle = replace(first, id=2, image=near(0, 30))
         last = replace(first, id=3, image=near(0, 60))
         self.assertEqual(similar.duplicate_ids([first, middle, last]), {2})
+
+
+class SameWordingTests(TestCase):
+    """«Matn bo‘yicha»: nearly the same sentence, where a word or a number changes the question."""
+
+    def texts(self, items):
+        return [set(g.question_ids) for g in similar.plan(items).sets if g.collection == "texts"]
+
+    def test_one_changed_word_without_pictures_is_grouped(self):
+        items = [
+            Item(1, "Arterial qon ketish alomatlarini to‘liq ko‘rsating", frozenset({1}), 1),
+            Item(2, "Venoz qon ketish alomatlarini to‘liq ko‘rsating", frozenset({1}), 1),
+            Item(3, "Birinchi tibbiy yordam qutichasida nimalar bo‘lishi shart", frozenset({1}), 1),
+        ]
+        self.assertEqual(self.texts(items), [{1, 2}])
+
+    def test_changed_number_or_category_code_links_different_pictures(self):
+        items = [
+            Item(1, "72 km/soat tezlikda harakatlanayotgan transport vositasi 1 soniyada qancha masofani bosib o‘tadi", frozenset({1}), 1, RED_CIRCLE),
+            Item(2, "90 km/soat tezlikda harakatlanayotgan transport vositasi 1 soniyada qancha masofani bosib o‘tadi", frozenset({1}), 1, TRIANGLE),
+            Item(3, "M2 toifadagi avtotransport vositalarining boshqaruv qurilmasidagi eng katta lyuft", frozenset({2}), 2, near(RED_CIRCLE, 60)),
+            Item(4, "N1 toifadagi avtotransport vositalarining boshqaruv qurilmasidagi eng katta lyuft", frozenset({2}), 2, near(TRIANGLE, 60)),
+        ]
+        (texts,) = [g.question_ids for g in similar.plan(items).sets if g.collection == "texts"]
+        # One test; each pair of look-alikes is asked side by side.
+        self.assertEqual({frozenset(texts[:2]), frozenset(texts[2:])}, {frozenset({1, 2}), frozenset({3, 4})})
+
+    def test_picture_questions_with_filler_word_changes_are_not_grouped(self):
+        # The answer depends on the different picture, not on «birinchi / ikkinchi».
+        items = [
+            Item(1, "Chorrahani birinchi bo‘lib qaysi transport vositasi kesib o‘tadi", frozenset({1}), 1, RED_CIRCLE),
+            Item(2, "Chorrahani ikkinchi bo‘lib qaysi transport vositasi kesib o‘tadi", frozenset({1}), 1, TRIANGLE),
+        ]
+        self.assertEqual(self.texts(items), [])
+
+    def test_identical_wording_short_stems_and_repeats_are_left_out(self):
+        items = [
+            # Same sentence, different picture: the picture differs, not the words.
+            Item(1, "Ushbu vaziyatda qaysi transport vositasining haydovchisi yo‘l berishi kerak", frozenset({1}), 1, RED_CIRCLE),
+            Item(2, "Ushbu vaziyatda qaysi transport vositasining haydovchisi yo‘l berishi kerak", frozenset({1}), 1, TRIANGLE),
+            # Short generic stems.
+            Item(3, "Bu belgi nimani bildiradi", frozenset({1}), 1),
+            Item(4, "Ushbu belgi nimani bildiradi", frozenset({1}), 1),
+            # Typography and plural only.
+            Item(5, "Transport vositalari chorrahani quyidagi tartibda kesib o'tadilar", frozenset({1}), 1),
+            Item(6, "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi", frozenset({1}), 1),
+        ]
+        self.assertEqual(self.texts(items), [])
+
+    def test_questions_in_earlier_tests_are_not_asked_again(self):
+        cars = ((("qizil", "avtomobil"), "", "", True), (("yashil", "avtomobil"), "", "", False))
+        items = [
+            Item(1, "Aholi punktlarida quvib o‘tishda qanday ogohlantirish ishoralaridan foydalaniladi", frozenset({1}), 1, None, 1, "", cars),
+            Item(2, "Aholi punktlaridan tashqarida quvib o‘tishda qanday ogohlantirish ishoralaridan foydalaniladi", frozenset({1}), 1, None, 1, "", cars),
+            Item(3, "Turar joy dahalarida qanday eng katta tezlikda harakatlanishga ruxsat etiladi", frozenset({2}), 2),
+            Item(4, "Turar joy dahalarida qanday eng kichik tezlikda harakatlanishga ruxsat etiladi", frozenset({2}), 2),
+        ]
+        sets = {g.collection: set(g.question_ids) for g in similar.plan(items).sets}
+        self.assertEqual(sets["answers"], {1, 2})
+        self.assertEqual(sets["texts"], {3, 4})
+
+    def test_set_is_named_and_listed_on_the_student_page(self):
+        group = SimilarGroup.objects.create(collection="texts", signature="texts-demo", question_order=[])
+        with translation.override("uz"):
+            self.assertEqual(str(group), "Matn bo‘yicha o‘xshash savollar")
+        student = User.objects.create_user(username="matn", password="x", unlimited=True)
+        self.client.force_login(student)
+        response = self.client.get(reverse("ohshash_savollar"))
+        self.assertContains(response, "Matn bo‘yicha o‘xshash savollar")
+        self.assertContains(response, "sq-kind--texts")

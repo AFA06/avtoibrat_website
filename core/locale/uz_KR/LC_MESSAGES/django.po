@@ -3540,3 +3540,12 @@ msgstr "Бу мавзу сизга вазифа қилиб берилган. «�
 
 msgid "Bu vazifani boshlagansiz. «Barcha savollar» test qolgan joyidan davom etadi."
 msgstr "Бу вазифани бошлагансиз. «Барча саволлар» тести қолган жойидан давом этади."
+
+msgid "Matn bo‘yicha o‘xshash savollar"
+msgstr "Матн бўйича ўхшаш саволлар"
+
+msgid "Savollar matni deyarli bir xil — bitta so‘z yoki raqam farq qiladi. Savolni oxirigacha o‘qing."
+msgstr "Саволлар матни деярли бир хил — битта сўз ёки рақам фарқ қилади. Саволни охиригача ўқинг."
+
+msgid "Bir xil matn · Boshqa so‘z"
+msgstr "Бир хил матн · Бошқа сўз"

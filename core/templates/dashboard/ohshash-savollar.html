@@ -33,7 +33,7 @@
         <h2>{{ g.nomi }}</h2>
         <p class="sq-item__description">{{ g.description }}</p>
         <span class="sq-item__meta">
-          <span class="sq-kind sq-kind--{{ g.kind }}">{{ g.examples }}</span>
+          <span class="sq-kind sq-kind--{{ g.kind }} sq-kind--{{ g.collection }}">{{ g.examples }}</span>
           <i class="ti ti-list-numbers"></i> {% blocktrans count n=g.total %}{{ n }} ta savol{% plural %}{{ n }} ta savol{% endblocktrans %}
           {% if g.started %}
           <span class="sq-tally sq-tally--ok"><i class="ti ti-check"></i>{{ g.correct }}</span>
