@@ -27,8 +27,9 @@ class AdminPanelTests(TestCase):
             "admin:index", "students:list", "groups:list", "express:list", "assignments:list",
             "questions:list", "lectures:list", "signs:list", "monitoring:overview", "teachers:list", "admin_leaderboard",
         )
-        expected = [reverse(name) for name in sections]
-        for url in expected:
+        # The owner also edits the public site (Sayt kontenti).
+        expected = [reverse(name) for name in sections] + [reverse("website:overview")]
+        for url in expected[:-1]:
             with self.subTest(url=url):
                 response = self.client.get(url)
                 self.assertEqual(self.sidebar_links(response), expected)
@@ -47,14 +48,23 @@ class AdminPanelTests(TestCase):
     def test_retired_pages_cannot_be_opened_or_used_to_delete_data(self):
         for model in (
             "question", "testcategory", "testtype", "testsession", "useranswer", "savedquestion",
-            "similargroup", "teammember", "story", "consultrequest", "schoolprofile", "course",
-            "testimonial", "faq", "contactmessage", "contactperson", "roadsigncategory", "roadsign",
+            "similargroup", "story", "consultrequest", "schoolprofile", "course",
+            "faq", "contactmessage", "contactperson", "roadsigncategory", "roadsign",
             "pdfmaterial", "studygroup", "loginlock",
         ):
             with self.subTest(model=model):
                 self.assertEqual(self.client.get(f"/admin/avto/{model}/").status_code, 404)
                 self.assertEqual(self.client.post(f"/admin/avto/{model}/1/delete/").status_code, 404)
         self.assertEqual(self.client.get("/admin/auth/group/").status_code, 404)
+
+    def test_site_content_pages_are_for_the_owner_only(self):
+        # Team members and testimonials came back as part of the owner's website editor.
+        for model in ("teammember", "testimonial"):
+            self.assertEqual(self.client.get(f"/admin/avto/{model}/").status_code, 200)
+        self.client.force_login(self.teacher)
+        for model in ("teammember", "testimonial"):
+            self.assertNotEqual(self.client.get(f"/admin/avto/{model}/").status_code, 200)
+        self.assertNotEqual(self.client.get(reverse("website:overview")).status_code, 200)
 
     def test_dashboard_has_no_contact_inbox_or_global_contact_search(self):
         message = ContactMessage.objects.create(name="Old inbox", phone="901234567", subject="Hello", message="Test")
