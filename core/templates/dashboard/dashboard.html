@@ -8,7 +8,7 @@
 {% block content %}
 <section class="ds-hero">
   <div class="ds-hero__who">
-    <div class="ds-hero__avatar"><i class="ti ti-user"></i></div>
+    <div class="ds-hero__avatar">{% if user.photo %}<img src="{{ user.photo.url }}" alt="">{% else %}<span>{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</span>{% endif %}</div>
     <div>
       <h1 class="ds-hero__name">{{ user.first_name }} {{ user.last_name }}</h1>
       <p class="ds-hero__role">{% trans "AvtoIbrat o‘quvchisi" %}</p>
