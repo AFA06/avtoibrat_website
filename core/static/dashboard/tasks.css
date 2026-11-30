@@ -1,8 +1,8 @@
 /* Student → Vazifalar (daily test tasks) */
 .tk {
-  --tk-surface: var(--ai-surface, #ffffff); --tk-soft: var(--ai-bg, #fbf9f4); --tk-line: var(--ai-line, #faf6e9);
-  --tk-ink: var(--ai-ink, #091930); --tk-muted: var(--ai-ink-2, #c7b16b); --tk-brand: var(--ai-brand, #d2ac31);
-  --tk-brand-soft: var(--ai-brand-50, #fbf8ee); --tk-amber: #dcbe5e;
+  --tk-surface: var(--ai-surface, #fff); --tk-soft: var(--ai-bg, #f4f6f9); --tk-line: var(--ai-line, #e6eaf2);
+  --tk-ink: var(--ai-ink, #0f172a); --tk-muted: var(--ai-ink-2, #667085); --tk-brand: var(--ai-brand, #0f9d6e);
+  --tk-brand-soft: var(--ai-brand-50, #e8f7f1); --tk-amber: #d99a1c;
   width: 100%; padding: 8px 0 48px; color: var(--tk-ink);
 }
 .tk-head h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
@@ -13,7 +13,7 @@
 .tk-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
 .tk-card h2 { margin: 0; font-size: 18px; font-weight: 700; }
 .tk-card__top p { margin: 4px 0 0; color: var(--tk-muted); }
-.tk-badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #f8f2de; color: #cda72d; font-size: 12.5px; font-weight: 600; }
+.tk-badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 12.5px; font-weight: 600; }
 .tk-card.is-done .tk-badge { background: var(--tk-brand-soft); color: var(--tk-brand); }
 
 .tk-progress { height: 12px; border-radius: 99px; background: var(--tk-soft); border: 1px solid var(--tk-line); overflow: hidden; }
@@ -24,7 +24,7 @@
 
 .tk-card footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tk-line); }
 .tk-days { color: var(--tk-muted); }
-.tk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; background: var(--tk-brand); color: #ffffff !important; font-weight: 600; text-decoration: none !important; }
+.tk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 10px; background: var(--tk-brand); color: #fff !important; font-weight: 600; text-decoration: none !important; }
 .tk-btn:hover { filter: brightness(.94); }
 
 .tk-empty { padding: 56px 16px; text-align: center; color: var(--tk-muted); border: 1px dashed var(--tk-line); border-radius: 18px; }

@@ -1,9 +1,9 @@
 /* Progress bar for practice-test category cards (Shablon testlar). */
 
 :root {
-  --topic-correct: #d9ba53;
+  --topic-correct: #2fb46a;
   --topic-wrong: #e5484d;
-  --topic-skipped: #e1c774;
+  --topic-skipped: #d9a441;
 }
 
 /* Responsive Shablon grid: five columns on a full desktop viewport. */
@@ -51,7 +51,7 @@
 }
 
 .topic-card:hover {
-  border-color: #e3cb7e !important;
+  border-color: #3a6ff0 !important;
   transform: translateY(-2px);
 }
 
@@ -162,9 +162,9 @@
 }
 
 .topic-progress-tag--correct {
-  background: #fbf7ec;
-  border-color: #f2e8c5;
-  color: #c39f2b;
+  background: #e6f7ee;
+  border-color: #b7e6cb;
+  color: #167a48;
 }
 
 .topic-progress-tag--wrong {
@@ -174,9 +174,9 @@
 }
 
 .topic-progress-tag--skipped {
-  background: #fbf7ec;
-  border-color: #f1e6c1;
-  color: #c4a02b;
+  background: #fdf3e0;
+  border-color: #f2d9a4;
+  color: #8a5708;
 }
 
 .topic-progress--empty {

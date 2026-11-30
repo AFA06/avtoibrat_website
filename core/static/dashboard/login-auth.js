@@ -103,3 +103,19 @@
     showCredentials();
   }
 })();
+
+(function () {
+  var btn = document.getElementById('toggle-password');
+  if (!btn) return;
+  var input = btn.parentNode.querySelector('input[name="password"]');
+  var icon = btn.querySelector('i');
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    icon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    btn.setAttribute('aria-label', show ? btn.dataset.labelHide : btn.dataset.labelShow);
+    input.focus();
+  });
+})();

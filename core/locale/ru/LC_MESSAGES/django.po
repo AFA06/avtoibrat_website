@@ -3484,3 +3484,9 @@ msgstr "Сейчас"
 
 msgid "dars"
 msgstr "урок"
+
+msgid "Parolni ko‘rsatish"
+msgstr "Показать пароль"
+
+msgid "Parolni yashirish"
+msgstr "Скрыть пароль"

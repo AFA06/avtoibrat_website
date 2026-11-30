@@ -1,9 +1,9 @@
 /* Student → Marafon: size picker (/marafon/) and the numbered sections of one size (/marafon/<size>/). */
 .mr {
-  --mr-surface: var(--ai-surface, #ffffff); --mr-soft: var(--ai-bg, #fbf9f4); --mr-line: var(--ai-line, #faf6e9);
-  --mr-ink: var(--ai-ink, #091930); --mr-muted: var(--ai-ink-2, #c7b16b); --mr-faint: var(--ai-ink-3, #dbcda0);
-  --mr-brand: var(--ai-brand, #d2ac31); --mr-brand-soft: var(--ai-brand-50, #fbf8ee);
-  --mr-accent: #dfc56e; --mr-accent-soft: color-mix(in srgb, #dfc56e 13%, var(--mr-surface));
+  --mr-surface: var(--ai-surface, #fff); --mr-soft: var(--ai-bg, #f4f6f9); --mr-line: var(--ai-line, #e6eaf2);
+  --mr-ink: var(--ai-ink, #0f172a); --mr-muted: var(--ai-ink-2, #667085); --mr-faint: var(--ai-ink-3, #94a3b8);
+  --mr-brand: var(--ai-brand, #0f9d6e); --mr-brand-soft: var(--ai-brand-50, #e8f7f1);
+  --mr-accent: #f97316; --mr-accent-soft: color-mix(in srgb, #f97316 13%, var(--mr-surface));
   width: 100%; padding: 8px 0 48px; color: var(--mr-ink);
 }
 .mr * { box-sizing: border-box; }
@@ -43,7 +43,7 @@
 /* The «all questions» card is a form: an invisible submit button covers the whole card. */
 .mr-size__submit { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
 .mr-size__submit:focus-visible { outline: 2px solid var(--mr-accent); outline-offset: 2px; }
-a.mr-size:hover, form.mr-size:hover { border-color: var(--mr-accent); box-shadow: 0 14px 28px -18px rgba(223, 197, 110, .55); transform: translateY(-2px); }
+a.mr-size:hover, form.mr-size:hover { border-color: var(--mr-accent); box-shadow: 0 14px 28px -18px rgba(249, 115, 22, .55); transform: translateY(-2px); }
 .mr-size__value { font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--mr-accent); font-variant-numeric: tabular-nums; }
 .mr-size__value i { font-size: 44px; }
 .mr-size__label { color: var(--mr-ink); font-weight: 600; }
@@ -57,14 +57,14 @@ a.mr-size:hover .mr-size__go, form.mr-size:hover .mr-size__go { color: var(--mr-
 /* ---------- Sections ---------- */
 .mr-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .mr-sec { display: flex; flex-direction: column; gap: 4px; padding: 18px; border: 1px solid var(--mr-line); border-radius: 16px; background: var(--mr-surface); transition: border-color .15s, box-shadow .15s; }
-.mr-sec:hover { border-color: color-mix(in srgb, var(--mr-accent) 50%, var(--mr-line)); box-shadow: 0 12px 24px -18px rgba(9, 25, 48, .4); }
+.mr-sec:hover { border-color: color-mix(in srgb, var(--mr-accent) 50%, var(--mr-line)); box-shadow: 0 12px 24px -18px rgba(15, 23, 42, .4); }
 .mr-sec.is-active { border-color: var(--mr-brand); box-shadow: 0 0 0 3px var(--mr-brand-soft); }
 .mr-sec__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
 .mr-sec__num { font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .mr-sec__num small { margin-left: 2px; color: var(--mr-muted); font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .mr-sec__badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--mr-soft); color: var(--mr-muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .mr-sec.is-done .mr-sec__badge { background: var(--mr-brand-soft); color: var(--mr-brand); }
-.mr-sec.is-active .mr-sec__badge { background: var(--mr-brand); color: #ffffff; }
+.mr-sec.is-active .mr-sec__badge { background: var(--mr-brand); color: #fff; }
 .mr-sec__range { font-weight: 600; }
 .mr-sec__meta { color: var(--mr-muted); font-size: 13px; }
 .mr-sec__progress { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 14px; }
@@ -77,7 +77,7 @@ a.mr-size:hover .mr-size__go, form.mr-size:hover .mr-size__go { color: var(--mr-
 /* ---------- Buttons ---------- */
 .mr-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 42px; padding: 0 18px; border: 1px solid var(--mr-brand);
-  border-radius: 10px; background: var(--mr-brand); color: #ffffff !important; font-weight: 700; text-decoration: none; cursor: pointer; transition: filter .15s;
+  border-radius: 10px; background: var(--mr-brand); color: #fff !important; font-weight: 700; text-decoration: none; cursor: pointer; transition: filter .15s;
 }
 .mr-btn:hover { filter: brightness(1.06); }
 .mr-btn--block { width: 100%; margin-top: auto; }
@@ -87,7 +87,7 @@ a.mr-size:hover .mr-size__go, form.mr-size:hover .mr-size__go { color: var(--mr-
 /* ---------- Section mistakes ---------- */
 .mr-sec.has-mistakes .mr-sec__badge { background: var(--mr-accent-soft); color: var(--mr-accent); }
 .mr-sec.is-mastered { border-color: color-mix(in srgb, var(--mr-brand) 55%, var(--mr-line)); background: linear-gradient(160deg, var(--mr-brand-soft), var(--mr-surface) 60%); }
-.mr-sec.is-mastered .mr-sec__badge { background: var(--mr-brand); color: #ffffff; }
+.mr-sec.is-mastered .mr-sec__badge { background: var(--mr-brand); color: #fff; }
 .mr-sec__fix { margin: auto 0 8px; }
 .mr-sec__fix + .mr-btn--block, .mr-sec__fix + form .mr-btn--block { margin-top: 0; }
 .mr-btn--warn { border-color: var(--mr-accent); background: var(--mr-accent); }
@@ -96,7 +96,7 @@ a.mr-size:hover .mr-size__go, form.mr-size:hover .mr-size__go { color: var(--mr-
 .mr-jar { display: flex; align-items: center; gap: 24px; margin: 18px 0; padding: 18px 26px; border: 1px solid var(--mr-line); border-radius: 18px; background: var(--mr-surface); }
 .mr-jar__art { flex: none; width: 170px; height: auto; color: var(--mr-ink); overflow: visible; }
 .mr-jar__lid { fill: var(--mr-accent); }
-.mr-jar__lid-band { fill: color-mix(in srgb, var(--mr-accent) 70%, #000000); }
+.mr-jar__lid-band { fill: color-mix(in srgb, var(--mr-accent) 70%, #000); }
 .mr-jar__glass { fill: url(#mr-jar-glass); stroke: color-mix(in srgb, var(--mr-ink) 35%, transparent); stroke-width: 3; }
 .mr-jar__shine { stroke: rgba(255, 255, 255, .35); stroke-width: 5; stroke-linecap: round; }
 .mr-ball circle { stroke: rgba(0, 0, 0, .22); stroke-width: .8; }

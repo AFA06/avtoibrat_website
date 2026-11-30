@@ -1,21 +1,21 @@
 :root {
-  --exam-bg: #08162c;
-  --exam-panel: #0b1e3b;
-  --exam-panel-alt: #0d2446;
-  --exam-border: #11305f;
+  --exam-bg: #10151f;
+  --exam-panel: #161d2b;
+  --exam-panel-alt: #1b2333;
+  --exam-border: #2a3245;
   --exam-text: #e6e9f0;
   --exam-text-dim: #96a0b5;
-  --exam-accent: #d3ae36;
-  --exam-accent-dim: #9b7f22;
+  --exam-accent: #3a6ff0;
+  --exam-accent-dim: #24314f;
   --exam-option-highlight: #f2c75c;
-  --exam-correct: #d2ac31;
+  --exam-correct: #1e8f5f;
   --exam-wrong: #b7402f;
   --exam-timer-danger: #c0392b;
-  --exam-current: #e2c979;
-  --exam-current-fill: #a18423;
+  --exam-current: #7aa2ff;
+  --exam-current-fill: #2a3f79;
   --exam-text-scale: 1;
-  --exam-hover: #0f2a53;
-  --exam-key-text: #f0e4bd;
+  --exam-hover: #232c40;
+  --exam-key-text: #b9c8ff;
 }
 
 * {
@@ -140,7 +140,7 @@ body {
 .exam-autoadvance__track {
   position: absolute;
   inset: 0;
-  background: #11305f;
+  background: #2a3245;
   border-radius: 999px;
   transition: background 0.15s ease;
 }
@@ -151,7 +151,7 @@ body {
   left: 2px;
   width: 18px;
   height: 18px;
-  background: #ffffff;
+  background: #fff;
   border-radius: 50%;
   transition: transform 0.15s ease;
 }
@@ -299,7 +299,7 @@ body {
 }
 .exam-voice__play {
   flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
-  border: 0; border-radius: 50%; background: var(--exam-accent); color: #ffffff; font-size: 22px; cursor: pointer;
+  border: 0; border-radius: 50%; background: var(--exam-accent); color: #fff; font-size: 22px; cursor: pointer;
   box-shadow: 0 4px 14px rgba(58, 111, 240, 0.35); transition: transform .15s, filter .15s;
 }
 .exam-voice__play:hover { filter: brightness(1.1); transform: scale(1.05); }
@@ -316,8 +316,8 @@ body {
   -webkit-appearance: none; appearance: none;
   background: linear-gradient(to right, var(--exam-accent) var(--fill), var(--exam-border) var(--fill));
 }
-.exam-voice__bar::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; border: 2px solid var(--exam-accent); }
-.exam-voice__bar::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #ffffff; border: 2px solid var(--exam-accent); }
+.exam-voice__bar::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--exam-accent); }
+.exam-voice__bar::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--exam-accent); }
 .exam-voice.is-playing { border-color: var(--exam-accent); }
 .exam-voice.is-error { border-left-color: var(--exam-wrong); }
 .exam-voice.is-error .exam-voice__time::after { content: "!"; color: var(--exam-wrong); margin-left: 4px; font-weight: 700; }
@@ -389,12 +389,12 @@ body {
 
 .exam-option--correct {
   border-color: var(--exam-correct);
-  background: rgba(210, 172, 49, 0.15);
+  background: rgba(30, 143, 95, 0.15);
 }
 
 .exam-option--correct .exam-option__key {
   background: var(--exam-correct);
-  color: #ffffff;
+  color: #fff;
 }
 
 .exam-option--wrong {
@@ -404,7 +404,7 @@ body {
 
 .exam-option--wrong .exam-option__key {
   background: var(--exam-wrong);
-  color: #ffffff;
+  color: #fff;
 }
 
 .exam-navigator {
@@ -473,13 +473,13 @@ body {
 .exam-navcell--correct {
   background: var(--exam-correct);
   border-color: var(--exam-correct);
-  color: #ffffff;
+  color: #fff;
 }
 
 .exam-navcell--wrong {
   background: var(--exam-wrong);
   border-color: var(--exam-wrong);
-  color: #ffffff;
+  color: #fff;
 }
 
 .exam-modal {
@@ -561,7 +561,7 @@ body {
   font-size: 16px;
   font-weight: 700;
   background: var(--exam-option-highlight);
-  color: #08162c;
+  color: #10151f;
 }
 
 .exam-confirm__option .exam-option__text {
@@ -605,11 +605,11 @@ body {
 
 .exam-btn--primary {
   background: var(--exam-accent);
-  color: #ffffff;
+  color: #fff;
 }
 
 .exam-btn--primary:hover {
-  background: #c29f2b;
+  background: #2f5fd6;
 }
 
 /* ---------- Practice mode (shablon / mavzulashtirilgan / o'xshash) ---------- */
@@ -684,7 +684,7 @@ body {
 
 .exam--practice .exam-option--correct::after {
   content: "\2713";
-  color: #e3cb7e;
+  color: #59d19a;
 }
 
 .exam--practice .exam-option--wrong::after {
@@ -775,19 +775,19 @@ body {
 .exam--practice .exam-navcell--correct {
   background: var(--exam-correct);
   border-color: var(--exam-correct);
-  color: #ffffff;
-  box-shadow: 0 0 14px rgba(210, 172, 49, 0.4);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(30, 143, 95, 0.4);
 }
 
 .exam--practice .exam-navcell--wrong {
   background: var(--exam-wrong);
   border-color: var(--exam-wrong);
-  color: #ffffff;
+  color: #fff;
   box-shadow: 0 0 14px rgba(183, 64, 47, 0.4);
 }
 
 .exam--practice .exam-navcell--current {
-  color: #ffffff;
+  color: #fff;
   border-color: var(--exam-current);
   box-shadow: 0 0 0 3px var(--exam-bg), 0 0 0 5px var(--exam-current);
 }
@@ -868,7 +868,7 @@ body {
 }
 
 .exam-zoomable:focus-visible {
-  box-shadow: 0 0 0 3px rgba(161, 171, 185, 0.7);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.7);
 }
 
 .exam-zoomable__key {
@@ -878,9 +878,9 @@ body {
   min-width: 34px;
   padding: 4px 12px;
   border-radius: 8px;
-  border: 1px solid #a1abb9;
+  border: 1px solid #60a5fa;
   background: rgba(10, 14, 26, 0.85);
-  color: #ffffff;
+  color: #fff;
   font-size: 16px;
   font-weight: 600;
   text-align: center;
@@ -913,7 +913,7 @@ body {
   max-height: 90vh;
   object-fit: contain;
   border-radius: 14px;
-  background: #ffffff;
+  background: #fff;
   padding: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
   cursor: default;
@@ -1041,7 +1041,7 @@ img {
   transition: color 0.2s ease;
 }
 
-.exam-lang__btn[aria-pressed="true"] { color: #ffffff; }
+.exam-lang__btn[aria-pressed="true"] { color: #fff; }
 .exam-lang__btn:focus-visible { outline: 2px solid var(--exam-current); outline-offset: 1px; border-radius: 6px; }
 
 /* The question fades while its language is swapped. */
@@ -1064,13 +1064,13 @@ img {
 /* ---------- Real exam: the terminal-like blue backdrop, seen through translucent panels ---------- */
 
 .exam--real {
-  --exam-pass-panel: rgba(155, 127, 34, 0.92);
-  --exam-pass-border: #d0be83;
-  --exam-pass-text: #f4ebce;
-  --exam-panel: rgba(11, 29, 57, 0.72);
-  --exam-panel-alt: rgba(15, 41, 81, 0.78);
-  --exam-border: rgba(160, 170, 185, 0.22);
-  background: #0f294f url("real-bg.svg") center / cover no-repeat fixed;
+  --exam-pass-panel: rgba(13, 66, 50, 0.92);
+  --exam-pass-border: #5bbd96;
+  --exam-pass-text: #b8f4d8;
+  --exam-panel: rgba(16, 34, 52, 0.72);
+  --exam-panel-alt: rgba(24, 48, 72, 0.78);
+  --exam-border: rgba(120, 180, 225, 0.22);
+  background: #12324c url("real-bg.svg") center / cover no-repeat fixed;
 }
 
 .exam-question-bar--pass-ready,
@@ -1153,7 +1153,7 @@ img {
 }
 
 .exam--real .exam-modal__card {
-  background: rgba(9, 26, 51, 0.92);
+  background: rgba(14, 30, 46, 0.92);
 }
 
 /* Entrance of a fresh real exam: the screen assembles top to bottom, options one after another. */
@@ -1178,28 +1178,28 @@ img {
 }
 
 /* Real exam answer confirmation: green confirms, red cancels. */
-.exam-confirm #answerConfirmBtn { background: #d4b03b; color: #ffffff; }
-.exam-confirm #answerConfirmBtn:hover { background: #cba62c; }
-.exam-confirm #answerCancelBtn { background: #c0392b; border-color: #c0392b; color: #ffffff; }
+.exam-confirm #answerConfirmBtn { background: #1e9e64; color: #fff; }
+.exam-confirm #answerConfirmBtn:hover { background: #188553; }
+.exam-confirm #answerCancelBtn { background: #c0392b; border-color: #c0392b; color: #fff; }
 .exam-confirm #answerCancelBtn:hover { background: #a93226; }
 
 /* ---------- Light theme (practice tests): follows the panel's toggle via theme-sync.js ---------- */
 .exam-logo--light { display: none !important; }
 
 [data-theme="light"] .exam--practice {
-  --exam-bg: #faf8f2;
+  --exam-bg: #f3f6fa;
   --exam-panel: #ffffff;
   --exam-panel-alt: #f7f9fc;
   --exam-border: #dbe2ec;
   --exam-text: #1a2233;
   --exam-text-dim: #5d6b82;
-  --exam-accent: #c29f2b;
-  --exam-accent-dim: #fbf8ee;
+  --exam-accent: #2f5fd6;
+  --exam-accent-dim: #e5edff;
   --exam-option-highlight: #c99a1e;
-  --exam-current: #c29f2b;
-  --exam-current-fill: #f8f1dd;
+  --exam-current: #2f5fd6;
+  --exam-current-fill: #dbe6ff;
   --exam-hover: #eef2f8;
-  --exam-key-text: #c29f2b;
+  --exam-key-text: #2f5fd6;
 }
 [data-theme="light"] .exam--practice .exam-logo--dark { display: none !important; }
 [data-theme="light"] .exam--practice .exam-logo--light { display: block !important; }

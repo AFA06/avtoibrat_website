@@ -3477,3 +3477,9 @@ msgstr "Ҳозир"
 
 msgid "dars"
 msgstr "дарс"
+
+msgid "Parolni ko‘rsatish"
+msgstr "Паролни кўрсатиш"
+
+msgid "Parolni yashirish"
+msgstr "Паролни яшириш"
