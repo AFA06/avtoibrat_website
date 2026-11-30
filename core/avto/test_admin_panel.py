@@ -117,3 +117,26 @@ class AdminRecentResultsTests(TestCase):
         response = self.client.get(reverse("admin:index"))
         self.assertContains(response, "Real imtihon · 20 ta savol")
         self.assertNotContains(response, '<td class="sd-muted">Bilet 18</td>')
+
+
+class RefreshBiletPicturesTests(TestCase):
+    def test_replaces_only_the_picture_and_keeps_the_text(self):
+        import shutil, tempfile
+        from django.core.files.base import ContentFile
+        from django.core.management import call_command
+        from django.test import override_settings
+        from .management.commands.import_bilets import IMAGE_DIR
+        from .models import Question, TestCategory, TestType
+        media = tempfile.mkdtemp()
+        try:
+            with override_settings(MEDIA_ROOT=media):
+                kind = TestType.objects.create(nomi="B", vaqt_daqiqa=25, savollar_soni=20)
+                q = Question.objects.create(test_turi=kind, kategoriya=TestCategory.objects.create(nomi="Bilet 1"),
+                                            matn_uzb="Teacher edited text")
+                q.rasm.save("bilet-1-1.webp", ContentFile(b"old"), save=True)
+                call_command("refresh_bilet_pictures", stdout=open("/dev/null", "w"))
+                q.refresh_from_db()
+                self.assertEqual(q.rasm.read(), (IMAGE_DIR / "1-1.webp").read_bytes())
+                self.assertEqual(q.matn_uzb, "Teacher edited text")
+        finally:
+            shutil.rmtree(media, ignore_errors=True)
