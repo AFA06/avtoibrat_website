@@ -82,6 +82,11 @@
             <i class="nav-icon fas fa-globe"></i><p>Sayt kontenti</p>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="{% url 'backup:index' %}" class="nav-link {% if '/admin/backup/' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-database"></i><p>Zaxira nusxa</p>
+          </a>
+        </li>
         {% endif %}
 
       </ul>

@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <header class="sd-head">
+    <div><h1>Zaxira nusxa</h1><p>Butun maktab ma’lumotlarini bitta faylga saqlab oling: talabalar, guruhlar, natijalar, savollar va yuklangan rasmlar.</p></div>
+  </header>
+
+  <section class="sd-stats sd-stats--4">
+    <div class="sd-stat"><i class="fas fa-user-graduate sd-ico sd-ico--blue"></i><div><span>Talabalar</span><b>{{ summary.students }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-chalkboard-teacher sd-ico sd-ico--green"></i><div><span>Xodimlar</span><b>{{ summary.staff }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-clipboard-check sd-ico sd-ico--blue"></i><div><span>Testlar</span><b>{{ summary.tests }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-images sd-ico sd-ico--green"></i><div><span>Fayllar</span><b>{{ summary.files }}</b><small class="sd-muted">{{ summary.files_mb }} MB</small></div></div>
+  </section>
+
+  <section class="sd-panel sd-card">
+    <h2>Zaxirani yuklab olish</h2>
+    <p class="sd-muted">Faylda talabalarning shaxsiy ma’lumotlari bor. Uni faqat o‘zingizda saqlang (kompyuter, flesh yoki shaxsiy bulut) va hech kimga yubormang.
+      Tayyorlash bir necha soniyadan bir daqiqagacha davom etadi — bu vaqtda talabalar bemalol test ishlashi mumkin.</p>
+    <form method="post" action="{% url 'backup:download' %}" class="sd-password" style="max-width:520px">
+      {% csrf_token %}
+      <input type="password" name="password" required autocomplete="current-password" placeholder="Parolingizni kiriting" aria-label="Parol">
+      <button class="sd-btn sd-btn--primary"><i class="fas fa-download"></i> Yuklab olish</button>
+    </form>
+  </section>
+
+  <section class="sd-panel sd-card">
+    <h2>Qanday tiklanadi?</h2>
+    <p class="sd-muted">Biror narsa yo‘qolsa, oxirgi zaxira faylini dasturchiga bering — u saytni shu fayldagi holatga qaytaradi
+      (<code>python manage.py restore_backup fayl.zip</code>). Tiklash hozirgi barcha ma’lumotlarni fayldagisi bilan almashtiradi,
+      shuning uchun bu tugma panelda atayin yo‘q. Haftasiga kamida bir marta zaxira oling.</p>
+  </section>
+</div></div>
+{% endblock %}

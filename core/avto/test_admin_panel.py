@@ -27,9 +27,9 @@ class AdminPanelTests(TestCase):
             "admin:index", "students:list", "groups:list", "express:list", "assignments:list",
             "questions:list", "lectures:list", "signs:list", "monitoring:overview", "teachers:list", "admin_leaderboard",
         )
-        # The owner also edits the public site (Sayt kontenti).
-        expected = [reverse(name) for name in sections] + [reverse("website:overview")]
-        for url in expected[:-1]:
+        # The owner also edits the public site (Sayt kontenti) and downloads backups (Zaxira nusxa).
+        expected = [reverse(name) for name in sections] + [reverse("website:overview"), reverse("backup:index")]
+        for url in expected[:-2]:
             with self.subTest(url=url):
                 response = self.client.get(url)
                 self.assertEqual(self.sidebar_links(response), expected)

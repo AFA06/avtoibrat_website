@@ -209,7 +209,22 @@ How it is measured
 - If a student presses «clear statistics», their sessions are deleted as before, but a `StatisticsReset` row is written and the student page shows a warning, so a teacher can see that history was wiped.
 - Only students (not staff) are monitored; all queries are bulk (`collect()`), not per-student loops.
 
-## Database backups
+## Backup from the admin panel («Zaxira nusxa»)
+
+The owner (superuser) opens **Admin → Zaxira nusxa**, types their password again and downloads
+`avtoibrat-backup-YYYY-MM-DD-HHMM.zip`. It holds every database row (students with their password
+hashes, groups, teachers, exam results, questions, site content) and every uploaded file, so it also
+covers the uploads that Render wipes on deploy. Teachers cannot see the page. The file contains personal
+data: keep it private.
+
+- Make one from a shell: `python manage.py make_backup [file.zip]`
+- Restore: `python manage.py restore_backup file.zip` — replaces **all** current data and copies the
+  files back; the database part is one transaction, so a failed restore leaves the old data. To check a
+  backup safely, point `DATABASE_URL` at a new empty database (e.g. a Neon branch), run `migrate`, then restore there.
+- The format is portable: a backup from SQLite restores into PostgreSQL and the other way round, which
+  also makes it the simplest way to move the school to a new server.
+
+## Database backups (nightly, GitHub Actions)
 
 A GitHub Action (`.github/workflows/backup.yml`) copies the production database every night at
 02:00 (Tashkent), encrypts it with `BACKUP_PASSPHRASE` and keeps it for 30 days under
