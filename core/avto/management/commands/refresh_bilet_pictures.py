@@ -29,7 +29,7 @@ class Command(BaseCommand):
             source = IMAGE_DIR / f"{match[1]}-{match[2]}.webp"
             if not source.exists():
                 continue
-            storage = question.rasm.storage
+            storage = question.rasm.storage.disk  # bundled pictures live on disk
             if storage.exists(question.rasm.name):
                 storage.delete(question.rasm.name)
             storage.save(question.rasm.name, ContentFile(source.read_bytes()))

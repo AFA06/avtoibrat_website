@@ -133,7 +133,8 @@ class RefreshBiletPicturesTests(TestCase):
                 kind = TestType.objects.create(nomi="B", vaqt_daqiqa=25, savollar_soni=20)
                 q = Question.objects.create(test_turi=kind, kategoriya=TestCategory.objects.create(nomi="Bilet 1"),
                                             matn_uzb="Teacher edited text")
-                q.rasm.save("bilet-1-1.webp", ContentFile(b"old"), save=True)
+                from .db_storage import save_bundled
+                save_bundled(q.rasm, "bilet-1-1.webp", b"old")
                 call_command("refresh_bilet_pictures", stdout=open("/dev/null", "w"))
                 q.refresh_from_db()
                 self.assertEqual(q.rasm.read(), (IMAGE_DIR / "1-1.webp").read_bytes())

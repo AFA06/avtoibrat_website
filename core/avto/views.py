@@ -534,11 +534,11 @@ def manular(request):
 
     if download_id:
         pdf = get_object_or_404(PdfMaterial, id=download_id)
-        if not os.path.exists(pdf.file.path):
+        if not pdf.file or not pdf.file.storage.exists(pdf.file.name):
             raise Http404("Fayl topilmadi")
 
         return FileResponse(
-            open(pdf.file.path, "rb"),
+            pdf.file.open("rb"),
             as_attachment=True,
             filename=f"{pdf.title}.pdf"
         )
@@ -553,9 +553,9 @@ def manular(request):
 def manular_view(request, pk):
     """Show a study PDF inside the page's viewer (a frame of our own site)."""
     pdf = get_object_or_404(PdfMaterial, pk=pk)
-    if not os.path.exists(pdf.file.path):
+    if not pdf.file or not pdf.file.storage.exists(pdf.file.name):
         raise Http404("Fayl topilmadi")
-    return FileResponse(open(pdf.file.path, "rb"), content_type="application/pdf")
+    return FileResponse(pdf.file.open("rb"), content_type="application/pdf")
 
 
 @login_required

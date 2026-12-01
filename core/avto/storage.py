@@ -35,4 +35,6 @@ class PrivateStorage(FileSystemStorage):
 
 
 def private_storage():
-    return PrivateStorage()
+    # Old migrations point here; new private uploads go to the database (disk files still readable).
+    from .db_storage import DatabaseStorage
+    return DatabaseStorage(private=True)

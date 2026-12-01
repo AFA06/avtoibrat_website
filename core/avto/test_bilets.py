@@ -206,11 +206,11 @@ class BiletPictureTests(TestCase):
 
     def test_rerun_keeps_a_teachers_picture_and_force_restores_the_original(self):
         question = self._question(1, 1)
-        question.rasm.storage.save("questions/images/teacher.png", ContentFile(b"teacher"))
-        Question.objects.filter(pk=question.pk).update(rasm="questions/images/teacher.png")
+        teacher_name = question.rasm.storage.save("questions/images/teacher.png", ContentFile(b"teacher"))
+        Question.objects.filter(pk=question.pk).update(rasm=teacher_name)
         call_command("import_bilets", stdout=StringIO())
         question.refresh_from_db()
-        self.assertEqual(question.rasm.name, "questions/images/teacher.png")
+        self.assertEqual(question.rasm.name, teacher_name)
         call_command("import_bilets", force=True, stdout=StringIO())
         question.refresh_from_db()
         self.assertEqual(question.rasm.name, "questions/images/bilet-1-1.webp")

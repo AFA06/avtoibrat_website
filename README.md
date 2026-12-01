@@ -209,6 +209,13 @@ How it is measured
 - If a student presses «clear statistics», their sessions are deleted as before, but a `StatisticsReset` row is written and the student page shows a warning, so a teacher can see that history was wiped.
 - Only students (not staff) are monitored; all queries are bulk (`collect()`), not per-student loops.
 
+## Uploaded files are kept in the database
+
+Student photos, question pictures/audio/video and road-sign images uploaded from the panel are stored in
+the `StoredFile` table (`avto/db_storage.py`), so a Render deploy no longer wipes them and the backup
+contains them. Files bundled with the app (bilet pictures, official road signs, PDFs) stay on disk and are
+restored by `build.sh` on every deploy. Older uploads keep working from disk where they still exist.
+
 ## Backup from the admin panel («Zaxira nusxa»)
 
 The owner (superuser) opens **Admin → Zaxira nusxa**, types their password again and downloads

@@ -23,7 +23,9 @@ import json
 import re
 from pathlib import Path
 
-from django.core.files.base import ContentFile
+from django.core.files.base import ContentFile  # noqa: F401
+
+from avto.db_storage import save_bundled
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
@@ -116,10 +118,10 @@ def _attach_images(category, number, force):
         if not source.exists() or (question.rasm and question.rasm.storage.exists(question.rasm.name) and not force):
             continue
         name = f"questions/images/bilet-{number}-{position}.webp"
-        storage = question.rasm.storage
-        if storage.exists(name):
-            storage.delete(name)
-        question.rasm.save(f"bilet-{number}-{position}.webp", ContentFile(source.read_bytes()), save=False)
+        disk = question.rasm.storage.disk
+        if disk.exists(name):
+            disk.delete(name)
+        save_bundled(question.rasm, f"bilet-{number}-{position}.webp", source.read_bytes(), save=False)
         Question.objects.filter(pk=question.pk).update(rasm=question.rasm.name)
         attached += 1
     return attached

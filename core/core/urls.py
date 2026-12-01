@@ -17,7 +17,9 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
+
+from avto.db_storage import serve as db_serve
 from django.conf.urls.i18n import i18n_patterns
 
 from avto.group_views import leaderboard as admin_leaderboard
@@ -28,6 +30,7 @@ from avto.lecture_views import lecture_asset
 from avto.website_views import asset as website_asset
 
 urlpatterns = [
+    re_path(r"^files/(?P<name>db[pu]?/[a-f0-9]{32}\.[a-z0-9]{1,5})$", db_serve, name="stored_file"),
     path("website-assets/<str:name>/", website_asset, name="website_asset"),
     path("admin/website/", include("avto.website_urls")),
     path("lecture-assets/<str:name>/", lecture_asset, name="lecture_asset"),

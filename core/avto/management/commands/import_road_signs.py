@@ -13,7 +13,9 @@ survive a redeploy; folder imports update existing signs.
 import json
 from pathlib import Path
 
-from django.core.files.base import ContentFile
+from django.core.files.base import ContentFile  # noqa: F401
+
+from avto.db_storage import save_bundled
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils.text import slugify
@@ -105,7 +107,7 @@ class Command(BaseCommand):
                 # Keep the teacher's text; only bring back a picture whose file is gone (fresh disk on Render).
                 if not existing.image or not existing.image.storage.exists(existing.image.name):
                     image = folder / item["image"]
-                    existing.image.save(image.name, ContentFile(image.read_bytes()), save=True)
+                    save_bundled(existing.image, image.name, image.read_bytes())
                     self.restored += 1
                 continue
             image = folder / item["image"]
@@ -124,4 +126,4 @@ class Command(BaseCommand):
         )
         if sign.image:
             sign.image.delete(save=False)
-        sign.image.save(filename, ContentFile(content), save=True)
+        save_bundled(sign.image, filename, content)

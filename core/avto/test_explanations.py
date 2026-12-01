@@ -78,7 +78,9 @@ class VoiceExplanationTests(TestCase):
 
     def test_the_file_has_no_public_url_and_the_exam_page_only_says_it_exists(self):
         self.client.force_login(self.student)
-        self.assertTrue(self.question.audio_uzb.path.startswith(PRIVATE))  # outside MEDIA_ROOT: no public URL
+        name = self.question.audio_uzb.name
+        self.assertTrue(name.startswith("dbp/"))  # in the database, private: no public URL
+        self.assertEqual(self.client.get(f"/files/{name}").status_code, 404)
         session = TestSession.objects.create(
             user=self.student, category=self.category, test_kind="shablon", started_at=timezone.now(),
             question_order=[self.question.pk],

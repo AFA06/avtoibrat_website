@@ -10,7 +10,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.conf import settings
 
-from .storage import private_storage
+from .db_storage import private_storage, public_storage, student_photo_storage
 from .website_storage import WebsiteStorage
 from PIL import Image
 
@@ -45,6 +45,14 @@ def validate_video_file(video):
         raise ValidationError("Video MP4, WEBM yoki MOV formatida bo‘lishi kerak")
     if video.size > 50 * 1024 * 1024:  # 50MB
         raise ValidationError("Video hajmi 50MB dan oshmasligi kerak")
+
+
+class StoredFile(models.Model):
+    """An uploaded file kept in the database (see db_storage.py)."""
+    name = models.CharField(max_length=60, unique=True)
+    data = models.BinaryField()
+    size = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class WebsiteUpload(models.Model):
@@ -386,7 +394,7 @@ class RoadSignCategory(models.Model):
     title = models.CharField(max_length=255)
     title_kr = models.CharField("Nomi (Крил)", max_length=255, blank=True)
     slug = models.SlugField(unique=True)
-    image = models.ImageField(upload_to="road_sign_categories/", blank=True, null=True)
+    image = models.ImageField(upload_to="road_sign_categories/", storage=public_storage, blank=True, null=True)
     order = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -421,7 +429,7 @@ class RoadSign(models.Model):
     description = models.TextField(blank=True)
     title_kr = models.CharField("Nomi (Крил)", max_length=255, blank=True)
     description_kr = models.TextField("Tavsif (Крил)", blank=True)
-    image = models.ImageField(upload_to="road_signs/")
+    image = models.ImageField(upload_to="road_signs/", storage=public_storage)
     slug = models.SlugField(unique=True)
     order = models.PositiveIntegerField(default=0)
 
@@ -603,7 +611,7 @@ class User(AbstractUser):
         default=False,
         help_text="Express kursi talabalari o‘qituvchi bergan kunlik test vazifasini bajaradi.",
     )
-    photo = models.ImageField("Rasm", upload_to="students/", blank=True, null=True)
+    photo = models.ImageField("Rasm", upload_to="students/", storage=student_photo_storage, blank=True, null=True)
     birth_date = models.DateField("Tug‘ilgan sana", null=True, blank=True)
     terms_accepted_at = models.DateTimeField(
         "Shartlar qabul qilingan vaqt", null=True, blank=True,
@@ -811,7 +819,7 @@ class Question(models.Model):
     matn = models.TextField("Savol (legacy)", blank=True)
 
     rasm = models.ImageField(
-        upload_to="questions/images/",
+        upload_to="questions/images/", storage=public_storage,
         blank=True,
         null=True,
         validators=[validate_question_image],
@@ -834,7 +842,7 @@ class Question(models.Model):
 
     video = models.FileField(
         "Video",
-        upload_to="questions/video/",
+        upload_to="questions/video/", storage=public_storage,
         blank=True,
         null=True,
         validators=[validate_video_file],
