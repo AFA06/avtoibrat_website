@@ -72,3 +72,6 @@
 .tk-card.is-overdue .tk-badge { background: rgba(229, 72, 77, .12); color: #e5484d; }
 .tk-notice--late { border-color: rgba(229, 72, 77, .4) !important; color: #e5484d; }
 .tk-late { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(249, 115, 22, .14); color: #ea580c; font-size: 12px; font-weight: 700; }
+.tk-card.is-late { background: linear-gradient(135deg, rgba(249, 115, 22, .10), var(--tk-surface) 70%); }
+.tk-card.is-late .tk-badge { background: rgba(249, 115, 22, .14); color: #ea580c; }
+.tk-card.is-late .tk-progress i { background: #f97316; }
