@@ -14,10 +14,10 @@
   border: 1px solid var(--nt-line); border-radius: 22px;
   background: radial-gradient(120% 160% at 0% 0%, var(--nt-brand-soft), transparent 55%), var(--nt-surface);
 }
-.nt-hero > div { flex: 1; min-width: 0; }
+.nt-hero > div:not(.nt-hero__progress) { flex: 1; min-width: 0; }
 .nt-hero__icon { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--nt-brand-soft); color: var(--nt-brand); font-size: 32px; }
 .nt-hero h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--nt-ink); }
-.nt-hero__progress { flex: none; display: flex; align-items: center; gap: 18px; padding: 14px 24px 14px 14px; border: 1px solid var(--nt-line); border-radius: 18px; background: var(--nt-surface); }
+.nt-hero__progress { flex: none; margin-left: auto; display: flex; align-items: center; gap: 18px; padding: 14px 24px 14px 14px; border: 1px solid var(--nt-line); border-radius: 18px; background: var(--nt-surface); }
 .nt-hero__progress b, .nt-hero__progress span, .nt-hero__progress small { display: block; }
 .nt-hero__progress > div:last-child b { font-size: 22px; font-variant-numeric: tabular-nums; }
 .nt-hero__progress span { color: var(--nt-muted); font-size: 14px; }
