@@ -977,6 +977,7 @@ class TestSession(models.Model):
         ("ohshash", "O‘xshash"),
         ("saqlangan", "Saqlangan savollar"),
         ("marafon", "Marafon"),
+        ("raqamli", "Raqamli testlar"),
     )
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
@@ -1008,6 +1009,8 @@ class TestSession(models.Model):
     marathon_section = models.PositiveIntegerField(null=True, blank=True)
     # Marathon «work on mistakes» run: only the questions last answered wrong (section, or all when no section).
     marathon_retry = models.BooleanField(default=False)
+    # «Raqamli testlar» only: which of the two equal parts (1 or 2) was solved.
+    numeric_part = models.PositiveSmallIntegerField(null=True, blank=True)
     # Pause (marathon only): while paused_at is set the clock stands still; paused_seconds is the total of earlier pauses.
     paused_at = models.DateTimeField(null=True, blank=True)
     paused_seconds = models.PositiveIntegerField(default=0)
@@ -1025,6 +1028,8 @@ class TestSession(models.Model):
             return self.topic.name()
         if self.similar_group_id:
             return self.similar_group.name()
+        if self.source == "raqamli" and self.numeric_part:
+            return _("Raqamli testlar · %(n)s-qism") % {"n": self.numeric_part}
         if self.test_kind == "real":
             return _("Real imtihon · %(n)s ta savol") % {"n": len(self.question_order)}
         if self.source == "marafon" and self.marathon_retry:

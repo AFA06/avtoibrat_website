@@ -3556,3 +3556,60 @@ msgstr "Тексты вопросов почти одинаковы — отли
 
 msgid "Bir xil matn · Boshqa so‘z"
 msgstr "Похожий текст · Другое слово"
+
+msgid "Raqamli testlar"
+msgstr "Числовые тесты"
+
+msgid "Raqamli testlar · %(n)s-qism"
+msgstr "Числовые тесты · часть %(n)s"
+
+msgid "Masofa va o‘lcham"
+msgstr "Расстояние и размеры"
+
+msgid "Shina va rul"
+msgstr "Шины и руль"
+
+msgid "Vaqt"
+msgstr "Время"
+
+msgid "Foiz, vazn va boshqalar"
+msgstr "Проценты, масса и другое"
+
+msgid "Javobi raqam bo‘lgan barcha savollar bir joyda: tezlik, masofa, millimetr, foiz, yosh. Savollar ikki qismga bo‘lingan — ikkala qismda savollar soni va qiyinligi bir xil."
+msgstr "Все вопросы, ответ на которые — число: скорость, расстояние, миллиметры, проценты, возраст. Вопросы разделены на две части — в обеих одинаковое число вопросов и одинаковая сложность."
+
+msgid "Yechilgan"
+msgstr "Решено"
+
+msgid "Savollar mavzusi"
+msgstr "Темы вопросов"
+
+msgid "%(n)s-qism"
+msgstr "Часть %(n)s"
+
+msgid "%(m)s daqiqa"
+msgstr "%(m)s мин"
+
+msgid "Qiyinlik darajasi"
+msgstr "Уровень сложности"
+
+msgid "Qiyinlik"
+msgstr "Сложность"
+
+msgid "Oxirgi natija"
+msgstr "Последний результат"
+
+msgid "Qismlar teng."
+msgstr "Части равны."
+
+msgid "Har bir mavzudagi savollar ikkiga teng bo‘lingan, qiyin savollar ham navbat bilan taqsimlangan. Istalgan qismdan boshlashingiz mumkin."
+msgstr "Вопросы каждой темы поделены поровну, сложные вопросы распределены поочерёдно. Можно начать с любой части."
+
+msgid "Maslahat."
+msgstr "Совет."
+
+msgid "Raqamni o‘lchov birligi bilan birga eslab qoling: «90 km/soat», «1,6 mm», «5 metr». Javoblar bir-biriga yaqin bo‘lsa, savolda qaysi transport va qaysi joy aytilganiga qarang."
+msgstr "Запоминайте число вместе с единицей измерения: «90 км/ч», «1,6 мм», «5 метров». Если ответы близки, смотрите, о каком транспорте и каком месте говорится в вопросе."
+
+msgid "Hozircha javobi raqamli savollar topilmadi."
+msgstr "Вопросов с числовым ответом пока нет."

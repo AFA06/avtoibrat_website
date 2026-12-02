@@ -17,7 +17,7 @@
     return;
   }
 
-  const START = /\/(marafon|mavzu|ohshash|saqlangan|shablon-test|real_imtihon)\/start\/|\/test-session\/\d+\/?$/;
+  const START = /\/(marafon|mavzu|ohshash|raqamli|saqlangan|shablon-test|real_imtihon)\/start\/|\/test-session\/\d+\/?$/;
   let layer = null;
   let fullscreenChanging = false;
   let expanded = true;

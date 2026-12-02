@@ -3549,3 +3549,60 @@ msgstr "Саволлар матни деярли бир хил — битта с
 
 msgid "Bir xil matn · Boshqa so‘z"
 msgstr "Бир хил матн · Бошқа сўз"
+
+msgid "Raqamli testlar"
+msgstr "Рақамли тестлар"
+
+msgid "Raqamli testlar · %(n)s-qism"
+msgstr "Рақамли тестлар · %(n)s-қисм"
+
+msgid "Masofa va o‘lcham"
+msgstr "Масофа ва ўлчам"
+
+msgid "Shina va rul"
+msgstr "Шина ва рул"
+
+msgid "Vaqt"
+msgstr "Вақт"
+
+msgid "Foiz, vazn va boshqalar"
+msgstr "Фоиз, вазн ва бошқалар"
+
+msgid "Javobi raqam bo‘lgan barcha savollar bir joyda: tezlik, masofa, millimetr, foiz, yosh. Savollar ikki qismga bo‘lingan — ikkala qismda savollar soni va qiyinligi bir xil."
+msgstr "Жавоби рақам бўлган барча саволлар бир жойда: тезлик, масофа, миллиметр, фоиз, ёш. Саволлар икки қисмга бўлинган — иккала қисмда саволлар сони ва қийинлиги бир хил."
+
+msgid "Yechilgan"
+msgstr "Ечилган"
+
+msgid "Savollar mavzusi"
+msgstr "Саволлар мавзуси"
+
+msgid "%(n)s-qism"
+msgstr "%(n)s-қисм"
+
+msgid "%(m)s daqiqa"
+msgstr "%(m)s дақиқа"
+
+msgid "Qiyinlik darajasi"
+msgstr "Қийинлик даражаси"
+
+msgid "Qiyinlik"
+msgstr "Қийинлик"
+
+msgid "Oxirgi natija"
+msgstr "Охирги натижа"
+
+msgid "Qismlar teng."
+msgstr "Қисмлар тенг."
+
+msgid "Har bir mavzudagi savollar ikkiga teng bo‘lingan, qiyin savollar ham navbat bilan taqsimlangan. Istalgan qismdan boshlashingiz mumkin."
+msgstr "Ҳар бир мавзудаги саволлар иккига тенг бўлинган, қийин саволлар ҳам навбат билан тақсимланган. Исталган қисмдан бошлашингиз мумкин."
+
+msgid "Maslahat."
+msgstr "Маслаҳат."
+
+msgid "Raqamni o‘lchov birligi bilan birga eslab qoling: «90 km/soat», «1,6 mm», «5 metr». Javoblar bir-biriga yaqin bo‘lsa, savolda qaysi transport va qaysi joy aytilganiga qarang."
+msgstr "Рақамни ўлчов бирлиги билан бирга эслаб қолинг: «90 км/соат», «1,6 мм», «5 метр». Жавоблар бир-бирига яқин бўлса, саволда қайси транспорт ва қайси жой айтилганига қаранг."
+
+msgid "Hozircha javobi raqamli savollar topilmadi."
+msgstr "Ҳозирча жавоби рақамли саволлар топилмади."

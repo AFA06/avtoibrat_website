@@ -89,10 +89,11 @@ RESTART_URL_NAMES = {
     ("shablon", "ohshash"): "start_ohshash_test",
     ("shablon", "saqlangan"): "start_saqlangan_test",
     ("shablon", "marafon"): "marathon",
+    ("shablon", "raqamli"): "raqamli_testlar",
 }
 
 # Restart targets that are plain pages, not «start test for category N».
-RESTART_WITHOUT_CATEGORY = ("start_saqlangan_test", "marathon")
+RESTART_WITHOUT_CATEGORY = ("start_saqlangan_test", "marathon", "raqamli_testlar")
 
 LIST_URL_NAMES = {
     ("shablon", "shablon"): "shablon_test",
@@ -100,6 +101,7 @@ LIST_URL_NAMES = {
     ("shablon", "ohshash"): "ohshash_savollar",
     ("shablon", "saqlangan"): "saqlangan",
     ("shablon", "marafon"): "marathon",
+    ("shablon", "raqamli"): "raqamli_testlar",
     ("real", "shablon"): "real_imtihon",
 }
 
@@ -109,6 +111,7 @@ LIST_LABELS = {
     "ohshash_savollar": _("Oʻxshash savollar"),
     "saqlangan": _("Saqlangan testlar"),
     "marathon": _("Marafon"),
+    "raqamli_testlar": _("Raqamli testlar"),
     "real_imtihon": _("Real imtihon"),
 }
 
@@ -1150,6 +1153,8 @@ def _result_context(session):
     elif session.source == "ohshash":
         restart_url = (reverse("start_ohshash_test", args=[session.similar_group_id])
                        if session.similar_group_id else reverse("ohshash_savollar"))
+    elif session.source == "raqamli" and session.numeric_part:
+        restart_url = reverse("start_raqamli_test", args=[session.numeric_part])
     elif session.source == "marafon" and session.marathon_size:
         # Back to this size's sections, where the student picks the same or the next section.
         restart_url = reverse("marathon_sections", args=[session.marathon_size])
@@ -1183,7 +1188,7 @@ def _result_context(session):
             "allowed": real_exam.max_mistakes(size) - 1,
         }
         mistakes = review.mistakes(session, _content_language(user))
-    elif session.finished_at and session.source in ("shablon", "marafon"):
+    elif session.finished_at and session.source in ("shablon", "marafon", "raqamli"):
         # Shablon and Marafon results also list the wrong answers below the score (skipped ones are left out).
         mistakes = review.mistakes(session, _content_language(session.user))
 
@@ -1197,7 +1202,7 @@ def _result_context(session):
     return {
         "real_result": real_result,
         "mistakes": mistakes,
-        "review_open": session.test_kind != "real" and session.source in ("shablon", "marafon"),
+        "review_open": session.test_kind != "real" and session.source in ("shablon", "marafon", "raqamli"),
         "journey_stage": journey_stage,
         "has_session": True,
         "session": session,
