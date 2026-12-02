@@ -63,7 +63,8 @@ class StudioHomepageTests(TestCase):
 
     def test_reviews_show_real_entries_or_an_honest_empty_state(self):
         html = self.page()
-        self.assertIn('Hozircha bu yerda fikrlar yo‘q', html)
+        # No reviews entered yet: the students' own messages from Instagram, not invented ones.
+        self.assertIn('s-quotes', html)
         self.assertNotIn('data-voices', html)
         Testimonial.objects.create(full_name='Real Student', location='Toshkent', title='', text='Yaxshi maktab', rating=4, category='B')
         html = self.page()

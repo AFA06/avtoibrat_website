@@ -495,14 +495,14 @@ body .sx-btn:active{transform:scale(.98)}
 .s-insta__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-bottom:clamp(32px,4vw,52px)}
 .s-insta__head h2{font-size:clamp(34px,3.7vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:620}
 .s-insta__head p{margin-top:16px;color:var(--s-ink-2);max-width:48ch}
-.s-insta__profile{display:inline-flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;border:1px solid var(--s-line);border-radius:18px;color:var(--s-ink);text-decoration:none;transition:border-color .2s}
+.s-insta__profile{display:inline-flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;border:1px solid var(--s-line);border-radius:var(--s-r);color:var(--s-ink);text-decoration:none;transition:border-color .2s}
 .s-insta__profile:hover{border-color:var(--s-ink-3)}
 .s-insta__logo{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(45deg,#f9a33b,#e8336b 50%,#8a3ab9);color:#fff;font-size:24px}
 .s-insta__profile b{display:block;font-size:16px;font-weight:650}
 .s-insta__profile small{display:block;color:var(--s-ink-3);font-size:13px}
 .s-insta__follow{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:8px 14px;border-radius:999px;background:var(--s-ink);color:var(--s-paper);font-size:14px;font-weight:600}
 .s-insta__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin:0;padding:0;list-style:none}
-.s-reel{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#1b2228;color:#fff;text-decoration:none}
+.s-reel{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:var(--s-r);background:#1b2228;color:#fff;text-decoration:none}
 .s-reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--s-out,ease)}
 .s-reel:hover img{transform:scale(1.04)}
 .s-reel::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,12,16,.88))}
@@ -513,3 +513,37 @@ body .sx-btn:active{transform:scale(.98)}
 @media (max-width:900px){.s-insta__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.s-insta__profile{width:100%}.s-insta__follow{margin-left:auto}.s-reel__cap{font-size:14px;inset:auto 10px 10px}}
 :root[data-theme="dark"] .s-insta{background:#11181e}
+
+/* Results from Instagram: exam-day photos of students with the sheets they passed on. */
+.s-passday__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin:0;padding:0;list-style:none}
+.s-passday__grid li{aspect-ratio:3/4;overflow:hidden;border-radius:var(--s-r);background:#1b2228}
+.s-passday__grid img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.s-passday__cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;margin-top:22px;color:var(--s-on-dark-2)}
+.s-passday__cap b{display:block;color:#fff;font-size:18px;font-weight:620;margin-bottom:2px}
+.s-fame .s-passday__cap .s-arrow-link{color:#9cc4f7!important}
+@media (max-width:900px){.s-passday__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.s-passday__grid li:nth-child(n+4){display:none}}
+@media (max-width:520px){.s-passday__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s-passday__grid li:nth-child(n+3){display:none}}
+
+/* Reviews from Instagram: the students' own words. */
+.s-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.s-quote{position:relative;margin:0;padding:clamp(28px,3vw,44px);border:1px solid var(--s-line);border-radius:var(--s-r,20px);background:var(--s-paper)}
+.s-quote__mark{display:block;height:44px;font:600 84px/1 Georgia,serif;color:var(--s-blue)}
+.s-quote blockquote{margin:10px 0 0;font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.015em;font-weight:450;text-wrap:pretty}
+.s-quote figcaption{margin-top:24px;display:flex;flex-direction:column;gap:2px}
+.s-quote figcaption b{font-weight:620}
+.s-quote figcaption span{color:var(--s-ink-3);font-size:15px}
+.s-quotes__src{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--s-ink-3);font-size:14px}
+.s-quotes__src i{font-size:18px}
+@media (max-width:760px){.s-quotes{grid-template-columns:minmax(0,1fr)}}
+
+/* The school's mentor, until individual team profiles are added. */
+.s-mentor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.s-mentor__photo{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--s-r,20px);background:var(--s-stone)}
+.s-mentor__photo img{width:100%;height:100%;object-fit:cover}
+.s-mentor__text h3{margin-top:10px;font-size:clamp(32px,3.4vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:620}
+.s-mentor__lead{margin-top:18px;font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:var(--s-ink-2);max-width:46ch}
+.s-mentor__facts{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.s-mentor__facts li{display:flex;align-items:center;gap:12px;font-size:16px}
+.s-mentor__facts i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--s-blue) 12%,transparent);color:var(--s-blue);font-size:19px}
+.s-mentor .s-person__links{margin-top:28px}
+@media (max-width:760px){.s-mentor{grid-template-columns:minmax(0,1fr)}.s-mentor__photo{max-width:420px}}

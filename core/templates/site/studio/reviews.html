@@ -36,6 +36,17 @@
       </div>
       {% endif %}
     </div>
+    {% elif instagram_reviews %}
+    <div class="s-quotes">
+      {% for r in instagram_reviews %}
+      <figure class="s-quote" data-reveal>
+        <span class="s-quote__mark" aria-hidden="true">“</span>
+        <blockquote>{{ r.quote }}</blockquote>
+        <figcaption><b>{{ r.who }}</b><span>{{ r.context }}</span></figcaption>
+      </figure>
+      {% endfor %}
+      <p class="s-quotes__src"><i class="ti ti-brand-instagram" aria-hidden="true"></i>{% trans "O‘quvchilarimiz xabarlaridan — Instagram sahifamizdagi «Otziv» bo‘limi." %}</p>
+    </div>
     {% else %}
     <div class="s-empty s-empty--wide">
       <p>{% trans "Hozircha bu yerda fikrlar yo‘q. Bizda o‘qiganmisiz? Tajribangiz bilan bo‘lishing — u kimdir uchun birinchi qadamga yordam beradi." %}</p>

@@ -16,7 +16,7 @@
         <p>{% trans "Amaliy darslar o‘quv maydonchasidan boshlanadi: joyidan qo‘zg‘alish, burilish, parkovka. Ishonch paydo bo‘lgach, instruktor bilan shahar ko‘chalariga chiqasiz." %}</p>
       </article>
       <article class="s-exp__item s-exp__item--class" data-reveal>
-        <figure class="s-exp__thumb" data-reveal="mask"><img src="{% if school.teacher_image %}{{ school.teacher_image.url }}{% else %}{% static 'assets/images/resource/image-21.jpg' %}{% endif %}" width="600" height="750" loading="lazy" alt="{% trans 'Yo‘l belgilarini o‘rganish' %}"></figure>
+        <figure class="s-exp__thumb" data-reveal="mask"><img src="{% if school.teacher_image %}{{ school.teacher_image.url }}{% else %}{% static class_photo|default:'assets/images/resource/image-21.jpg' %}{% endif %}" width="600" height="750" loading="lazy" alt="{% trans 'Ustoz doskada shina protektori me’yorlarini tushuntirmoqda' %}"></figure>
         <h3>{% trans "Sinfda qoidalarni tushunasiz" %}</h3>
         <p>{% trans "O‘qituvchi yo‘l belgilarini, chorrahadan o‘tish tartibini va murakkab vaziyatlarni misollar bilan tushuntiradi. Savol berish — darsning bir qismi." %}</p>
       </article>

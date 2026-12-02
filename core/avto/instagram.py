@@ -37,3 +37,31 @@ def posts():
          "title": row[column], "is_video": row[1] == "reel"}
         for row in POSTS
     ]
+
+
+RESULTS_REEL = "https://www.instagram.com/reel/DcG09ueo6Ua/"
+# Frames from the results reel (16 Aug 2026): express-course students outside the exam centre with the sheets they passed on.
+RESULT_PHOTOS = [f"site/studio/img/instagram/result-{n}.webp" for n in range(1, 6)]
+
+# Students' own messages shown in the «Otziv» and «Online Prava» highlights (spelling tidied, words kept).
+# (quote uz, quote kr, quote ru, who uz, who kr, who ru, context uz, context kr, context ru)
+REVIEWS = [
+    ("Albatta! Men sizning eng namunali o‘quvchingizman-ku — nazariydan ham, amaliydan ham bittada o‘tib olganman, ustoz.",
+     "Албатта! Мен сизнинг энг намунали ўқувчингизман-ку — назариядан ҳам, амалиётдан ҳам биттада ўтиб олганман, устоз.",
+     "Конечно! Я же ваш самый примерный ученик — сдал и теорию, и практику с первого раза, устоз.",
+     "O‘quvchimiz", "Ўқувчимиз", "Наш ученик",
+     "Nazariy va amaliy imtihondan birinchi urinishda o‘tgan", "Назарий ва амалий имтиҳондан биринчи уринишда ўтган",
+     "Сдал теорию и вождение с первой попытки"),
+    ("Rahmat, akam!", "Раҳмат, акам!", "Спасибо, брат!",
+     "Shavkat", "Шавкат", "Шавкат",
+     "Onlayn kursni tugatib, avtotest imtihonidan bittada o‘tgan", "Онлайн курсни тугатиб, автотест имтиҳонидан биттада ўтган",
+     "После онлайн-курса сдал автотест с первого раза"),
+]
+
+MENTOR_PHOTO = "site/studio/img/instagram/ibrat-portrait.webp"
+CLASS_PHOTO = "site/studio/img/instagram/ibrat-class.webp"
+
+
+def reviews():
+    i = {"uz-kr": 1, "ru": 2}.get(get_language() or "uz", 0)
+    return [{"quote": r[i], "who": r[3 + i], "context": r[6 + i]} for r in REVIEWS]

@@ -3625,3 +3625,36 @@ msgstr "%(n)s подписчиков"
 
 msgid "Obuna bo‘lish"
 msgstr "Подписаться"
+
+msgid "O‘quvchimiz imtihondan o‘tgan varaqasi bilan"
+msgstr "Наш ученик с листом сданного экзамена"
+
+msgid "Imtihondan bittada o‘tgan kun"
+msgstr "День, когда сдали с первого раза"
+
+msgid "Ekspress kurs o‘quvchilari imtihon markazi oldida, topshirgan varaqalari bilan · avgust 2026"
+msgstr "Ученики экспресс-курса у экзаменационного центра с листами сданного экзамена · август 2026"
+
+msgid "Videoni Instagramda ko‘rish"
+msgstr "Смотреть видео в Instagram"
+
+msgid "O‘quvchilarimiz xabarlaridan — Instagram sahifamizdagi «Otziv» bo‘limi."
+msgstr "Из сообщений наших учеников — раздел «Отзывы» в нашем Instagram."
+
+msgid "Asoschi · avtotest mentori"
+msgstr "Основатель · автотест-ментор"
+
+msgid "Oliy ma’lumotli avtotest mentori, %(y)s yillik tajriba. Darslarni o‘zi olib boradi: yo‘l belgilari, chorrahalar va imtihon savollarini misollar bilan tushuntiradi."
+msgstr "Автотест-ментор с высшим образованием, опыт %(y)s лет. Сам ведёт занятия: объясняет дорожные знаки, перекрёстки и экзаменационные вопросы на примерах."
+
+msgid "Ekspress va onlayn avtotest kurslari"
+msgstr "Экспресс и онлайн-курсы по автотесту"
+
+msgid "Uyga borib o‘rgatish xizmati"
+msgstr "Занятия с выездом на дом"
+
+msgid "Instagramda %(n)s obunachi"
+msgstr "%(n)s подписчиков в Instagram"
+
+msgid "Ustoz doskada shina protektori me’yorlarini tushuntirmoqda"
+msgstr "Устоз объясняет у доски нормы протектора шин"

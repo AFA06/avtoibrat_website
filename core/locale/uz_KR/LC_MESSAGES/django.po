@@ -3618,3 +3618,36 @@ msgstr "%(n)s обуначи"
 
 msgid "Obuna bo‘lish"
 msgstr "Обуна бўлиш"
+
+msgid "O‘quvchimiz imtihondan o‘tgan varaqasi bilan"
+msgstr "Ўқувчимиз имтиҳондан ўтган варақаси билан"
+
+msgid "Imtihondan bittada o‘tgan kun"
+msgstr "Имтиҳондан биттада ўтган кун"
+
+msgid "Ekspress kurs o‘quvchilari imtihon markazi oldida, topshirgan varaqalari bilan · avgust 2026"
+msgstr "Экспресс курс ўқувчилари имтиҳон маркази олдида, топширган варақалари билан · август 2026"
+
+msgid "Videoni Instagramda ko‘rish"
+msgstr "Видеони Инстаграмда кўриш"
+
+msgid "O‘quvchilarimiz xabarlaridan — Instagram sahifamizdagi «Otziv» bo‘limi."
+msgstr "Ўқувчиларимиз хабарларидан — Инстаграм саҳифамиздаги «Отзив» бўлими."
+
+msgid "Asoschi · avtotest mentori"
+msgstr "Асосчи · автотест ментори"
+
+msgid "Oliy ma’lumotli avtotest mentori, %(y)s yillik tajriba. Darslarni o‘zi olib boradi: yo‘l belgilari, chorrahalar va imtihon savollarini misollar bilan tushuntiradi."
+msgstr "Олий маълумотли автотест ментори, %(y)s йиллик тажриба. Дарсларни ўзи олиб боради: йўл белгилари, чорраҳалар ва имтиҳон саволларини мисоллар билан тушунтиради."
+
+msgid "Ekspress va onlayn avtotest kurslari"
+msgstr "Экспресс ва онлайн автотест курслари"
+
+msgid "Uyga borib o‘rgatish xizmati"
+msgstr "Уйга бориб ўргатиш хизмати"
+
+msgid "Instagramda %(n)s obunachi"
+msgstr "Инстаграмда %(n)s обуначи"
+
+msgid "Ustoz doskada shina protektori me’yorlarini tushuntirmoqda"
+msgstr "Устоз доскада шина протектори меъёрларини тушунтирмоқда"

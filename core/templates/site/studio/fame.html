@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n static %}
 <section class="s-fame" id="results" aria-labelledby="fame-title">
   <span id="graduates" class="s-anchor" aria-hidden="true"></span>
   <div class="s-wrap">
@@ -39,6 +39,18 @@
         <form method="dialog"><button class="sx-icon s-lightbox__close" aria-label="{% trans 'Yopish' %}"><i class="ti ti-x" aria-hidden="true"></i></button></form>
       </div>
     </dialog>
+    {% elif instagram_results %}
+    <div class="s-passday">
+      <ul class="s-passday__grid">
+        {% for photo in instagram_results %}
+        <li data-reveal="mask"><img src="{% static photo %}" alt="{% trans 'O‘quvchimiz imtihondan o‘tgan varaqasi bilan' %}" width="720" height="960" loading="lazy"></li>
+        {% endfor %}
+      </ul>
+      <p class="s-passday__cap" data-reveal>
+        <span><b>{% trans "Imtihondan bittada o‘tgan kun" %}</b>{% trans "Ekspress kurs o‘quvchilari imtihon markazi oldida, topshirgan varaqalari bilan · avgust 2026" %}</span>
+        <a class="s-arrow-link" href="{{ instagram_results_reel }}" target="_blank" rel="noopener">{% trans "Videoni Instagramda ko‘rish" %}<i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      </p>
+    </div>
     {% else %}
     <div class="s-empty s-empty--wide">
       <p>{% trans "Bitiruvchilarimiz suratlari va hikoyalari ularning roziligi bilan shu yerda e’lon qilinadi. Keyingi hikoya sizniki bo‘lishi mumkin." %}</p>

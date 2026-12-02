@@ -38,11 +38,24 @@
       {% endfor %}
     </ul>
     {% else %}
-    <div class="s-empty s-empty--photo">
-      <img src="{% if school.instructor_image %}{{ school.instructor_image.url }}{% else %}{% static 'assets/images/resource/image-13.jpg' %}{% endif %}" width="488" height="400" loading="lazy" alt="{% trans 'Instruktor bilan avtomobilda amaliy haydash darsi' %}">
-      <p>{% trans "Instruktorlar va o‘qituvchilar profillari tez orada shu yerda bo‘ladi. Hozircha jamoa bilan ofisda yoki telefon orqali tanishishingiz mumkin." %}</p>
-      <a class="s-arrow-link" href="#location">{% trans "Ofis manzili" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-    </div>
+    <article class="s-mentor" data-reveal>
+      <figure class="s-mentor__photo"><img src="{% static mentor_photo %}" alt="{{ school.instructor_name }}" width="720" height="900" loading="lazy"></figure>
+      <div class="s-mentor__text">
+        <p class="s-person__role">{% trans "Asoschi · avtotest mentori" %}</p>
+        <h3>{{ school.instructor_name }}</h3>
+        <p class="s-mentor__lead">{% blocktrans with y=school.years_experience %}Oliy ma’lumotli avtotest mentori, {{ y }} yillik tajriba. Darslarni o‘zi olib boradi: yo‘l belgilari, chorrahalar va imtihon savollarini misollar bilan tushuntiradi.{% endblocktrans %}</p>
+        <ul class="s-mentor__facts">
+          <li><i class="ti ti-certificate" aria-hidden="true"></i>{% trans "Ekspress va onlayn avtotest kurslari" %}</li>
+          <li><i class="ti ti-home" aria-hidden="true"></i>{% trans "Uyga borib o‘rgatish xizmati" %}</li>
+          <li><i class="ti ti-brand-instagram" aria-hidden="true"></i>{% blocktrans with n=instagram_followers %}Instagramda {{ n }} obunachi{% endblocktrans %}</li>
+        </ul>
+        <p class="s-person__links">
+          {% if school.phone %}<a href="{{ school.phone_href }}" aria-label="{% trans 'Qo‘ng‘iroq qilish' %}"><i class="ti ti-phone" aria-hidden="true"></i></a>{% endif %}
+          {% if school.instagram %}<a href="{{ school.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>{% endif %}
+          {% if school.telegram %}<a href="{{ school.telegram }}" target="_blank" rel="noopener" aria-label="Telegram"><i class="ti ti-brand-telegram" aria-hidden="true"></i></a>{% endif %}
+        </p>
+      </div>
+    </article>
     {% endif %}
     <p class="s-more"><a class="s-arrow-link" href="{% url 'team' %}">{% trans "Jamoa sahifasi" %}<i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
   </div>
