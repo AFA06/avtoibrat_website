@@ -1007,7 +1007,8 @@ class TestSession(models.Model):
     # Marathon only: section size (0 = all questions at once) and the 1-based section number.
     marathon_size = models.PositiveIntegerField(null=True, blank=True)
     marathon_section = models.PositiveIntegerField(null=True, blank=True)
-    # Marathon «work on mistakes» run: only the questions last answered wrong (section, or all when no section).
+    # «Work on mistakes» run: only the questions last answered wrong (a marathon section or size, or all when
+    # no section; in «Raqamli testlar» one part).
     marathon_retry = models.BooleanField(default=False)
     # «Raqamli testlar» only: which of the two equal parts (1 or 2) was solved.
     numeric_part = models.PositiveSmallIntegerField(null=True, blank=True)
@@ -1029,6 +1030,8 @@ class TestSession(models.Model):
         if self.similar_group_id:
             return self.similar_group.name()
         if self.source == "raqamli" and self.numeric_part:
+            if self.marathon_retry:
+                return _("Raqamli testlar · %(n)s-qism xatolari") % {"n": self.numeric_part}
             return _("Raqamli testlar · %(n)s-qism") % {"n": self.numeric_part}
         if self.test_kind == "real":
             return _("Real imtihon · %(n)s ta savol") % {"n": len(self.question_order)}

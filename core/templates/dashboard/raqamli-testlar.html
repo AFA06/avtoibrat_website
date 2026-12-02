@@ -8,95 +8,57 @@
 
 {% block content %}
 <div class="nt">
-  <header class="nt-hero">
-    <div class="nt-hero__text">
-      <span class="nt-hero__icon"><i class="ti ti-calculator"></i></span>
-      <div>
-        <h1>{% trans "Raqamli testlar" %}</h1>
-        <p>{% trans "Javobi raqam bo‘lgan barcha savollar bir joyda: tezlik, masofa, millimetr, foiz, yosh. Savollar ikki qismga bo‘lingan — ikkala qismda savollar soni va qiyinligi bir xil." %}</p>
-      </div>
-    </div>
-    <dl class="nt-kpis">
-      <div><dt>{% trans "Savollar" %}</dt><dd>{{ question_count }}</dd></div>
-      <div><dt>{% trans "Yechilgan" %}</dt><dd>{{ done_count }}<small>/{{ parts|length }}</small></dd></div>
-      <div><dt>{% trans "O‘rtacha natija" %}</dt><dd>{% if avg_percent is None %}—{% else %}{{ avg_percent }}<small>%</small>{% endif %}</dd></div>
-    </dl>
-  </header>
+  <h1 class="nt-title"><i class="ti ti-calculator"></i> {% trans "Raqamli testlar" %}</h1>
 
   {% if question_count %}
-  <ul class="nt-themes" aria-label="{% trans 'Savollar mavzusi' %}">
-    {% for t in themes %}
-    <li><i class="ti {{ t.icon }}"></i>{{ t.label }} <b>{{ t.count }}</b></li>
-    {% endfor %}
-  </ul>
-
   <div class="nt-parts">
     {% for p in parts %}
-    <article class="nt-part{% if p.last %}{% if p.last.percent == 100 %} is-mastered{% else %} is-done{% endif %}{% endif %}">
-      <header class="nt-part__head">
-        <span class="nt-part__number">{{ p.number }}</span>
-        <div>
-          <h2>{% blocktrans with n=p.number %}{{ n }}-qism{% endblocktrans %}</h2>
-          <span class="nt-part__meta">
-            <span><i class="ti ti-list-numbers"></i>{% blocktrans count n=p.total %}{{ n }} ta savol{% plural %}{{ n }} ta savol{% endblocktrans %}</span>
-            <span><i class="ti ti-clock"></i>{% blocktrans with m=p.minutes %}{{ m }} daqiqa{% endblocktrans %}</span>
-          </span>
-        </div>
-      </header>
-
-      <div class="nt-level" aria-label="{% trans 'Qiyinlik darajasi' %}">
-        <span class="nt-level__label">{% trans "Qiyinlik" %}</span>
-        <span class="nt-level__bars" aria-hidden="true">
-          {% for i in "12345" %}<i{% if forloop.counter <= p.level %} class="on"{% endif %}></i>{% endfor %}
+    <article class="nt-part is-{{ p.state }}{% if p.mastered %} is-mastered{% elif p.mistakes %} has-mistakes{% endif %}">
+      <header class="nt-part__top">
+        <h2 class="nt-part__name">{{ p.number }}<small>-{% trans "qism" %}</small></h2>
+        <span class="nt-badge">
+          {% if p.mastered %}<i class="ti ti-trophy"></i> 100%
+          {% elif p.state == "active" %}<i class="ti ti-player-play"></i> {% trans "Davom etmoqda" %}
+          {% elif p.session %}<i class="ti ti-circle-check"></i> {{ p.percent }}%
+          {% else %}{% trans "Yangi" %}{% endif %}
         </span>
-        <b>{{ p.difficulty|floatformat:1 }}<small>/5</small></b>
+      </header>
+      <span class="nt-part__meta">{% blocktrans with n=p.total %}{{ n }} ta savol{% endblocktrans %} · {% blocktrans with m=p.minutes %}{{ m }} daqiqa{% endblocktrans %}</span>
+
+      <div class="nt-score">
+        <div class="nt-ring" style="--p: {{ p.percent }}" role="img" aria-label="{{ p.percent }}% {% trans 'to‘g‘ri' %}">
+          <b>{{ p.percent }}<small>%</small></b>
+          <span>{% trans "to‘g‘ri" %}</span>
+        </div>
+        <ul class="nt-stats">
+          <li class="is-ok"><i class="ti ti-check"></i><span>{% trans "To‘g‘ri" %}</span><b>{{ p.correct }}</b></li>
+          <li class="is-bad"><i class="ti ti-x"></i><span>{% trans "Xatolar" %}</span><b>{{ p.mistakes }}</b></li>
+          <li><i class="ti ti-list-check"></i><span>{% trans "Javob berilgan" %}</span><b>{{ p.answered }}<small>/{{ p.total }}</small></b></li>
+        </ul>
       </div>
 
-      <ul class="nt-part__themes">
-        {% for t in p.themes %}
-        <li><i class="ti {{ t.icon }}"></i><span>{{ t.label }}</span><b>{{ t.count }}</b></li>
-        {% endfor %}
-      </ul>
+      <div class="nt-bar" title="{% blocktrans with a=p.answered n=p.total %}{{ a }} / {{ n }} javob berilgan{% endblocktrans %}"><i style="width: {{ p.progress }}%"></i></div>
 
-      <footer class="nt-part__foot">
-        {% if p.last %}
-        <div class="nt-result" aria-label="{% trans 'Oxirgi natija' %}">
-          <div class="nt-result__row">
-            <span>{% trans "Oxirgi natija" %}</span>
-            <span class="nt-tally">
-              <span class="nt-tally--ok"><i class="ti ti-check"></i>{{ p.last.correct }}</span>
-              {% if p.last.wrong %}<span class="nt-tally--bad"><i class="ti ti-x"></i>{{ p.last.wrong }}</span>{% endif %}
-              {% if p.last.empty %}<span><i class="ti ti-minus"></i>{{ p.last.empty }}</span>{% endif %}
-            </span>
-            <b>{{ p.last.percent }}%</b>
-          </div>
-          <div class="nt-bar" role="img" aria-label="{{ p.last.percent }}%">
-            <span class="nt-bar__ok" style="flex: {{ p.last.correct }}"></span>
-            <span class="nt-bar__bad" style="flex: {{ p.last.wrong }}"></span>
-            <span class="nt-bar__empty" style="flex: {{ p.last.empty }}"></span>
-          </div>
-        </div>
-        {% else %}
-        <span class="nt-result nt-result--new">{% trans "Hali boshlanmagan" %}</span>
+      <div class="nt-actions">
+        {% if p.retry_session %}
+        <a class="nt-btn nt-btn--warn" href="{% url 'test_page' p.retry_session.id %}"><i class="ti ti-player-play"></i> {% trans "Xatolarni davom ettirish" %}</a>
+        {% elif p.mistakes %}
+        <form method="post" action="{% url 'start_raqamli_mistakes' p.number %}">
+          {% csrf_token %}
+          <button type="submit" class="nt-btn nt-btn--warn"><i class="ti ti-recycle"></i> {% blocktrans with n=p.mistakes %}Xatolar ustida ishlash · {{ n }}{% endblocktrans %}</button>
+        </form>
         {% endif %}
-        <a class="nt-start" href="{% url 'start_raqamli_test' p.number %}">
-          {% if p.last %}<i class="ti ti-refresh"></i> {% trans "Qayta yechish" %}{% else %}<i class="ti ti-player-play"></i> {% trans "Boshlash" %}{% endif %}
-        </a>
-      </footer>
+        {% if p.state == "active" %}
+        <a class="nt-btn" href="{% url 'test_page' p.active.id %}">{% trans "Davom ettirish" %} <i class="ti ti-arrow-right"></i></a>
+        {% elif p.session %}
+        <a class="nt-btn nt-btn--ghost" href="{% url 'start_raqamli_test' p.number %}"><i class="ti ti-refresh"></i> {% trans "Qayta yechish" %}</a>
+        {% else %}
+        <a class="nt-btn" href="{% url 'start_raqamli_test' p.number %}"><i class="ti ti-player-play"></i> {% trans "Boshlash" %}</a>
+        {% endif %}
+      </div>
     </article>
     {% endfor %}
   </div>
-
-  <section class="nt-notes">
-    <div class="nt-note">
-      <i class="ti ti-equal"></i>
-      <p><b>{% trans "Qismlar teng." %}</b> {% trans "Har bir mavzudagi savollar ikkiga teng bo‘lingan, qiyin savollar ham navbat bilan taqsimlangan. Istalgan qismdan boshlashingiz mumkin." %}</p>
-    </div>
-    <div class="nt-note">
-      <i class="ti ti-bulb"></i>
-      <p><b>{% trans "Maslahat." %}</b> {% trans "Raqamni o‘lchov birligi bilan birga eslab qoling: «90 km/soat», «1,6 mm», «5 metr». Javoblar bir-biriga yaqin bo‘lsa, savolda qaysi transport va qaysi joy aytilganiga qarang." %}</p>
-    </div>
-  </section>
   {% else %}
   <div class="nt-empty">
     <i class="ti ti-calculator"></i>

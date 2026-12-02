@@ -6,7 +6,7 @@ from .marathon_views import marathon_page, marathon_sections, start_marathon
 from .journey_views import journey_page, journey_result
 from .cheatsheet_views import cheatsheet_page
 from .lecture_views import lecture_library, lecture_reader
-from .numeric_views import numeric_page, start_numeric_test
+from .numeric_views import numeric_page, start_numeric_mistakes, start_numeric_test
 
 
 urlpatterns = [
@@ -48,6 +48,7 @@ urlpatterns = [
     path('ohshash_savollar/', ohshash_savollar, name="ohshash_savollar"),
     path('raqamli/', numeric_page, name="raqamli_testlar"),
     path('raqamli/start/<int:part>/', start_numeric_test, name="start_raqamli_test"),
+    path('raqamli/xatolar/<int:part>/', start_numeric_mistakes, name="start_raqamli_mistakes"),
 
     path(
             'mavzu/start/<int:topic_id>/',

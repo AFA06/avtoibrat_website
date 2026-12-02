@@ -73,8 +73,8 @@ class NumericPageTests(TestCase):
 
     def test_student_solves_a_part_and_sees_the_result(self):
         page = self.client.get(reverse("raqamli_testlar"))
-        self.assertContains(page, "1-qism")
-        self.assertContains(page, "2-qism")
+        self.assertContains(page, "1<small>-qism")
+        self.assertContains(page, "2<small>-qism")
         self.assertContains(self.client.get(reverse("dashboard")), reverse("raqamli_testlar"))
 
         start = self.client.get(reverse("start_raqamli_test", args=[2]))
@@ -93,6 +93,48 @@ class NumericPageTests(TestCase):
         result = self.client.get(reverse("test_result", args=[session.id]))
         self.assertContains(result, f'href="{reverse("start_raqamli_test", args=[2])}"')
         self.assertContains(self.client.get(reverse("raqamli_testlar")), "100%")
+
+    def _answer(self, session, qid, right):
+        q = Question.objects.get(id=qid)
+        UserAnswer.objects.create(session=session, question=q, selected_answer=q.javoblar.get(togri=right), is_correct=right)
+
+    def test_mistakes_of_a_part_are_solved_again_until_right(self):
+        page = self.client.get(reverse("raqamli_testlar"))
+        self.assertContains(page, "Boshlash")
+        self.assertNotContains(page, "Xatolar ustida ishlash")
+
+        self.client.get(reverse("start_raqamli_test", args=[1]))
+        run = TestSession.objects.get()
+        first, second = run.question_order
+        self._answer(run, first, True)
+        self._answer(run, second, False)
+        run.finished_at = timezone.now()
+        run.save()
+
+        page = self.client.get(reverse("raqamli_testlar"))
+        self.assertContains(page, "50%")
+        self.assertContains(page, "Xatolar ustida ishlash · 1")
+        self.assertContains(page, "Qayta yechish")
+
+        self.client.post(reverse("start_raqamli_mistakes", args=[1]))
+        retry = TestSession.objects.latest("id")
+        self.assertTrue(retry.marathon_retry)
+        self.assertEqual(retry.question_order, [second])
+        self.assertEqual(retry.title, "Raqamli testlar · 1-qism xatolari")
+        self.assertContains(self.client.get(reverse("raqamli_testlar")), "Xatolarni davom ettirish")
+
+        self._answer(retry, second, True)
+        retry.finished_at = timezone.now()
+        retry.save()
+        page = self.client.get(reverse("raqamli_testlar"))
+        self.assertNotContains(page, "Xatolar ustida ishlash")
+        self.assertContains(page, "50%")  # the percent stays the latest full run's
+
+    def test_an_unfinished_run_is_continued(self):
+        self.client.get(reverse("start_raqamli_test", args=[2]))
+        run = TestSession.objects.get()
+        self.assertContains(self.client.get(reverse("raqamli_testlar")), reverse("test_page", args=[run.id]))
+        self.assertEqual(self.client.get(reverse("start_raqamli_mistakes", args=[2])).status_code, 405)
 
     def test_unknown_part_is_not_found(self):
         self.assertEqual(self.client.get(reverse("start_raqamli_test", args=[3])).status_code, 404)
