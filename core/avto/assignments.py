@@ -74,7 +74,11 @@ def progress(assignment, students=None, today=None):
 
 def summary(rows):
     done = sum(1 for r in rows if r.done_today)
-    return {"students": len(rows), "done": done, "pending": len(rows) - done}
+    out = {"students": len(rows), "done": done, "pending": len(rows) - done}
+    if rows and isinstance(rows[0], SelectedProgress):
+        statuses = [r.status for r in rows]
+        out.update({key: statuses.count(key) for key in ("on_time", "late", "missed", "progress")})
+    return out
 
 
 @dataclass
@@ -83,6 +87,8 @@ class SelectedProgress:
     completed: int
     target: int
     completions: list
+    due_at: object = None   # the task's deadline, or None
+    now: object = None
 
     @property
     def done_today(self):
@@ -91,6 +97,25 @@ class SelectedProgress:
     @property
     def percent(self):
         return round(self.completed * 100 / self.target) if self.target else 0
+
+    @property
+    def finished_at(self):
+        """When the last assigned test was completed, once all of them are."""
+        return max(c.completed_at for c in self.completions) if self.done_today and self.completions else None
+
+    @property
+    def late_count(self):
+        return sum(1 for c in self.completions if self.due_at and c.completed_at > self.due_at)
+
+    @property
+    def status(self):
+        """on_time / late: everything done (before / after the deadline); missed: deadline passed with work left;
+        progress: work left, still in time."""
+        if self.done_today:
+            return "late" if self.due_at and self.finished_at > self.due_at else "on_time"
+        if self.due_at and (self.now or timezone.now()) >= self.due_at:
+            return "missed"
+        return "progress"
 
 
 def selection_items(assignment):
@@ -119,14 +144,19 @@ def selection_items(assignment):
 def selected_progress(assignment, students=None):
     from .models import AssignmentCompletion
     students = list(students if students is not None else assignment.students().select_related("group").order_by("first_name", "last_name"))
-    keys = {item["key"] for item in selection_items(assignment)}
+    items = selection_items(assignment)
+    keys = {item["key"] for item in items}
+    sync_completions(assignment, [s.pk for s in students], items)
     by_student = {}
     for completion in AssignmentCompletion.objects.filter(
         assignment=assignment, user__in=students, item_key__in=keys,
     ).select_related("session").order_by("completed_at"):
         by_student.setdefault(completion.user_id, []).append(completion)
-    rows = [SelectedProgress(s, len(by_student.get(s.pk, [])), len(keys), by_student.get(s.pk, [])) for s in students]
-    return sorted(rows, key=lambda row: (row.done_today, row.completed))
+    now = timezone.now()
+    due = assignment.due_at
+    rows = [SelectedProgress(s, len(by_student.get(s.pk, [])), len(keys), by_student.get(s.pk, []), due, now) for s in students]
+    order = {"missed": 0, "progress": 1, "late": 2, "on_time": 3}
+    return sorted(rows, key=lambda row: (order[row.status], row.completed))
 
 
 def session_item_key(session):
@@ -137,32 +167,93 @@ def session_item_key(session):
     return None
 
 
-def record_completion(session):
-    """Only a finished assignment attempt with every question answered counts, once per item."""
-    from .models import AssignmentCompletion, UserAnswer
-    if not session.assignment_id or not session.finished_at:
-        return
-    assignment = session.assignment
-    key = session_item_key(session)
-    if key not in {item["key"] for item in selection_items(assignment)}:
-        return
+def _full_run(session, item_count):
+    """(correct, total) when the finished session answered every one of its questions and covered the whole
+    assigned test, else None. A short topic run (20 random questions, or only mistakes) is practice, not the task."""
+    from .models import UserAnswer
     total = len(session.question_order)
-    if not total:
-        return
+    if not total or not session.finished_at or total < item_count:
+        return None
     answers = UserAnswer.objects.filter(session=session, question_id__in=session.question_order, selected_answer__isnull=False)
     if answers.count() != total:
+        return None
+    return answers.filter(is_correct=True).count(), total
+
+
+def _complete(assignment, session, key, item_count):
+    from .models import AssignmentCompletion
+    if AssignmentCompletion.objects.filter(assignment=assignment, user_id=session.user_id, item_key=key).exists():
         return
+    result = _full_run(session, item_count)
+    if result is None:
+        return
+    correct, total = result
     AssignmentCompletion.objects.get_or_create(
-        assignment=assignment, user=session.user, item_key=key,
-        defaults={"label": session.title, "session": session, "correct": answers.filter(is_correct=True).count(), "total": total},
+        assignment=assignment, user_id=session.user_id, item_key=key,
+        defaults={"label": session.title, "session": session, "correct": correct, "total": total,
+                  "completed_at": session.finished_at},
     )
+
+
+def record_completion(session):
+    """A finished full run of an assigned bilet or topic completes it in every task of the student that asks
+    for it — whether it was opened from the task, from Shablon testlar or from Mavzulashtirilgan testlar —
+    as long as it was solved after the task was given. Counted once per task and item."""
+    if not session.finished_at:
+        return
+    key = session_item_key(session)
+    if key is None:
+        return
+    from .models import Assignment
+    from .task_views import addressed_tasks
+    task_ids = set(addressed_tasks(session.user).filter(content_type=key.split(":")[0]).values_list("pk", flat=True))
+    if session.assignment_id:
+        task_ids.add(session.assignment_id)
+    for assignment in Assignment.objects.filter(pk__in=task_ids):
+        if session.assignment_id != assignment.pk and session.started_at < assignment.starts_at:
+            continue
+        item = next((i for i in selection_items(assignment) if i["key"] == key), None)
+        if item is not None:
+            _complete(assignment, session, key, item["count"])
+
+
+def sync_completions(assignment, user_ids, items=None):
+    """Pick up full runs finished since the task was given that are not recorded yet (solved before this
+    linking existed, or finished by the timer instead of the finish button)."""
+    from .models import AssignmentCompletion
+    from django.db.models import Q
+    items = selection_items(assignment) if items is None else items
+    if not assignment.is_selection or not items or not user_ids:
+        return
+    counts = {item["key"]: item["count"] for item in items}
+    done = set(AssignmentCompletion.objects.filter(assignment=assignment, user_id__in=user_ids)
+               .values_list("user_id", "item_key"))
+    ids = [item["id"] for item in items]
+    if assignment.content_type == "bilet":
+        scope = Q(source="shablon", topic__isnull=True, category_id__in=ids)
+    else:
+        scope = Q(source="mavzu", topic_id__in=ids)
+    since = assignment.starts_at
+    candidates = (TestSession.objects
+                  .filter(scope, user_id__in=user_ids, finished_at__isnull=False)
+                  .filter(Q(started_at__gte=since) | Q(assignment=assignment))
+                  .order_by("finished_at", "id"))
+    for session in candidates:
+        key = session_item_key(session)
+        if key in counts and (session.user_id, key) not in done:
+            _complete(assignment, session, key, counts[key])
+            done.add((session.user_id, key))
 
 
 def student_items(assignment, user):
     """Content rows with durable completion and resumable attempts for the student's task page."""
     from .models import AssignmentCompletion
     items = selection_items(assignment)
+    sync_completions(assignment, [user.pk], items)
+    due = assignment.due_at
     completed = {c.item_key: c for c in AssignmentCompletion.objects.filter(assignment=assignment, user=user)}
+    for completion in completed.values():
+        completion.late = bool(due and completion.completed_at > due)
     ongoing = {}
     for session in assignment.sessions.filter(user=user, finished_at__isnull=True).select_related("category").order_by("-started_at", "-pk"):
         key = session_item_key(session)

@@ -5,7 +5,7 @@
   <div class="as-panel__text">
     <b>{% if kind == "topic" %}{% blocktrans with n=s.total %}Sizga {{ n }} ta mavzu vazifa qilib berilgan{% endblocktrans %}{% else %}{% blocktrans with n=s.total %}Sizga {{ n }} ta bilet vazifa qilib berilgan{% endblocktrans %}{% endif %}</b>
     <span>
-      {% if s.left %}{% blocktrans with n=s.left %}{{ n }} tasi qoldi{% endblocktrans %} · {% endif %}{% blocktrans with n=s.done %}{{ n }} tasi bajarildi{% endblocktrans %}{% if s.deadline %} · {% blocktrans with d=s.deadline|date:"d.m.Y" %}Muddat: {{ d }}{% endblocktrans %}{% endif %}
+      {% if s.left %}{% blocktrans with n=s.left %}{{ n }} tasi qoldi{% endblocktrans %} · {% endif %}{% blocktrans with n=s.done %}{{ n }} tasi bajarildi{% endblocktrans %}{% if s.deadline %} · {% blocktrans with d=s.deadline|date:"d.m.Y H:i" %}Muddat: {{ d }}{% endblocktrans %}{% endif %}
     </span>
     <span class="as-bar" role="img" aria-label="{% blocktrans with done=s.done total=s.total %}{{ done }} / {{ total }} bajarildi{% endblocktrans %}"><i style="width: {% widthratio s.done s.total 100 %}%"></i></span>
     {% if kind == "topic" and s.left %}<small>{% trans "Vazifa hisoblanishi uchun mavzuni «Barcha savollar» rejimida oxirigacha yeching." %}</small>{% endif %}

@@ -45,6 +45,32 @@
   });
   form.addEventListener("change", sync);
   sync();
+  // Deadline: presets fill the number and unit; the line under them says when the task will be due.
+  const amount = form.querySelector("[name=deadline_amount]");
+  const unit = form.querySelector("[name=deadline_unit]");
+  const preview = form.querySelector("[data-deadline-preview]");
+  const presets = Array.from(form.querySelectorAll(".as-preset"));
+  if (amount && unit && preview) {
+    const empty = preview.textContent;
+    const pad = (n) => String(n).padStart(2, "0");
+    const show = () => {
+      const n = parseInt(amount.value, 10);
+      presets.forEach((b) => b.classList.toggle("is-on", b.dataset.amount === amount.value && b.dataset.unit === unit.value));
+      if (!n || n < 1) { preview.textContent = empty; return; }
+      const startInput = form.querySelector("[name=start_date]");
+      let opens = new Date();
+      if (startInput && startInput.value) {
+        const day = new Date(startInput.value + "T00:00");
+        if (day > opens) opens = day;
+      }
+      const due = new Date(opens.getTime() + n * (unit.value === "hours" ? 3600e3 : 86400e3));
+      preview.textContent = "Topshirish muddati: " + pad(due.getDate()) + "." + pad(due.getMonth() + 1) + "." + due.getFullYear() + " " + pad(due.getHours()) + ":" + pad(due.getMinutes());
+    };
+    presets.forEach((b) => b.addEventListener("click", () => { amount.value = b.dataset.amount; unit.value = b.dataset.unit; show(); }));
+    [amount, unit, form.querySelector("[name=start_date]")].forEach((el) => el && el.addEventListener("input", show));
+    unit.addEventListener("change", show);
+    show();
+  }
   const error = form.querySelector(".has-error") || document.getElementById("form-errors");
   if (error) error.scrollIntoView({block: "center"});
 })();

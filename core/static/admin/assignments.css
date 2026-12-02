@@ -58,3 +58,16 @@
 .as-item { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--sd-line); font-size: 13px; background: var(--sd-soft); }
 .as-step [hidden], .as-picker [hidden] { display: none !important; }
 @media (max-width: 680px) { .as-picker__list { grid-template-columns: 1fr; } .as-step { padding: 18px; } .as-audience { grid-template-columns: 1fr; } .as-submit-panel .sd-btn { width: 100%; justify-content: center; } }
+
+/* Deadline: quick presets or a custom number of hours/days */
+.as-deadline { margin: 18px 0 4px; padding: 16px 18px; border: 1px solid var(--sd-line, #e6eaf2); border-radius: 14px; }
+.as-deadline legend { float: left; width: 100%; margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.as-deadline legend i { margin-right: 6px; color: #f97316; }
+.as-deadline__current { margin: 0 0 10px; }
+.as-deadline__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.as-deadline__presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.as-preset { padding: 8px 14px; border: 1px solid var(--sd-line, #d9dee8); border-radius: 999px; background: transparent; color: inherit; font-weight: 600; cursor: pointer; }
+.as-preset:hover, .as-preset.is-on { border-color: #f97316; background: rgba(249, 115, 22, .12); color: #f97316; }
+.as-deadline__custom { display: flex; gap: 8px; }
+.as-deadline__custom input { width: 110px; }
+.as-deadline__custom select { width: 110px; }

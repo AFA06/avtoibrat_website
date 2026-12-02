@@ -1,4 +1,6 @@
 """Students see and solve the exact content assigned to their audience."""
+import datetime
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -51,7 +53,7 @@ def student_tasks(request):
         (mine,) = progress(assignment, students=[request.user], today=today)
         done = mine.completed if assignment.is_selection else mine.today
         cards.append({"assignment": assignment, "progress": mine, "left": max(mine.target - done, 0),
-                      "overdue": bool(assignment.end_date and assignment.end_date < today),
+                      "overdue": assignment.is_overdue() if assignment.is_selection else bool(assignment.end_date and assignment.end_date < today),
                       "items": student_items(assignment, request.user) if assignment.is_selection else []})
     cards.sort(key=lambda card: (card["progress"].done_today, card["overdue"]))
     return render(request, "dashboard/tasks.html", {
@@ -68,6 +70,7 @@ def student_task_detail(request, pk):
     return render(request, "dashboard/task_detail.html", {
         "assignment": assignment, "progress": mine, "items": student_items(assignment, request.user),
         "running": assignment.runs_on(timezone.localdate()),
+        "overdue": assignment.is_overdue(),
     })
 
 
@@ -121,10 +124,11 @@ def assigned_map(user, content_type):
                 continue
             state = "done" if item["completion"] else ("ongoing" if item["ongoing"] else "todo")
             entry = {"state": state, "assignment": assignment, "session": item["ongoing"],
-                     "end_date": assignment.end_date, "title": assignment.title}
+                     "end_date": assignment.due_at, "title": assignment.title}
             current = found.get(item["id"])
-            rank = (STATE_ORDER[state], entry["end_date"] or today.max)
-            if current is None or rank < (STATE_ORDER[current["state"]], current["end_date"] or today.max):
+            never = timezone.make_aware(datetime.datetime.max.replace(year=9000))
+            rank = (STATE_ORDER[state], entry["end_date"] or never)
+            if current is None or rank < (STATE_ORDER[current["state"]], current["end_date"] or never):
                 found[item["id"]] = entry
     return found
 

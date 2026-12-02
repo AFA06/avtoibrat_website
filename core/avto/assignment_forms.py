@@ -1,5 +1,8 @@
 """Audience and exact-content validation for the school task editor."""
+import datetime
+
 from django import forms
+from django.utils import timezone
 from django.db.models import Q
 
 from .admin_access import groups_for, students_for
@@ -45,10 +48,16 @@ class AssignmentForm(forms.ModelForm):
     express_students = StudentChoices(queryset=User.objects.none(), required=False, label="Express talabalarini tanlang", widget=forms.CheckboxSelectMultiple)
     individual_students = StudentChoices(queryset=User.objects.none(), required=False, label="Talabalarni tanlang", widget=forms.CheckboxSelectMultiple)
     topics = TopicChoices(queryset=Topic.objects.none(), required=False, label="Mavzularni tanlang", widget=forms.CheckboxSelectMultiple)
+    deadline_amount = forms.IntegerField(
+        label="Muddat", required=False, min_value=1, max_value=720,
+        widget=forms.NumberInput(attrs={"placeholder": "Masalan: 3", "inputmode": "numeric"}),
+    )
+    deadline_unit = forms.ChoiceField(label="Birlik", choices=(("days", "kun"), ("hours", "soat")), initial="days", required=False)
+    clear_deadline = forms.BooleanField(label="Muddatni olib tashlash", required=False)
 
     class Meta:
         model = Assignment
-        fields = ("title", "audience", "group", "recipient_scope", "content_type", "bilets", "topics", "start_date", "end_date", "note", "is_active")
+        fields = ("title", "audience", "group", "recipient_scope", "content_type", "bilets", "topics", "start_date", "note", "is_active")
         widgets = {
             **DATE_WIDGETS,
             "audience": forms.RadioSelect,
@@ -64,7 +73,6 @@ class AssignmentForm(forms.ModelForm):
         self.fields["recipient_scope"].required = False
         self.fields["title"].required = False
         self.fields["title"].label = "Vazifa nomi (ixtiyoriy)"
-        self.fields["end_date"].label = "Oxirgi topshirish kuni (ixtiyoriy)"
         self.fields["content_type"].choices = [("bilet", "Biletlar"), ("topic", "Mavzulashtirilgan testlar")]
         self.fields["content_type"].initial = "bilet"
         if not self.instance.pk:
@@ -124,6 +132,8 @@ class AssignmentForm(forms.ModelForm):
             if not recipients:
                 self.add_error("individual_students", "Kamida bitta guruhsiz, Express kursida bo‘lmagan talabani tanlang.")
         data["_recipients"] = recipients
+        if data.get("deadline_amount") and data.get("deadline_unit") not in ("days", "hours"):
+            data["deadline_unit"] = "days"
         kind = data.get("content_type")
         if kind in ("bilet", "topic"):
             field = "bilets" if kind == "bilet" else "topics"
@@ -135,6 +145,31 @@ class AssignmentForm(forms.ModelForm):
             if not data.get("title"):
                 data["title"] = f"{'Biletlar' if kind == 'bilet' else 'Mavzular'} · {len(chosen) if chosen is not None else 0} ta test"
         return data
+
+    def deadline_from(self, start_date, now=None):
+        """The deadline the editor asked for: N hours or days from when the task opens (now, or the start of a
+        later start date). None = no change."""
+        amount = self.cleaned_data.get("deadline_amount")
+        if not amount:
+            return None
+        now = now or timezone.now()
+        opens = max(now, timezone.make_aware(datetime.datetime.combine(start_date, datetime.time.min)))
+        unit = self.cleaned_data.get("deadline_unit") or "days"
+        return opens + (datetime.timedelta(hours=amount) if unit == "hours" else datetime.timedelta(days=amount))
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        deadline = self.deadline_from(instance.start_date)
+        if deadline:
+            instance.deadline = deadline
+            instance.end_date = None  # the exact deadline replaces an older due day
+        elif self.cleaned_data.get("clear_deadline"):
+            instance.deadline = None
+            instance.end_date = None
+        if commit:
+            instance.save()
+            self._save_m2m()
+        return instance
 
     def _save_m2m(self):
         super()._save_m2m()

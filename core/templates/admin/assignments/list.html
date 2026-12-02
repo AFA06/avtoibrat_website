@@ -29,7 +29,7 @@
           <td>{{ a.audience_label }}</td>
           <td>{{ a.content_label }}{% if not a.is_selection %}<small class="sd-muted d-block">Avvalgi kunlik reja</small>{% endif %}</td>
           <td>
-            {{ a.start_date|date:"d.m.Y" }} – {% if a.end_date %}{{ a.end_date|date:"d.m.Y" }}{% else %}muddatsiz{% endif %}
+            {{ a.start_date|date:"d.m.Y" }} – {% if a.due_at %}{{ a.due_at|date:"d.m.Y H:i" }}{% else %}muddatsiz{% endif %}
             {% if not a.is_active %}<small class="sd-muted d-block">O‘chirilgan</small>{% elif not a.running %}<small class="sd-muted d-block">Hozir faol emas</small>{% endif %}
           </td>
           <td>

@@ -56,3 +56,19 @@
 .tk-result-link { color: var(--tk-brand); font-size: 14px; font-weight: 600; }
 .tk-unavailable { display: block; color: var(--tk-amber); margin-top: 6px; }
 @media (max-width: 650px) { .tk-item { flex-wrap: wrap; gap: 12px; } .tk-item__body { flex-basis: calc(100% - 50px); } .tk-item__actions { padding-left: 48px; flex-wrap: wrap; } .tk-card { padding: 18px; } }
+
+/* Deadline countdown */
+.tk-timer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 7px 14px; border-radius: 12px; background: var(--tk-brand-soft); color: var(--tk-brand); font-size: 14px; }
+.tk-timer i { font-size: 15px; }
+.tk-timer__label { color: var(--tk-muted); font-weight: 600; }
+.tk-timer__value { font-variant-numeric: tabular-nums; font-size: 15px; }
+.tk-timer__due { display: none; }
+.tk-timer.is-urgent { background: rgba(249, 115, 22, .12); color: #ea580c; }
+.tk-timer.is-over { background: rgba(229, 72, 77, .12); color: #e5484d; }
+.tk-timer.is-done { background: var(--tk-soft); color: var(--tk-muted); }
+.tk-timer--big { margin-top: 10px; padding: 12px 18px; border-radius: 14px; font-size: 15px; }
+.tk-timer--big .tk-timer__value { font-size: 22px; letter-spacing: -.01em; }
+.tk-card.is-overdue { border-color: rgba(229, 72, 77, .45); }
+.tk-card.is-overdue .tk-badge { background: rgba(229, 72, 77, .12); color: #e5484d; }
+.tk-notice--late { border-color: rgba(229, 72, 77, .4) !important; color: #e5484d; }
+.tk-late { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(249, 115, 22, .14); color: #ea580c; font-size: 12px; font-weight: 700; }

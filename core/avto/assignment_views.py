@@ -61,6 +61,7 @@ def assignment_detail(request, pk):
     return render(request, "admin/assignments/detail.html", _page(
         request, assignment.title,
         assignment=assignment, rows=rows, items=selection_items(assignment), stats=summary(rows), running=assignment.runs_on(today), today=today,
+        overdue=assignment.is_overdue(),
     ))
 
 

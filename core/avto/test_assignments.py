@@ -138,12 +138,17 @@ class AdminPagesTests(AssignmentFixture):
         self.assertEqual(response.status_code, 200)
         self.assertIn("group", response.context["form"].errors)
 
-    def test_end_date_cannot_precede_start(self):
-        response = self.client.post(reverse("assignments:create"), {
-            "title": "X", "audience": "express", "tests_per_day": 10,
-            "start_date": self.today.isoformat(), "end_date": (self.today - timedelta(days=1)).isoformat(),
-        })
-        self.assertIn("end_date", response.context["form"].errors)
+    def test_deadline_is_set_in_hours_or_days_from_now(self):
+        from .assignment_forms import AssignmentForm
+        for amount, unit, hours in ((5, "hours", 5), (3, "days", 72)):
+            form = AssignmentForm(staff=self.owner)
+            form.cleaned_data = {"deadline_amount": amount, "deadline_unit": unit}
+            now = timezone.now()
+            self.assertEqual(form.deadline_from(self.today, now=now), now + timedelta(hours=hours))
+        form.cleaned_data = {"deadline_amount": 1, "deadline_unit": "days"}
+        later = self.today + timedelta(days=2)
+        due = form.deadline_from(later)
+        self.assertEqual(timezone.localtime(due).date(), later + timedelta(days=1))
 
     def test_delete(self):
         task = self.express_task()
@@ -399,15 +404,14 @@ class SelectedAssignmentTests(AssignmentFixture):
             self.assertTrue(progress(task, [self.ali])[0].done_today)
             self.assertEqual(self.client.get(reverse("task_detail", args=[task.pk])).status_code, 200)
 
-    def test_two_tasks_on_same_bilet_keep_their_own_attempts(self):
+    def test_one_full_run_completes_the_bilet_in_every_task_that_asks_for_it(self):
         first = self.create_task()
         second = self.create_task()
         first_session = self.start(first)
+        self.assertEqual(first_session.assignment, first)
         self.finish(first_session)
-        self.assertEqual(progress(second, [self.ali])[0].completed, 0)
-        second_session = self.start(second)
-        self.assertNotEqual(first_session.pk, second_session.pk)
-        self.assertEqual(second_session.assignment, second)
+        self.assertEqual(progress(second, [self.ali])[0].completed, 1)
+        self.assertEqual(AssignmentCompletion.objects.get(assignment=second).session, first_session)
 
     def test_edit_replaces_exact_content_and_keeps_matching_completion(self):
         task = self.create_task()
@@ -422,9 +426,43 @@ class SelectedAssignmentTests(AssignmentFixture):
         detail = self.client.get(reverse("task_detail", args=[task.pk]))
         self.assertEqual({item["id"] for item in detail.context["items"]}, {self.category.pk, self.other.pk})
 
-    def test_expired_inactive_and_future_tasks_cannot_start(self):
-        for changes in ({"end_date": self.today - timedelta(days=1), "start_date": self.today - timedelta(days=2)},
-                        {"start_date": self.today + timedelta(days=1)}, {"is_active": False}):
+    def test_practice_after_the_task_was_given_counts_and_practice_before_does_not(self):
+        from .views import _create_test_session
+        before = _create_test_session(self.ali, self.category, "shablon", "shablon")
+        self.finish(before)
+        self.client.force_login(self.owner)
+        task = self.create_task()
+        TestSession.objects.filter(pk=before.pk).update(started_at=task.starts_at - timedelta(hours=1))
+        self.assertEqual(progress(task, [self.ali])[0].completed, 0)
+        # Solved in Shablon testlar without opening the task: still the task's bilet.
+        practice = _create_test_session(self.ali, self.category, "shablon", "shablon")
+        self.finish(practice)
+        self.assertEqual(progress(task, [self.ali])[0].completed, 1)
+        self.assertEqual(AssignmentCompletion.objects.get(assignment=task).session, practice)
+
+    def test_an_unfinished_or_partial_practice_run_does_not_count(self):
+        from .views import _create_test_session
+        task = self.create_task()
+        practice = _create_test_session(self.ali, self.category, "shablon", "shablon")
+        self.finish(practice, answered=1)
+        self.assertEqual(progress(task, [self.ali])[0].completed, 0)
+
+    def test_overdue_task_can_still_be_solved_but_counts_as_late(self):
+        task = Assignment.objects.create(title="Overdue", audience="express", content_type="bilet",
+                                         start_date=self.today - timedelta(days=2), deadline=timezone.now() - timedelta(hours=1))
+        task.bilets.add(self.category)
+        self.assertEqual(progress(task, [self.ali])[0].status, "missed")
+        self.client.force_login(self.ali)
+        self.client.post(reverse("start_task_item", args=[task.pk, self.category.pk]))
+        session = TestSession.objects.get(assignment=task)
+        self.finish(session)
+        row = progress(task, [self.ali])[0]
+        self.assertTrue(row.done_today)
+        self.assertEqual(row.status, "late")
+        self.assertEqual(summary([row])["late"], 1)
+
+    def test_inactive_and_future_tasks_cannot_start(self):
+        for changes in ({"start_date": self.today + timedelta(days=1)}, {"is_active": False}):
             task = Assignment.objects.create(title="Unavailable", audience="express", content_type="bilet", **changes)
             task.bilets.add(self.category)
             self.client.force_login(self.ali)

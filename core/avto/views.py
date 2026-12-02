@@ -710,7 +710,9 @@ def _latest_practice_runs(user, categories, **filters):
     latest = {}
     for session in (
         TestSession.objects
-        .filter(user=user, category__in=categories, test_kind="shablon", finished_at__isnull=False, **filters)
+        # Bilet runs only: Marafon, Raqamli and topic runs also carry a category (their first question's bilet).
+        .filter(user=user, category__in=categories, test_kind="shablon", source="shablon", topic__isnull=True,
+                finished_at__isnull=False, **filters)
         .order_by("-finished_at", "-id")
         .only("category_id", "started_at", "finished_at", "paused_at", "paused_seconds", "question_order")
     ):

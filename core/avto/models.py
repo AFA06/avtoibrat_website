@@ -1,3 +1,4 @@
+import datetime
 import re
 from urllib.parse import urlencode
 from django.utils.translation import gettext_lazy as _
@@ -1189,6 +1190,9 @@ class Assignment(models.Model):
     )
     start_date = models.DateField("Boshlanish sanasi", default=timezone.localdate)
     end_date = models.DateField("Tugash sanasi", null=True, blank=True, help_text="Bo‘sh qoldirilsa — muddatsiz.")
+    # Selected bilets/topics: the exact moment the work is due (set as hours or days from the start).
+    # The task stays open after it; work finished later is shown to staff as late.
+    deadline = models.DateTimeField("Topshirish muddati", null=True, blank=True)
     is_active = models.BooleanField("Faol", default=True)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="assignments",
@@ -1232,7 +1236,31 @@ class Assignment(models.Model):
         return students.none()
 
     def runs_on(self, day):
-        return self.is_active and self.start_date <= day and (self.end_date is None or day <= self.end_date)
+        """Open for work on this day. A selected-tests task stays open after its deadline (late work is still
+        recorded); a legacy daily plan ends with its end date."""
+        if not (self.is_active and self.start_date <= day):
+            return False
+        return self.is_selection or self.end_date is None or day <= self.end_date
+
+    @property
+    def starts_at(self):
+        """When the task was given: its creation, or the start of a later start date. Practice finished from
+        this moment on counts toward it."""
+        day_start = timezone.make_aware(datetime.datetime.combine(self.start_date, datetime.time.min))
+        return max(self.created_at, day_start) if self.created_at else day_start
+
+    @property
+    def due_at(self):
+        """The moment the work is due, or None. Older tasks only have a due day: it ends at midnight."""
+        if self.deadline:
+            return self.deadline
+        if self.end_date:
+            return timezone.make_aware(datetime.datetime.combine(self.end_date + datetime.timedelta(days=1), datetime.time.min))
+        return None
+
+    def is_overdue(self, now=None):
+        due = self.due_at
+        return bool(due and (now or timezone.now()) >= due)
 
     @property
     def audience_label(self):

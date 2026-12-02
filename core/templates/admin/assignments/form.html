@@ -37,7 +37,28 @@
       <h2><span class="as-step__number">3</span> Nomi va muddati</h2>
       {% include "admin/students/_field.html" with f=form.title %}
       <p class="sd-help">Nom yozmasangiz, tanlangan testlarga qarab avtomatik nomlanadi.</p>
-      <div class="sd-grid">{% include "admin/students/_field.html" with f=form.start_date %}{% include "admin/students/_field.html" with f=form.end_date %}</div>
+      {% include "admin/students/_field.html" with f=form.start_date %}
+      <fieldset class="as-deadline">
+        <legend><i class="fas fa-stopwatch" aria-hidden="true"></i> Topshirish muddati</legend>
+        <p class="sd-help">Talabalar vazifani qancha vaqtda bajarishi kerak? Vaqt vazifa ochilgan paytdan hisoblanadi. Muddat tugagach ham talaba yecha oladi, lekin siz uni «kech bajardi» yoki «bajarmadi» deb ko‘rasiz.</p>
+        {% if assignment and assignment.due_at %}<p class="as-deadline__current">Hozirgi muddat: <b>{{ assignment.due_at|date:"d.m.Y H:i" }}</b>. O‘zgartirish uchun yangi muddat kiriting — u hozirdan boshlab hisoblanadi.</p>{% endif %}
+        <div class="as-deadline__row">
+          <div class="as-deadline__presets" role="group" aria-label="Tez tanlash">
+            <button type="button" class="as-preset" data-amount="3" data-unit="hours">3 soat</button>
+            <button type="button" class="as-preset" data-amount="12" data-unit="hours">12 soat</button>
+            <button type="button" class="as-preset" data-amount="1" data-unit="days">1 kun</button>
+            <button type="button" class="as-preset" data-amount="3" data-unit="days">3 kun</button>
+            <button type="button" class="as-preset" data-amount="7" data-unit="days">7 kun</button>
+          </div>
+          <div class="as-deadline__custom">
+            {{ form.deadline_amount }}
+            {{ form.deadline_unit }}
+          </div>
+        </div>
+        {% for e in form.deadline_amount.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
+        <p class="sd-help" data-deadline-preview aria-live="polite">{% if not assignment or not assignment.due_at %}Bo‘sh qoldirilsa — muddatsiz.{% endif %}</p>
+        {% if assignment and assignment.due_at %}<label class="as-check">{{ form.clear_deadline }} <span>Muddatni olib tashlash (muddatsiz)</span></label>{% endif %}
+      </fieldset>
       {% include "admin/students/_field.html" with f=form.note %}
       <label class="as-check">{{ form.is_active }} <span>Vazifa talabalarga ko‘rinsin</span></label>
     </section>

@@ -10,7 +10,7 @@
   <header class="sd-head">
     <div>
       <h1>{{ assignment.title }}</h1>
-      <p>{{ assignment.audience_label }} · {{ assignment.content_label }} · {{ assignment.start_date|date:"d.m.Y" }} – {% if assignment.end_date %}{{ assignment.end_date|date:"d.m.Y" }}{% else %}muddatsiz{% endif %}{% if assignment.note %}<br>{{ assignment.note }}{% endif %}</p>
+      <p>{{ assignment.audience_label }} · {{ assignment.content_label }} · {{ assignment.start_date|date:"d.m.Y" }} – {% if assignment.due_at %}{{ assignment.due_at|date:"d.m.Y H:i" }}{% else %}muddatsiz{% endif %}{% if assignment.note %}<br>{{ assignment.note }}{% endif %}</p>
     </div>
     <div class="sd-head__actions">
       <a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' assignment.pk %}"><i class="fas fa-pen"></i> Tahrirlash</a>
@@ -19,12 +19,21 @@
 
   {% if not running %}
   <p class="sd-flash sd-flash--error"><i class="fas fa-info-circle"></i><span>{% if not assignment.is_active %}Vazifa o‘chirilgan.{% elif assignment.start_date > today %}Vazifa {{ assignment.start_date|date:"d.m.Y" }} kuni boshlanadi.{% else %}Vazifa muddati tugagan.{% endif %}</span></p>
+  {% elif assignment.is_selection and assignment.due_at %}
+  <p class="sd-flash {% if overdue %}sd-flash--error{% endif %}"><i class="fas fa-stopwatch"></i><span>{% if overdue %}Muddat {{ assignment.due_at|date:"d.m.Y H:i" }} da tugadi. Talabalar hali ham yechishi mumkin — kech topshirilganlar «Kech bajardi» deb belgilanadi.{% else %}Topshirish muddati: <b>{{ assignment.due_at|date:"d.m.Y H:i" }}</b> · qoldi <b>{{ assignment.due_at|timeuntil }}</b>{% endif %}</span></p>
   {% endif %}
 
   <section class="sd-stats">
     <div class="sd-stat"><i class="fas fa-user-graduate sd-ico sd-ico--blue"></i><div><span>Talabalar</span><b>{{ stats.students }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-check-circle sd-ico sd-ico--green"></i><div><span>{% if assignment.is_selection %}Vazifani bajargan{% else %}Bugun bajargan{% endif %}</span><b>{{ stats.done }}</b></div></div>
+    {% if assignment.is_selection %}
+    <div class="sd-stat"><i class="fas fa-check-circle sd-ico sd-ico--green"></i><div><span>O‘z vaqtida bajardi</span><b>{{ stats.on_time|default:0 }}</b></div></div>
+    {% if assignment.due_at %}<div class="sd-stat"><i class="fas fa-history sd-ico sd-ico--amber"></i><div><span>Kech bajardi</span><b>{{ stats.late|default:0 }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-times-circle sd-ico sd-ico--red"></i><div><span>Muddatda bajarmadi</span><b>{{ stats.missed|default:0 }}</b></div></div>{% endif %}
+    <div class="sd-stat"><i class="fas fa-hourglass-half sd-ico sd-ico--amber"></i><div><span>Jarayonda</span><b>{{ stats.progress|default:0 }}</b></div></div>
+    {% else %}
+    <div class="sd-stat"><i class="fas fa-check-circle sd-ico sd-ico--green"></i><div><span>Bugun bajargan</span><b>{{ stats.done }}</b></div></div>
     <div class="sd-stat"><i class="fas fa-hourglass-half sd-ico sd-ico--amber"></i><div><span>Hali bajarmagan</span><b>{{ stats.pending }}</b></div></div>
+    {% endif %}
   </section>
 
   {% if assignment.is_selection %}<section class="sd-panel sd-card"><h2>Berilgan testlar</h2><p class="sd-muted">Har bir belgilangan testdagi barcha savollar yechilganda bajarilgan hisoblanadi.</p><div class="as-items">{% for item in items %}<span class="as-item">{{ item.label }}{% if not item.available %} · Hozir mavjud emas{% endif %}</span>{% endfor %}</div></section>{% endif %}
@@ -45,10 +54,10 @@
             <div class="as-progress {% if r.done_today %}is-done{% endif %}">
               <div class="as-bar"><i style="width: {{ r.percent }}%"></i></div>
               <b>{% if assignment.is_selection %}{{ r.completed }}{% else %}{{ r.today }}{% endif %} / {{ r.target }}</b>
-              {% if r.done_today %}<span class="sd-status is-green">Bajardi</span>{% endif %}
+              {% if assignment.is_selection %}{% if r.status == "on_time" %}<span class="sd-status is-green">Bajardi</span>{% elif r.status == "late" %}<span class="sd-status is-amber">Kech bajardi</span>{% elif r.status == "missed" %}<span class="sd-status is-red">Bajarmadi</span>{% endif %}{% elif r.done_today %}<span class="sd-status is-green">Bajardi</span>{% endif %}
             </div>
           </td>
-          <td>{% if assignment.is_selection %}{% for result in r.completions %}<div>{% if result.session_id %}<a href="{% url 'monitoring:session' result.session_id %}">{{ result.label }}</a>{% else %}{{ result.label }}{% endif %} <small class="sd-muted">{{ result.correct }}/{{ result.total }} · {{ result.completed_at|date:"d.m H:i" }}</small></div>{% empty %}<span class="sd-muted">Hali bajarilmagan</span>{% endfor %}{% elif r.days_total %}<b>{{ r.days_done }}</b> / {{ r.days_total }} kun <small class="sd-muted">({{ r.days_percent }}%)</small>{% else %}<span class="sd-muted">Hali boshlanmagan</span>{% endif %}</td>
+          <td>{% if assignment.is_selection %}{% for result in r.completions %}<div>{% if result.session_id %}<a href="{% url 'monitoring:session' result.session_id %}">{{ result.label }}</a>{% else %}{{ result.label }}{% endif %} <small class="sd-muted">{{ result.correct }}/{{ result.total }} · {{ result.completed_at|date:"d.m H:i" }}</small>{% if assignment.due_at and result.completed_at > assignment.due_at %} <span class="sd-status is-amber">kech</span>{% endif %}</div>{% empty %}<span class="sd-muted">Hali bajarilmagan</span>{% endfor %}{% elif r.days_total %}<b>{{ r.days_done }}</b> / {{ r.days_total }} kun <small class="sd-muted">({{ r.days_percent }}%)</small>{% else %}<span class="sd-muted">Hali boshlanmagan</span>{% endif %}</td>
         </tr>
       {% empty %}
         <tr><td colspan="4" class="sd-empty">
