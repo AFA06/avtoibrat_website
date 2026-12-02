@@ -71,3 +71,9 @@
 .as-deadline__custom { display: flex; gap: 8px; }
 .as-deadline__custom input { width: 110px; }
 .as-deadline__custom select { width: 110px; }
+
+/* Task list: deadline and per-status counts */
+.as-tally { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.as-tally .sd-status { font-size: 11.5px; }
+.as-due { margin-top: 3px; color: #0369a1; font-weight: 600; }
+.as-due.is-over { color: #dc2626; }

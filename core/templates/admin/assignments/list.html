@@ -30,10 +30,17 @@
           <td>{{ a.content_label }}{% if not a.is_selection %}<small class="sd-muted d-block">Avvalgi kunlik reja</small>{% endif %}</td>
           <td>
             {{ a.start_date|date:"d.m.Y" }} – {% if a.due_at %}{{ a.due_at|date:"d.m.Y H:i" }}{% else %}muddatsiz{% endif %}
+            {% if a.is_selection and a.due_at and a.running %}{% if a.overdue %}<small class="as-due is-over d-block"><i class="fas fa-stopwatch"></i> Muddat tugagan</small>{% else %}<small class="as-due d-block"><i class="fas fa-stopwatch"></i> qoldi {{ a.due_at|timeuntil }}</small>{% endif %}{% endif %}
             {% if not a.is_active %}<small class="sd-muted d-block">O‘chirilgan</small>{% elif not a.running %}<small class="sd-muted d-block">Hozir faol emas</small>{% endif %}
           </td>
           <td>
             {% if a.running %}<b>{{ a.summary.done }}</b> / {{ a.summary.students }} <small class="sd-muted">bajardi</small>
+            {% if a.is_selection and a.summary.students %}<div class="as-tally">
+              {% if a.summary.on_time %}<span class="sd-status is-green" title="O‘z vaqtida bajardi">{{ a.summary.on_time }} bajardi</span>{% endif %}
+              {% if a.summary.late %}<span class="sd-status is-amber" title="Muddatdan keyin bajardi">{{ a.summary.late }} kech</span>{% endif %}
+              {% if a.summary.missed %}<span class="sd-status is-red" title="Muddatda bajarmadi">{{ a.summary.missed }} bajarmadi</span>{% endif %}
+              {% if a.summary.progress %}<span class="sd-status" title="Hali vaqti bor">{{ a.summary.progress }} jarayonda</span>{% endif %}
+            </div>{% endif %}
             {% else %}<span class="sd-muted">—</span>{% endif %}
           </td>
           <td class="sd-row-actions">

@@ -17,6 +17,7 @@ def _with_summary(assignment, today):
     rows = progress(assignment, today=today)
     assignment.summary = summary(rows)
     assignment.running = assignment.runs_on(today)
+    assignment.overdue = assignment.is_overdue()
     return assignment
 
 
