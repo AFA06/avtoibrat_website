@@ -175,8 +175,9 @@
   animation: result-wheel-spin .6s linear infinite;
 }
 
-.result-road__wheel circle { fill: #0f172a; stroke: #e2e8f0; stroke-width: 3; }
-.result-road__wheel path { fill: none; stroke: #94a3b8; stroke-width: 2; }
+.result-road__tyre { fill: #111827; stroke: #1f2937; stroke-width: 2; }
+.result-road__rim { fill: #cbd5e1; stroke: #94a3b8; stroke-width: 1.5; }
+.result-road__wheel path { fill: none; stroke: #64748b; stroke-width: 2; }
 
 @keyframes result-road-slide { to { background-position-x: -78px; } }
 @keyframes result-car-bob { 50% { transform: translateY(-2px); } }

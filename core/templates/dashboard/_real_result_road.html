@@ -1,17 +1,55 @@
+{% load static %}
 <div class="result-road" aria-hidden="true">
   <div class="result-road__line"></div>
+  {# The school's white Chevrolet Gentra with the AvtoIbrat roof sign and door logo. Same 220x80 frame as before, #}
+  {# so the crash/finish intro (real-crash.js) still meets the front bumper. The taillight keeps fill #ef4444 for the brake glow. #}
   <svg class="result-road__car" viewBox="0 0 220 80">
-    <path fill="#14b8a6" d="M10 56 Q12 42 32 38 L58 36 Q74 14 100 14 L140 14 Q160 16 172 36 L200 42 Q212 46 210 58 L208 62 L12 62 Z" />
-    <path fill="#bae6fd" opacity=".85" d="M70 36 Q82 20 100 20 L124 20 L124 36 Z M130 20 L142 20 Q154 24 160 36 L130 36 Z" />
-    <rect fill="#fde047" x="198" y="46" width="12" height="7" rx="3" />
-    <rect fill="#ef4444" x="9" y="44" width="9" height="8" rx="2" />
+    <defs>
+      <linearGradient id="gentraBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset=".55" stop-color="#eef2f7" />
+        <stop offset="1" stop-color="#c9d2de" />
+      </linearGradient>
+      <linearGradient id="gentraGlass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3b5578" />
+        <stop offset="1" stop-color="#16243a" />
+      </linearGradient>
+    </defs>
+    <!-- roof sign -->
+    <rect x="98" y="11" width="3" height="5" fill="#64748b" />
+    <rect x="123" y="11" width="3" height="5" fill="#64748b" />
+    <rect x="91" y="3" width="42" height="10" rx="2.5" fill="#12306b" stroke="#0b1d44" stroke-width=".8" />
+    <image href="{% static 'assets/images/logo-white.png' %}" x="94" y="4" width="36" height="8.7" preserveAspectRatio="xMidYMid meet" />
+    <!-- body: boot, roof, sloping windscreen, short bonnet -->
+    <path fill="url(#gentraBody)" stroke="#94a3b8" stroke-width=".8"
+          d="M8 58 L8 44 Q8 38 14 37 L44 35 Q62 21 82 16 Q105 13 128 15 Q140 17 160 34 L198 39 Q210 41 212 49 L212 57 Q212 60 208 60 L178 60 A18 18 0 0 0 142 60 L74 60 A18 18 0 0 0 38 60 L12 60 Q8 60 8 58 Z" />
+    <!-- windows with the B-pillar -->
+    <path fill="url(#gentraGlass)" d="M51 34 Q65 23 82 20 L101 19 L101 34 Z" />
+    <path fill="url(#gentraGlass)" d="M106 19 L125 19 Q137 21 151 33 L106 33 Z" />
+    <path fill="#ffffff" opacity=".18" d="M60 33 L78 21 L86 21 L68 33 Z M112 32 L118 20 L123 20 L117 32 Z" />
+    <!-- shoulder line, doors, handles, mirror -->
+    <path fill="none" stroke="#a7b4c5" stroke-width=".9" d="M14 42 L204 44" />
+    <path fill="none" stroke="#a7b4c5" stroke-width=".8" d="M103.5 35 L103.5 59 M150 35 Q151 50 149 59 M62 36 Q58 48 62 59" />
+    <rect x="90" y="38.5" width="8" height="2" rx="1" fill="#94a3b8" />
+    <rect x="137" y="38.5" width="8" height="2" rx="1" fill="#94a3b8" />
+    <path fill="#e2e8f0" stroke="#94a3b8" stroke-width=".7" d="M151 33 L158 33 Q160 36 157 38 L152 38 Z" />
+    <!-- AvtoIbrat logo on the doors -->
+    <image href="{% static 'assets/images/logo.png' %}" x="74" y="46" width="58" height="13" preserveAspectRatio="xMidYMid meet" />
+    <!-- lights, grille with the bow-tie, bumpers -->
+    <path fill="#fef3c7" stroke="#cbd5e1" stroke-width=".6" d="M199 41 L209 43 Q211 45 210 47 L200 45 Z" />
+    <rect fill="#ef4444" x="8.5" y="40" width="7" height="6" rx="1.5" />
+    <rect x="203" y="49" width="9" height="4" rx="1" fill="#1f2937" />
+    <path fill="#d4a72c" d="M205.2 50.2 L207 50.2 L207.4 49.6 L208.6 49.6 L208.2 50.2 L210 50.2 L209.6 51.8 L207.8 51.8 L207.4 52.4 L206.2 52.4 L206.6 51.8 L204.8 51.8 Z" />
+    <path fill="#94a3b8" d="M8 54 L20 54 L20 58 L8 58 Z M196 55 L212 55 L212 58 L196 58 Z" opacity=".55" />
     <g class="result-road__wheel">
-      <circle cx="56" cy="62" r="15" />
-      <path d="M56 49v26M43 62h26M47 53l18 18M65 53L47 71" />
+      <circle class="result-road__tyre" cx="56" cy="62" r="15" />
+      <circle class="result-road__rim" cx="56" cy="62" r="8.5" />
+      <path d="M56 54v16M48 62h16M50.3 56.3l11.4 11.4M61.7 56.3L50.3 67.7" />
     </g>
     <g class="result-road__wheel">
-      <circle cx="160" cy="62" r="15" />
-      <path d="M160 49v26M147 62h26M151 53l18 18M169 53l-18 18" />
+      <circle class="result-road__tyre" cx="160" cy="62" r="15" />
+      <circle class="result-road__rim" cx="160" cy="62" r="8.5" />
+      <path d="M160 54v16M152 62h16M154.3 56.3l11.4 11.4M165.7 56.3l-11.4 11.4" />
     </g>
   </svg>
 </div>
