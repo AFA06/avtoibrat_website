@@ -200,3 +200,27 @@
     font-size: 11px;
   }
 }
+
+/* Shablon testlar: status filter above the bilets */
+.bilet-filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.bilet-filter__btn {
+  --f: var(--ai-brand, #1d5fd1);
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--ai-line, #e6eaf2); border-radius: 16px;
+  background: var(--ai-surface, #fff); color: var(--ai-ink, #0f172a); text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.bilet-filter__btn:hover { border-color: color-mix(in srgb, var(--f) 50%, var(--ai-line, #e6eaf2)); transform: translateY(-1px); }
+.bilet-filter__btn[aria-pressed="true"] { border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); background: color-mix(in srgb, var(--f) 8%, var(--ai-surface, #fff)); }
+.bilet-filter__btn.is-new { --f: #64748b; }
+.bilet-filter__btn.is-errors { --f: #f97316; }
+.bilet-filter__btn.is-perfect { --f: #16a34a; }
+.bilet-filter__icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: color-mix(in srgb, var(--f) 14%, transparent); color: var(--f); font-size: 22px; }
+.bilet-filter__text { display: flex; flex-direction: column; min-width: 0; }
+.bilet-filter__text b { font-size: 22px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bilet-filter__text span { color: var(--ai-ink-2, #475569); font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bilet-filter__empty { padding: 40px 16px; border: 1px dashed var(--ai-line, #e6eaf2); border-radius: 16px; text-align: center; color: var(--ai-ink-2, #475569); }
+@media (max-width: 767px) {
+  .bilet-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bilet-filter__btn { padding: 10px 12px; gap: 10px; }
+  .bilet-filter__icon { width: 34px; height: 34px; font-size: 18px; }
+  .bilet-filter__text b { font-size: 18px; }
+}

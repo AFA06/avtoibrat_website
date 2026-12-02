@@ -614,3 +614,37 @@ class AssignedOnPracticePagesTests(SelectedAssignmentTests):
         self.assertIsNone(TestSession.objects.get(pk=int(quick.url.strip("/").split("/")[-1])).assignment)
         full = self.client.get(reverse("start_mavzu_test", args=[self.topic.pk]) + "?mode=all")
         self.assertEqual(TestSession.objects.get(pk=int(full.url.strip("/").split("/")[-1])).assignment, task)
+
+
+class ShablonFilterTests(TestCase):
+    """The Shablon page sorts bilets into not solved / with mistakes / 100% for its filter."""
+
+    def test_each_bilet_gets_its_status_and_the_counts_add_up(self):
+        test_type = TestType.objects.create(nomi="Umumiy", vaqt_daqiqa=25, savollar_soni=20)
+        user = User.objects.create_user(username="filtr", password="x", unlimited=True, phone="9990777")
+        bilets = []
+        for n in range(3):
+            bilet = TestCategory.objects.create(nomi=f"Bilet F{n}", aktiv=True, show_in_shablon=True, question_count=2)
+            for i in range(2):
+                q = Question.objects.create(test_turi=test_type, kategoriya=bilet, matn_uzb=f"S{n}{i}", matn_uz_kr="-", matn_rus="-")
+                Answer.objects.create(question=q, matn_uzb="ha", togri=True)
+                Answer.objects.create(question=q, matn_uzb="yo‘q")
+            bilets.append(bilet)
+        for bilet, right in ((bilets[0], 2), (bilets[1], 1)):
+            session = TestSession.objects.create(user=user, category=bilet, test_kind="shablon", source="shablon",
+                                                 started_at=timezone.now(), finished_at=timezone.now())
+            ids = list(bilet.question_set.values_list("id", flat=True))
+            session.question_order = ids
+            session.save()
+            for qid in ids[:right]:
+                UserAnswer.objects.create(session=session, question_id=qid, is_correct=True,
+                                          selected_answer=Answer.objects.get(question_id=qid, togri=True))
+        # A Raqamli run in bilet 3 is not a bilet result.
+        TestSession.objects.create(user=user, category=bilets[2], test_kind="shablon", source="raqamli", numeric_part=1,
+                                   started_at=timezone.now(), finished_at=timezone.now())
+        self.client.force_login(user)
+        page = self.client.get(reverse("shablon_test"))
+        status = {c["nomi"]: c["status"] for c in page.context["kategoriyalar"]}
+        self.assertEqual(status, {"Bilet F0": "perfect", "Bilet F1": "errors", "Bilet F2": "new"})
+        self.assertEqual(page.context["status_counts"], {"all": 3, "new": 1, "errors": 1, "perfect": 1})
+        self.assertContains(page, 'data-filter="errors"')

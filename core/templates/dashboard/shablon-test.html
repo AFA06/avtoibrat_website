@@ -162,9 +162,28 @@
                     </script>
 
                {% include "dashboard/_assigned_summary.html" with s=assigned_summary kind="bilet" %}
+               <div class="bilet-filter" role="group" aria-label="{% trans 'Biletlarni saralash' %}">
+                   <button type="button" class="bilet-filter__btn is-all" data-filter="all" aria-pressed="true">
+                       <span class="bilet-filter__icon"><i class="ti ti-layout-grid"></i></span>
+                       <span class="bilet-filter__text"><b>{{ status_counts.all }}</b><span>{% trans "Hammasi" %}</span></span>
+                   </button>
+                   <button type="button" class="bilet-filter__btn is-new" data-filter="new" aria-pressed="false">
+                       <span class="bilet-filter__icon"><i class="ti ti-circle-dashed"></i></span>
+                       <span class="bilet-filter__text"><b>{{ status_counts.new }}</b><span>{% trans "Yechilmagan" %}</span></span>
+                   </button>
+                   <button type="button" class="bilet-filter__btn is-errors" data-filter="errors" aria-pressed="false">
+                       <span class="bilet-filter__icon"><i class="ti ti-alert-triangle"></i></span>
+                       <span class="bilet-filter__text"><b>{{ status_counts.errors }}</b><span>{% trans "Xatolar bor" %}</span></span>
+                   </button>
+                   <button type="button" class="bilet-filter__btn is-perfect" data-filter="perfect" aria-pressed="false">
+                       <span class="bilet-filter__icon"><i class="ti ti-circle-check"></i></span>
+                       <span class="bilet-filter__text"><b>{{ status_counts.perfect }}</b><span>{% trans "100% to‘g‘ri" %}</span></span>
+                   </button>
+               </div>
+               <p class="bilet-filter__empty" hidden>{% trans "Bu bo‘limda bilet yo‘q." %}</p>
                <div class="bilet-container">
                 {% for cat in kategoriyalar %}
-                    <div class="topic-card{% if cat.assigned %} is-task is-task-{{ cat.assigned.state }}{% endif %}" data-category="{{ cat.id }}" data-title="{{ cat.nomi|escape }}"{% if cat.assigned %} data-task="{{ cat.assigned.state }}" data-task-title="{{ cat.assigned.title }}"{% endif %} onclick="openPopup(this)">
+                    <div data-status="{{ cat.status }}" class="topic-card{% if cat.assigned %} is-task is-task-{{ cat.assigned.state }}{% endif %}" data-category="{{ cat.id }}" data-title="{{ cat.nomi|escape }}"{% if cat.assigned %} data-task="{{ cat.assigned.state }}" data-task-title="{{ cat.assigned.title }}"{% endif %} onclick="openPopup(this)">
                         {% include "dashboard/_assigned_tag.html" with a=cat.assigned %}
                         {% if cat.has_started %}
                         <div class="topic-card-meta">
@@ -272,16 +291,38 @@
                         });
                         </script>
                     <script>
+                        // Status filter (all / not solved / with mistakes / 100%) together with «only tasks».
                         (function () {
-                            var btn = document.querySelector("[data-task-only]");
-                            if (!btn) return;
-                            btn.addEventListener("click", function () {
-                                var on = btn.getAttribute("aria-pressed") !== "true";
-                                btn.setAttribute("aria-pressed", on ? "true" : "false");
+                            var KEY = "avtoibrat.biletFilter";
+                            var taskBtn = document.querySelector("[data-task-only]");
+                            var buttons = Array.prototype.slice.call(document.querySelectorAll(".bilet-filter__btn"));
+                            var empty = document.querySelector(".bilet-filter__empty");
+                            var status = "all";
+                            try { status = localStorage.getItem(KEY) || "all"; } catch (e) {}
+                            if (!buttons.some(function (b) { return b.dataset.filter === status; })) status = "all";
+                            function apply() {
+                                var tasksOnly = taskBtn && taskBtn.getAttribute("aria-pressed") === "true";
+                                var shown = 0;
+                                buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === status ? "true" : "false"); });
                                 document.querySelectorAll(".bilet-container > .topic-card").forEach(function (card) {
-                                    card.hidden = on && !card.dataset.task;
+                                    var hide = (status !== "all" && card.dataset.status !== status) || (tasksOnly && !card.dataset.task);
+                                    card.hidden = hide;
+                                    if (!hide) shown++;
+                                });
+                                if (empty) empty.hidden = shown > 0;
+                            }
+                            buttons.forEach(function (b) {
+                                b.addEventListener("click", function () {
+                                    status = b.dataset.filter;
+                                    try { localStorage.setItem(KEY, status); } catch (e) {}
+                                    apply();
                                 });
                             });
+                            if (taskBtn) taskBtn.addEventListener("click", function () {
+                                taskBtn.setAttribute("aria-pressed", taskBtn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+                                apply();
+                            });
+                            apply();
                         })();
                     </script>
 

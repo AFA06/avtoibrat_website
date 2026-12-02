@@ -767,10 +767,15 @@ def shablon_test(request):
             "percent": percent,
             "duration_display": duration_display,
             "assigned": assigned.get(cat.id),
+            # For the filter: never solved / solved with mistakes or skipped questions / all right.
+            "status": "new" if not has_started else ("perfect" if percent == 100 else "errors"),
         })
 
+    statuses = [cat["status"] for cat in kategoriyalar]
     return render(request, "dashboard/shablon-test.html", {
         "kategoriyalar": kategoriyalar,
+        "status_counts": {"all": len(statuses), "new": statuses.count("new"),
+                          "errors": statuses.count("errors"), "perfect": statuses.count("perfect")},
         "assigned_summary": assigned_summary({k: v for k, v in assigned.items() if k in {c.id for c in categories}}),
     })
 
