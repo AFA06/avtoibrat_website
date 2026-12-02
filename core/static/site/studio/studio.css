@@ -489,3 +489,27 @@ body .sx-btn:active{transform:scale(.98)}
   .s-shot:nth-child(n) .s-shot__quote{display:none}
   .s-shot__icon{width:30px;height:30px;font-size:15px;right:10px;bottom:10px}
 }
+
+/* Instagram: the school's latest posts as 9:16 reel covers that open on Instagram. */
+.s-insta{background:var(--s-paper);padding:clamp(80px,9vw,140px) 0}
+.s-insta__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-bottom:clamp(32px,4vw,52px)}
+.s-insta__head h2{font-size:clamp(34px,3.7vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:620}
+.s-insta__head p{margin-top:16px;color:var(--s-ink-2);max-width:48ch}
+.s-insta__profile{display:inline-flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;border:1px solid var(--s-line);border-radius:18px;color:var(--s-ink);text-decoration:none;transition:border-color .2s}
+.s-insta__profile:hover{border-color:var(--s-ink-3)}
+.s-insta__logo{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(45deg,#f9a33b,#e8336b 50%,#8a3ab9);color:#fff;font-size:24px}
+.s-insta__profile b{display:block;font-size:16px;font-weight:650}
+.s-insta__profile small{display:block;color:var(--s-ink-3);font-size:13px}
+.s-insta__follow{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:8px 14px;border-radius:999px;background:var(--s-ink);color:var(--s-paper);font-size:14px;font-weight:600}
+.s-insta__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin:0;padding:0;list-style:none}
+.s-reel{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#1b2228;color:#fff;text-decoration:none}
+.s-reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--s-out,ease)}
+.s-reel:hover img{transform:scale(1.04)}
+.s-reel::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,12,16,.88))}
+.s-reel__play{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(10,14,18,.55);backdrop-filter:blur(6px)}
+.s-reel__play svg{width:14px;height:14px;fill:#fff}
+.s-reel__cap{position:absolute;z-index:1;inset:auto 14px 14px;font-size:15px;font-weight:600;line-height:1.3}
+.s-reel:focus-visible{outline:3px solid var(--s-ink);outline-offset:3px}
+@media (max-width:900px){.s-insta__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.s-insta__profile{width:100%}.s-insta__follow{margin-left:auto}.s-reel__cap{font-size:14px;inset:auto 10px 10px}}
+:root[data-theme="dark"] .s-insta{background:#11181e}

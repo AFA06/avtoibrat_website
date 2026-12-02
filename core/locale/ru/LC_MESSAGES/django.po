@@ -3613,3 +3613,15 @@ msgstr "Запоминайте число вместе с единицей из�
 
 msgid "Hozircha javobi raqamli savollar topilmadi."
 msgstr "Вопросов с числовым ответом пока нет."
+
+msgid "Instagramda biz bilan"
+msgstr "Мы в Instagram"
+
+msgid "Natijalar, avtotest savollari tahlili va maktab hayoti — har hafta yangi videolar."
+msgstr "Результаты, разбор вопросов автотеста и жизнь школы — новые видео каждую неделю."
+
+msgid "%(n)s obunachi"
+msgstr "%(n)s подписчиков"
+
+msgid "Obuna bo‘lish"
+msgstr "Подписаться"

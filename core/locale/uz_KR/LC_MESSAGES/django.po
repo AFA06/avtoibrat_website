@@ -3606,3 +3606,15 @@ msgstr "Рақамни ўлчов бирлиги билан бирга эсла�
 
 msgid "Hozircha javobi raqamli savollar topilmadi."
 msgstr "Ҳозирча жавоби рақамли саволлар топилмади."
+
+msgid "Instagramda biz bilan"
+msgstr "Инстаграмда биз билан"
+
+msgid "Natijalar, avtotest savollari tahlili va maktab hayoti — har hafta yangi videolar."
+msgstr "Натижалар, автотест саволлари таҳлили ва мактаб ҳаёти — ҳар ҳафта янги видеолар."
+
+msgid "%(n)s obunachi"
+msgstr "%(n)s обуначи"
+
+msgid "Obuna bo‘lish"
+msgstr "Обуна бўлиш"

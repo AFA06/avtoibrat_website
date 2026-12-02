@@ -38,7 +38,7 @@ from .models import (
 from . import lockout
 from .public_site import CATEGORIES, CONTACT_TOPICS, handle_consult_form, handle_contact_form
 from .road_signs import ordered_categories, sorted_signs
-from . import journey, legal, review, topic_tests
+from . import instagram, journey, legal, review, topic_tests
 from .marathon import MINUTES_PER_QUESTION
 
 User = get_user_model()
@@ -140,7 +140,10 @@ def index(request):
         "videos": Video.objects.filter(is_active=True)[:7],
         "testimonials": Testimonial.objects.order_by("-created_at", "-pk")[:8],
         "graduates": GraduateAchievement.objects.filter(is_published=True)[:12],
-        "faqs": FAQ.objects.filter(is_active=True)[:5],
+        "faqs": FAQ.objects.filter(is_active=True)[:6],
+        "instagram_posts": instagram.posts(),
+        "instagram_url": SchoolProfile.current().instagram if SchoolProfile.current() else instagram.PROFILE_URL,
+        "instagram_followers": instagram.FOLLOWERS,
         "form_errors": form_errors,
         "form_values": form_values,
         "categories": CATEGORIES,

@@ -1,0 +1,29 @@
+{% load i18n static %}
+{% if instagram_posts %}
+<section class="s-insta" id="instagram" aria-labelledby="insta-title">
+  <div class="s-wrap">
+    <header class="s-insta__head">
+      <div>
+        <h2 id="insta-title" data-reveal>{% trans "Instagramda biz bilan" %}</h2>
+        <p data-reveal>{% trans "Natijalar, avtotest savollari tahlili va maktab hayoti — har hafta yangi videolar." %}</p>
+      </div>
+      <a class="s-insta__profile" href="{{ instagram_url }}" target="_blank" rel="noopener" data-reveal>
+        <span class="s-insta__logo" aria-hidden="true"><i class="ti ti-brand-instagram"></i></span>
+        <span><b>@avtoibrat</b><small>{% blocktrans with n=instagram_followers %}{{ n }} obunachi{% endblocktrans %}</small></span>
+        <span class="s-insta__follow">{% trans "Obuna bo‘lish" %}<i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+    </header>
+    <ul class="s-insta__grid">
+      {% for post in instagram_posts %}
+      <li data-reveal="mask">
+        <a class="s-reel" href="{{ post.url }}" target="_blank" rel="noopener">
+          <img src="{% static post.image %}" alt="" width="360" height="640" loading="lazy">
+          {% if post.is_video %}<span class="s-reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>{% endif %}
+          <span class="s-reel__cap">{{ post.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
