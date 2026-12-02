@@ -414,6 +414,16 @@ body.dark-topbar .left-sidebar .brand { background-color: #0b1f3b !important; bo
   text-transform: uppercase;
 }
 .left-sidebar .navbar-vertical .navbar-nav .menu-label.mt-0 { padding-top: 10px !important; }
+/* Collapsed sidebar (icons only): a section title is a thin divider line, not a padded grey block. */
+html.sidebar-collapsed .left-sidebar .navbar-vertical .navbar-nav .menu-label,
+html.sidebar-collapsed .left-sidebar .navbar-vertical .navbar-nav .menu-label.mt-0 {
+  height: 1px !important;
+  margin: 12px 14px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html.sidebar-collapsed .left-sidebar .navbar-vertical .navbar-nav .menu-label.mt-0 { margin-top: 6px !important; }
 .left-sidebar .menu-body .nav-item .nav-link {
   margin: 1px 0;
   padding: 9px 12px !important;
