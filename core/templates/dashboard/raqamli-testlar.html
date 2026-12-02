@@ -14,6 +14,18 @@
       <h1>{% trans "Raqamli testlar" %}</h1>
       <p>{% blocktrans with n=question_count %}Javobi raqam bo‘lgan barcha {{ n }} ta savol — tezlik, masofa, millimetr, foiz, yosh — ikki teng qismga bo‘lingan. Qismni yeching, so‘ng xatolar ustida ishlab 100% ga yeting.{% endblocktrans %}</p>
     </div>
+    {% if overall.attempted %}
+    <div class="nt-hero__progress">
+      <div class="nt-hero__ring" style="--p: {{ overall.percent }}" role="img" aria-label="{% blocktrans with p=overall.percent %}{{ p }}% o‘zlashtirildi{% endblocktrans %}">
+        <b>{{ overall.percent }}%</b>
+      </div>
+      <div>
+        <b>{{ overall.learned }} / {{ overall.total }}</b>
+        <span>{% trans "savol o‘zlashtirildi" %}</span>
+        <small>{% blocktrans with n=parts|length %}{{ n }} ta qism{% endblocktrans %}</small>
+      </div>
+    </div>
+    {% endif %}
   </header>
 
   {% if question_count %}

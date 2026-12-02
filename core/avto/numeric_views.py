@@ -61,6 +61,8 @@ def part_card(user, number, question_ids):
         "session": latest,
         "answered": 0, "correct": 0, "percent": 0, "progress": 0,
         "mistakes": sum(states.get(qid) is False for qid in question_ids),
+        "learned": sum(states.get(qid) is True for qid in question_ids),
+        "attempted": bool(states),
         "mastered": bool(total) and all(states.get(qid) is True for qid in question_ids),
         "active": active if active and not active.marathon_retry else None,
         "retry_session": active if active and active.marathon_retry else None,
@@ -85,9 +87,18 @@ def part_card(user, number, question_ids):
 def numeric_page(request):
     parts = numeric.build_parts()
     cards = [part_card(request.user, n, [q.id for q in parts[n]]) for n in numeric.PARTS]
+    total = sum(c["total"] for c in cards)
+    learned = sum(c["learned"] for c in cards)
     return render(request, "dashboard/raqamli-testlar.html", {
         "parts": cards,
-        "question_count": sum(c["total"] for c in cards),
+        "question_count": total,
+        # Both parts together: a question counts as learned while its latest answer is right.
+        "overall": {
+            "attempted": any(c["attempted"] for c in cards),
+            "learned": learned,
+            "total": total,
+            "percent": round(learned * 100 / total) if total else 0,
+        },
     })
 
 
