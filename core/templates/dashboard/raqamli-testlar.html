@@ -8,7 +8,13 @@
 
 {% block content %}
 <div class="nt">
-  <h1 class="nt-title"><i class="ti ti-calculator"></i> {% trans "Raqamli testlar" %}</h1>
+  <header class="nt-hero">
+    <span class="nt-hero__icon"><i class="ti ti-calculator"></i></span>
+    <div>
+      <h1>{% trans "Raqamli testlar" %}</h1>
+      <p>{% blocktrans with n=question_count %}Javobi raqam bo‘lgan barcha {{ n }} ta savol — tezlik, masofa, millimetr, foiz, yosh — ikki teng qismga bo‘lingan. Qismni yeching, so‘ng xatolar ustida ishlab 100% ga yeting.{% endblocktrans %}</p>
+    </div>
+  </header>
 
   {% if question_count %}
   <div class="nt-parts">
