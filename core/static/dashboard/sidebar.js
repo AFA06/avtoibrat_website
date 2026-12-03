@@ -62,7 +62,10 @@
     // The icon says what a click will do: « folds the open menu, » opens the folded one;
     // on phones ≡ opens the drawer and ✕ closes it.
     const icon = toggle.querySelector("i") || toggle.appendChild(document.createElement("i"));
-    const LABELS = { fold: "Menyuni yig‘ish", unfold: "Menyuni ochish", close: "Menyuni yopish" };
+    const LABELS = ({
+      ru: { fold: "Свернуть меню", unfold: "Развернуть меню", close: "Закрыть меню" },
+      "uz-kr": { fold: "Менюни йиғиш", unfold: "Менюни очиш", close: "Менюни ёпиш" },
+    })[(document.documentElement.lang || "").toLowerCase()] || { fold: "Menyuni yig‘ish", unfold: "Menyuni ochish", close: "Menyuni yopish" };
 
     function syncToggle() {
       const open = isOpen();

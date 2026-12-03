@@ -1,5 +1,5 @@
 {% extends "dashboard/base_panel.html" %}
-{% load i18n static l10n %}
+{% load i18n static l10n avto_extras %}
 
 {% block extra_css %}
 <link href="{% static 'dashboard/dashboard-stats.css' %}" rel="stylesheet" type="text/css" />
@@ -140,7 +140,7 @@
         <a class="ds-row" href="{% url 'test_result' r.id %}">
           <span class="ds-score ds-score--{{ r.level }}">{{ r.percent }}%</span>
           <span class="ds-row__main">
-            <strong>{{ r.name }}</strong>
+            <strong>{{ r.name|ticket }}</strong>
             <small>{{ r.correct }}/{{ r.size }} · {{ r.when|date:"d.m.Y H:i" }}</small>
           </span>
           <i class="ti ti-chevron-right"></i>
@@ -159,7 +159,7 @@
     <ul class="ds-list">
       {% for w in weak %}
       <li class="ds-weak">
-        <div class="ds-weak__top"><strong>{{ w.name }}</strong><span>{{ w.accuracy }}%</span></div>
+        <div class="ds-weak__top"><strong>{{ w.name|ticket }}</strong><span>{{ w.accuracy }}%</span></div>
         <div class="ds-meter"><span style="width:{{ w.accuracy }}%"></span></div>
         <small>{{ w.wrong }} {% trans "ta xato" %}</small>
       </li>

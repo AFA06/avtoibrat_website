@@ -6,6 +6,7 @@ dashboard carousel and the bell, but it stays readable on the news page, marked 
 """
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.db.models import Q
 from django.utils import timezone, translation
 
@@ -14,12 +15,12 @@ from .db_storage import public_storage
 
 class News(models.Model):
     CATEGORIES = (
-        ("news", "Yangilik"),
-        ("discount", "Chegirma"),
-        ("rules", "Qoidalar"),
-        ("questions", "Yangi savollar"),
-        ("update", "Platforma yangilanishi"),
-        ("event", "Tadbir"),
+        ("news", _("Yangilik")),
+        ("discount", _("Chegirma")),
+        ("rules", _("Qoidalar")),
+        ("questions", _("Yangi savollar")),
+        ("update", _("Platforma yangilanishi")),
+        ("event", _("Tadbir")),
     )
     # icon (Tabler) and colour per category, shared by the student pages, the bell and the admin list
     STYLE = {

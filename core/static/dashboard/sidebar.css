@@ -237,3 +237,6 @@ html.sidebar-collapsed .left-sidebar .brand .logo {
   letter-spacing: -0.005em;
   white-space: nowrap;
 }
+/* Cyrillic labels run wider: a touch smaller, and a long one wraps instead of being cut at the sidebar edge */
+html[lang="uz-kr"] .left-sidebar .menu-body .nav-item .nav-link,
+html[lang="ru"] .left-sidebar .menu-body .nav-item .nav-link { font-size: 13px; letter-spacing: -0.01em; white-space: normal; line-height: 1.25; }

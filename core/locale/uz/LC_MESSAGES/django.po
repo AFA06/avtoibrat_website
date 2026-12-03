@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-04 07:23+0500\n"
+"POT-Creation-Date: 2026-12-03 21:19+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,574 +17,4557 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: avto/admin.py:15
-msgid "Javob"
+#: avto/admin.py:60 templates/dashboard/ohshash-savollar.html:20
+#: templates/faq.html:4 templates/faq.html:9 templates/site/base.html:36
+#: templates/site/base.html:79
+msgid "Savollar"
 msgstr ""
 
-#: avto/admin.py:16
-msgid "Javoblar"
+#: avto/cheatsheet.py:12 avto/numeric.py:40 templates/exam/exam.html:202
+msgid "Tezlik"
 msgstr ""
 
-#: avto/admin.py:27
-#, fuzzy
-#| msgid "Asosiy ma'lumotlar"
-msgid "Asosiy ma’lumotlar"
-msgstr "Asosiy ma’lumotlar"
-
-#: avto/admin.py:28
-msgid "Media fayllar"
+#: avto/cheatsheet.py:13
+msgid "Belgi bilan boshqa tezlik oʻrnatilgan boʻlsa, shu belgi amal qiladi."
 msgstr ""
 
-#: avto/admin.py:42
-msgid "Ko‘rinish"
+#: avto/cheatsheet.py:15
+msgid "Aholi punktida"
 msgstr ""
 
-#: avto/admin.py:43
-msgid "Parametrlar"
+#: avto/cheatsheet.py:16 avto/cheatsheet.py:17 avto/cheatsheet.py:18
+#: avto/cheatsheet.py:19 avto/cheatsheet.py:22 avto/cheatsheet.py:23
+#: avto/cheatsheet.py:24 avto/cheatsheet.py:25 avto/cheatsheet.py:28
+#: avto/cheatsheet.py:29 avto/cheatsheet.py:30
+msgid "km/soat"
 msgstr ""
 
-#: avto/models.py:309
-msgid "Savol matni"
+#: avto/cheatsheet.py:16
+msgid "Aholi punktlarida umumiy chegara"
 msgstr ""
 
-#: avto/models.py:316
-msgid "Rasm"
+#: avto/cheatsheet.py:17
+msgid "Toshkent, Nukus, viloyat va tuman markazlarida"
 msgstr ""
 
-#: avto/models.py:325
-msgid "Audio (O‘zbek lotin/krill)"
+#: avto/cheatsheet.py:18
+msgid "Maktab va bolalar bogʻchasidan 300 m oldin va keyin (belgi boʻlsa)"
 msgstr ""
 
-#: avto/models.py:332
-#, fuzzy
-#| msgid "Русский"
-msgid "Audio (Русский)"
-msgstr "Ruscha"
-
-#: avto/models.py:335
-msgid "Video URL"
+#: avto/cheatsheet.py:19
+msgid "Turar joy dahalari va hovlilarda"
 msgstr ""
 
-#: core/settings.py:121
+#: avto/cheatsheet.py:21
+msgid "Aholi punktidan tashqarida"
+msgstr ""
+
+#: avto/cheatsheet.py:22
+msgid "Yengil avtomobil va 3,5 t gacha yuk avtomobili"
+msgstr ""
+
+#: avto/cheatsheet.py:23
+msgid "Shaharlararo avtobus va mikroavtobus"
+msgstr ""
+
+#: avto/cheatsheet.py:24
+msgid ""
+"Boshqa avtobuslar, tirkamali avtomobil, mototsikl, 3,5 t dan ogʻir yuk "
+"avtomobili"
+msgstr ""
+
+#: avto/cheatsheet.py:25
+msgid "Avtopoyezdlar"
+msgstr ""
+
+#: avto/cheatsheet.py:27
+msgid "Hamma yoʻllarda"
+msgstr ""
+
+#: avto/cheatsheet.py:28
+msgid "Yuk kuzovida odam yoki tashkiliy bolalar guruhi tashilganda"
+msgstr ""
+
+#: avto/cheatsheet.py:29
+msgid "Mexanik transportni shatakka olganda"
+msgstr ""
+
+#: avto/cheatsheet.py:30
+msgid ""
+"Tezligi 40 km/soatdan kam transport avtomagistralda harakatlana olmaydi"
+msgstr ""
+
+#: avto/cheatsheet.py:36
+msgid "Masofalar"
+msgstr ""
+
+#: avto/cheatsheet.py:37
+msgid ""
+"Eng koʻp so‘raladigan raqamlar: qancha metr oldin toʻxtash, ogohlantirish, "
+"ulash mumkin."
+msgstr ""
+
+#: avto/cheatsheet.py:39 avto/cheatsheet.py:117
+msgid "Toʻxtash va toʻxtab turish"
+msgstr ""
+
+#: avto/cheatsheet.py:40 avto/cheatsheet.py:41 avto/cheatsheet.py:42
+#: avto/cheatsheet.py:43 avto/cheatsheet.py:44 avto/cheatsheet.py:47
+#: avto/cheatsheet.py:48 avto/cheatsheet.py:49 avto/cheatsheet.py:52
+#: avto/cheatsheet.py:53 avto/cheatsheet.py:54 avto/cheatsheet.py:55
+#: avto/cheatsheet.py:58 avto/cheatsheet.py:59 avto/cheatsheet.py:60
+#: avto/cheatsheet.py:78 avto/cheatsheet.py:81 avto/cheatsheet.py:82
+#: avto/cheatsheet.py:83 avto/cheatsheet.py:86 avto/journey_views.py:41
+#: templates/dashboard/journey.html:121
+msgid "m"
+msgstr ""
+
+#: avto/cheatsheet.py:40
+msgid ""
+"Piyodalar oʻtish joyi va velosiped yoʻlkasi kesishmasigacha — toʻxtash "
+"taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:41
+msgid "Yoʻnalishli transport bekatidan oldin va keyin — toʻxtash taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:42
+msgid ""
+"Transport qayrilib oladigan joyga yetmasdan va oʻtib — toʻxtash taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:43
+msgid "Temir yoʻl kesishmasining ikkala tomonida — toʻxtab turish taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:44
+msgid ""
+"Toʻxtagan transport bilan sidirgʻa chiziq orasida 3 m dan kam qolsa — "
+"toʻxtash taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:46
+msgid "Koʻrinish"
+msgstr ""
+
+#: avto/cheatsheet.py:47
+msgid ""
+"Koʻrinish 100 m dan kam joyda qayrilib olish, quvib oʻtish va dongliklar "
+"yonida toʻxtash taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:48
+msgid ""
+"Qarshidan kelayotgan transportga 150 m qolganda yaqinni yorituvchi faraga "
+"oʻting"
+msgstr ""
+
+#: avto/cheatsheet.py:49
+msgid ""
+"Temir yoʻl kesishmasigacha 100 m dan kam qolsa quvib oʻtish taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:51
+msgid "Ogohlantirish va temir yoʻl"
+msgstr ""
+
+#: avto/cheatsheet.py:52
+msgid ""
+"Avariya belgisini qoʻying: aholi punktida 15 m, tashqarida 30 m dan kam "
+"boʻlmagan masofada"
+msgstr ""
+
+#: avto/cheatsheet.py:53
+msgid "Shlagbaum boʻlsa, unga kamida 5 m qolganda toʻxtang"
+msgstr ""
+
+#: avto/cheatsheet.py:54
+msgid "Shlagbaum boʻlmasa, birinchi relsga kamida 10 m qolganda toʻxtang"
+msgstr ""
+
+#: avto/cheatsheet.py:55
+msgid ""
+"Kesishmada majburiy toʻxtaganda odamni poyezd tomonga 1000 m gacha yuboring"
+msgstr ""
+
+#: avto/cheatsheet.py:57
+msgid "Shatakka olish"
+msgstr ""
+
+#: avto/cheatsheet.py:58
+msgid "Egiluvchan ulagich bilan shatakka olishda orasidagi masofa"
+msgstr ""
+
+#: avto/cheatsheet.py:59
+msgid "Qattiq ulagichda masofa 4 m dan oshmasin"
+msgstr ""
+
+#: avto/cheatsheet.py:60
+msgid ""
+"Ulagich bilan birga umumiy uzunlik 20 m dan oshsa, shatakka olish "
+"taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:66
+msgid "Yosh, vazn va oʻlcham"
+msgstr ""
+
+#: avto/cheatsheet.py:67
+msgid "Yosh chegaralari, yuk avtomobili va yuk oʻlchamlari."
+msgstr ""
+
+#: avto/cheatsheet.py:69 avto/numeric.py:43
+msgid "Yosh"
+msgstr ""
+
+#: avto/cheatsheet.py:70 avto/cheatsheet.py:71 avto/cheatsheet.py:72
+msgid "yosh"
+msgstr ""
+
+#: avto/cheatsheet.py:70
+msgid "Velosiped, arava va hayvon haydash uchun eng kam yosh"
+msgstr ""
+
+#: avto/cheatsheet.py:71
+msgid "Moped va skuter boshqarish uchun eng kam yosh"
+msgstr ""
+
+#: avto/cheatsheet.py:72
+msgid ""
+"12 yoshgacha bolalar old oʻrindiqda faqat maxsus qurilma bilan tashiladi"
+msgstr ""
+
+#: avto/cheatsheet.py:74
+msgid "Yuk va odam tashish"
+msgstr ""
+
+#: avto/cheatsheet.py:75
+msgid "tonna"
+msgstr ""
+
+#: avto/cheatsheet.py:75
+msgid ""
+"Ruxsat etilgan toʻliq vazn chegarasi: undan ogʻir yuk avtomobillariga "
+"alohida cheklovlar"
+msgstr ""
+
+#: avto/cheatsheet.py:76
+msgid "kishi"
+msgstr ""
+
+#: avto/cheatsheet.py:76
+msgid ""
+"Yuk kuzovida kabinani qoʻshib 8 kishigacha — «C» toifa; 8 dan koʻp boʻlsa "
+"«D» ham kerak"
+msgstr ""
+
+#: avto/cheatsheet.py:77
+msgid "yil"
+msgstr ""
+
+#: avto/cheatsheet.py:77
+msgid "Yuk kuzovida odam tashish uchun «C» toifada kamida 3 yillik tajriba"
+msgstr ""
+
+#: avto/cheatsheet.py:78
+msgid "Odam tashiydigan yuk kuzovi bortining eng kam balandligi"
+msgstr ""
+
+#: avto/cheatsheet.py:80
+msgid "Yuk va transport oʻlchami"
+msgstr ""
+
+#: avto/cheatsheet.py:81
+msgid ""
+"Yuk oldi yoki orqasidan 1 m dan ortiq chiqsa — «Katta oʻlchamli yuk» belgisi"
+msgstr ""
+
+#: avto/cheatsheet.py:82
+msgid "Yuk yon tomondan 0,4 m dan ortiq chiqsa — xuddi shu belgi"
+msgstr ""
+
+#: avto/cheatsheet.py:83
+msgid ""
+"Velosiped va yengil avtomobil tomidagi yuk uzunligi/eni boʻyicha 0,5 m dan "
+"ortiq chiqmasin"
+msgstr ""
+
+#: avto/cheatsheet.py:84
+msgid "eni"
+msgstr ""
+
+#: avto/cheatsheet.py:84
+msgid "Eni 2,55 m (sovitgichda 2,6 m) dan oshsa — katta oʻlchamli"
+msgstr ""
+
+#: avto/cheatsheet.py:85
+msgid "balandligi"
+msgstr ""
+
+#: avto/cheatsheet.py:85
+msgid "Yoʻl sathidan balandligi 4 m dan oshsa — katta oʻlchamli"
+msgstr ""
+
+#: avto/cheatsheet.py:86
+msgid ""
+"Uzunligi: yakka transport 12 m, avtopoyezd 20 m dan oshsa — katta oʻlchamli"
+msgstr ""
+
+#: avto/cheatsheet.py:88
+msgid "Shina protektori"
+msgstr ""
+
+#: avto/cheatsheet.py:89 avto/cheatsheet.py:90 avto/cheatsheet.py:91
+#: avto/cheatsheet.py:92
+msgid "mm"
+msgstr ""
+
+#: avto/cheatsheet.py:89
+msgid ""
+"Yengil avtomobil va 3,5 t gacha yuk avtomobili: qoldiq 1,6 mm dan kam "
+"boʻlmasin"
+msgstr ""
+
+#: avto/cheatsheet.py:90
+msgid "Avtobus: 2,0 mm dan kam boʻlmasin"
+msgstr ""
+
+#: avto/cheatsheet.py:91
+msgid "Ogʻir yuk avtomobili va tirkama: 1,0 mm dan kam boʻlmasin"
+msgstr ""
+
+#: avto/cheatsheet.py:92
+msgid "Mototsikl va moped: 0,8 mm dan kam boʻlmasin"
+msgstr ""
+
+#: avto/cheatsheet.py:98
+msgid "Quvib oʻtish"
+msgstr ""
+
+#: avto/cheatsheet.py:99
+msgid "Qayerda mumkin emas va qanday boshlanadi."
+msgstr ""
+
+#: avto/cheatsheet.py:101
+msgid "Tartibga solingan chorrahalarda"
+msgstr ""
+
+#: avto/cheatsheet.py:102
+msgid "Asosiy boʻlmagan yoʻldan tartibga solinmagan chorrahaga kirishda"
+msgstr ""
+
+#: avto/cheatsheet.py:103
+msgid "Koʻprik, yoʻl oʻtkazgich, estakadada va ularning ostida"
+msgstr ""
+
+#: avto/cheatsheet.py:104
+msgid "Piyodalar oʻtish joylarida"
+msgstr ""
+
+#: avto/cheatsheet.py:105
+msgid "Temir yoʻl kesishmasida va undan oldin 100 m dan kam qolganda"
+msgstr ""
+
+#: avto/cheatsheet.py:106
+msgid "Quvib yoki aylanib oʻtayotgan transportni"
+msgstr ""
+
+#: avto/cheatsheet.py:107
+msgid "Tepalik oxirida va yoʻl koʻrinishi cheklangan joylarda"
+msgstr ""
+
+#: avto/cheatsheet.py:108
+msgid "3.20 va 3.22 belgilari taʼsir oraligʻida"
+msgstr ""
+
+#: avto/cheatsheet.py:109
+msgid ""
+"Boshlashdan oldin chap burilish ishorasini yoqing va yoʻl boʻshligiga "
+"ishonch hosil qiling"
+msgstr ""
+
+#: avto/cheatsheet.py:110
+msgid "Quvib oʻtgach, avvalgi qatorga xalaqit bermay qayting"
+msgstr ""
+
+#: avto/cheatsheet.py:111
+msgid "Chapga burilish ishorasini bergan transportni oʻng tomondan oʻtasiz"
+msgstr ""
+
+#: avto/cheatsheet.py:112
+msgid "Quvib oʻtilayotgan haydovchi tezlikni oshirishi taqiqlanadi"
+msgstr ""
+
+#: avto/cheatsheet.py:118
+msgid "Qayerda mumkin, qayerda taqiqlanadi."
+msgstr ""
+
+#: avto/cheatsheet.py:120
+msgid ""
+"Yoʻlning oʻng tomonida, yoʻl yoqasida; u boʻlmasa — qatnov qismi chetida"
+msgstr ""
+
+#: avto/cheatsheet.py:121
+msgid ""
+"Aholi punktida har yoʻnalishda bittadan tasma boʻlgan yoki bir tomonlama "
+"yoʻlda chap tomonda ham mumkin"
+msgstr ""
+
+#: avto/cheatsheet.py:122
+msgid "Temir yoʻl kesishmasi, tunnel, tramvay yoʻli ustida"
+msgstr ""
+
+#: avto/cheatsheet.py:123
+msgid "Piyodalar oʻtish joyi va velosiped yoʻlkasi kesishmasi (10 m gacha)"
+msgstr ""
+
+#: avto/cheatsheet.py:124
+msgid "Bekat maydonchasi va undan 15 m gacha"
+msgstr ""
+
+#: avto/cheatsheet.py:125
+msgid "Koʻrinish 100 m dan kam boʻlgan dongliklar va xavfli burilishlarda"
+msgstr ""
+
+#: avto/cheatsheet.py:126
+msgid ""
+"Svetofor yoki belgini boshqa haydovchidan toʻsadigan, piyodaga xalaqit "
+"beradigan joyda"
+msgstr ""
+
+#: avto/cheatsheet.py:127
+msgid ""
+"Uchtadan kam tasmali koʻprik, yoʻl oʻtkazgich, estakada ustida va ostida"
+msgstr ""
+
+#: avto/cheatsheet.py:128
+msgid "Velosipedchilar tasmasida (odam tushirish va mindirishdan tashqari)"
+msgstr ""
+
+#: avto/cheatsheet.py:129
+msgid "3.27 belgisi yoki 1.4 chizigʻi taʼsir oraligʻida"
+msgstr ""
+
+#: avto/cheatsheet.py:130
+msgid "Turar joy dahasida dvigatel yoqilgan holda turish"
+msgstr ""
+
+#: avto/cheatsheet.py:131
+msgid ""
+"Eshikni boshqalarga xalaqit beradigan yoki xavf tugʻdiradigan paytda ochish"
+msgstr ""
+
+#: avto/cheatsheet.py:132
+msgid ""
+"Tashlab ketishdan oldin transport oʻz-oʻzidan yurib ketmasligini taʼminlang"
+msgstr ""
+
+#: avto/cheatsheet.py:137
+msgid "Chiroq va ishoralar"
+msgstr ""
+
+#: avto/cheatsheet.py:138
+msgid "Fara, burilish ko‘rsatkichi, avariya ishorasi va signal."
+msgstr ""
+
+#: avto/cheatsheet.py:140
+msgid ""
+"Qorongʻida, koʻrinish yomon boʻlganda va tunnelda fara yoqilgan boʻlsin"
+msgstr ""
+
+#: avto/cheatsheet.py:141
+msgid "Yoritilgan yoʻlda yaqinni yorituvchi fara"
+msgstr ""
+
+#: avto/cheatsheet.py:142
+msgid "Qarshidan kelayotganga 150 m qolganda yaqinni yorituvchi faraga oʻting"
+msgstr ""
+
+#: avto/cheatsheet.py:143
+msgid ""
+"Koʻzi qamashgan haydovchi: avariya ishorasi, bir qatorda tezlikni kamaytirib"
+" toʻxtaydi"
+msgstr ""
+
+#: avto/cheatsheet.py:144
+msgid ""
+"Kunduzi yaqin chiroq: tashkiliy kolonna, yoʻlovchi avtobusi, bolalar guruhi,"
+" xavfli yuk, shatakka olish, kuchli yogʻin, mototsikl va moped"
+msgstr ""
+
+#: avto/cheatsheet.py:145
+msgid ""
+"Tumanga qarshi fara — koʻrinish yomon boʻlganda; orqa tuman chiroqi faqat "
+"shunda"
+msgstr ""
+
+#: avto/cheatsheet.py:146
+msgid "Orqa tuman chiroqini stop-signalga ulash"
+msgstr ""
+
+#: avto/cheatsheet.py:147
+msgid "Burilish ishorasi manyovrdan oldinroq beriladi va tugagach oʻchiriladi"
+msgstr ""
+
+#: avto/cheatsheet.py:148
+msgid ""
+"Qoʻl ishorasi — chapga: chap qoʻl yonga yoki oʻng qoʻl tirsakdan toʻgʻri "
+"burchak bilan yuqoriga"
+msgstr ""
+
+#: avto/cheatsheet.py:149
+msgid ""
+"Qoʻl ishorasi — oʻngga: oʻng qoʻl yonga yoki chap qoʻl tirsakdan yuqoriga"
+msgstr ""
+
+#: avto/cheatsheet.py:150
+msgid ""
+"Avariya ishorasi: YTH, taqiqlangan joyda majburiy toʻxtash, koʻz qamashishi,"
+" shatakka olish, bolalar chiqayotganda"
+msgstr ""
+
+#: avto/cheatsheet.py:151
+msgid ""
+"Ovozli signal faqat aholi punktidan tashqarida quvib oʻtishda ogohlantirish "
+"yoki YTHning oldini olish uchun"
+msgstr ""
+
+#: avto/cheatsheet.py:152
+msgid "Ishora berish sizga oldin oʻtish huquqini bermaydi"
+msgstr ""
+
+#: avto/cheatsheet.py:157
+msgid "Temir yoʻl, magistral, turar joy"
+msgstr ""
+
+#: avto/cheatsheet.py:158
+msgid "Alohida joylar uchun alohida qoidalar."
+msgstr ""
+
+#: avto/cheatsheet.py:160
+msgid ""
+"Temir yoʻl: shlagbaum yopiq yoki yopilayotgan boʻlsa kirish — svetoforga "
+"qaramay"
+msgstr ""
+
+#: avto/cheatsheet.py:161
+msgid ""
+"Temir yoʻl: svetofor taqiqlovchi, navbatchi taqiqlagan yoki poyezd koʻrinib "
+"turganda"
+msgstr ""
+
+#: avto/cheatsheet.py:162
+msgid "Temir yoʻl: kesishma ortida tirbandlik boʻlsa kirish mumkin emas"
+msgstr ""
+
+#: avto/cheatsheet.py:163
+msgid "Temir yoʻl: tezligi 8 km/soatdan kam transport ruxsatsiz oʻtolmaydi"
+msgstr ""
+
+#: avto/cheatsheet.py:164
+msgid ""
+"Kesishmada majburiy toʻxtasangiz: odamlarni tushiring, ikki kishini 1000 m "
+"ga yuboring, umumiy xatar ishorasi — 1 uzun + 3 qisqa"
+msgstr ""
+
+#: avto/cheatsheet.py:165
+msgid ""
+"Avtomagistral: piyoda, velosiped, moped, traktor, tezligi 40 km/soatdan kam "
+"transport"
+msgstr ""
+
+#: avto/cheatsheet.py:166
+msgid ""
+"Avtomagistral: yuk avtomobili chetki chap qatorda; toʻxtash (maxsus "
+"maydonchadan tashqari); orqaga yurish; qayrilib olish"
+msgstr ""
+
+#: avto/cheatsheet.py:167
+msgid ""
+"Avtomagistralda majburiy toʻxtasangiz: belgi qoʻying va chetki tasmaga "
+"chiqing"
+msgstr ""
+
+#: avto/cheatsheet.py:168
+msgid "Turar joy dahasida (5.38 / 5.39) piyodalar ustun, tezlik 20 km/soat"
+msgstr ""
+
+#: avto/cheatsheet.py:169
+msgid ""
+"Turar joy dahasida: haydashni oʻrgatish, dvigatel yoqilgan holda turish"
+msgstr ""
+
+#: avto/cheatsheet.py:170
+msgid "Turar joy dahasidan chiqishda hammaga yoʻl bering"
+msgstr ""
+
+#: avto/cheatsheet.py:171
+msgid "1.13 belgisi (tik pasayish): uzatma yoki ilashishni ajratib yurish"
+msgstr ""
+
+#: avto/cheatsheet.py:172
+msgid ""
+"Tormoz ishlamay qolsa, tik nishablikda avariya yoʻliga (5.40) burilib "
+"toʻxtating"
+msgstr ""
+
+#: avto/cheatsheet.py:177
+msgid "Shatakka olish, odam va yuk tashish"
+msgstr ""
+
+#: avto/cheatsheet.py:178
+msgid "Taqiqlangan holatlar va majburiy shartlar."
+msgstr ""
+
+#: avto/cheatsheet.py:180
+msgid "Shatakka olinayotgan transportning rulida haydovchi boʻlishi shart"
+msgstr ""
+
+#: avto/cheatsheet.py:181
+msgid ""
+"Shatakka olgan transportda yaqinni yorituvchi fara yoqilgan, shatakka "
+"olinganda avariya ishorasi"
+msgstr ""
+
+#: avto/cheatsheet.py:182
+msgid ""
+"Rul boshqaruvi ishlamaydigan transportni (qisman ortishdan tashqari) "
+"shatakka olish"
+msgstr ""
+
+#: avto/cheatsheet.py:183
+msgid ""
+"Ikki va undan koʻp transportni shatakka olish; mototsikl, moped, skuter "
+"bilan yoki ularni shatakka olish"
+msgstr ""
+
+#: avto/cheatsheet.py:184
+msgid "Yaxmalak, sirpanchiq yoʻlda egiluvchan ulagich bilan shatakka olish"
+msgstr ""
+
+#: avto/cheatsheet.py:185
+msgid "Shatakka olingan avtobus, trolleybus yoki yuk kuzovida odam tashish"
+msgstr ""
+
+#: avto/cheatsheet.py:186
+msgid "Bolalarni yuk avtomobili kuzovida tashish"
+msgstr ""
+
+#: avto/cheatsheet.py:187
+msgid ""
+"Transport kabinasidan tashqarida odam tashish (odam tashishga moslangan "
+"bortli yuk avtomobili bundan mustasno)"
+msgstr ""
+
+#: avto/cheatsheet.py:188
+msgid "Odam soni texnik tavsifnomadagi miqdordan oshishi"
+msgstr ""
+
+#: avto/cheatsheet.py:189
+msgid "12 yoshgacha bolani maxsus qurilmasiz old oʻrindiqda tashish"
+msgstr ""
+
+#: avto/cheatsheet.py:190
+msgid ""
+"Haydovchi va old oʻrindiqdagi yoʻlovchi harakatdan oldin xavfsizlik kamarini"
+" taqadi; mototsiklda — qadalgan shlem"
+msgstr ""
+
+#: avto/cheatsheet.py:191
+msgid ""
+"Katta oʻlchamli yukda kechasi oldi — oq, orqasi — qizil chiroq yoki "
+"qaytargich"
+msgstr ""
+
+#: avto/cheatsheet.py:192
+msgid ""
+"Mast holatda yoki dori-darmon taʼsirida, charchoq va betoblikda boshqarish"
+msgstr ""
+
+#: avto/cheatsheet.py:197
+msgid "Yoʻl berish"
+msgstr ""
+
+#: avto/cheatsheet.py:198
+msgid "Navbat qoidalarda koʻrsatilmagan boʻlsa, oʻng tomondagiga yoʻl bering."
+msgstr ""
+
+#: avto/cheatsheet.py:200
+msgid ""
+"Yoʻllar kesishganda va navbat belgilanmagan boʻlsa — oʻng tomondan "
+"kelayotganga yoʻl bering"
+msgstr ""
+
+#: avto/cheatsheet.py:201
+msgid ""
+"Chorrahada burilayotganda kesayotgan yoʻldagi piyodaga va velosipedchiga "
+"yoʻl bering"
+msgstr ""
+
+#: avto/cheatsheet.py:202
+msgid "Aylanma chorrahada aylanada harakatlanayotgan transport ustun"
+msgstr ""
+
+#: avto/cheatsheet.py:203
+msgid "Qayta tizilishda bir vaqtda — oʻng tomondagiga yoʻl bering"
+msgstr ""
+
+#: avto/cheatsheet.py:204
+msgid "Yondosh hududdan yoʻlga chiqishda hammaga yoʻl bering"
+msgstr ""
+
+#: avto/cheatsheet.py:205
+msgid ""
+"Chorrahadan tashqarida chapga burilish yoki qayrilishda qarshidan "
+"kelayotganlarga yoʻl bering"
+msgstr ""
+
+#: avto/cheatsheet.py:206
+msgid ""
+"Tartibga solinmagan piyodalar oʻtish joyida tezlikni kamaytiring yoki "
+"toʻxtang"
+msgstr ""
+
+#: avto/cheatsheet.py:207
+msgid "Oq hassali koʻzi ojiz piyodani har doim oʻtkazing"
+msgstr ""
+
+#: avto/cheatsheet.py:208
+msgid ""
+"«Bolalar guruhini tashish» belgili, avariya ishorali transport toʻxtasa — "
+"sekinlashing, zarur boʻlsa toʻxtang"
+msgstr ""
+
+#: avto/cheatsheet.py:209
+msgid ""
+"Tirbandlik boʻlsa chorrahaga kirmang: koʻndalang harakatga xalaqit berasiz"
+msgstr ""
+
+#: avto/cheatsheet.py:214
+msgid "Imtihon va foizlar"
+msgstr ""
+
+#: avto/cheatsheet.py:215
+msgid "AvtoIbrat real imtihonida oʻtish uchun nechta xato mumkin."
+msgstr ""
+
+#: avto/cheatsheet.py:217
+msgid "20 savolli imtihon"
+msgstr ""
+
+#: avto/cheatsheet.py:218 avto/cheatsheet.py:223 avto/cheatsheet.py:228
+#: templates/dashboard/dashboard.html:95
+msgid "xato"
+msgstr ""
+
+#: avto/cheatsheet.py:218
+msgid "Ruxsat etilgan xatolar; 3-xatoda imtihon tugaydi"
+msgstr ""
+
+#: avto/cheatsheet.py:219
+msgid "Oʻtish uchun kamida 18 ta toʻgʻri javob"
+msgstr ""
+
+#: avto/cheatsheet.py:220 avto/cheatsheet.py:225 avto/views.py:412
+#: avto/views.py:413
+msgid "daqiqa"
+msgstr ""
+
+#: avto/cheatsheet.py:220 avto/cheatsheet.py:225
+msgid "Har savolga 1 daqiqa"
+msgstr ""
+
+#: avto/cheatsheet.py:222
+msgid "50 savolli imtihon"
+msgstr ""
+
+#: avto/cheatsheet.py:223
+msgid "Ruxsat etilgan xatolar; 5-xatoda imtihon tugaydi"
+msgstr ""
+
+#: avto/cheatsheet.py:224
+msgid "Oʻtish uchun kamida 46 ta toʻgʻri javob"
+msgstr ""
+
+#: avto/cheatsheet.py:227
+msgid "Bilet (Imtihonga yoʻl)"
+msgstr ""
+
+#: avto/cheatsheet.py:228
+msgid "Bosqichni oʻtish uchun biletda koʻpi bilan 2 ta xato"
+msgstr ""
+
+#: avto/journey.py:33
+msgid "Bahor"
+msgstr ""
+
+#: avto/journey.py:33
+msgid "Yo‘lga chiqish"
+msgstr ""
+
+#: avto/journey.py:34
+msgid "Yoz"
+msgstr ""
+
+#: avto/journey.py:34 templates/dashboard/auth_base.html:59
+msgid "Tezlikni oshirish"
+msgstr ""
+
+#: avto/journey.py:35
+msgid "Kuz"
+msgstr ""
+
+#: avto/journey.py:35
+msgid "Ishonch"
+msgstr ""
+
+#: avto/journey.py:36
+msgid "Qish"
+msgstr ""
+
+#: avto/journey.py:36
+msgid "Mahorat sinovi"
+msgstr ""
+
+#: avto/journey.py:113
+msgid "Imtihonga tayyor"
+msgstr ""
+
+#: avto/journey.py:115
+msgid "Deyarli tayyor"
+msgstr ""
+
+#: avto/journey.py:117
+msgid "O‘sib bormoqda"
+msgstr ""
+
+#: avto/journey.py:118
+msgid "Boshlang‘ich"
+msgstr ""
+
+#: avto/journey_views.py:15 avto/templatetags/avto_extras.py:37
+#: templates/dashboard/journey.html:96
+msgid "Bilet"
+msgstr ""
+
+#: avto/journey_views.py:16 templates/dashboard/marathon_sections.html:69
+#: templates/dashboard/ohshash-savollar.html:60
+#: templates/dashboard/raqamli-testlar.html:74
+#: templates/dashboard/real-imtihon.html:77
+#: templates/dashboard/shablon-test.html:344
+#: templates/dashboard/task_detail.html:19
+msgid "Boshlash"
+msgstr "Boshlash"
+
+#: avto/journey_views.py:17 templates/dashboard/marathon_sections.html:69
+#: templates/dashboard/ohshash-savollar.html:60
+#: templates/dashboard/raqamli-testlar.html:72
+msgid "Qayta yechish"
+msgstr ""
+
+#: avto/journey_views.py:18
+msgid "Eng yaxshi natija"
+msgstr ""
+
+#: avto/journey_views.py:19
+msgid "Urinishlar"
+msgstr ""
+
+#: avto/journey_views.py:20
+msgid "Hali yechilmagan"
+msgstr ""
+
+#: avto/journey_views.py:21 templates/dashboard/_journey_result.html:7
+msgid "Bosqich o‘tildi"
+msgstr ""
+
+#: avto/journey_views.py:22
+msgid "Ochiq bosqich"
+msgstr ""
+
+#: avto/journey_views.py:23
+msgid "Navbatdagi bosqich"
+msgstr ""
+
+#: avto/journey_views.py:24
+msgid "Avvalgi faslni yakunlang"
+msgstr ""
+
+#: avto/journey_views.py:25
+msgid "O‘tish uchun: ko‘pi bilan 2 ta xato"
+msgstr ""
+
+#: avto/journey_views.py:26
+msgid "Xatosiz — 3 yulduz"
+msgstr ""
+
+#: avto/journey_views.py:27 templates/dashboard/_journey_result.html:10
+#: templates/dashboard/mavzulashtirilgan.html:122
+#: templates/dashboard/road-signs-two.html:40
+#: templates/site/studio/fame.html:39
+msgid "Yopish"
+msgstr ""
+
+#: avto/journey_views.py:28
+msgid "Siz shu yerdasiz"
+msgstr ""
+
+#: avto/journey_views.py:29 templates/dashboard/dashboard.html:76
+#: templates/dashboard/journey.html:104
+msgid "Marra"
+msgstr ""
+
+#: avto/journey_views.py:30
+msgid "Fasl"
+msgstr ""
+
+#: avto/journey_views.py:31 templates/dashboard/journey.html:21
+msgid "Yakuniy marra"
+msgstr ""
+
+#: avto/journey_views.py:32
+msgid "Ketma-ket ikki real imtihon"
+msgstr ""
+
+#: avto/journey_views.py:33
+msgid "fasli yakunlandi"
+msgstr ""
+
+#: avto/journey_views.py:34
+msgid "Keyingi fasl ochildi"
+msgstr ""
+
+#: avto/journey_views.py:35 templates/dashboard/journey.html:36
+msgid "Davom etish"
+msgstr "Davom etish"
+
+#: avto/journey_views.py:36
+msgid "yakunlandi"
+msgstr ""
+
+#: avto/journey_views.py:37
+msgid "yulduz"
+msgstr ""
+
+#: avto/journey_views.py:38 templates/dashboard/dashboard.html:70
+msgid "Siz imtihonga tayyorsiz!"
+msgstr ""
+
+#: avto/journey_views.py:39
+msgid "Barcha fasllar va ketma-ket ikki real imtihon topshirildi."
+msgstr ""
+
+#: avto/journey_views.py:40 templates/dashboard/journey.html:44
+msgid "Sertifikatni ko‘rish"
+msgstr ""
+
+#: avto/journey_views.py:42
+msgid "Start"
+msgstr ""
+
+#: avto/journey_views.py:43
+msgid "o‘tildi"
+msgstr ""
+
+#: avto/leaderboard.py:21
+msgid "Barcha vaqt"
+msgstr ""
+
+#: avto/leaderboard.py:22
+msgid "Oxirgi 30 kun"
+msgstr ""
+
+#: avto/leaderboard.py:23
+msgid "Oxirgi 7 kun"
+msgstr ""
+
+#: avto/leaderboard.py:26
+msgid "Ball bo‘yicha"
+msgstr ""
+
+#: avto/leaderboard.py:27
+msgid "Aniqlik bo‘yicha"
+msgstr ""
+
+#: avto/leaderboard.py:28
+msgid "Yechilgan savollar"
+msgstr ""
+
+#: avto/leaderboard.py:29
+msgid "Testlar soni"
+msgstr ""
+
+#: avto/leaderboard.py:30
+msgid "Faollik (kunlar)"
+msgstr ""
+
+#: avto/leaderboard.py:31
+msgid "Ism bo‘yicha"
+msgstr ""
+
+#: avto/marathon_views.py:14 templates/site/studio/faq.html:8
+msgid "Barcha savollar"
+msgstr ""
+
+#: avto/marathon_views.py:14
+#, python-format
+msgid "%(n)s talik"
+msgstr ""
+
+#: avto/marathon_views.py:71
+msgid "Bunday bo‘lim yoki xato savollar topilmadi."
+msgstr ""
+
+#: avto/models.py:505
+msgid "A — mototsikl"
+msgstr ""
+
+#: avto/models.py:506
+msgid "B — yengil avtomobil"
+msgstr ""
+
+#: avto/models.py:507
+msgid "BC — yengil va yuk avtomobili"
+msgstr ""
+
+#: avto/models.py:508
+msgid "C — yuk avtomobili"
+msgstr ""
+
+#: avto/models.py:509
+msgid "D — avtobus"
+msgstr ""
+
+#: avto/models.py:955 avto/models.py:966 avto/views.py:620
+msgid "Aralash savollar"
+msgstr ""
+
+#: avto/models.py:957
+msgid "Belgilar bo‘yicha o‘xshash savollar"
+msgstr ""
+
+#: avto/models.py:959
+msgid "Rasmlar bo‘yicha o‘xshash savollar"
+msgstr ""
+
+#: avto/models.py:961
+msgid "Javoblar bo‘yicha o‘xshash savollar"
+msgstr ""
+
+#: avto/models.py:963
+msgid "Matn bo‘yicha o‘xshash savollar"
+msgstr ""
+
+#: avto/models.py:965
+msgid "O‘xshash yo‘l vaziyatlari"
+msgstr ""
+
+#: avto/models.py:1039
+#, python-format
+msgid "Raqamli testlar · %(n)s-qism xatolari"
+msgstr ""
+
+#: avto/models.py:1040
+#, python-format
+msgid "Raqamli testlar · %(n)s-qism"
+msgstr ""
+
+#: avto/models.py:1042
+#, python-format
+msgid "Real imtihon · %(n)s ta savol"
+msgstr ""
+
+#: avto/models.py:1045
+#, python-format
+msgid "Marafon · %(n)s-bo‘lim xatolari"
+msgstr ""
+
+#: avto/models.py:1047
+#, python-format
+msgid "Marafon · %(n)s talik xatolari"
+msgstr ""
+
+#: avto/models.py:1048
+msgid "Marafon · barcha xatolar"
+msgstr ""
+
+#: avto/models.py:1050
+msgid "Marafon · barcha savollar"
+msgstr ""
+
+#: avto/models.py:1052
+#, python-format
+msgid "Marafon · %(n)s-bo‘lim"
+msgstr ""
+
+#: avto/news_models.py:18
+msgid "Yangilik"
+msgstr ""
+
+#: avto/news_models.py:19
+msgid "Chegirma"
+msgstr ""
+
+#: avto/news_models.py:20
+msgid "Qoidalar"
+msgstr ""
+
+#: avto/news_models.py:21
+msgid "Yangi savollar"
+msgstr ""
+
+#: avto/news_models.py:22
+msgid "Platforma yangilanishi"
+msgstr ""
+
+#: avto/news_models.py:23
+msgid "Tadbir"
+msgstr ""
+
+#: avto/notifications.py:32
+#, python-format
+msgid "Muddat: %(date)s"
+msgstr ""
+
+#: avto/notifications.py:32
+msgid "Yangi uy vazifasi"
+msgstr ""
+
+#: avto/notifications.py:37
+msgid "Vazifa"
+msgstr ""
+
+#: avto/numeric.py:41
+msgid "Masofa va o‘lcham"
+msgstr ""
+
+#: avto/numeric.py:42
+msgid "Shina va rul"
+msgstr ""
+
+#: avto/numeric.py:44
+msgid "Vaqt"
+msgstr ""
+
+#: avto/numeric.py:45
+msgid "Foiz, vazn va boshqalar"
+msgstr ""
+
+#: avto/numeric_views.py:138
+msgid "Bu qismda xato savollar qolmagan."
+msgstr ""
+
+#: avto/public_site.py:20 templates/site/atlas/drive-hud.html:6
+#: templates/site/atlas/hero.html:10 templates/site/base.html:37
+#: templates/site/base.html:56 templates/site/studio/apply.html:5
+#: templates/site/studio/fame.html:57 templates/team.html:59
+msgid "Kursga yozilish"
+msgstr ""
+
+#: avto/public_site.py:21 templates/site/atlas/about.html:30
+#: templates/site/atlas/quiz.html:2
+msgid "Onlayn platforma"
+msgstr ""
+
+#: avto/public_site.py:22
+msgid "Boshqa savol"
+msgstr ""
+
+#: avto/public_site.py:53
+msgid "Ismingizni yozing"
+msgstr ""
+
+#: avto/public_site.py:56
+msgid "Telefon raqamni to‘liq yozing, masalan +998 90 123 45 67"
+msgstr ""
+
+#: avto/public_site.py:64
+msgid "Hozir so‘rovlar juda ko‘p. Iltimos, bizga qo‘ng‘iroq qiling."
+msgstr ""
+
+#: avto/views.py:110 templates/dashboard/_sidebar_nav.html:13
+msgid "Shablon testlar"
+msgstr ""
+
+#: avto/views.py:111 templates/dashboard/_sidebar_nav.html:16
+#: templates/dashboard/mavzulashtirilgan.html:4
+#: templates/dashboard/mavzulashtirilgan.html:14
+msgid "Mavzulashtirilgan testlar"
+msgstr "Mavzulashtirilgan testlar"
+
+#: avto/views.py:112
+msgid "Oʻxshash savollar"
+msgstr ""
+
+#: avto/views.py:113 templates/dashboard/_sidebar_nav.html:28
+#: templates/dashboard/saqlangan.html:161
+msgid "Saqlangan testlar"
+msgstr ""
+
+#: avto/views.py:114 templates/dashboard/_sidebar_nav.html:19
+#: templates/dashboard/marathon.html:4 templates/dashboard/marathon.html:14
+#: templates/dashboard/marathon_sections.html:4
+#: templates/dashboard/marathon_sections.html:16
+msgid "Marafon"
+msgstr ""
+
+#: avto/views.py:115 templates/dashboard/_sidebar_nav.html:25
+#: templates/dashboard/raqamli-testlar.html:4
+#: templates/dashboard/raqamli-testlar.html:14
+msgid "Raqamli testlar"
+msgstr ""
+
+#: avto/views.py:116 templates/dashboard/_sidebar_nav.html:33
+#: templates/dashboard/journey.html:104 templates/dashboard/journey.html:165
+#: templates/dashboard/real-imtihon.html:4
+#: templates/dashboard/real-imtihon.html:12 templates/leaderboard/_list.html:7
+#: templates/leaderboard/_row.html:14
+msgid "Real imtihon"
+msgstr "Real imtihon"
+
+#: avto/views.py:125
+msgid ""
+"Rahmat! So‘rovingiz qabul qilindi — tez orada sizga qo‘ng‘iroq qilamiz."
+msgstr ""
+
+#: avto/views.py:160 templates/dashboard/_sidebar_nav.html:68
+#: templates/legal/page.html:75 templates/site/base.html:85
+msgid "Foydalanish shartlari"
+msgstr ""
+
+#: avto/views.py:161 templates/dashboard/_sidebar_nav.html:65
+msgid "Foydalanish yo‘riqnomasi"
+msgstr ""
+
+#: avto/views.py:199
+msgid "Rahmat! Xabaringiz yuborildi — tez orada javob beramiz."
+msgstr ""
+
+#: avto/views.py:355
+msgid "Vaqtinchalik paroldan boshqa parol tanlang."
+msgstr ""
+
+#: avto/views.py:412
+msgid "soat"
+msgstr ""
+
+#: avto/views.py:499
+msgid "DUSH"
+msgstr "DUSH"
+
+#: avto/views.py:499
+msgid "SESH"
+msgstr "SESH"
+
+#: avto/views.py:499
+msgid "CHOR"
+msgstr "CHOR"
+
+#: avto/views.py:499
+msgid "PAY"
+msgstr "PAY"
+
+#: avto/views.py:499
+msgid "JUM"
+msgstr "JUM"
+
+#: avto/views.py:499
+msgid "SHAN"
+msgstr "SHAN"
+
+#: avto/views.py:499
+msgid "YAK"
+msgstr "YAK"
+
+#: avto/views.py:620
+msgid "O‘qituvchi tanlagan aralash savollar jamlanmasi."
+msgstr ""
+
+#: avto/views.py:621
+msgid "Rasmi o‘xshash yo‘l belgilarini va ular haqidagi savollarni farqlang."
+msgstr ""
+
+#: avto/views.py:622
+msgid "Faqat yo‘l belgilari"
+msgstr ""
+
+#: avto/views.py:623
+msgid ""
+"Rasmi bir xil, lekin savoli boshqacha savollar — rasmga emas, savolga "
+"qarang."
+msgstr ""
+
+#: avto/views.py:624
+msgid "Bir xil rasm · Boshqa savol"
+msgstr ""
+
+#: avto/views.py:625
+msgid ""
+"Savollar har xil, javob variantlari esa bir xil — qaysi savolga qaysi javob "
+"to‘g‘ri ekanini farqlang."
+msgstr ""
+
+#: avto/views.py:626
+msgid "Bir xil javoblar · Boshqa savol"
+msgstr ""
+
+#: avto/views.py:627
+msgid ""
+"Savollar matni deyarli bir xil — bitta so‘z yoki raqam farq qiladi. Savolni "
+"oxirigacha o‘qing."
+msgstr ""
+
+#: avto/views.py:628
+msgid "Bir xil matn · Boshqa so‘z"
+msgstr ""
+
+#: avto/views.py:629
+msgid ""
+"Svetofor, tartibga soluvchi, chorraha va boshqa yo‘l vaziyatlaridagi "
+"farqlarni toping."
+msgstr ""
+
+#: avto/views.py:630
+msgid "Svetofor · Tartibga soluvchi · Yo‘l vaziyatlari"
+msgstr ""
+
+#: avto/views.py:1186
+msgid "Vazifaga qaytish"
+msgstr ""
+
+#: core/settings.py:122
 msgid "Oʻzbek (lotin)"
 msgstr "Oʻzbek (lotin)"
 
-#: core/settings.py:122
+#: core/settings.py:123
 msgid "Ўзбек (кирил)"
 msgstr "Ўзбек (кирил)"
 
-#: core/settings.py:123
+#: core/settings.py:124
 msgid "Русский"
 msgstr "Ruscha"
 
-#: templates/dashboard/contact-list.html:10
-#: templates/dashboard/dashboard.html:9 templates/dashboard/forgotlogin.html:9
-#: templates/dashboard/login.html:8 templates/dashboard/manular.html:9
-#: templates/dashboard/mavzulashtirilgan.html:9
-#: templates/dashboard/ohshash-savollar.html:9
-#: templates/dashboard/real-imtihon.html:9 templates/dashboard/result.html:9
-#: templates/dashboard/road-signs-descriptions.html:9
-#: templates/dashboard/road-signs-two.html:9
-#: templates/dashboard/road-signs.html:9 templates/dashboard/saqlangan.html:9
+#: templates/404.html:4
+msgid "Sahifa topilmadi"
+msgstr ""
+
+#: templates/404.html:9
+msgid "Berk ko‘cha belgisi"
+msgstr ""
+
+#: templates/404.html:11
+msgid "Bu yo‘l berk"
+msgstr ""
+
+#: templates/404.html:12
+msgid ""
+"Bunday sahifa yo‘q yoki manzil o‘zgargan. Bosh sahifaga qayting yoki "
+"kabinetingizga kiring."
+msgstr ""
+
+#: templates/404.html:14
+msgid "Bosh sahifaga"
+msgstr ""
+
+#: templates/404.html:15 templates/site/atlas/quiz.html:2
+#: templates/site/base.html:83 templates/site/studio/online.html:13
+msgid "Kabinetga kirish"
+msgstr ""
+
+#: templates/admin/base.html:20
+msgid "Dashboard"
+msgstr ""
+
+#: templates/contact.html:4 templates/contact.html:9
+#: templates/site/base.html:35 templates/site/base.html:80
+msgid "Aloqa"
+msgstr ""
+
+#: templates/contact.html:9 templates/dashboard/_sidebar_nav.html:5
+#: templates/dashboard/result.html:26 templates/faq.html:9
+#: templates/team.html:9
+msgid "Bosh sahifa"
+msgstr ""
+
+#: templates/contact.html:10
+msgid "Qo‘ng‘iroq qiling yoki yozing"
+msgstr ""
+
+#: templates/contact.html:11
+msgid ""
+"Kurslar, narxlar va onlayn platforma bo‘yicha savollarga ish vaqtida javob "
+"beramiz."
+msgstr ""
+
+#: templates/contact.html:20 templates/contact.html:66
+#: templates/site/atlas/location.html:19 templates/site/atlas/team.html:31
+#: templates/site/studio/apply.html:27 templates/site/studio/location.html:15
+msgid "Telefon"
+msgstr ""
+
+#: templates/contact.html:21 templates/site/atlas/location.html:6
+#: templates/site/atlas/location.html:17 templates/site/base.html:34
+#: templates/site/studio/location.html:13
+msgid "Manzil"
+msgstr ""
+
+#: templates/contact.html:22 templates/site/atlas/location.html:18
+#: templates/site/studio/location.html:14
+msgid "Ish vaqti"
+msgstr ""
+
+#: templates/contact.html:31
+msgid "Kimga murojaat qilish mumkin"
+msgstr ""
+
+#: templates/contact.html:48
+msgid "Bizga yozing"
+msgstr ""
+
+#: templates/contact.html:55 templates/dashboard/mavzulashtirilgan.html:123
+msgid "Mavzu"
+msgstr ""
+
+#: templates/contact.html:61 templates/site/studio/apply.html:22
+msgid "Ismingiz"
+msgstr ""
+
+#: templates/contact.html:71
+msgid "Xabar"
+msgstr ""
+
+#: templates/contact.html:74
+msgid "Xabarni yuborish"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:3
+#: templates/dashboard/_sidebar_nav.html:38
+#: templates/dashboard/task_detail.html:7 templates/dashboard/tasks.html:3
+#: templates/dashboard/tasks.html:7
+msgid "Vazifalar"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:6
+#, python-format
+msgid "Sizga %(n)s ta mavzu vazifa qilib berilgan"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:6
+#, python-format
+msgid "Sizga %(n)s ta bilet vazifa qilib berilgan"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:8
+#, python-format
+msgid "%(n)s tasi qoldi"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:8
+#, python-format
+msgid "%(n)s tasi bajarildi"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:8
+#, python-format
+msgid "Muddat: %(d)s"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:10
+#, python-format
+msgid "%(done)s / %(total)s bajarildi"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:11
+msgid ""
+"Vazifa hisoblanishi uchun mavzuni «Barcha savollar» rejimida oxirigacha "
+"yeching."
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:14
+msgid "Faqat vazifadagilar"
+msgstr ""
+
+#: templates/dashboard/_assigned_summary.html:15
+msgid "Vazifalarim"
+msgstr ""
+
+#: templates/dashboard/_assigned_tag.html:1
+msgid "Vazifa bajarildi"
+msgstr ""
+
+#: templates/dashboard/_assigned_tag.html:1
+msgid "Vazifa · davom etmoqda"
+msgstr ""
+
+#: templates/dashboard/_assigned_tag.html:1
+msgid "Vazifa · bajarilmagan"
+msgstr ""
+
+#: templates/dashboard/_bell.html:3
+msgid "hozirgina"
+msgstr ""
+
+#: templates/dashboard/_bell.html:3
+msgid "daqiqa oldin"
+msgstr ""
+
+#: templates/dashboard/_bell.html:3
+msgid "soat oldin"
+msgstr ""
+
+#: templates/dashboard/_bell.html:3
+msgid "kun oldin"
+msgstr ""
+
+#: templates/dashboard/_bell.html:4 templates/dashboard/_bell.html:8
+#: templates/dashboard/_bell.html:11
+msgid "Bildirishnomalar"
+msgstr ""
+
+#: templates/dashboard/_bell.html:12
+msgid "Hammasi o‘qilgan"
+msgstr ""
+
+#: templates/dashboard/_bell.html:12
+msgid "ta yangi"
+msgstr ""
+
+#: templates/dashboard/_bell.html:14
+msgid "Hammasini o‘qildi"
+msgstr ""
+
+#: templates/dashboard/_bell.html:21
+msgid "Hozircha bildirishnoma yo‘q"
+msgstr ""
+
+#: templates/dashboard/_bell.html:22
+msgid "Maktab yangiliklari va yangi vazifalar shu yerda chiqadi."
+msgstr ""
+
+#: templates/dashboard/_bell.html:24 templates/dashboard/news_detail.html:6
+msgid "Barcha yangiliklar"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:7
+msgid "Bosqich o‘tilmadi"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:14
+#: templates/dashboard/result.html:76
+msgid "Toʻgʻri"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:15
+#: templates/dashboard/result.html:81
+msgid "Notoʻgʻri"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:16
+#: templates/dashboard/leaderboard.html:50 templates/leaderboard/_list.html:8
+msgid "Ball"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:17
+#: templates/dashboard/shablon-test.html:192
+#: templates/dashboard/shablon-test.html:193
+msgid "Sarflangan vaqt"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:24
+msgid "Bosqichni o‘tish uchun ko‘pi bilan 2 ta xato qilish mumkin"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:29
+#: templates/dashboard/result.html:104 templates/site/studio/online.html:16
+msgid "Qayta boshlash"
+msgstr ""
+
+#: templates/dashboard/_journey_result.html:30
+#: templates/dashboard/journey.html:135
+msgid "Yo‘lga qaytish"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:8
+#, python-format
+msgid "Xatolar idishi: %(n)s ta xato"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:38
+msgid "Umumiy xatolar idishi"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:38
+#, python-format
+msgid "%(n)s talik xatolar idishi"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:40
+#: templates/dashboard/dashboard.html:164
+msgid "ta xato"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:41
+msgid ""
+"Barcha bo‘limlardagi xatolaringiz shu yerda. Bu yerdan tuzatilgan savol "
+"hamma bo‘limlarda tuzatilgan hisoblanadi."
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:41
+#, python-format
+msgid ""
+"Faqat %(n)s talik bo‘limlarda qilingan xatolar. Har bir noto‘g‘ri javob "
+"idishga g‘ijimlangan qog‘oz bo‘lib tushadi, to‘g‘ri yechsangiz — chiqadi."
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:42
+#, python-format
+msgid "Idish to‘lib ketdi: yana %(n)s ta xato sig‘madi."
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:44
+msgid "Xatolar testini davom ettirish"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:50
+msgid "Barcha xatolar ustida ishlash"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:50
+#, python-format
+msgid "%(n)s talik xatolar ustida ishlash"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:54
+msgid "Idish bo‘sh!"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:55
+msgid ""
+"Barcha xatolar tuzatildi. Shunday davom eting — yangi bo‘limlarni yeching."
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:57
+msgid "Hali bo‘sh"
+msgstr ""
+
+#: templates/dashboard/_marathon_jar.html:58
+msgid ""
+"Bo‘limlarni yechishni boshlang. Xato qilgan savollaringiz shu idishga "
+"yig‘iladi, keyin ular ustida alohida ishlaysiz."
+msgstr ""
+
+#: templates/dashboard/_news_card.html:6
+msgid "Tugagan"
+msgstr ""
+
+#: templates/dashboard/_news_card.html:7
+#: templates/dashboard/marathon_sections.html:39
+#: templates/dashboard/raqamli-testlar.html:41
+msgid "Yangi"
+msgstr ""
+
+#: templates/dashboard/_news_card.html:10
+#: templates/dashboard/news_detail.html:13
+msgid "Mahkamlangan"
+msgstr ""
+
+#: templates/dashboard/_news_card.html:13
+#: templates/dashboard/news_detail.html:19
+#, python-format
+msgid "%(date)s gacha amal qiladi"
+msgstr ""
+
+#: templates/dashboard/_news_card.html:14
+#: templates/dashboard/news_detail.html:23
+msgid "Batafsil"
+msgstr "Batafsil"
+
+#: templates/dashboard/_news_carousel.html:3
+#: templates/dashboard/_news_carousel.html:5
+#: templates/dashboard/_sidebar_nav.html:8 templates/dashboard/news.html:3
+#: templates/dashboard/news.html:7
+msgid "Yangiliklar"
+msgstr ""
+
+#: templates/dashboard/_news_carousel.html:7
+#: templates/dashboard/mavzulashtirilgan.html:49
+msgid "Barchasi"
+msgstr ""
+
+#: templates/dashboard/_news_carousel.html:8 templates/exam/exam.html:114
+msgid "Oldingi"
+msgstr ""
+
+#: templates/dashboard/_news_carousel.html:9 templates/dashboard/login.html:42
+#: templates/dashboard/login.html:142 templates/exam/exam.html:120
+msgid "Keyingi"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:5
+#: templates/dashboard/real-imtihon.html:53
+msgid "Topshirildi"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:7
+#: templates/dashboard/real-imtihon.html:53
+msgid "Topshirilmadi"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:11
+#, python-format
+msgid "Tabriklaymiz, %(name)s!"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:13
+msgid "Imtihon sertifikati"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:17
+msgid "OʻZBEKISTON RESPUBLIKASI"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:18
+msgid "HAYDOVCHILIK GUVOHNOMASI"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:40
+msgid "Nazariy imtihon topshirildi · AvtoIbrat oʻquv sertifikati"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:43
+#, python-format
+msgid "Bu hali oxiri emas, %(name)s"
+msgstr ""
+
+#: templates/dashboard/_real_result_verdict.html:44
+msgid "Ruxsat etilgan xato"
+msgstr ""
+
+#: templates/dashboard/_review.html:6
+#: templates/dashboard/mavzulashtirilgan.html:133
+#: templates/dashboard/raqamli-testlar.html:53
+msgid "Xatolar"
+msgstr ""
+
+#: templates/dashboard/_review.html:7
+msgid "Xatolaringiz va to‘g‘ri javoblar"
+msgstr ""
+
+#: templates/dashboard/_review.html:12
+msgid "Xatolarni ko‘rib chiqish"
+msgstr ""
+
+#: templates/dashboard/_review.html:24
+msgid "Sizning javobingiz"
+msgstr ""
+
+#: templates/dashboard/_review.html:25 templates/site/atlas/quiz.html:7
+#: templates/site/studio/online.html:26
+msgid "To‘g‘ri javob"
+msgstr ""
+
+#: templates/dashboard/_review.html:28
+msgid "Nima uchun? Ustoz tushuntirishi"
+msgstr ""
+
+#: templates/dashboard/_road_sign_category_card.html:7
+#: templates/dashboard/road-signs-two.html:30
+msgid "To'liq ko'rish"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:3
+msgid "Asosiy"
+msgstr "Asosiy"
+
+#: templates/dashboard/_sidebar_nav.html:11
+msgid "Testlar"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:11
+msgid "Mashq qilish uchun"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:22
+#: templates/dashboard/ohshash-savollar.html:4
+#: templates/dashboard/ohshash-savollar.html:15
+msgid "O‘xshash savollar"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:31
+#: templates/site/atlas/journey.html:8
+msgid "Imtihon"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:31
+msgid "O‘zingizni sinab ko‘ring"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:36
+msgid "Uy vazifasi"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:36
+msgid "O‘qituvchi topshiriqlari"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:41
+msgid "O‘quv materiallar"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:41
+msgid "Belgilar va qo‘llanmalar"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:43
+msgid "Yo’l belgilari"
+msgstr "Yo‘l belgilari"
+
+#: templates/dashboard/_sidebar_nav.html:46
+msgid "Dars konspektlari"
+msgstr "Dars konspektlari"
+
+#: templates/dashboard/_sidebar_nav.html:49
+#: templates/dashboard/cheatsheet.html:4
+#: templates/dashboard/cheatsheet.html:15
+msgid "Shpargalka"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:52
+msgid "Natijalar va reyting"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:54
+#: templates/dashboard/dashboard.html:68 templates/dashboard/journey.html:4
+#: templates/dashboard/journey.html:17
+msgid "Imtihonga yo‘l"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:57
+#: templates/dashboard/leaderboard.html:4
+#: templates/dashboard/leaderboard.html:14
+msgid "Reyting"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:60
+#: templates/dashboard/contact-list.html:4
+#: templates/dashboard/contact-list.html:12
+msgid "Yordam"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:60
+msgid "Yo‘riqnoma, shartlar va aloqa"
+msgstr ""
+
+#: templates/dashboard/_sidebar_nav.html:62
+msgid "Tezkor bog'lanish"
+msgstr "Tezkor bog‘lanish"
+
+#: templates/dashboard/_task_deadline.html:2
+msgid "Qolgan vaqt"
+msgstr ""
+
+#: templates/dashboard/_task_deadline.html:2
+msgid "Muddat tugadi"
+msgstr ""
+
+#: templates/dashboard/_task_deadline.html:2
+msgid "kun"
+msgstr ""
+
+#: templates/dashboard/_task_deadline.html:4
+msgid "Topshirish muddati"
+msgstr ""
+
+#: templates/dashboard/_task_deadline.html:7 templates/dashboard/tasks.html:14
+msgid "Qat’iy topshirish muddati yo‘q"
+msgstr ""
+
+#: templates/dashboard/_user_menu.html:17 templates/dashboard/profile.html:4
+#: templates/dashboard/profile.html:15
+msgid "Profil"
+msgstr ""
+
+#: templates/dashboard/_user_menu.html:22
+#: templates/dashboard/change_temporary_password.html:23
+#: templates/site/atlas/drive-hud.html:35
+msgid "Chiqish"
+msgstr "Chiqish"
+
+#: templates/dashboard/auth_base.html:7 templates/dashboard/base_panel.html:7
+#: templates/dashboard/manular.html:9 templates/dashboard/saqlangan.html:9
 #: templates/dashboard/shablon-test.html:9
 msgid "AvtoIbrat - O'quv platforma paneli!"
 msgstr "AvtoIbrat - O‘quv platforma paneli!"
 
-#: templates/dashboard/contact-list.html:60
-#: templates/dashboard/dashboard.html:59 templates/dashboard/manular.html:60
-#: templates/dashboard/mavzulashtirilgan.html:59
-#: templates/dashboard/ohshash-savollar.html:59
-#: templates/dashboard/real-imtihon.html:60
-#: templates/dashboard/road-signs-descriptions.html:61
-#: templates/dashboard/road-signs-two.html:58
-#: templates/dashboard/road-signs.html:58 templates/dashboard/saqlangan.html:61
-#: templates/dashboard/shablon-test.html:58
-msgid "Asosiy"
-msgstr "Asosiy"
+#: templates/dashboard/auth_base.html:39
+msgid "Imtihonga ishonch bilan tayyorlaning"
+msgstr ""
 
-#: templates/dashboard/contact-list.html:60
-#: templates/dashboard/dashboard.html:59 templates/dashboard/manular.html:60
-#: templates/dashboard/mavzulashtirilgan.html:59
-#: templates/dashboard/ohshash-savollar.html:59
-#: templates/dashboard/real-imtihon.html:60
-#: templates/dashboard/road-signs-descriptions.html:61
-#: templates/dashboard/road-signs-two.html:58
-#: templates/dashboard/road-signs.html:58 templates/dashboard/saqlangan.html:61
-#: templates/dashboard/shablon-test.html:58
-msgid "Asosiy ma'lumotlar"
-msgstr "Asosiy ma’lumotlar"
+#: templates/dashboard/auth_base.html:40
+msgid ""
+"Real imtihon formatidagi testlar, mavzulashtirilgan mashqlar va natijalar "
+"tahlili — hammasi bir joyda."
+msgstr ""
 
-#: templates/dashboard/contact-list.html:63
-#: templates/dashboard/dashboard.html:62 templates/dashboard/manular.html:63
-#: templates/dashboard/mavzulashtirilgan.html:62
-#: templates/dashboard/ohshash-savollar.html:62
-#: templates/dashboard/real-imtihon.html:63
-#: templates/dashboard/road-signs-descriptions.html:64
-#: templates/dashboard/road-signs-two.html:61
-#: templates/dashboard/road-signs.html:61 templates/dashboard/saqlangan.html:64
-#: templates/dashboard/shablon-test.html:61
-msgid "Shahsiy kabinet"
-msgstr "Shaxsiy kabinet"
+#: templates/dashboard/auth_base.html:46 templates/exam/exam.html:29
+#: templates/exam/exam.html:176
+msgid "Savol"
+msgstr ""
 
-#: templates/dashboard/contact-list.html:66
-#: templates/dashboard/dashboard.html:65 templates/dashboard/manular.html:66
-#: templates/dashboard/mavzulashtirilgan.html:65
-#: templates/dashboard/ohshash-savollar.html:65
-#: templates/dashboard/real-imtihon.html:66
-#: templates/dashboard/road-signs-descriptions.html:67
-#: templates/dashboard/road-signs-two.html:64
-#: templates/dashboard/road-signs.html:64 templates/dashboard/saqlangan.html:67
-#: templates/dashboard/shablon-test.html:64
-msgid "Shablon teste"
-msgstr "Shablon testlar"
+#: templates/dashboard/auth_base.html:49
+msgid "Bu belgi haydovchidan nimani talab qiladi?"
+msgstr ""
 
-#: templates/dashboard/contact-list.html:69
-#: templates/dashboard/dashboard.html:68 templates/dashboard/manular.html:69
-#: templates/dashboard/mavzulashtirilgan.html:68
-#: templates/dashboard/ohshash-savollar.html:68
-#: templates/dashboard/real-imtihon.html:69
-#: templates/dashboard/road-signs-descriptions.html:70
-#: templates/dashboard/road-signs-two.html:67
-#: templates/dashboard/road-signs.html:67 templates/dashboard/saqlangan.html:70
-#: templates/dashboard/shablon-test.html:67
-msgid "Real imtihon"
-msgstr "Real imtihon"
+#: templates/dashboard/auth_base.html:57
+msgid "Yo‘l berish"
+msgstr ""
 
-#: templates/dashboard/contact-list.html:72
-#: templates/dashboard/dashboard.html:71 templates/dashboard/manular.html:72
-#: templates/dashboard/mavzulashtirilgan.html:71
-#: templates/dashboard/ohshash-savollar.html:71
-#: templates/dashboard/real-imtihon.html:72
-#: templates/dashboard/road-signs-descriptions.html:73
-#: templates/dashboard/road-signs-two.html:70
-#: templates/dashboard/road-signs.html:70 templates/dashboard/saqlangan.html:73
-#: templates/dashboard/shablon-test.html:70
-msgid "Mavzulashtirilgan testlar"
-msgstr "Mavzulashtirilgan testlar"
+#: templates/dashboard/auth_base.html:58
+msgid "To‘xtash"
+msgstr ""
 
-#: templates/dashboard/contact-list.html:75
-#: templates/dashboard/dashboard.html:74 templates/dashboard/manular.html:75
-#: templates/dashboard/mavzulashtirilgan.html:74
-#: templates/dashboard/ohshash-savollar.html:74
-#: templates/dashboard/real-imtihon.html:75
-#: templates/dashboard/road-signs-descriptions.html:76
-#: templates/dashboard/road-signs-two.html:73
-#: templates/dashboard/road-signs.html:73 templates/dashboard/saqlangan.html:76
-#: templates/dashboard/shablon-test.html:73
-msgid "O'hshash savollar"
-msgstr "O‘xshash savollar"
+#: templates/dashboard/base_panel.html:119
+#: templates/dashboard/manular.html:119 templates/dashboard/saqlangan.html:121
+#: templates/dashboard/shablon-test.html:120 templates/exam/exam.html:19
+#: templates/site/base.html:57
+msgid "Menyu"
+msgstr ""
 
-#: templates/dashboard/contact-list.html:78
-#: templates/dashboard/dashboard.html:77 templates/dashboard/manular.html:78
-#: templates/dashboard/mavzulashtirilgan.html:77
-#: templates/dashboard/ohshash-savollar.html:77
-#: templates/dashboard/real-imtihon.html:78
-#: templates/dashboard/road-signs-descriptions.html:79
-#: templates/dashboard/road-signs-two.html:76
-#: templates/dashboard/road-signs.html:76 templates/dashboard/saqlangan.html:79
-#: templates/dashboard/shablon-test.html:76
-msgid "Saqlangan testler"
-msgstr "Saqlangan testlar"
-
-#: templates/dashboard/contact-list.html:81
-#: templates/dashboard/dashboard.html:80 templates/dashboard/manular.html:81
-#: templates/dashboard/mavzulashtirilgan.html:80
-#: templates/dashboard/ohshash-savollar.html:80
-#: templates/dashboard/real-imtihon.html:81
-#: templates/dashboard/road-signs-descriptions.html:82
-#: templates/dashboard/road-signs-two.html:79
-#: templates/dashboard/road-signs.html:79 templates/dashboard/saqlangan.html:82
-#: templates/dashboard/shablon-test.html:79
-msgid "Qo'shimcha"
-msgstr "Qo‘shimcha"
-
-#: templates/dashboard/contact-list.html:81
-#: templates/dashboard/dashboard.html:80 templates/dashboard/manular.html:81
-#: templates/dashboard/mavzulashtirilgan.html:80
-#: templates/dashboard/ohshash-savollar.html:80
-#: templates/dashboard/real-imtihon.html:81
-#: templates/dashboard/road-signs-descriptions.html:82
-#: templates/dashboard/road-signs-two.html:79
-#: templates/dashboard/road-signs.html:79 templates/dashboard/saqlangan.html:82
-#: templates/dashboard/shablon-test.html:79
-msgid "Qo'shimcha ma'lumotlar"
-msgstr "Qo‘shimcha ma’lumotlar"
-
-#: templates/dashboard/contact-list.html:83
-#: templates/dashboard/dashboard.html:82 templates/dashboard/manular.html:83
-#: templates/dashboard/mavzulashtirilgan.html:82
-#: templates/dashboard/ohshash-savollar.html:82
-#: templates/dashboard/real-imtihon.html:83
-#: templates/dashboard/road-signs-descriptions.html:84
-#: templates/dashboard/road-signs-two.html:81
-#: templates/dashboard/road-signs.html:81 templates/dashboard/saqlangan.html:84
-#: templates/dashboard/shablon-test.html:81
-msgid "Qo'llanma"
-msgstr "Qo‘llanma"
-
-#: templates/dashboard/contact-list.html:86
-#: templates/dashboard/dashboard.html:85 templates/dashboard/manular.html:86
-#: templates/dashboard/mavzulashtirilgan.html:85
-#: templates/dashboard/ohshash-savollar.html:85
-#: templates/dashboard/real-imtihon.html:86
-#: templates/dashboard/road-signs-descriptions.html:87
-#: templates/dashboard/road-signs-two.html:84
-#: templates/dashboard/road-signs.html:84 templates/dashboard/saqlangan.html:87
-#: templates/dashboard/shablon-test.html:84
-msgid "Yo’l belgilari"
-msgstr "Yo‘l belgilari"
-
-#: templates/dashboard/contact-list.html:89
-#: templates/dashboard/dashboard.html:88 templates/dashboard/manular.html:89
-#: templates/dashboard/mavzulashtirilgan.html:88
-#: templates/dashboard/ohshash-savollar.html:88
-#: templates/dashboard/real-imtihon.html:89
-#: templates/dashboard/road-signs-descriptions.html:90
-#: templates/dashboard/road-signs-two.html:87
-#: templates/dashboard/road-signs.html:87 templates/dashboard/saqlangan.html:90
-#: templates/dashboard/shablon-test.html:87
-msgid "Tezkor bog'lanish"
-msgstr "Tezkor bog‘lanish"
-
-#: templates/dashboard/contact-list.html:172
-#: templates/dashboard/dashboard.html:171 templates/dashboard/manular.html:172
-#: templates/dashboard/mavzulashtirilgan.html:171
-#: templates/dashboard/ohshash-savollar.html:171
-#: templates/dashboard/real-imtihon.html:172
-#: templates/dashboard/road-signs-descriptions.html:173
-#: templates/dashboard/road-signs-two.html:170
-#: templates/dashboard/road-signs.html:170
-#: templates/dashboard/saqlangan.html:173
-#: templates/dashboard/shablon-test.html:170
-#: templates/sinov_test_panel/test_panel2.html:71
-#: templates/test_panel/test-panel.html:837
-msgid "Chiqish"
-msgstr "Chiqish"
-
-#: templates/dashboard/contact-list.html:199
-msgid "Muammolar bo'yicha tezkor bog'lanish"
-msgstr "Muammolar bo'yicha tezkor bog'lanish"
-
-#: templates/dashboard/contact-list.html:234
-msgid "Telegram orqali bog‘lanish"
-msgstr "Telegram orqali bog‘lanish"
-
-#: templates/dashboard/contact-list.html:292
-#: templates/dashboard/dashboard.html:572 templates/dashboard/manular.html:304
-#: templates/dashboard/mavzulashtirilgan.html:290
-#: templates/dashboard/ohshash-savollar.html:265
-#: templates/dashboard/real-imtihon.html:250 templates/dashboard/result.html:65
-#: templates/dashboard/road-signs-descriptions.html:313
-#: templates/dashboard/road-signs-two.html:271
-#: templates/dashboard/road-signs.html:271
-#: templates/dashboard/saqlangan.html:255
-#: templates/dashboard/shablon-test.html:309
+#: templates/dashboard/base_panel.html:135
+#: templates/dashboard/manular.html:253 templates/dashboard/saqlangan.html:254
+#: templates/dashboard/shablon-test.html:357
 msgid "Ishlab chiqgan"
 msgstr "Ishlab chiqqan"
 
-#: templates/dashboard/dashboard.html:215
+#: templates/dashboard/change_temporary_password.html:6
+msgid "Yangi parol tanlang"
+msgstr ""
+
+#: templates/dashboard/change_temporary_password.html:7
+msgid "Davom etish uchun vaqtinchalik parolingizni almashtiring."
+msgstr ""
+
+#: templates/dashboard/change_temporary_password.html:19
+msgid "Saqlash"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:16
+msgid ""
+"Yoʻl harakati qoidalarining eng kerakli raqamlari va taqiqlari bir joyda. "
+"Qidiring, boʻlimni tanlang, kerakli kartani yulduzcha bilan belgilang."
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:20
+msgid "Qidirish: masalan, 70, shlagbaum, shina…"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:27
+#: templates/dashboard/cheatsheet.html:28
+msgid "Boʻlimlar"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:29
+#: templates/dashboard/cheatsheet.html:39
+msgid "Belgilanganlar"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:40
+msgid "Ha, tozalash"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:40
+msgid "Hammasini tozalash"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:42
+msgid ""
+"Hozircha hech narsa belgilanmagan. Kartadagi yulduzchani bosing — u shu "
+"yerda tez topiladi."
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:63
+#: templates/dashboard/cheatsheet.html:77
+msgid "Belgilash"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:75
+msgid "Taqiqlanadi"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:75
+msgid "Mumkin / shart"
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:85
+msgid "Hech narsa topilmadi. Boshqa soʻz bilan urinib koʻring."
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:86
+msgid ""
+"Manba: Yoʻl harakati qoidalari (Vazirlar Mahkamasining 2022-yil 12-apreldagi"
+" 172-son qarori). Aniq holatda rasmiy matnga qarang."
+msgstr ""
+
+#: templates/dashboard/cheatsheet.html:90 templates/legal/page.html:78
+#: templates/legal/panel.html:40
+msgid "Yuqoriga"
+msgstr ""
+
+#: templates/dashboard/contact-list.html:19
+#: templates/dashboard/forgotlogin.html:40
+msgid "Avtomaktab administratori"
+msgstr ""
+
+#: templates/dashboard/contact-list.html:25
+#: templates/dashboard/forgotlogin.html:30
+msgid "Telegram orqali bog‘lanish"
+msgstr "Telegram orqali bog‘lanish"
+
+#: templates/dashboard/dashboard.html:14
 msgid "AvtoIbrat o‘quvchisi"
 msgstr "AvtoIbrat o‘quvchisi"
 
-#: templates/dashboard/dashboard.html:226
-msgid "Cheksiz aktivlik:"
-msgstr "Cheksiz aktivlik:"
-
-#: templates/dashboard/dashboard.html:228
-msgid "Ha"
-msgstr "Ha"
-
-#: templates/dashboard/dashboard.html:230
-msgid "Yo‘q"
-msgstr "Yo‘q"
-
-#: templates/dashboard/dashboard.html:236
-msgid "Vaqt bo‘yicha aktiv:"
-msgstr "Vaqt bo‘yicha aktiv:"
-
-#: templates/dashboard/dashboard.html:238
-#: templates/dashboard/dashboard.html:326
-msgid "Faol"
-msgstr "Faol"
-
-#: templates/dashboard/dashboard.html:240
-#: templates/dashboard/dashboard.html:265
-msgid "Faol emas"
-msgstr "Faol emas"
-
-#: templates/dashboard/dashboard.html:246
-msgid "Boshlangan:"
-msgstr "Boshlangan:"
-
-#: templates/dashboard/dashboard.html:252
-msgid "Tugaydi:"
-msgstr "Tugaydi:"
-
-#: templates/dashboard/dashboard.html:258
-msgid "Hisob holati:"
-msgstr "Hisob holati:"
-
-#: templates/dashboard/dashboard.html:261
+#: templates/dashboard/dashboard.html:17
 msgid "Umrbod faol"
 msgstr "Umrbod faol"
 
-#: templates/dashboard/dashboard.html:263
+#: templates/dashboard/dashboard.html:19
 msgid "Vaqt bo‘yicha faol"
 msgstr "Vaqt bo‘yicha faol"
 
-#: templates/dashboard/dashboard.html:283
-msgid "Hoziroq"
-msgstr "Hoziroq"
+#: templates/dashboard/dashboard.html:21
+msgid "Faol emas"
+msgstr "Faol emas"
 
-#: templates/dashboard/dashboard.html:284
-msgid "ilim olishni boshlang!"
-msgstr "Ilm olishni boshlang!"
+#: templates/dashboard/dashboard.html:24
+msgid "Tugaydi:"
+msgstr "Tugaydi:"
 
-#: templates/dashboard/dashboard.html:285
-msgid "Siz bu yerda test yechib imtihonga tayyorlanishingiz mumkin!"
-msgstr "Siz bu yerda test yechib imtihonga tayyorlanishingiz mumkin!"
+#: templates/dashboard/dashboard.html:30 templates/dashboard/tasks.html:14
+msgid "Test yechishni boshlash"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:288
-msgid "Hozroq boshlash"
-msgstr "Hozirroq boshlash"
+#: templates/dashboard/dashboard.html:36
+msgid "Asosiy koʻrsatkichlar"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:311
-msgid "Foydalanuvchilar"
-msgstr "Foydalanuvchilar"
+#: templates/dashboard/dashboard.html:40
+msgid "Topshirilgan testlar"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:328
-msgid "Sust"
-msgstr "Sust"
+#: templates/dashboard/dashboard.html:45
+#: templates/dashboard/ohshash-savollar.html:22
+msgid "O‘rtacha natija"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:337
-msgid "Bugungi sariflangan vaqt"
-msgstr "Bugungi sarflangan vaqt"
+#: templates/dashboard/dashboard.html:46
+msgid "Eng yaxshi"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:355
-msgid "Umumiy sarflangan vaqt"
-msgstr "Umumiy sarflangan vaqt"
+#: templates/dashboard/dashboard.html:51
+msgid "Jami o‘qish vaqti"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:376
-msgid "Muvofaqiyatli testlar soni"
-msgstr "Muvaffaqiyatli testlar soni"
+#: templates/dashboard/dashboard.html:52
+msgid "Bugun"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:390
-msgid "Kunlik va haftalik davr jadvali"
-msgstr "Kunlik va haftalik davr jadvali"
+#: templates/dashboard/dashboard.html:57
+msgid "Ketma-ket kunlar"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:399
-msgid "DUSH"
-msgstr "DUSH"
+#: templates/dashboard/dashboard.html:58
+msgid "Davom eting!"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:400
-msgid "SESH"
-msgstr "SESH"
+#: templates/dashboard/dashboard.html:58
+msgid "Bugun test yeching"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:401
-msgid "CHOR"
-msgstr "CHOR"
+#: templates/dashboard/dashboard.html:71
+msgid "navbatda"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:402
-msgid "PAY"
-msgstr "PAY"
+#: templates/dashboard/dashboard.html:72
+msgid "Yakuniy marra: real imtihon"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:403
-msgid "JUM"
-msgstr "JUM"
+#: templates/dashboard/dashboard.html:79
+msgid "Yo‘lni ochish"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:404
-msgid "SHAN"
-msgstr "SHAN"
+#: templates/dashboard/dashboard.html:85
+msgid "Oxirgi 7 kunlik faollik"
+msgstr ""
 
-#: templates/dashboard/dashboard.html:405
-msgid "YAK"
-msgstr "YAK"
+#: templates/dashboard/dashboard.html:87
+#: templates/dashboard/dashboard.html:124
+#: templates/dashboard/raqamli-testlar.html:52
+msgid "To‘g‘ri"
+msgstr ""
 
-#: templates/dashboard/forgotlogin.html:38
-msgid "Hisobni qayta tiklash"
-msgstr "Hisobni qayta tiklash"
+#: templates/dashboard/dashboard.html:88
+#: templates/dashboard/dashboard.html:125
+msgid "Xato"
+msgstr ""
 
-#: templates/dashboard/forgotlogin.html:39
-msgid "Hisobni qayta tiklash uchun, admin bilan bo'glaning !"
-msgstr "Hisobni qayta tiklash uchun, admin bilan bo'glaning !"
+#: templates/dashboard/dashboard.html:92
+msgid "Kunlik toʻgʻri va xato javoblar"
+msgstr ""
 
-#: templates/dashboard/forgotlogin.html:47
-msgid "Bog'lanish"
-msgstr "Bog'lanish"
+#: templates/dashboard/dashboard.html:95
+#: templates/dashboard/marathon_sections.html:47
+#: templates/dashboard/raqamli-testlar.html:47
+#: templates/dashboard/raqamli-testlar.html:49
+#: templates/dashboard/task_detail.html:18
+msgid "to‘g‘ri"
+msgstr ""
 
-#: templates/dashboard/forgotlogin.html:53
-msgid "Hisobingiz tiklandimi ?"
-msgstr "Hisobingiz tiklandimi ?"
+#: templates/dashboard/dashboard.html:95
+msgid "test"
+msgstr ""
 
-#: templates/dashboard/forgotlogin.html:53 templates/dashboard/login.html:30
-#: templates/dashboard/login.html:86
-msgid "Hisobga kirish"
-msgstr "Hisobga kirish"
+#: templates/dashboard/dashboard.html:107
+msgid ""
+"Oxirgi 7 kunda test yechilmagan. Birinchi testni boshlang — natijalar shu "
+"yerda ko‘rinadi."
+msgstr ""
 
-#: templates/dashboard/login.html:32
-msgid "Shaxsiy hisobingizga kirish uchun ma’lumotlarni kiriting"
-msgstr "Shaxsiy hisobingizga kirish uchun ma’lumotlarni kiriting"
+#: templates/dashboard/dashboard.html:108
+msgid "Testni boshlash"
+msgstr ""
 
-#: templates/dashboard/login.html:40
-msgid "Hisobingiz muddati tugagan. Administratorga murojaat qiling."
-msgstr "Hisobingiz muddati tugagan. Administratorga murojaat qiling."
+#: templates/dashboard/dashboard.html:114
+msgid "Umumiy aniqlik"
+msgstr ""
 
-#: templates/dashboard/login.html:46
-msgid "Siz maksimal ruxsat etilgan qurilmalar sonidan oshdingiz."
-msgstr "Siz maksimal ruxsat etilgan qurilmalar sonidan oshdingiz."
+#: templates/dashboard/dashboard.html:121
+msgid "to‘g‘ri javob"
+msgstr ""
 
-#: templates/dashboard/login.html:52
-msgid "Login yoki parol noto‘g‘ri !"
-msgstr "Login yoki parol noto‘g‘ri !"
+#: templates/dashboard/dashboard.html:126
+msgid "Javobsiz"
+msgstr ""
 
-#: templates/dashboard/login.html:58
-msgid "Hisobingiz faol emas yoki muddati tugagan !"
-msgstr "Hisobingiz faol emas yoki muddati tugagan !"
+#: templates/dashboard/dashboard.html:129
+msgid "Saqlangan savollar"
+msgstr ""
 
-#: templates/dashboard/login.html:67
-msgid "Foydalanuvchi nomi"
-msgstr "Foydalanuvchi nomi"
+#: templates/dashboard/dashboard.html:135
+msgid "Oxirgi natijalar"
+msgstr ""
 
-#: templates/dashboard/login.html:76
-msgid "Parol"
-msgstr "Parol"
+#: templates/dashboard/dashboard.html:152
+msgid "Hali yakunlangan testlar yo‘q."
+msgstr ""
 
-#: templates/dashboard/login.html:93
+#: templates/dashboard/dashboard.html:157
+msgid "Ko‘proq xato qilingan testlar"
+msgstr ""
+
+#: templates/dashboard/dashboard.html:169
+msgid "Hozircha xatolar yo‘q. Ajoyib!"
+msgstr ""
+
+#: templates/dashboard/forgotlogin.html:6 templates/dashboard/login.html:149
 msgid "Parolni unutdingizmi?"
 msgstr "Parolni unutdingizmi?"
 
-#: templates/dashboard/manular.html:197
-msgid "Yodlash uchun"
-msgstr "Yodlash uchun"
-
-#: templates/dashboard/manular.html:201
-msgid "Yod olish uchun eng kerakli man'balar"
-msgstr "Yod olish uchun eng kerakli man'balar"
-
-#: templates/dashboard/manular.html:202
+#: templates/dashboard/forgotlogin.html:8
 msgid ""
-"Bu yerda tezkor yod olish uchun eng kerakli ma'nbalarning barchasi mavjud va "
-"foydalanishingiz mumkin!"
+"Parolni faqat avtomaktab administratori tiklab bera oladi. Yangi parol olish"
+" uchun quyidagilar bilan bog‘laning."
 msgstr ""
-"Bu yerda tezkor yod olish uchun eng kerakli ma'nbalarning barchasi mavjud va "
-"foydalanishingiz mumkin!"
 
-#: templates/dashboard/manular.html:223
-msgid "Yuklab olish"
-msgstr "Yuklab olish"
+#: templates/dashboard/forgotlogin.html:53
+msgid "Kirish sahifasiga qaytish"
+msgstr ""
 
-#: templates/dashboard/mavzulashtirilgan.html:198
-#: templates/dashboard/ohshash-savollar.html:198
-#: templates/dashboard/shablon-test.html:197
-msgid "Statistikani tozalash"
-msgstr "Statistikani tozalash"
+#: templates/dashboard/journey.html:19
+msgid "Marra bosib o‘tildi"
+msgstr ""
 
-#: templates/dashboard/mavzulashtirilgan.html:272
-#: templates/dashboard/ohshash-savollar.html:248
-#: templates/dashboard/real-imtihon.html:233
-#: templates/dashboard/shablon-test.html:292
-msgid "Testni boshlaysizmi?"
-msgstr "Testni boshlaysizmi?"
+#: templates/dashboard/journey.html:24
+#, python-format
+msgid ""
+"%(n)s ta bilet, to‘rt fasl va yakuniy imtihon. Har bir biletni ko‘pi bilan 2"
+" ta xato bilan yeching — yo‘lda bir bosqich oldinga siljiysiz."
+msgstr ""
 
-#: templates/dashboard/mavzulashtirilgan.html:275
-#: templates/dashboard/ohshash-savollar.html:251
-#: templates/dashboard/real-imtihon.html:236
-#: templates/dashboard/shablon-test.html:295
+#: templates/dashboard/journey.html:28
+msgid "Bosqichlar"
+msgstr ""
+
+#: templates/dashboard/journey.html:29 templates/dashboard/journey.html:159
+#: templates/dashboard/journey.html:216
+msgid "Yulduzlar"
+msgstr ""
+
+#: templates/dashboard/journey.html:30
+msgid "Shu hafta"
+msgstr ""
+
+#: templates/dashboard/journey.html:30
+msgid "bosqich"
+msgstr ""
+
+#: templates/dashboard/journey.html:40
+msgid "Yakuniy imtihonni boshlash"
+msgstr ""
+
+#: templates/dashboard/journey.html:47 templates/dashboard/journey.html:208
+msgid "Qanday ishlaydi"
+msgstr ""
+
+#: templates/dashboard/journey.html:65
+msgid "imtihonga tayyorlik"
+msgstr ""
+
+#: templates/dashboard/journey.html:71
+msgid "Biletlarni o‘zlashtirish"
+msgstr ""
+
+#: templates/dashboard/journey.html:75
+msgid "Real imtihon formasi"
+msgstr ""
+
+#: templates/dashboard/journey.html:82 templates/dashboard/journey.html:221
+msgid "Fasllar"
+msgstr ""
+
+#: templates/dashboard/journey.html:121
+msgid "Balandlik"
+msgstr ""
+
+#: templates/dashboard/journey.html:122
+msgid "bilet qoldi"
+msgstr ""
+
+#: templates/dashboard/journey.html:130
+msgid "Butun yo‘l"
+msgstr ""
+
+#: templates/dashboard/journey.html:131
+msgid "Mashinaga"
+msgstr ""
+
+#: templates/dashboard/journey.html:143
+msgid "AvtoIbrat avtomaktabi"
+msgstr ""
+
+#: templates/dashboard/journey.html:144
+msgid "Imtihonga tayyorlik sertifikati"
+msgstr ""
+
+#: templates/dashboard/journey.html:145
+msgid "Ushbu sertifikat egasi"
+msgstr ""
+
+#: templates/dashboard/journey.html:148
+#, python-format
+msgid ""
+"barcha %(n)s ta biletni xatolarsiz yoki ruxsat etilgan xatolar bilan yechib,"
+" ketma-ket ikki real imtihonni muvaffaqiyatli topshirdi va haydovchilik "
+"guvohnomasining nazariy imtihoniga tayyor deb topildi."
+msgstr ""
+
+#: templates/dashboard/journey.html:151
+msgid "Sana"
+msgstr ""
+
+#: templates/dashboard/journey.html:164
+msgid "Chop etish"
+msgstr ""
+
+#: templates/dashboard/journey.html:182
+msgid ""
+"To‘rt faslni yakunlang va ketma-ket ikki real imtihonni topshiring — "
+"AvtoIbrat sizni imtihonga tayyor deb tan oladi."
+msgstr ""
+
+#: templates/dashboard/journey.html:186
+msgid "To‘rt fasl yakunlandi"
+msgstr ""
+
+#: templates/dashboard/journey.html:191
+msgid "Ketma-ket 2 ta real imtihon"
+msgstr ""
+
+#: templates/dashboard/journey.html:191
+msgid "Hozirgi seriya"
+msgstr ""
+
+#: templates/dashboard/journey.html:196
+msgid "Real imtihonni boshlash"
+msgstr ""
+
+#: templates/dashboard/journey.html:198
+msgid ""
+"Marra barcha fasllar yakunlangach ochiladi. Real imtihonni hozir ham mashq "
+"qilishingiz mumkin."
+msgstr ""
+
+#: templates/dashboard/journey.html:211
+msgid "Bosqich — bitta bilet"
+msgstr ""
+
+#: templates/dashboard/journey.html:212
+msgid ""
+"Biletning 20 savolini ko‘pi bilan 2 ta xato bilan yeching. Bu real "
+"imtihondagi qoida bilan bir xil."
+msgstr ""
+
+#: templates/dashboard/journey.html:217
+msgid "xatosiz"
+msgstr ""
+
+#: templates/dashboard/journey.html:217
+msgid "1 xato"
+msgstr ""
+
+#: templates/dashboard/journey.html:217
+msgid "2 xato. Eng yaxshi natijangiz saqlanadi."
+msgstr ""
+
+#: templates/dashboard/journey.html:222
+msgid ""
+"Bahor, Yoz, Kuz va Qish — tog‘ yo‘lining to‘rt qismi, har biri 15 biletdan. "
+"Fasl yakunlanganda keyingi faslga to‘siq ochiladi, cho‘qqida esa marra."
+msgstr ""
+
+#: templates/dashboard/journey.html:226
+msgid "Marra va sertifikat"
+msgstr ""
+
+#: templates/dashboard/journey.html:227
+msgid ""
+"To‘rt fasldan so‘ng ketma-ket ikki real imtihonni topshiring va AvtoIbrat "
+"sertifikatini oling."
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:15
+msgid "Guruhdoshlaringiz va barcha talabalar orasida o‘rningizni ko‘ring"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:17
+msgid "talaba"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:22
+msgid "Qidirish…"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:24
+msgid "Mening guruhim"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:25
+msgid "Barcha talabalar"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:27
+msgid "Saralash"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:30
+msgid "Davr"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:33
+msgid "Ko‘rsatish"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:44
+msgid "Guruh biriktirilmagan"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:48
+msgid "Guruhda"
+msgstr ""
+
+#: templates/dashboard/leaderboard.html:49
+msgid "Barcha talabalar orasida"
+msgstr ""
+
+#: templates/dashboard/login.html:6 templates/dashboard/login.html:8
+msgid "Profilingizni tanlang"
+msgstr ""
+
+#: templates/dashboard/login.html:11 templates/dashboard/login.html:18
+#: templates/leaderboard/_list.html:5
+msgid "Talaba"
+msgstr ""
+
+#: templates/dashboard/login.html:12 templates/dashboard/login.html:19
+msgid "Testlar, vazifalar va real imtihon"
+msgstr ""
+
+#: templates/dashboard/login.html:26 templates/dashboard/login.html:34
+msgid "Xodim"
+msgstr ""
+
+#: templates/dashboard/login.html:27 templates/dashboard/login.html:35
+msgid "O‘qituvchi va administrator uchun"
+msgstr ""
+
+#: templates/dashboard/login.html:53
+msgid "Hisobingiz muddati tugagan. Administratorga murojaat qiling."
+msgstr "Hisobingiz muddati tugagan. Administratorga murojaat qiling."
+
+#: templates/dashboard/login.html:58
+msgid "Siz maksimal ruxsat etilgan qurilmalar sonidan oshdingiz."
+msgstr "Siz maksimal ruxsat etilgan qurilmalar sonidan oshdingiz."
+
+#: templates/dashboard/login.html:63
+msgid "Login yoki parol noto‘g‘ri !"
+msgstr "Login yoki parol noto‘g‘ri !"
+
+#: templates/dashboard/login.html:68
+#, python-format
+msgid ""
+"Parol ko‘p marta noto‘g‘ri kiritildi. Xavfsizlik uchun hisob vaqtincha "
+"bloklandi: %(minutes)s daqiqadan keyin qayta urinib ko‘ring."
+msgstr ""
+
+#: templates/dashboard/login.html:73
+msgid "Kirish uchun foydalanish shartlarini qabul qiling."
+msgstr ""
+
+#: templates/dashboard/login.html:78
+msgid "Hisobingiz faol emas yoki muddati tugagan !"
+msgstr "Hisobingiz faol emas yoki muddati tugagan !"
+
+#: templates/dashboard/login.html:97
+msgid "Telefon raqami"
+msgstr ""
+
+#: templates/dashboard/login.html:110
+msgid "foydalanuvchi nomi"
+msgstr ""
+
+#: templates/dashboard/login.html:111
+msgid "Foydalanuvchi nomi"
+msgstr "Foydalanuvchi nomi"
+
+#: templates/dashboard/login.html:121
+msgid "parol"
+msgstr ""
+
+#: templates/dashboard/login.html:124 templates/dashboard/login.html:125
+msgid "Parolni ko‘rsatish"
+msgstr ""
+
+#: templates/dashboard/login.html:126
+msgid "Parolni yashirish"
+msgstr ""
+
+#: templates/dashboard/login.html:137
+#, python-format
+msgid ""
+"<a href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\">Foydalanish "
+"shartlari</a> bilan tanishdim va ularni qabul qilaman"
+msgstr ""
+
+#: templates/dashboard/login.html:148 templates/dashboard/real-imtihon.html:76
+#: templates/dashboard/road-signs-two.html:10
+#: templates/dashboard/shablon-test.html:343 templates/legal/panel.html:12
+#: templates/site/atlas/drive-hud.html:41
 msgid "Orqaga"
 msgstr "Orqaga"
 
-#: templates/dashboard/mavzulashtirilgan.html:276
-#: templates/dashboard/ohshash-savollar.html:252
-#: templates/dashboard/real-imtihon.html:237
-#: templates/dashboard/shablon-test.html:296
-msgid "Boshlash"
-msgstr "Boshlash"
+#: templates/dashboard/login.html:153
+msgid "Platformadan qanday foydalaniladi?"
+msgstr ""
 
-#: templates/dashboard/real-imtihon.html:206
-msgid "Hozircha testlar mavjud emas"
-msgstr "Hozircha testlar mavjud emas"
+#: templates/dashboard/manular.html:136
+msgid "Yodlash uchun"
+msgstr "Yodlash uchun"
 
-#: templates/dashboard/result.html:36
-msgid "Test natijangiz"
-msgstr "Test natijangiz"
+#: templates/dashboard/manular.html:140
+msgid "Yod olish uchun eng kerakli man'balar"
+msgstr "Yod olish uchun eng kerakli man'balar"
 
-#: templates/dashboard/result.html:42
-msgid "To'g'ri javoblar:"
-msgstr "To'g'ri javoblar:"
+#: templates/dashboard/manular.html:141
+msgid ""
+"Bu yerda tezkor yod olish uchun eng kerakli ma'nbalarning barchasi mavjud va"
+" foydalanishingiz mumkin!"
+msgstr ""
+"Bu yerda tezkor yod olish uchun eng kerakli ma'nbalarning barchasi mavjud va"
+" foydalanishingiz mumkin!"
 
-#: templates/dashboard/result.html:45
-msgid "Noto'g'ri javoblar:"
-msgstr "Noto'g'ri javoblar:"
+#: templates/dashboard/manular.html:159
+msgid "Ko‘rish"
+msgstr ""
 
-#: templates/dashboard/result.html:48
-msgid "Tanlanmagan javoblar:"
-msgstr "Tanlanmagan javoblar:"
+#: templates/dashboard/manular.html:165
+msgid "Yuklab olish"
+msgstr "Yuklab olish"
 
-#: templates/dashboard/result.html:52
-msgid "Bosh sahifaga qaytish"
-msgstr "Bosh sahifaga qaytish"
+#: templates/dashboard/manular.html:174
+msgid "Hozircha qo‘llanmalar yo‘q. O‘qituvchi yuklagach, shu yerda ko‘rinadi."
+msgstr ""
 
-#: templates/dashboard/road-signs-descriptions.html:199
-msgid "Yo'l belgilari bo'yicha to'liq ma'lumot"
-msgstr "Yo'l belgilari bo'yicha to'liq ma'lumot"
+#: templates/dashboard/marathon.html:15
+#, python-format
+msgid ""
+"Bazadagi barcha %(n)s ta savol tartib bilan bo‘limlarga bo‘lingan: 1-bo‘lim "
+"1-biletning 1-savolidan boshlanadi, yangi qo‘shilgan savollar oxirgi "
+"bo‘limda. Bo‘lim hajmini tanlang."
+msgstr ""
 
-#: templates/dashboard/road-signs-descriptions.html:222
-msgid "To‘liq ma’lumot:"
-msgstr "To‘liq ma’lumot:"
+#: templates/dashboard/marathon.html:22
+msgid "Davom etayotgan marafon"
+msgstr ""
 
-#: templates/dashboard/road-signs-two.html:213
-#: templates/dashboard/road-signs.html:213
-msgid "Batafsil"
-msgstr "Batafsil"
+#: templates/dashboard/marathon.html:23
+#, python-format
+msgid "%(done)s / %(total)s savolga javob berilgan"
+msgstr ""
 
-#: templates/dashboard/saqlangan.html:227
-msgid "Hozircha saqlangan savollar yo‘q."
-msgstr "Hozircha saqlangan savollar yo‘q."
-
-#: templates/sinov_test_panel/test_panel2.html:59
-msgid "Bekor qilish"
-msgstr "Bekor qilish"
-
-#: templates/sinov_test_panel/test_panel2.html:60
-msgid "Tasdiqlash"
-msgstr "Tasdiqlash"
-
-#: templates/sinov_test_panel/test_panel2.html:68
-msgid "Imtihonni yakunlaysizmi?"
-msgstr "Imtihonni yakunlaysizmi?"
-
-#: templates/sinov_test_panel/test_panel2.html:70
-msgid "Davom etish"
-msgstr "Davom etish"
-
-#: templates/test_panel/test-panel.html:8
-msgid "O'quv platforma paneli!"
-msgstr "O'quv platforma paneli!"
-
-#: templates/test_panel/test-panel.html:706
-msgid "TOPSHIRUVCHI:"
-msgstr "TOPSHIRUVCHI:"
-
-#: templates/test_panel/test-panel.html:773
-msgid "Videoni ko‘rish"
-msgstr "Videoni ko‘rish"
-
-#: templates/test_panel/test-panel.html:790
-msgid "Ovoz eshitish"
-msgstr "Ovoz eshitish"
-
-#: templates/test_panel/test-panel.html:828
-msgid "Yakunlash"
-msgstr "Yakunlash"
-
-#: templates/test_panel/test-panel.html:834
-msgid "Chiqmoqchimisiz?"
-msgstr "Chiqmoqchimisiz?"
-
-#: templates/test_panel/test-panel.html:836
+#: templates/dashboard/marathon.html:26 templates/dashboard/marathon.html:51
+#: templates/dashboard/marathon_sections.html:62
+#: templates/dashboard/raqamli-testlar.html:70
+#: templates/dashboard/task_detail.html:19 templates/exam/exam.html:161
 msgid "Davom ettirish"
 msgstr "Davom ettirish"
 
+#: templates/dashboard/marathon.html:35 templates/dashboard/marathon.html:57
+msgid "savoldan bo‘limlar"
+msgstr ""
 
-msgid "Dars konspektlari"
-msgstr "Dars konspektlari"
+#: templates/dashboard/marathon.html:36
+#: templates/dashboard/real-imtihon.html:33
+msgid "Savollar yetarli emas"
+msgstr ""
+
+#: templates/dashboard/marathon.html:47
+msgid "Barcha savollarni boshlash"
+msgstr ""
+
+#: templates/dashboard/marathon.html:50
+msgid "Barcha savollar birdaniga"
+msgstr ""
+
+#: templates/dashboard/marathon.html:51
+#: templates/dashboard/marathon_sections.html:43
+#: templates/dashboard/mavzulashtirilgan.html:66
+#: templates/dashboard/mavzulashtirilgan.html:84
+#: templates/dashboard/ohshash-savollar.html:37
+#: templates/dashboard/raqamli-testlar.html:44
+#, python-format
+msgid "%(n)s ta savol"
+msgid_plural "%(n)s ta savol"
+msgstr[0] ""
+
+#: templates/dashboard/marathon.html:51
+msgid "Darhol boshlanadi"
+msgstr ""
+
+#: templates/dashboard/marathon.html:58
+#, python-format
+msgid "%(n)s ta bo‘lim"
+msgstr ""
+
+#: templates/dashboard/marathon.html:67
+msgid ""
+"Har bir savolga real imtihondagidek 1 daqiqa beriladi. Savollar tartibi har "
+"doim bir xil."
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:11
+msgid "Bo‘lim hajmini o‘zgartirish"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:17
+#, python-format
+msgid ""
+"%(q)s ta savol %(n)s ta bo‘limga bo‘lingan. Bo‘limlarni ketma-ket yeching — "
+"savollar tartibi o‘zgarmaydi."
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:20
+#: templates/dashboard/mavzulashtirilgan.html:48
+msgid "Bo‘limlar"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:21
+msgid "Yakunlangan"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:22
+#, python-format
+msgid "100%% o‘zlashtirilgan"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:32
+msgid "bo‘lim"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:36
+#: templates/dashboard/raqamli-testlar.html:39
+msgid "Davom etmoqda"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:37
+msgid "To‘xtatilgan"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:38
+#: templates/dashboard/mavzulashtirilgan.html:85
+#, python-format
+msgid "%(n)s ta xato"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:42
+#, python-format
+msgid "%(a)s–%(b)s-savollar"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:46
+#: templates/dashboard/raqamli-testlar.html:58
+#, python-format
+msgid "%(a)s / %(n)s javob berilgan"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:51
+#: templates/dashboard/raqamli-testlar.html:62
+msgid "Xatolarni davom ettirish"
+msgstr ""
+
+#: templates/dashboard/marathon_sections.html:58
+#: templates/dashboard/raqamli-testlar.html:66
+#, python-format
+msgid "Xatolar ustida ishlash · %(n)s"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:15
+msgid ""
+"Imtihon savollari yo‘l harakati qoidalari mavzulari bo‘yicha saralangan. "
+"Mavzuni tanlang va faqat shu mavzu savollarini yeching."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:19
+#: templates/dashboard/real-imtihon.html:45
+#: templates/dashboard/shablon-test.html:139
+msgid "Statistikani tozalash"
+msgstr "Statistikani tozalash"
+
+#: templates/dashboard/mavzulashtirilgan.html:23
+#: templates/dashboard/mavzulashtirilgan.html:69
+#: templates/dashboard/raqamli-testlar.html:19
+#, python-format
+msgid "%(p)s%% o‘zlashtirildi"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:28
+#: templates/dashboard/raqamli-testlar.html:24
+msgid "savol o‘zlashtirildi"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:29
+#: templates/dashboard/mavzulashtirilgan.html:66
+#, python-format
+msgid "%(n)s ta mavzu"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:42
+msgid "Mavzuni qidiring…"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:42
+msgid "Mavzuni qidiring"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:45
+msgid "Oldingi bo‘limlar"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:54
+msgid "Keyingi bo‘limlar"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:102
+msgid "Bunday mavzu topilmadi."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:104
+msgid "Hozircha mavzular qo‘shilmagan."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:111
+#: templates/dashboard/real-imtihon.html:85
+msgid "Statistikani tozalaysizmi?"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:112
+msgid ""
+"Mavzulashtirilgan testlar natijalari va o‘zlashtirish statistikasi "
+"tozalanadi."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:114
+#: templates/dashboard/real-imtihon.html:88 templates/exam/exam.html:135
+#: templates/exam/exam.html:147
+msgid "Bekor qilish"
+msgstr "Bekor qilish"
+
+#: templates/dashboard/mavzulashtirilgan.html:115
+#: templates/dashboard/real-imtihon.html:89
+msgid "Tozalash"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:126
+msgid ""
+"Bu mavzu sizga vazifa qilib berilgan. «Barcha savollar»ni oxirigacha "
+"yechsangiz, vazifa bajarilgan hisoblanadi."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:127
+msgid ""
+"Bu vazifani boshlagansiz. «Barcha savollar» test qolgan joyidan davom etadi."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:128
+#: templates/dashboard/shablon-test.html:339
+msgid "Bu vazifani bajargansiz. Endi oddiy mashq sifatida yechasiz."
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:131
+#: templates/dashboard/result.html:72
+msgid "Jami savollar"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:132
+msgid "O‘zlashtirildi"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:140
+#, python-format
+msgid "Tezkor test — %(n)s ta savol"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:141
+msgid "Mavzudan tasodifiy savollar · <span data-minutes></span> daqiqa"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:148
+msgid "Barcha savollar — <span data-count></span> ta"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:149
+msgid "Mavzuning hamma savollari · <span data-minutes></span> daqiqa"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:156
+msgid "Xatolar ustida ishlash — <span data-count></span> ta"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:157
+msgid "Oxirgi marta xato javob bergan savollaringiz"
+msgstr ""
+
+#: templates/dashboard/mavzulashtirilgan.html:158
+msgid "Bu mavzuda hozircha xatolaringiz yo‘q"
+msgstr ""
+
+#: templates/dashboard/news.html:8
+msgid ""
+"Maktab yangiliklari, chegirmalar, yangi savollar va qoidalar — barchasi shu "
+"yerda."
+msgstr ""
+
+#: templates/dashboard/news.html:13
+msgid "Turlar"
+msgstr ""
+
+#: templates/dashboard/news.html:14 templates/dashboard/shablon-test.html:169
+#: templates/site/atlas/team.html:13 templates/site/studio/team.html:12
+msgid "Hammasi"
+msgstr ""
+
+#: templates/dashboard/news.html:28
+msgid "Hozircha yangilik yo‘q"
+msgstr ""
+
+#: templates/dashboard/news.html:29
+msgid "Maktab yangilik e’lon qilganda shu yerda va qo‘ng‘iroqchada ko‘rasiz."
+msgstr ""
+
+#: templates/dashboard/news_detail.html:19
+msgid "Bu taklif muddati tugagan:"
+msgstr ""
+
+#: templates/dashboard/news_detail.html:30
+msgid "Boshqa yangiliklar"
+msgstr ""
+
+#: templates/dashboard/ohshash-savollar.html:16
+msgid ""
+"Yo‘nalishlardan birini tanlang. Bir-biriga o‘xshash savollar ketma-ket "
+"beriladi — rasmdagi yoki savoldagi kichik farqni toping."
+msgstr ""
+
+#: templates/dashboard/ohshash-savollar.html:21
+#: templates/leaderboard/_list.html:7 templates/leaderboard/_row.html:13
+msgid "Yechilgan"
+msgstr ""
+
+#: templates/dashboard/ohshash-savollar.html:46
+msgid "Oxirgi natija"
+msgstr ""
+
+#: templates/dashboard/ohshash-savollar.html:55
+#: templates/dashboard/shablon-test.html:218
+#: templates/dashboard/task_detail.html:18
+msgid "Hali boshlanmagan"
+msgstr ""
+
+#: templates/dashboard/ohshash-savollar.html:68
+msgid "Hozircha mos o‘xshash savollar topilmadi."
+msgstr ""
+
+#: templates/dashboard/profile.html:11
+msgid "Ma'lumot yo'q"
+msgstr ""
+
+#: templates/dashboard/profile.html:36
+msgid "Shaxsiy ma’lumotlar"
+msgstr ""
+
+#: templates/dashboard/profile.html:39
+msgid "Avtomaktab"
+msgstr ""
+
+#: templates/dashboard/profile.html:43
+msgid "Filial"
+msgstr ""
+
+#: templates/dashboard/profile.html:47
+msgid "Ta’lim toifasi"
+msgstr ""
+
+#: templates/dashboard/profile.html:51
+msgid "Guruh"
+msgstr ""
+
+#: templates/dashboard/profile.html:55 templates/site/atlas/team.html:23
+#: templates/site/studio/team.html:27
+msgid "O‘qituvchi"
+msgstr ""
+
+#: templates/dashboard/profile.html:59
+msgid "Dars vaqti"
+msgstr ""
+
+#: templates/dashboard/profile.html:63
+msgid "Ta’lim boshlanish va tugash vaqti"
+msgstr ""
+
+#: templates/dashboard/profile.html:75
+msgid "Tug‘ilgan sana"
+msgstr ""
+
+#: templates/dashboard/profile.html:79
+msgid "Pasport ma’lumotlari"
+msgstr ""
+
+#: templates/dashboard/raqamli-testlar.html:15
+#, python-format
+msgid ""
+"Javobi raqam bo‘lgan barcha %(n)s ta savol — tezlik, masofa, millimetr, "
+"foiz, yosh — ikki teng qismga bo‘lingan. Qismni yeching, so‘ng xatolar "
+"ustida ishlab 100%% ga yeting."
+msgstr ""
+
+#: templates/dashboard/raqamli-testlar.html:25
+#, python-format
+msgid "%(n)s ta qism"
+msgstr ""
+
+#: templates/dashboard/raqamli-testlar.html:36
+msgid "qism"
+msgstr ""
+
+#: templates/dashboard/raqamli-testlar.html:44
+#, python-format
+msgid "%(m)s daqiqa"
+msgstr ""
+
+#: templates/dashboard/raqamli-testlar.html:54
+msgid "Javob berilgan"
+msgstr ""
+
+#: templates/dashboard/raqamli-testlar.html:83
+msgid "Hozircha javobi raqamli savollar topilmadi."
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:13
+msgid ""
+"Imtihondagidek sinov: savollar barcha mavzulardan tasodifiy tanlanadi va har"
+" safar yangi bo‘ladi. Har bir savolga 1 daqiqa beriladi."
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:21
+#: templates/dashboard/real-imtihon.html:55
+#: templates/dashboard/saqlangan.html:169
+#: templates/dashboard/saqlangan.html:182
+#: templates/dashboard/task_detail.html:18
+msgid "ta savol"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:24
+#, python-format
+msgid "%(n)s daqiqa"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:25
+#, python-format
+msgid "%(n)s tagacha xatoga ruxsat"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:26
+msgid "Barcha mavzulardan"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:30
+msgid "Imtihonni boshlash"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:39
+msgid ""
+"Ruxsat etilganidan bitta ko‘p xato qilsangiz, imtihon to‘xtaydi va "
+"«Topshirilmadi» deb hisoblanadi."
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:44
+msgid "So‘nggi imtihonlar"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:69
+msgid "Imtihonni boshlaysizmi?"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:70
+msgid ""
+"<b data-size></b> ta savol, <b data-minutes></b> daqiqa. <b data-"
+"allowed></b> tagacha xatoga ruxsat beriladi."
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:73
+msgid "Keyingi safar soʻramang"
+msgstr ""
+
+#: templates/dashboard/real-imtihon.html:86
+msgid ""
+"Barcha real imtihon natijalaringiz o‘chiriladi. Buni qaytarib bo‘lmaydi."
+msgstr ""
+
+#: templates/dashboard/result.html:7 templates/dashboard/result.html:35
+msgid "Test natijasi"
+msgstr ""
+
+#: templates/dashboard/result.html:25
+msgid "Siz hali birorta ham testni yakunlamagansiz."
+msgstr ""
+
+#: templates/dashboard/result.html:30
+msgid "Test natijangiz"
+msgstr "Test natijangiz"
+
+#: templates/dashboard/result.html:63
+msgid "Natija hisoblanmoqda…"
+msgstr ""
+
+#: templates/dashboard/result.html:63 templates/dashboard/task_detail.html:19
+#: templates/site/studio/online.html:26
+msgid "Natija"
+msgstr ""
+
+#: templates/dashboard/result.html:87
+msgid "Javob berilmagan"
+msgstr ""
+
+#: templates/dashboard/result.html:100
+msgid "Test amallari"
+msgstr ""
+
+#: templates/dashboard/result.html:102
+msgid "Testni qayta boshlash"
+msgstr ""
+
+#: templates/dashboard/road-signs-two.html:15
+msgid "Raqam yoki nom boʻyicha qidirish"
+msgstr ""
+
+#: templates/dashboard/road-signs-two.html:16
+msgid "Belgini qidirish"
+msgstr ""
+
+#: templates/dashboard/road-signs-two.html:26
+#: templates/dashboard/road-signs-two.html:43
+msgid "Kattalashtirish"
+msgstr ""
+
+#: templates/dashboard/road-signs-two.html:34
+msgid "Hech narsa topilmadi."
+msgstr ""
+
+#: templates/dashboard/road-signs-two.html:46
+msgid "Tavsif hozircha qoʻshilmagan."
+msgstr ""
+
+#: templates/dashboard/road-signs-two.html:58
+msgid "Bu boʻlimda hozircha belgilar yoʻq."
+msgstr ""
+
+#: templates/dashboard/road-signs.html:10
+msgid "Yo'l belgilari"
+msgstr ""
+
+#: templates/dashboard/road-signs.html:20
+msgid "Hozircha yo'l belgilari qo'shilmagan."
+msgstr ""
+
+#: templates/dashboard/road-signs.html:24
+msgid "Qo'shimcha bo'limlar"
+msgstr ""
+
+#: templates/dashboard/saqlangan.html:162
+msgid ""
+"Oʻzlashtirishingiz qiyin boʻlgan yoki muhim deb bilgan testlaringizni saqlab"
+" qoʻyish orqali ushbu boʻlimda qayta tanishib chiqishingiz mumkin. "
+"Xatolaringiz ustida ishlang, oʻqituvchidan soʻrang va saqlangan savollardan "
+"test topshirib, oʻzingizni qayta sinang."
+msgstr ""
+
+#: templates/dashboard/saqlangan.html:167
+#: templates/dashboard/saqlangan.html:171
+msgid "Saqlanganlardan test boshlash"
+msgstr ""
+
+#: templates/dashboard/saqlangan.html:169
+msgid "jami saqlangan"
+msgstr ""
+
+#: templates/dashboard/saqlangan.html:172
+msgid "Avval test paytida savollarni saqlang (S tugmasi)."
+msgstr ""
+
+#: templates/dashboard/saqlangan.html:219
+msgid "Hozircha saqlangan savollar yo‘q."
+msgstr "Hozircha saqlangan savollar yo‘q."
+
+#: templates/dashboard/shablon-test.html:166
+msgid "Biletlarni saralash"
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:173
+msgid "Yechilmagan"
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:177
+msgid "Xatolar bor"
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:181
+#, python-format
+msgid "100%% to‘g‘ri"
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:184
+msgid "Bu bo‘limda bilet yo‘q."
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:205
+#, python-format
+msgid "Toʻgʻri: %(correct)s, xato: %(wrong)s, javobsiz: %(empty)s"
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:337
+msgid ""
+"Bu bilet sizga vazifa qilib berilgan. Oxirigacha yechsangiz, vazifa "
+"bajarilgan hisoblanadi."
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:338
+msgid "Bu vazifani boshlagansiz — test qolgan joyidan davom etadi."
+msgstr ""
+
+#: templates/dashboard/shablon-test.html:340
+msgid "Testni boshlaysizmi?"
+msgstr "Testni boshlaysizmi?"
+
+#: templates/dashboard/task_detail.html:11
+msgid "Sizga berilgan testlar"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:11
+msgid ""
+"Har bir testni oching va barcha savollarini yeching. Natija avtomatik "
+"saqlanadi."
+msgstr ""
+
+#: templates/dashboard/task_detail.html:11 templates/dashboard/tasks.html:10
+msgid "Kech bajarildi"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:11
+#: templates/dashboard/task_detail.html:18 templates/dashboard/tasks.html:10
+msgid "Bajarildi"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:12 templates/dashboard/tasks.html:11
+msgid "Vazifa bajarilishi"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:13
+msgid ""
+"Bu vazifa hali boshlanmagan yoki o‘chirilgan. Natijalaringizni ko‘rishingiz "
+"mumkin."
+msgstr ""
+
+#: templates/dashboard/task_detail.html:14
+msgid ""
+"Topshirish muddati tugadi. Testlarni hali ham yechishingiz mumkin — "
+"o‘qituvchingiz ularni kech topshirilgan deb ko‘radi."
+msgstr ""
+
+#: templates/dashboard/task_detail.html:18
+msgid "Kech"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:18
+msgid "Boshlangan"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:18
+msgid "Test hozir mavjud emas. O‘qituvchingizga murojaat qiling."
+msgstr ""
+
+#: templates/dashboard/task_detail.html:19
+msgid "Qayta ishlash"
+msgstr ""
+
+#: templates/dashboard/task_detail.html:20
+msgid "O‘qituvchingiz bu vazifa testlarini yangilamoqda."
+msgstr ""
+
+#: templates/dashboard/tasks.html:7
+#, python-format
+msgid "Bajarishingiz kerak bo‘lgan %(n)s ta vazifa bor"
+msgstr ""
+
+#: templates/dashboard/tasks.html:7
+msgid "Berilgan vazifalar va natijalaringiz"
+msgstr ""
+
+#: templates/dashboard/tasks.html:7
+msgid "O‘qituvchingiz bergan vazifalar shu yerda ko‘rinadi"
+msgstr ""
+
+#: templates/dashboard/tasks.html:10
+msgid "Kunlik reja"
+msgstr ""
+
+#: templates/dashboard/tasks.html:10
+msgid "Muddati tugagan"
+msgstr ""
+
+#: templates/dashboard/tasks.html:10
+msgid "Bajarilmoqda"
+msgstr ""
+
+#: templates/dashboard/tasks.html:12
+msgid "ta test bajarildi"
+msgstr ""
+
+#: templates/dashboard/tasks.html:12
+msgid "ta test bugun"
+msgstr ""
+
+#: templates/dashboard/tasks.html:12
+#, python-format
+msgid "Yana %(n)s ta test qoldi"
+msgstr ""
+
+#: templates/dashboard/tasks.html:13
+msgid "Barcha testlarni vazifa ichida ko‘ring"
+msgstr ""
+
+#: templates/dashboard/tasks.html:14
+msgid "Topshirish muddati:"
+msgstr ""
+
+#: templates/dashboard/tasks.html:14
+msgid "Natijalarni ko‘rish"
+msgstr ""
+
+#: templates/dashboard/tasks.html:14
+msgid "Vazifani ochish"
+msgstr ""
+
+#: templates/dashboard/tasks.html:15
+msgid "Hozircha vazifa yo‘q"
+msgstr ""
+
+#: templates/exam/exam.html:8
+msgid "AvtoIbrat - Imtihon"
+msgstr ""
+
+#: templates/exam/exam.html:32
+msgid "Yoqilgan boʻlsa, javob tanlangach keyingi savolga avtomatik oʻtiladi."
+msgstr ""
+
+#: templates/exam/exam.html:33
+msgid "Avtomatik oʻtish"
+msgstr ""
+
+#: templates/exam/exam.html:40
+msgid "Savol tili"
+msgstr ""
+
+#: templates/exam/exam.html:48 templates/exam/exam.html:49
+msgid "Tungi rejim"
+msgstr ""
+
+#: templates/exam/exam.html:49
+msgid "Kunduzgi rejim"
+msgstr ""
+
+#: templates/exam/exam.html:55
+msgid "Savolni saqlash"
+msgstr ""
+
+#: templates/exam/exam.html:60 templates/exam/exam.html:158
+#: templates/exam/exam.html:200
+msgid "Pauza"
+msgstr ""
+
+#: templates/exam/exam.html:69
+msgid "Toʻliq ekran"
+msgstr ""
+
+#: templates/exam/exam.html:73 templates/exam/exam.html:74
+#: templates/exam/exam.html:148
+msgid "Yakunlash"
+msgstr "Yakunlash"
+
+#: templates/exam/exam.html:85
+msgid "Oʻtish bali yigʻildi"
+msgstr ""
+
+#: templates/exam/exam.html:96
+msgid "Matn oʻlchami"
+msgstr ""
+
+#: templates/exam/exam.html:98
+msgid "Matnni kichraytirish"
+msgstr ""
+
+#: templates/exam/exam.html:101
+msgid "Matnni kattalashtirish"
+msgstr ""
+
+#: templates/exam/exam.html:129
+msgid "Javobni tasdiqlang"
+msgstr ""
+
+#: templates/exam/exam.html:136
+msgid "Tasdiqlash"
+msgstr "Tasdiqlash"
+
+#: templates/exam/exam.html:144
+msgid "Testni yakunlaysizmi?"
+msgstr ""
+
+#: templates/exam/exam.html:145
+msgid "Yakunlagandan soʻng savollarga qayta javob berib boʻlmaydi."
+msgstr ""
+
+#: templates/exam/exam.html:159
+msgid ""
+"Vaqt to‘xtatildi, savollar yashirildi. Dam oling — qaytganingizda shu joydan"
+" davom etasiz."
+msgstr ""
+
+#: templates/exam/exam.html:160
+msgid "qoldi"
+msgstr ""
+
+#: templates/exam/exam.html:177
+msgid "Tanlangan javob"
+msgstr ""
+
+#: templates/exam/exam.html:189
+msgid "Ustoz tushuntirishi"
+msgstr ""
+
+#: templates/exam/exam.html:198
+msgid "Harakat tartibi"
+msgstr ""
+
+#: templates/exam/exam.html:199
+msgid "Ijro etish"
+msgstr ""
+
+#: templates/exam/exam.html:201
+msgid "Qayta ko‘rish"
+msgstr ""
+
+#: templates/exam/exam.html:203
+msgid "Kamaytirilgan harakat yoqilgan. Bosqichlar quyida statik ko‘rsatilgan."
+msgstr ""
+
+#: templates/faq.html:10 templates/site/studio/faq.html:6
+msgid "Ko‘p so‘raladigan savollar"
+msgstr ""
+
+#: templates/faq.html:11
+msgid "O‘qish, to‘lov, amaliy darslar va onlayn platforma haqida."
+msgstr ""
+
+#: templates/faq.html:18
+msgid "Javob topmadingizmi?"
+msgstr ""
+
+#: templates/faq.html:19
+msgid ""
+"Qo‘ng‘iroq qiling — ish vaqtida darhol javob beramiz. Yoki savolingizni "
+"yozib qoldiring."
+msgstr ""
+
+#: templates/faq.html:21
+msgid "Savol yozish"
+msgstr ""
+
+#: templates/faq.html:33
+msgid "Savollar tez orada qo‘shiladi."
+msgstr ""
+
+#: templates/index.html:4 templates/site/atlas/hero.html:7
+msgid "Toshkentdagi haydovchilik maktabi"
+msgstr ""
+
+#: templates/leaderboard/_list.html:6 templates/leaderboard/_row.html:11
+msgid "Faol kunlar"
+msgstr ""
+
+#: templates/leaderboard/_list.html:6 templates/leaderboard/_row.html:12
+msgid "Aniqlik"
+msgstr ""
+
+#: templates/leaderboard/_podium_item.html:7
+msgid "ball"
+msgstr ""
+
+#: templates/leaderboard/_row.html:7
+msgid "Siz"
+msgstr ""
+
+#: templates/leaderboard/_row.html:8
+msgid "Guruhsiz"
+msgstr ""
+
+#: templates/leaderboard/_rules.html:1
+msgid ""
+"Ball = to‘g‘ri yechilgan <b>noyob</b> savollar soni + har bir topshirilgan "
+"real imtihon uchun <b>20</b> ball. Teng ballda aniqlik hal qiladi. Faqat "
+"yakunlangan testlar hisoblanadi."
+msgstr ""
+
+#: templates/legal/page.html:27 templates/legal/panel.html:13
+msgid "Hujjatlar"
+msgstr ""
+
+#: templates/legal/page.html:28 templates/legal/page.html:74
+#: templates/legal/panel.html:14 templates/site/base.html:84
+msgid "Yo‘riqnoma"
+msgstr ""
+
+#: templates/legal/page.html:29 templates/legal/panel.html:15
+msgid "Shartlar"
+msgstr ""
+
+#: templates/legal/page.html:41
+msgid "Panelga qaytish"
+msgstr ""
+
+#: templates/legal/page.html:43
+msgid "Kirish"
+msgstr ""
+
+#: templates/legal/page.html:50 templates/legal/page.html:51
+#: templates/legal/panel.html:20 templates/legal/panel.html:21
+msgid "Mundarija"
+msgstr ""
+
+#: templates/legal/page.html:60 templates/legal/panel.html:30
+msgid "Tahrir sanasi"
+msgstr ""
+
+#: templates/legal/page.html:62 templates/legal/panel.html:32
+msgid "Oxirgi yangilanish"
+msgstr ""
+
+#: templates/site/atlas/about.html:6 templates/site/atlas/drive-hud.html:4
+msgid "Maktab haqida"
+msgstr ""
+
+#: templates/site/atlas/about.html:7
+msgid "Haydashni o‘rganish."
+msgstr ""
+
+#: templates/site/atlas/about.html:7
+msgid "O‘zingizga ishonish."
+msgstr ""
+
+#: templates/site/atlas/about.html:8
+msgid ""
+"AvtoIbrat — Toshkentdagi haydovchilik maktabi. Nazariyani tushunib "
+"o‘rganasiz, instruktor bilan haqiqiy yo‘llarda mashq qilasiz va onlayn "
+"platformada imtihonga tayyorlanasiz."
+msgstr ""
+
+#: templates/site/atlas/about.html:10 templates/site/atlas/drive-hud.html:5
+#: templates/site/base.html:76
+msgid "Kurslar va narxlar"
+msgstr ""
+
+#: templates/site/atlas/about.html:11
+msgid "Jamoa bilan tanishing"
+msgstr ""
+
+#: templates/site/atlas/about.html:15 templates/site/atlas/team.html:47
+#: templates/site/studio/experience.html:10
+msgid "Instruktor bilan avtomobilda amaliy haydash darsi"
+msgstr ""
+
+#: templates/site/atlas/about.html:16
+msgid "yillik"
+msgstr ""
+
+#: templates/site/atlas/about.html:16
+msgid "tajriba"
+msgstr ""
+
+#: templates/site/atlas/about.html:21 templates/site/atlas/results.html:20
+#: templates/team.html:24
+msgid "yillik tajriba"
+msgstr ""
+
+#: templates/site/atlas/about.html:22 templates/site/atlas/results.html:19
+#: templates/team.html:25
+msgid "bitiruvchi"
+msgstr ""
+
+#: templates/site/atlas/about.html:23 templates/site/atlas/results.html:15
+#: templates/team.html:26
+msgid "birinchi urinishda topshiradi"
+msgstr ""
+
+#: templates/site/atlas/about.html:24
+msgid "haydovchilik toifasi"
+msgstr ""
+
+#: templates/site/atlas/about.html:28 templates/site/atlas/journey.html:6
+msgid "Nazariya"
+msgstr ""
+
+#: templates/site/atlas/about.html:28
+msgid ""
+"Qoida ortidagi mantiqni anglang. Belgilar, chorrahalar va murakkab "
+"vaziyatlarni darsda birga tahlil qilamiz."
+msgstr ""
+
+#: templates/site/atlas/about.html:29 templates/site/atlas/drive-hud.html:23
+#: templates/site/atlas/journey.html:7
+msgid "Amaliy haydash"
+msgstr ""
+
+#: templates/site/atlas/about.html:29 templates/site/atlas/journey.html:7
+msgid ""
+"Instruktor bilan o‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha."
+msgstr ""
+
+#: templates/site/atlas/about.html:30
+msgid ""
+"Shaxsiy kabinetda test ishlang, xatolaringizni tahlil qiling va natijangizni"
+" kuzating."
+msgstr ""
+
+#: templates/site/atlas/courses.html:9
+msgid "Toifalar va narxlar"
+msgstr ""
+
+#: templates/site/atlas/courses.html:12 templates/site/atlas/drive-hud.html:17
+#: templates/site/atlas/hero.html:10 templates/site/base.html:30
+msgid "Kurslar"
+msgstr ""
+
+#: templates/site/atlas/courses.html:21 templates/site/studio/courses.html:36
+msgid "so‘m"
+msgstr ""
+
+#: templates/site/atlas/courses.html:21 templates/site/studio/courses.html:60
+#: templates/site/studio/courses.html:61
+msgid "Yozilish"
+msgstr ""
+
+#: templates/site/atlas/courses.html:25
+msgid "namuna"
+msgstr ""
+
+#: templates/site/atlas/courses.html:25
+msgid "Transport tasvirlari — illyustratsiya"
+msgstr ""
+
+#: templates/site/atlas/courses.html:25
+msgid "Sahna yuklanmoqda"
+msgstr ""
+
+#: templates/site/atlas/courses.html:25
+msgid "Animatsiyani to‘xtatish"
+msgstr ""
+
+#: templates/site/atlas/courses.html:26
+msgid "3D manbalar"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:10
+#: templates/site/atlas/drive-hud.html:22
+msgid "Birinchi dars."
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:11
+#: templates/site/atlas/drive-hud.html:24
+msgid "Shahar ko‘chalari"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:12
+#: templates/site/atlas/drive-hud.html:25
+msgid "Chorraha"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:13 templates/site/atlas/quiz.html:6
+#: templates/site/atlas/signs.html:2 templates/site/studio/online.html:22
+msgid "Asosiy yo‘l"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:13 templates/site/atlas/signs.html:2
+msgid "Tartibga solinmagan chorrahada asosiy yo‘ldagi transport avval o‘tadi."
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:15
+#: templates/site/atlas/drive-hud.html:26 templates/site/atlas/hero.html:8
+msgid "Ochiq"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:15
+#: templates/site/atlas/drive-hud.html:26 templates/site/atlas/hero.html:8
+msgid "yo‘llarga."
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:16
+#: templates/site/atlas/drive-hud.html:27
+#: templates/site/atlas/drive-hud.html:33
+msgid "O‘quv maydoni"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:17
+msgid "Haydab ko‘rish"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:17 templates/site/atlas/signs.html:2
+msgid "Yo‘l belgilari"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:17 templates/site/atlas/quiz.html:4
+msgid "O‘quv mashqi"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:20 templates/site/atlas/hero.html:11
+msgid "Maktab bilan tanishing"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:20
+msgid "Haydash uchun pastga suring"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:21 templates/site/atlas/journey.html:3
+msgid "O‘quv yo‘li"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:34
+msgid "Boshidan boshlash"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:38
+msgid "Chapga"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:39
+msgid "O‘ngga"
+msgstr ""
+
+#: templates/site/atlas/drive-hud.html:42
+msgid "Oldinga"
+msgstr ""
+
+#: templates/site/atlas/hero.html:9
+msgid "Ishonchli haydovchi bo‘lishni biz bilan boshlang"
+msgstr ""
+
+#: templates/site/atlas/journey.html:3
+msgid "Guvohnomagacha yo‘l"
+msgstr ""
+
+#: templates/site/atlas/journey.html:5 templates/site/studio/journey.html:13
+msgid "Yozilasiz"
+msgstr ""
+
+#: templates/site/atlas/journey.html:5 templates/site/studio/journey.html:13
+msgid ""
+"Ariza qoldirasiz, administrator qo‘ng‘iroq qilib guruh va vaqtni kelishadi."
+msgstr ""
+
+#: templates/site/atlas/journey.html:6 templates/site/studio/journey.html:14
+msgid ""
+"Darsda yo‘l qoidalarini o‘rganasiz, uyda esa platformada rasmiy savollar "
+"bilan mashq qilasiz."
+msgstr ""
+
+#: templates/site/atlas/journey.html:8
+msgid ""
+"Real imtihon rejimida tayyor ekaningizni ko‘rib, imtihonga ishonch bilan "
+"borasiz."
+msgstr ""
+
+#: templates/site/atlas/location.html:6
+msgid "Bizni toping."
+msgstr ""
+
+#: templates/site/atlas/location.html:6
+msgid "Birinchi dars shu yerda."
+msgstr ""
+
+#: templates/site/atlas/location.html:7
+msgid ""
+"Ofisga keling: guruhlar, dars jadvali va to‘lov haqida administrator "
+"batafsil tushuntiradi."
+msgstr ""
+
+#: templates/site/atlas/location.html:11 templates/site/studio/location.html:7
+msgid "Xaritada AvtoIbrat joylashuvi"
+msgstr ""
+
+#: templates/site/atlas/location.html:17
+#: templates/site/studio/location.html:13
+msgid "Mo‘ljal"
+msgstr ""
+
+#: templates/site/atlas/location.html:22
+msgid "Yo‘l ko‘rsatish"
+msgstr ""
+
+#: templates/site/atlas/location.html:23 templates/site/studio/team.html:53
+msgid "Qo‘ng‘iroq qilish"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:2
+msgid "Bilimingizni"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:2
+msgid "sinab ko‘ring."
+msgstr ""
+
+#: templates/site/atlas/quiz.html:2
+msgid "Uchta belgi, uchta savol. Javobni tanlab, o‘zingizni tekshiring."
+msgstr ""
+
+#: templates/site/atlas/quiz.html:3
+msgid "Qayta urinish"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:3 templates/site/atlas/quiz.html:7
+#: templates/site/studio/online.html:16 templates/site/studio/online.html:26
+msgid "Keyingi savol"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:4 templates/site/base.html:32
+#: templates/site/base.html:78
+msgid "Natijalar"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:5 templates/site/atlas/quiz.html:6
+#: templates/site/studio/online.html:19 templates/site/studio/online.html:22
+msgid "Sariq romb"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:5 templates/site/studio/online.html:19
+msgid "Ushbu belgi nimani bildiradi?"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:6 templates/site/studio/online.html:21
+msgid "Qizil hoshiyali teskari uchburchak"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:6 templates/site/atlas/signs.html:2
+#: templates/site/studio/online.html:21
+msgid "Yo‘l bering"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:6 templates/site/studio/online.html:23
+msgid "Diagonal chiziqli sariq romb"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:6 templates/site/atlas/signs.html:2
+#: templates/site/studio/online.html:23
+msgid "Asosiy yo‘lning oxiri"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:7 templates/site/studio/online.html:26
+msgid "To‘g‘ri javob:"
+msgstr ""
+
+#: templates/site/atlas/quiz.html:8
+msgid "To‘g‘ri! Bu — asosiy yo‘l belgisi."
+msgstr ""
+
+#: templates/site/atlas/results.html:6
+msgid "O‘quvchilar natijalari"
+msgstr ""
+
+#: templates/site/atlas/results.html:6
+msgid "Kecha o‘quvchi."
+msgstr ""
+
+#: templates/site/atlas/results.html:6
+msgid "Bugun haydovchi."
+msgstr ""
+
+#: templates/site/atlas/results.html:7
+msgid ""
+"Har bir bitiruvchining ortida mehnat, mashq va o‘ziga bo‘lgan ishonch bor. "
+"Bu yer — ularning yutuqlari uchun."
+msgstr ""
+
+#: templates/site/atlas/results.html:21
+msgid "yutuq devorda"
+msgstr ""
+
+#: templates/site/atlas/results.html:23
+msgid ""
+"Sertifikat — bosib o‘tilgan yo‘l belgisi. Haqiqiy yutuq — xavfsiz va "
+"ishonchli haydash."
+msgstr ""
+
+#: templates/site/atlas/results.html:39
+msgid "Keyingi yutuq — sizniki"
+msgstr ""
+
+#: templates/site/atlas/results.html:39
+msgid "Bu devorda sizning ham hikoyangiz bo‘lsin."
+msgstr ""
+
+#: templates/site/atlas/results.html:39
+msgid ""
+"Bitiruvchilarimizning suratlari va sertifikat yutuqlari shu yerda e’lon "
+"qilinadi. O‘z yo‘lingizni bugun boshlang."
+msgstr ""
+
+#: templates/site/atlas/results.html:40
+msgid "Birinchi qadamni qo‘yish"
+msgstr ""
+
+#: templates/site/atlas/reviews.html:4
+msgid "O‘quvchilar fikri"
+msgstr ""
+
+#: templates/site/atlas/reviews.html:5
+msgid "Eng yaxshi tavsiya —"
+msgstr ""
+
+#: templates/site/atlas/reviews.html:5
+msgid "o‘z tajribasi."
+msgstr ""
+
+#: templates/site/atlas/reviews.html:5
+msgid ""
+"Darslar, instruktorlar va ilk mustaqil haydash. O‘quvchilarimizning o‘z "
+"so‘zlari bilan."
+msgstr ""
+
+#: templates/site/atlas/reviews.html:9
+msgid "Sizning tajribangiz biz uchun muhim."
+msgstr ""
+
+#: templates/site/atlas/reviews.html:9
+msgid ""
+"Bizda o‘qiganmisiz? Darslar haqidagi fikringizni jamoamizga yuboring. "
+"Birinchi tavsiyangiz kimningdir birinchi qadamiga aylansin."
+msgstr ""
+
+#: templates/site/atlas/reviews.html:9 templates/site/studio/reviews.html:7
+#: templates/site/studio/reviews.html:53
+msgid "Fikr bildirish"
+msgstr ""
+
+#: templates/site/atlas/reviews.html:11
+msgid "Sizning hikoyangiz nimadan boshlanadi?"
+msgstr ""
+
+#: templates/site/atlas/reviews.html:11
+msgid "Keling, tanishamiz"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:4
+msgid "Sizning yo‘lingiz"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:6
+msgid "Birinchi darsdan"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:6
+msgid "ochiq yo‘llargacha."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:7
+msgid ""
+"Qayerdan boshlashni biling. Har bir bosqichda bilim, amaliyot va keyingi "
+"qadam aniq."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:10
+msgid "Tanishing"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:10
+msgid "Maslahat oling. Sizga mos toifa va dars jadvalini birga tanlaymiz."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:10
+msgid "Maslahat olish"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:11
+msgid "Nazariyani o‘rganing"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:11
+msgid ""
+"Yo‘l qoidalarini tushuning, belgilarni o‘rganing va testlarda mashq qiling."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:12
+msgid "Rulga o‘tiring"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:12
+msgid ""
+"Instruktor bilan boshqaruv, parkovka va yo‘ldagi vaziyatlarni mashq qiling."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:13
+msgid "Kursni yakunlang"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:13
+msgid ""
+"O‘quv dasturi va yakuniy baholashni tugating. Kurs hujjatlari bo‘yicha "
+"ma’lumot oling."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:14
+msgid "Guvohnoma oling"
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:14
+msgid ""
+"Vakolatli markazda nazariy va amaliy imtihonlardan o‘tib, guvohnomani "
+"rasmiylashtiring."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:16 templates/site/studio/journey.html:7
+msgid ""
+"Kursni tugatish va haydovchilik guvohnomasini olish — alohida bosqichlar. "
+"Talablar tanlangan toifaga bog‘liq."
+msgstr ""
+
+#: templates/site/atlas/roadmap.html:16 templates/site/studio/journey.html:7
+msgid "Rasmiy tartib"
+msgstr ""
+
+#: templates/site/atlas/signs.html:2
+msgid "Imtiyoz belgilari"
+msgstr ""
+
+#: templates/site/atlas/signs.html:2
+msgid "Bu yerda asosiy yo‘lning imtiyozi tugaydi."
+msgstr ""
+
+#: templates/site/atlas/signs.html:2
+msgid "Kesishayotgan yo‘ldagi transportga yo‘l bering."
+msgstr ""
+
+#: templates/site/atlas/team.html:6 templates/team.html:36
+msgid "Jamoa"
+msgstr ""
+
+#: templates/site/atlas/team.html:6
+msgid "Sizni o‘qitadigan"
+msgstr ""
+
+#: templates/site/atlas/team.html:6
+msgid "insonlar."
+msgstr ""
+
+#: templates/site/atlas/team.html:7
+msgid ""
+"Nazariya o‘qituvchilari qoidalarni tushuntiradi, instruktorlar esa rulda "
+"yoningizda bo‘ladi. Har biri sabrli, tajribali va natijaga yo‘naltirilgan."
+msgstr ""
+
+#: templates/site/atlas/team.html:12 templates/site/studio/team.html:11
+msgid "Jamoani saralash"
+msgstr ""
+
+#: templates/site/atlas/team.html:14 templates/site/studio/team.html:14
+msgid "O‘qituvchilar"
+msgstr ""
+
+#: templates/site/atlas/team.html:15 templates/site/base.html:31
+#: templates/site/base.html:77 templates/site/studio/team.html:13
+#: templates/team.html:4 templates/team.html:9
+msgid "Instruktorlar"
+msgstr ""
+
+#: templates/site/atlas/team.html:23 templates/site/studio/team.html:27
+msgid "Instruktor"
+msgstr ""
+
+#: templates/site/atlas/team.html:43
+msgid "Yo‘l belgilarini o‘rganish"
+msgstr ""
+
+#: templates/site/atlas/team.html:44
+msgid "Nazariya · O‘qituvchilar"
+msgstr ""
+
+#: templates/site/atlas/team.html:44
+msgid "Yodlashdan tushunishga."
+msgstr ""
+
+#: templates/site/atlas/team.html:44
+msgid "Avval tushunamiz. Keyin qo‘llaymiz."
+msgstr ""
+
+#: templates/site/atlas/team.html:48
+msgid "Amaliyot · Instruktorlar"
+msgstr ""
+
+#: templates/site/atlas/team.html:48
+msgid "Har bir burilishda ko‘proq ishonch."
+msgstr ""
+
+#: templates/site/atlas/team.html:48
+msgid "Yoningizda instruktor. Rulda esa siz."
+msgstr ""
+
+#: templates/site/atlas/team.html:52
+msgid "Butun jamoa"
+msgstr ""
+
+#: templates/site/atlas/videos.html:6
+msgid "Videolar"
+msgstr ""
+
+#: templates/site/atlas/videos.html:6
+msgid "Darsni ko‘ring."
+msgstr ""
+
+#: templates/site/atlas/videos.html:6
+msgid "Keyin rulga o‘tiring."
+msgstr ""
+
+#: templates/site/atlas/videos.html:7
+msgid ""
+"Yo‘l qoidalari, murakkab chorrahalar va amaliy maslahatlar — "
+"instruktorlarimiz tushuntirib beradi."
+msgstr ""
+
+#: templates/site/atlas/videos.html:13 templates/site/studio/videos.html:13
+msgid "Videoni ijro etish"
+msgstr ""
+
+#: templates/site/atlas/videos.html:20 templates/site/studio/videos.html:20
+msgid "Boshqa videolar"
+msgstr ""
+
+#: templates/site/atlas/videos.html:33
+msgid "Yangi videolar har hafta YouTube kanalimizda."
+msgstr ""
+
+#: templates/site/atlas/videos.html:33
+msgid "Kanalga obuna bo‘lish"
+msgstr ""
+
+#: templates/site/base.html:7
+msgid ""
+"AvtoIbrat — Toshkentdagi haydovchilik maktabi va o‘quvchilar uchun onlayn "
+"imtihon platformasi."
+msgstr ""
+
+#: templates/site/base.html:22
+msgid "Asosiy qismga o‘tish"
+msgstr ""
+
+#: templates/site/base.html:26
+msgid "bosh sahifa"
+msgstr ""
+
+#: templates/site/base.html:29
+msgid "Asosiy menyu"
+msgstr ""
+
+#: templates/site/base.html:33 templates/site/studio/reviews.html:28
+msgid "Fikrlar"
+msgstr ""
+
+#: templates/site/base.html:40
+msgid "Til"
+msgstr ""
+
+#: templates/site/base.html:48
+msgid "Yorug‘ yoki qorong‘i rejim"
+msgstr ""
+
+#: templates/site/base.html:52 templates/site/base.html:54
+msgid "Kabinet"
+msgstr ""
+
+#: templates/site/base.html:70
+msgid ""
+"Toshkentdagi haydovchilik maktabi: nazariya, instruktor bilan amaliy haydash"
+" va onlayn imtihon mashqlari."
+msgstr ""
+
+#: templates/site/base.html:74
+msgid "Sayt xaritasi"
+msgstr ""
+
+#: templates/site/base.html:75
+msgid "Maktab"
+msgstr ""
+
+#: templates/site/base.html:82
+msgid "O‘quvchilarga"
+msgstr ""
+
+#: templates/site/base.html:88 templates/site/studio/location.html:16
+msgid "Ijtimoiy tarmoqlar"
+msgstr ""
+
+#: templates/site/base.html:97
+msgid "Sahifa boshiga"
+msgstr ""
+
+#: templates/site/studio/apply.html:6
+msgid ""
+"Ismingiz va telefoningizni qoldiring. Administrator qo‘ng‘iroq qilib, guruh,"
+" dars vaqti va to‘lovni tushuntiradi. Ariza sizni hech narsaga "
+"majburlamaydi."
+msgstr ""
+
+#: templates/site/studio/apply.html:7
+msgid "Ariza yuborgandan keyin"
+msgstr ""
+
+#: templates/site/studio/apply.html:9
+msgid "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi."
+msgstr ""
+
+#: templates/site/studio/apply.html:10
+msgid "Toifa, guruh va dars vaqtini birga tanlaysiz."
+msgstr ""
+
+#: templates/site/studio/apply.html:11
+msgid "To‘lov va hujjatlarni ofisda rasmiylashtirasiz."
+msgstr ""
+
+#: templates/site/studio/apply.html:13
+msgid "Yoki hoziroq qo‘ng‘iroq qiling"
+msgstr ""
+
+#: templates/site/studio/apply.html:32
+msgid "Qaysi toifa?"
+msgstr ""
+
+#: templates/site/studio/apply.html:35
+msgid "Hali bilmayman"
+msgstr ""
+
+#: templates/site/studio/apply.html:39
+msgid "Izoh"
+msgstr ""
+
+#: templates/site/studio/apply.html:39
+msgid "ixtiyoriy"
+msgstr ""
+
+#: templates/site/studio/apply.html:40
+msgid "Masalan: kechki guruh kerak"
+msgstr ""
+
+#: templates/site/studio/apply.html:43
+msgid "Yuborilmoqda…"
+msgstr ""
+
+#: templates/site/studio/apply.html:43
+msgid "Ariza yuborish"
+msgstr ""
+
+#: templates/site/studio/apply.html:44
+msgid "Telefon raqamingiz faqat siz bilan bog‘lanish uchun ishlatiladi."
+msgstr ""
+
+#: templates/site/studio/courses.html:6
+msgid "Toifani tanlang"
+msgstr ""
+
+#: templates/site/studio/courses.html:7
+msgid ""
+"Har bir kursga nazariya, instruktor bilan amaliy haydash va onlayn "
+"platformaga kirish kiradi. Narx va muddatni shu yerda solishtiring."
+msgstr ""
+
+#: templates/site/studio/courses.html:9
+msgid "Haydovchilik toifalari"
+msgstr ""
+
+#: templates/site/studio/courses.html:26
+msgid "Mototsikl"
+msgstr ""
+
+#: templates/site/studio/courses.html:26
+msgid "Chevrolet Gentra o‘quv avtomobili"
+msgstr ""
+
+#: templates/site/studio/courses.html:26
+msgid "Yengil avtomobil va yuk mashinasi"
+msgstr ""
+
+#: templates/site/studio/courses.html:26
+msgid "Isuzu yuk mashinasi"
+msgstr ""
+
+#: templates/site/studio/courses.html:33 templates/site/studio/fame.html:13
+#: templates/site/studio/reviews.html:16
+#, python-format
+msgid "%(c)s toifa"
+msgstr ""
+
+#: templates/site/studio/courses.html:36
+msgid "Narxi"
+msgstr ""
+
+#: templates/site/studio/courses.html:37
+msgid "Davomiyligi"
+msgstr ""
+
+#: templates/site/studio/courses.html:41
+msgid "Kursga nimalar kiradi"
+msgstr ""
+
+#: templates/site/studio/courses.html:46
+#, python-format
+msgid "%(c)s toifasiga yozilish"
+msgstr ""
+
+#: templates/site/studio/courses.html:47
+msgid "O‘qish qanday o‘tadi"
+msgstr ""
+
+#: templates/site/studio/courses.html:56
+msgid "Barcha kurslarni solishtirish"
+msgstr ""
+
+#: templates/site/studio/courses.html:59
+msgid "Kurslar narxi va muddati"
+msgstr ""
+
+#: templates/site/studio/courses.html:60
+msgid "Toifa"
+msgstr ""
+
+#: templates/site/studio/courses.html:60
+msgid "Kurs"
+msgstr ""
+
+#: templates/site/studio/courses.html:60
+msgid "Muddati"
+msgstr ""
+
+#: templates/site/studio/courses.html:60
+msgid "Narxi, so‘m"
+msgstr ""
+
+#: templates/site/studio/courses.html:66
+msgid ""
+"Transport rasmlari — illyustratsiya. Maktab avtoparki suratlari tez orada "
+"qo‘shiladi."
+msgstr ""
+
+#: templates/site/studio/experience.html:6
+msgid "AvtoIbratda o‘qish qanday kechadi"
+msgstr ""
+
+#: templates/site/studio/experience.html:7
+msgid ""
+"Qoidalarni sinfda tushunasiz, ularni instruktor bilan yo‘lda qo‘llaysiz, "
+"uyda esa onlayn platformada mustahkamlaysiz."
+msgstr ""
+
+#: templates/site/studio/experience.html:11
+msgid "Amaliy dars: rulda o‘quvchi, yonida instruktor."
+msgstr ""
+
+#: templates/site/studio/experience.html:15
+msgid "Rulda — siz, yoningizda — instruktor"
+msgstr ""
+
+#: templates/site/studio/experience.html:16
+msgid ""
+"Amaliy darslar o‘quv maydonchasidan boshlanadi: joyidan qo‘zg‘alish, "
+"burilish, parkovka. Ishonch paydo bo‘lgach, instruktor bilan shahar "
+"ko‘chalariga chiqasiz."
+msgstr ""
+
+#: templates/site/studio/experience.html:19
+msgid "Ustoz doskada shina protektori me’yorlarini tushuntirmoqda"
+msgstr ""
+
+#: templates/site/studio/experience.html:20
+msgid "Sinfda qoidalarni tushunasiz"
+msgstr ""
+
+#: templates/site/studio/experience.html:21
+msgid ""
+"O‘qituvchi yo‘l belgilarini, chorrahadan o‘tish tartibini va murakkab "
+"vaziyatlarni misollar bilan tushuntiradi. Savol berish — darsning bir qismi."
+msgstr ""
+
+#: templates/site/studio/experience.html:29
+msgid "Uyda onlayn mashq qilasiz"
+msgstr ""
+
+#: templates/site/studio/experience.html:30
+msgid ""
+"Shaxsiy kabinetda rasmiy imtihon savollari bilan test ishlaysiz, "
+"xatolaringizni ko‘rasiz va imtihonga tayyorligingizni kuzatasiz."
+msgstr ""
+
+#: templates/site/studio/experience.html:31
+msgid "Platformani sinab ko‘rish"
+msgstr ""
+
+#: templates/site/studio/fame.html:6
+msgid "Ular uddalashdi"
+msgstr ""
+
+#: templates/site/studio/fame.html:7
+msgid ""
+"AvtoIbrat bitiruvchilari — kursni tugatgan kunlari va birinchi mustaqil "
+"yo‘llari. Har bir surat bitiruvchining roziligi bilan joylangan."
+msgstr ""
+
+#: templates/site/studio/fame.html:13
+#, python-format
+msgid "%(n)s: batafsil"
+msgstr ""
+
+#: templates/site/studio/fame.html:24
+msgid "Barcha natijalar"
+msgstr ""
+
+#: templates/site/studio/fame.html:34
+msgid "Oldingi bitiruvchi"
+msgstr ""
+
+#: templates/site/studio/fame.html:36
+msgid "Keyingi bitiruvchi"
+msgstr ""
+
+#: templates/site/studio/fame.html:46
+msgid "O‘quvchimiz imtihondan o‘tgan varaqasi bilan"
+msgstr ""
+
+#: templates/site/studio/fame.html:50
+msgid "Imtihondan bittada o‘tgan kun"
+msgstr ""
+
+#: templates/site/studio/fame.html:50
+msgid ""
+"Ekspress kurs o‘quvchilari imtihon markazi oldida, topshirgan varaqalari "
+"bilan · avgust 2026"
+msgstr ""
+
+#: templates/site/studio/fame.html:51
+msgid "Videoni Instagramda ko‘rish"
+msgstr ""
+
+#: templates/site/studio/fame.html:56
+msgid ""
+"Bitiruvchilarimiz suratlari va hikoyalari ularning roziligi bilan shu yerda "
+"e’lon qilinadi. Keyingi hikoya sizniki bo‘lishi mumkin."
+msgstr ""
+
+#: templates/site/studio/fame.html:60
+msgid ""
+"Maktab beradigan kursni tugatganlik sertifikati haydovchilik guvohnomasi "
+"emas. Guvohnoma davlat imtihonlarini topshirgandan so‘ng vakolatli markazda "
+"rasmiylashtiriladi."
+msgstr ""
+
+#: templates/site/studio/faq.html:7
+msgid "Javob topa olmadingizmi? Qo‘ng‘iroq qiling yoki ariza qoldiring."
+msgstr ""
+
+#: templates/site/studio/instagram.html:7
+msgid "Instagramda biz bilan"
+msgstr ""
+
+#: templates/site/studio/instagram.html:8
+msgid ""
+"Natijalar, avtotest savollari tahlili va maktab hayoti — har hafta yangi "
+"videolar."
+msgstr ""
+
+#: templates/site/studio/instagram.html:12
+#, python-format
+msgid "%(n)s obunachi"
+msgstr ""
+
+#: templates/site/studio/instagram.html:13
+msgid "Obuna bo‘lish"
+msgstr ""
+
+#: templates/site/studio/journey.html:6
+msgid "Yozilishdan guvohnomagacha"
+msgstr ""
+
+#: templates/site/studio/journey.html:12
+msgid "Toifani tanlaysiz"
+msgstr ""
+
+#: templates/site/studio/journey.html:12
+msgid ""
+"Kurslar bo‘limida narx va muddatni solishtirasiz yoki maslahat so‘raysiz."
+msgstr ""
+
+#: templates/site/studio/journey.html:14
+msgid "Nazariyani o‘rganasiz"
+msgstr ""
+
+#: templates/site/studio/journey.html:15
+msgid "Instruktor bilan haydaysiz"
+msgstr ""
+
+#: templates/site/studio/journey.html:15
+msgid "O‘quv avtomobilida — maydonchadan shahar ko‘chalarigacha."
+msgstr ""
+
+#: templates/site/studio/journey.html:16
+msgid "Kursni yakunlaysiz"
+msgstr ""
+
+#: templates/site/studio/journey.html:16
+msgid "O‘quv dasturi va yakuniy baholashni tugatib, kurs hujjatlarini olasiz."
+msgstr ""
+
+#: templates/site/studio/journey.html:17
+msgid "Davlat imtihoniga borasiz"
+msgstr ""
+
+#: templates/site/studio/journey.html:17
+msgid ""
+"Vakolatli markazda nazariy va amaliy imtihonlarni topshirib, guvohnomani "
+"rasmiylashtirasiz."
+msgstr ""
+
+#: templates/site/studio/location.html:8
+msgid "Xaritani boshqarish uchun bosing"
+msgstr ""
+
+#: templates/site/studio/location.html:11
+msgid "Bizni qayerdan topasiz"
+msgstr ""
+
+#: templates/site/studio/location.html:18
+msgid "Yo‘nalishni ochish"
+msgstr ""
+
+#: templates/site/studio/online.html:6
+msgid "Bilimingizni sinab ko‘ring"
+msgstr ""
+
+#: templates/site/studio/online.html:7
+msgid ""
+"O‘quvchilarimiz shaxsiy kabinetda rasmiy imtihon savollari bo‘yicha test "
+"ishlaydi, xatolar ustida ishlaydi va real imtihon rejimida o‘zini "
+"tekshiradi. Bu yerda — uchta yo‘l belgisi bo‘yicha qisqa namuna."
+msgstr ""
+
+#: templates/site/studio/online.html:9
+msgid "Mavzular bo‘yicha savollar va real imtihon rejimi"
+msgstr ""
+
+#: templates/site/studio/online.html:10
+msgid "Xatolar tahlili va saqlangan savollar"
+msgstr ""
+
+#: templates/site/studio/online.html:11
+msgid "Yo‘l belgilari ma’lumotnomasi"
+msgstr ""
+
+#: templates/site/studio/online.html:14
+msgid "Kabinet login va parolini maktab administratori beradi."
+msgstr ""
+
+#: templates/site/studio/online.html:17
+msgid "Namuna test"
+msgstr ""
+
+#: templates/site/studio/online.html:18
+msgid "Javob berilgan savollar"
+msgstr ""
+
+#: templates/site/studio/online.html:25
+msgid ""
+"Kabinetda rasmiy imtihon savollari va real imtihon rejimi sizni kutadi."
+msgstr ""
+
+#: templates/site/studio/online.html:27
+msgid "Sariq romb — «Asosiy yo‘l» belgisi (2.1)."
+msgstr ""
+
+#: templates/site/studio/reviews.html:5
+msgid "O‘quvchilarimiz fikri"
+msgstr ""
+
+#: templates/site/studio/reviews.html:6
+msgid ""
+"Bizda o‘qiganlar o‘z so‘zlari bilan: darslar, instruktorlar va birinchi "
+"mustaqil haydash haqida."
+msgstr ""
+
+#: templates/site/studio/reviews.html:20
+#, python-format
+msgid "Baho: 5 dan %(r)s"
+msgstr ""
+
+#: templates/site/studio/reviews.html:32
+msgid "Oldingi fikr"
+msgstr ""
+
+#: templates/site/studio/reviews.html:34
+msgid "Keyingi fikr"
+msgstr ""
+
+#: templates/site/studio/reviews.html:48
+msgid ""
+"O‘quvchilarimiz xabarlaridan — Instagram sahifamizdagi «Otziv» bo‘limi."
+msgstr ""
+
+#: templates/site/studio/reviews.html:52
+msgid ""
+"Hozircha bu yerda fikrlar yo‘q. Bizda o‘qiganmisiz? Tajribangiz bilan "
+"bo‘lishing — u kimdir uchun birinchi qadamga yordam beradi."
+msgstr ""
+
+#: templates/site/studio/team.html:7
+msgid "Sizni kim o‘qitadi"
+msgstr ""
+
+#: templates/site/studio/team.html:8
+msgid ""
+"Nazariya o‘qituvchilari va amaliy haydash instruktorlari. Darsga yozilishdan"
+" oldin ular bilan tanishing."
+msgstr ""
+
+#: templates/site/studio/team.html:24
+msgid "Surat tez orada"
+msgstr ""
+
+#: templates/site/studio/team.html:32
+msgid "qo‘ng‘iroq qilish"
+msgstr ""
+
+#: templates/site/studio/team.html:44
+msgid "Asoschi · avtotest mentori"
+msgstr ""
+
+#: templates/site/studio/team.html:46
+#, python-format
+msgid ""
+"Oliy ma’lumotli avtotest mentori, %(y)s yillik tajriba. Darslarni o‘zi olib "
+"boradi: yo‘l belgilari, chorrahalar va imtihon savollarini misollar bilan "
+"tushuntiradi."
+msgstr ""
+
+#: templates/site/studio/team.html:48
+msgid "Ekspress va onlayn avtotest kurslari"
+msgstr ""
+
+#: templates/site/studio/team.html:49
+msgid "Uyga borib o‘rgatish xizmati"
+msgstr ""
+
+#: templates/site/studio/team.html:50
+#, python-format
+msgid "Instagramda %(n)s obunachi"
+msgstr ""
+
+#: templates/site/studio/team.html:60
+msgid "Jamoa sahifasi"
+msgstr ""
+
+#: templates/site/studio/videos.html:6
+msgid "Instruktorlarimiz tushuntiradi"
+msgstr ""
+
+#: templates/site/studio/videos.html:7
+msgid "Murakkab chorrahalar, belgilar va amaliy maslahatlar qisqa videolarda."
+msgstr ""
+
+#: templates/site/studio/videos.html:8
+msgid "YouTube kanalimiz"
+msgstr ""
+
+#: templates/site/studio/videos.html:17
+msgid "Hozir"
+msgstr ""
+
+#: templates/site/studio/videos.html:23
+msgid "dars"
+msgstr ""
+
+#: templates/team.html:10
+msgid "Sizga kim o‘rgatadi"
+msgstr ""
+
+#: templates/team.html:11
+msgid ""
+"Nazariya va amaliy darslarni tajribali instruktorlar olib boradi. Har bir "
+"o‘quvchining natijasini platformada kuzatib boramiz."
+msgstr ""
+
+#: templates/team.html:21
+msgid "Maktab asoschisi, haydovchilik instruktori"
+msgstr ""
+
+#: templates/team.html:58
+msgid "Birinchi darsga yoziling"
+msgstr ""

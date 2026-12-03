@@ -10,6 +10,7 @@ from datetime import timedelta
 
 from django.db.models import Count, Q
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from . import real_exam
 from .models import TestSession, UserAnswer
@@ -17,17 +18,17 @@ from .models import TestSession, UserAnswer
 EXAM_BONUS = 20
 
 PERIODS = {
-    "all": ("Barcha vaqt", None),
-    "month": ("Oxirgi 30 kun", 30),
-    "week": ("Oxirgi 7 kun", 7),
+    "all": (_("Barcha vaqt"), None),
+    "month": (_("Oxirgi 30 kun"), 30),
+    "week": (_("Oxirgi 7 kun"), 7),
 }
 SORTS = {
-    "points": ("Ball bo‘yicha", lambda r: (-r.points, -(r.accuracy or 0), -r.tests)),
-    "accuracy": ("Aniqlik bo‘yicha", lambda r: (-(r.accuracy or 0), -r.points)),
-    "solved": ("Yechilgan savollar", lambda r: (-r.solved, -r.points)),
-    "tests": ("Testlar soni", lambda r: (-r.tests, -r.points)),
-    "active": ("Faollik (kunlar)", lambda r: (-r.active_days, -r.points)),
-    "name": ("Ism bo‘yicha", lambda r: r.student.first_name.lower()),
+    "points": (_("Ball bo‘yicha"), lambda r: (-r.points, -(r.accuracy or 0), -r.tests)),
+    "accuracy": (_("Aniqlik bo‘yicha"), lambda r: (-(r.accuracy or 0), -r.points)),
+    "solved": (_("Yechilgan savollar"), lambda r: (-r.solved, -r.points)),
+    "tests": (_("Testlar soni"), lambda r: (-r.tests, -r.points)),
+    "active": (_("Faollik (kunlar)"), lambda r: (-r.active_days, -r.points)),
+    "name": (_("Ism bo‘yicha"), lambda r: r.student.first_name.lower()),
 }
 
 

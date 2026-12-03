@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n avto_extras %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
@@ -177,7 +177,7 @@
                   {% for group in saved_groups %}
                   <details class="saved-group">
                     <summary class="saved-group__head">
-                      <span class="saved-group__title">{{ group.category.nomi }}</span>
+                      <span class="saved-group__title">{{ group.category.nomi|ticket }}</span>
                       <span class="saved-group__meta">
                         <span class="saved-group__count">{{ group.items|length }}</span> {% trans "ta savol" %}
                         <i class="ti ti-chevron-down saved-group__chev"></i>

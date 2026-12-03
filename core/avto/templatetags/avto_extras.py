@@ -25,3 +25,13 @@ def som(amount):
         return f"{int(amount):,}".replace(",", " ")
     except (TypeError, ValueError):
         return amount
+
+
+_TICKET = __import__("re").compile(r"^Bilet(?=\s+\d)")
+
+
+@register.filter
+def ticket(name):
+    """«Bilet 12» (as stored) in the visitor's language: Билет 12 in ru and uz-kr."""
+    from django.utils.translation import gettext
+    return _TICKET.sub(gettext("Bilet"), str(name or ""), count=1)

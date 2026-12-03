@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n avto_extras %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
@@ -196,7 +196,7 @@
                         </div>
                         {% endif %}
                         <div class="topic-card-body">
-                            <div class="topic-title">{{ cat.nomi }}</div>
+                            <div class="topic-title">{{ cat.nomi|ticket }}</div>
 
                             {% if cat.has_started %}
                             <div class="topic-progress">

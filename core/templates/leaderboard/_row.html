@@ -1,17 +1,17 @@
-<div class="lb-row {% if r.student.pk == viewer_id %}is-me{% endif %}">
+{% load i18n %}<div class="lb-row {% if r.student.pk == viewer_id %}is-me{% endif %}">
   <span class="lb-row__rank">{{ r.rank }}</span>
   <div class="lb-row__who">
     {% include "leaderboard/_avatar.html" %}
     <div>
       <b>{% if admin %}<a href="{% url 'students:edit' r.student.pk %}">{% include "leaderboard/_name.html" %}</a>{% else %}{% include "leaderboard/_name.html" %}{% endif %}
-        {% if r.student.pk == viewer_id %}<em class="lb-you">Siz</em>{% endif %}</b>
-      <span>{% if r.student.group %}{{ r.student.group.name }} · {{ r.student.group.category }}{% else %}Guruhsiz{% endif %}</span>
+        {% if r.student.pk == viewer_id %}<em class="lb-you">{% trans "Siz" %}</em>{% endif %}</b>
+      <span>{% if r.student.group %}{{ r.student.group.name }} · {{ r.student.group.category }}{% else %}{% trans "Guruhsiz" %}{% endif %}</span>
     </div>
   </div>
-  <span class="lb-num lb-stat" data-label="Faol kunlar">{{ r.active_days }}</span>
-  <span class="lb-num lb-stat" data-label="Aniqlik">{% if r.accuracy is None %}—{% else %}{{ r.accuracy }}%{% endif %}</span>
-  <span class="lb-num lb-stat" data-label="Yechilgan">{{ r.solved }}</span>
-  <span class="lb-num lb-stat" data-label="Real imtihon">{{ r.exams_passed }}</span>
+  <span class="lb-num lb-stat" data-label="{% trans 'Faol kunlar' %}">{{ r.active_days }}</span>
+  <span class="lb-num lb-stat" data-label="{% trans 'Aniqlik' %}">{% if r.accuracy is None %}—{% else %}{{ r.accuracy }}%{% endif %}</span>
+  <span class="lb-num lb-stat" data-label="{% trans 'Yechilgan' %}">{{ r.solved }}</span>
+  <span class="lb-num lb-stat" data-label="{% trans 'Real imtihon' %}">{{ r.exams_passed }}</span>
   <span class="lb-num lb-row__points">{{ r.points }}</span>
   {% if removable %}
   <form method="post" action="{% url 'groups:remove_student' group.pk r.student.pk %}" data-confirm="{{ r.student.first_name }} guruhdan chiqarilsinmi?">{% csrf_token %}
