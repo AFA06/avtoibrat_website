@@ -13,7 +13,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
         <!-- App favicon -->
-        <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
+        <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
 
          <!-- App css -->
          <link href="{% static 'assets_dashboard/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css" />
@@ -28,6 +28,7 @@
      <script src="{% static 'dashboard/protect.js' %}" defer></script>
 
         <link href="{% static 'dashboard/theme.css' %}" rel="stylesheet" type="text/css" />
+    <link href="{% static 'brand/brand.css' %}" rel="stylesheet" type="text/css" />
     <script>(function(){try{var t=localStorage.getItem('avtoibrat.theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}})()</script>
 </head>
 
@@ -37,7 +38,7 @@
             <div class="brand">
                 <a href="{% url 'home' %}" class="logo">
                     <span class="ai-brand-lockup">
-                        <img src="{% static 'brand/icon.png' %}" alt="" width="34" height="34">
+                        {% include "brand/_mark.html" %}
                         <span class="ai-brand-lockup__word">Avto<b>Ibrat</b></span>
                     </span>
                 </a>

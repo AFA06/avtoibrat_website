@@ -1,7 +1,7 @@
 /* Student → Real imtihon */
 .rx {
-  --rx-surface: var(--ai-surface, #fff); --rx-soft: var(--ai-bg, #f3f5f9); --rx-line: var(--ai-line, #e6eaf2);
-  --rx-ink: var(--ai-ink, #0f172a); --rx-muted: var(--ai-ink-2, #475569); --rx-brand: var(--ai-brand, #0f9d6e);
+  --rx-surface: var(--ai-surface, #fff); --rx-soft: var(--ai-bg, #f4f7f8); --rx-line: var(--ai-line, #e7eef1);
+  --rx-ink: var(--ai-ink, #101b21); --rx-muted: var(--ai-ink-2, #4a5d66); --rx-brand: var(--ai-brand, #0f9d6e);
   --rx-brand-soft: var(--ai-brand-50, #e8f7f1); --rx-danger: var(--ai-danger, #e5484d); --rx-ease: var(--ai-ease, ease);
   width: 100%; padding: 8px 0 48px; color: var(--rx-ink);
 }
@@ -15,7 +15,7 @@
   transition: transform .25s var(--rx-ease), box-shadow .25s var(--rx-ease), border-color .25s var(--rx-ease);
   animation: rx-rise .45s var(--rx-ease) both; animation-delay: calc(var(--i, 0) * 70ms);
 }
-.rx-option:hover { transform: translateY(-3px); border-color: var(--rx-brand); box-shadow: var(--ai-shadow, 0 8px 24px -8px rgba(15, 23, 42, .12)); }
+.rx-option:hover { transform: translateY(-3px); border-color: var(--rx-brand); box-shadow: var(--ai-shadow, 0 8px 24px -8px rgba(16, 27, 33, .12)); }
 .rx-option__size { display: flex; align-items: baseline; gap: 8px; }
 .rx-option__size b { font-size: 56px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .rx-option__size span { color: var(--rx-muted); font-size: 17px; font-weight: 600; }
@@ -35,7 +35,7 @@
 .rx-btn:active { transform: scale(.98); }
 .rx-btn:focus-visible { outline: 2px solid var(--ai-brand, #0f9d6e); outline-offset: 2px; }
 .rx-option .rx-btn { align-self: flex-start; margin-top: auto; max-width: 100%; }
-.rx-btn--ghost { background: var(--ai-bg, #f3f5f9); color: var(--ai-ink, #0f172a) !important; }
+.rx-btn--ghost { background: var(--ai-bg, #f4f7f8); color: var(--ai-ink, #101b21) !important; }
 
 .rx-btn--danger { background: #dc2626; }
 .rx-confirm__icon--danger { background: #fee2e2; color: #dc2626; }
@@ -61,27 +61,27 @@
 .rx-badge.is-fail { background: color-mix(in srgb, var(--rx-danger) 12%, transparent); color: var(--rx-danger); }
 
 /* Confirmation */
-.rx-confirm { width: min(420px, calc(100vw - 32px)); padding: 0; border: 0; background: transparent; color: var(--ai-ink, #0f172a); overflow: visible; }
-.rx-confirm::backdrop { background: rgba(10, 16, 28, 0); transition: background .3s; }
-.rx-confirm.is-open::backdrop { background: rgba(10, 16, 28, .45); backdrop-filter: blur(3px); }
+.rx-confirm { width: min(420px, calc(100vw - 32px)); padding: 0; border: 0; background: transparent; color: var(--ai-ink, #101b21); overflow: visible; }
+.rx-confirm::backdrop { background: rgba(11, 18, 22, 0); transition: background .3s; }
+.rx-confirm.is-open::backdrop { background: rgba(11, 18, 22, .45); backdrop-filter: blur(3px); }
 .rx-confirm__panel {
-  padding: 26px 24px 22px; border: 1px solid var(--ai-line, #e6eaf2); border-radius: 20px; background: var(--ai-surface, #fff);
-  box-shadow: var(--ai-shadow-lg, 0 18px 40px -12px rgba(15, 23, 42, .22)); text-align: center;
+  padding: 26px 24px 22px; border: 1px solid var(--ai-line, #e7eef1); border-radius: 20px; background: var(--ai-surface, #fff);
+  box-shadow: var(--ai-shadow-lg, 0 18px 40px -12px rgba(16, 27, 33, .22)); text-align: center;
   opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .25s var(--ai-ease, ease), transform .25s var(--ai-ease, ease);
 }
 .rx-confirm.is-open .rx-confirm__panel { opacity: 1; transform: none; }
 .rx-confirm__icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--ai-brand-50, #e8f7f1); color: var(--ai-brand, #0f9d6e); font-size: 26px; }
 .rx-confirm h3 { margin: 14px 0 6px; font-size: 19px; font-weight: 700; }
-.rx-confirm p { margin: 0 0 20px; color: var(--ai-ink-2, #475569); }
+.rx-confirm p { margin: 0 0 20px; color: var(--ai-ink-2, #4a5d66); }
 .rx-confirm__remember {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
   padding: 10px 12px;
-  border: 1px solid var(--ai-line, #e6eaf2);
+  border: 1px solid var(--ai-line, #e7eef1);
   border-radius: 10px;
-  color: var(--ai-ink, #0f172a);
+  color: var(--ai-ink, #101b21);
   font-size: 14px;
   text-align: left;
   cursor: pointer;

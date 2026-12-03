@@ -1,38 +1,38 @@
 /* Public marketing design only. Authentication and dashboard styles are independent. */
 :root {
-  --paper:#fcfaf2;
+  --paper:#f4f7fa;
   --surface:#ffffff;
-  --ink:#09182e;
-  --ink-2:#515c6c;
-  --ink-3:#5e6a7d;
-  --rule:#f1ecda;
-  --mark:#e6d28e;
-  --mark-ink:#09182e;
-  --asphalt:#091930;
-  --asphalt-2:#0e264a;
-  --asphalt-rule:#133569;
-  --teal:#cea92d;
-  --teal-ink:#b59428;
+  --ink:#0c1c23;
+  --ink-2:#53626a;
+  --ink-3:#61727a;
+  --rule:#dde7ee;
+  --mark:#98dcd6;
+  --mark-ink:#0c1c23;
+  --asphalt:#0c1d25;
+  --asphalt-2:#132c39;
+  --asphalt-rule:#1a3e51;
+  --teal:#00ab9a;
+  --teal-ink:#009687;
   --display:"Manrope","Golos Text",sans-serif;
 }
 :root[data-theme="dark"] {
-  --paper:#071324;
-  --surface:#0a1c36;
-  --ink:#fbf8ef;
-  --ink-2:#b0b8c3;
-  --ink-3:#9ba5b4;
-  --rule:#102c55;
-  --teal-ink:#e6d28e;
+  --paper:#09161c;
+  --surface:#0e2029;
+  --ink:#f2f6f8;
+  --ink-2:#b2bcc1;
+  --ink-3:#9dabb2;
+  --rule:#163341;
+  --teal-ink:#98dcd6;
 }
 @media(prefers-color-scheme:dark) {
   :root:not([data-theme="light"]) {
-    --paper:#071324;
-    --surface:#0a1c36;
-    --ink:#fbf8ef;
-    --ink-2:#b0b8c3;
-    --ink-3:#9ba5b4;
-    --rule:#102c55;
-    --teal-ink:#e6d28e;
+    --paper:#09161c;
+    --surface:#0e2029;
+    --ink:#f2f6f8;
+    --ink-2:#b2bcc1;
+    --ink-3:#9dabb2;
+    --rule:#163341;
+    --teal-ink:#98dcd6;
   }
 }
 html {
@@ -84,12 +84,12 @@ html {
   transform:translateY(-3px)
 }
 .btn--mark:hover {
-  background:#ecdda9;
+  background:#b0e5e0;
   box-shadow:0 7px 25px #d9ba5430
 }
 .btn--quiet:hover {
   background:var(--mark);
-  color:#09182e!important
+  color:#0c1c23!important
 }
 .link {
   color:var(--ink)!important
@@ -126,7 +126,7 @@ html {
   width:44px;
   height:44px;
   background:var(--mark);
-  color:#09182e;
+  color:#0c1c23;
   border-radius:12px;
   display:flex;
   align-items:center;
@@ -249,7 +249,7 @@ html {
   height:420px;
   border-radius:22px;
   overflow:hidden;
-  background:#0a1c38
+  background:#0e212b
 }
 .hero-scene__photo {
   width:100%;
@@ -297,7 +297,7 @@ html {
   height:126px;
   border-radius:50%;
   background:var(--mark);
-  color:#09182e!important;
+  color:#0c1c23!important;
   text-decoration:none;
   display:flex;
   flex-direction:column;
@@ -371,7 +371,7 @@ html {
 .drive-ticker {
   overflow:hidden;
   background:var(--mark);
-  color:#09182e;
+  color:#0c1c23;
   padding:18px 0;
   margin-top:20px
 }
@@ -416,7 +416,7 @@ html {
   left:20px;
   right:20px;
   background:var(--mark);
-  color:#09182e;
+  color:#0c1c23;
   border-radius:10px;
   padding:15px 20px;
   font-size:15px;
@@ -489,7 +489,7 @@ html {
   right:0;
   top:-13px;
   background:var(--mark);
-  color:#09182e;
+  color:#0c1c23;
   font-size:12px
 }
 .skills-section {
@@ -530,7 +530,7 @@ html {
 }
 .skill-choices button[aria-selected="true"] {
   background:var(--mark);
-  color:#09182e;
+  color:#0c1c23;
   padding-inline:20px;
   border-radius:8px;
   border-color:transparent
@@ -541,19 +541,19 @@ html {
 .skill-map {
   border-radius:20px;
   overflow:hidden;
-  background:#f5f1e4;
-  color:#09182e
+  background:#e6eef3;
+  color:#0c1c23
 }
 .map-grid {
   height:300px;
   position:relative;
   overflow:hidden;
-  background:linear-gradient(90deg,#fcfaf266 1px,transparent 1px) 0 0/35px 35px,linear-gradient(#fcfaf266 1px,transparent 1px) 0 0/35px 35px,#f2eddc
+  background:linear-gradient(90deg,#fcfaf266 1px,transparent 1px) 0 0/35px 35px,linear-gradient(#fcfaf266 1px,transparent 1px) 0 0/35px 35px,#dfe8ef
 }
 .map-road {
   position:absolute;
-  background:#fcfaf2;
-  border:1px solid #eae2c7;
+  background:#f4f7fa;
+  border:1px solid #c5ece8;
   transform:rotate(-28deg);
   height:55px;
   width:150%;
@@ -566,7 +566,7 @@ html {
   right:0;
   top:50%;
   height:2px;
-  background:repeating-linear-gradient(90deg,#a7b0bd 0 15px,transparent 15px 28px)
+  background:repeating-linear-gradient(90deg,#a9b5bb 0 15px,transparent 15px 28px)
 }
 .map-road--one {
   top:140px
@@ -580,8 +580,8 @@ html {
 }
 .map-block {
   position:absolute;
-  background:#e9e0c5;
-  border:8px solid #ede6d0;
+  background:#c3ebe7;
+  border:8px solid #ceefec;
   border-radius:20px;
   transform:rotate(-28deg)
 }
@@ -612,7 +612,7 @@ html {
   width:54px;
   height:54px;
   border-radius:50%;
-  background:#091930;
+  background:#0c1d25;
   color:var(--mark);
   box-shadow:0 0 0 12px #e6d28e55;
   z-index:2;
@@ -627,7 +627,7 @@ html {
   right:20%;
   top:10%;
   font-size:40px;
-  color:#cba62c
+  color:#00a897
 }
 .skill-map[data-mode="parking"] .map-car {
   transform:translate(65px,50px) rotate(90deg)
@@ -641,7 +641,7 @@ html {
 }
 .skill-panel .pill {
   font-size:12px;
-  border-color:#e3d8b5;
+  border-color:#b3e6e0;
   letter-spacing:.08em
 }
 .skill-panel h3 {
@@ -651,14 +651,14 @@ html {
 }
 .skill-panel p {
   font-size:15px;
-  color:#4a5462;
+  color:#4c5960;
   line-height:1.7
 }
 .skill-panel[hidden] {
   display:none
 }
 .route:before {
-  background:repeating-linear-gradient(90deg,#fcfaf2 0 26px,transparent 26px 50px) center/100% 2px no-repeat,var(--asphalt)
+  background:repeating-linear-gradient(90deg,#f4f7fa 0 26px,transparent 26px 50px) center/100% 2px no-repeat,var(--asphalt)
 }
 .route__stop {
   font-family:var(--display);
@@ -666,7 +666,7 @@ html {
 }
 .route li:last-child .route__stop {
   background:var(--mark);
-  color:#09182e
+  color:#0c1c23
 }
 .route h3 {
   font-weight:700
@@ -751,13 +751,13 @@ html {
 }
 .cat.is-popular>.btn {
   background:var(--mark);
-  color:#09182e!important;
+  color:#0c1c23!important;
   box-shadow:none
 }
 .platform {
   padding:100px 0;
   overflow:hidden;
-  background:#091930
+  background:#0c1d25
 }
 .platform__grid {
   gap:70px;
@@ -777,7 +777,7 @@ html {
   gap:18px
 }
 .platform__list li {
-  border-color:#133569
+  border-color:#1a3e51
 }
 .platform__list b {
   font-size:16px
@@ -790,7 +790,7 @@ html {
   box-shadow:0 35px 65px #00000055;
   border-radius:16px;
   background:#ffffff;
-  color:#09182e;
+  color:#0c1c23;
   overflow:hidden;
   transition:transform .4s
 }
@@ -798,8 +798,8 @@ html {
   transform:rotate(0deg)
 }
 .exam__bar {
-  background:#f9f5e6;
-  color:#09182e
+  background:#eaf0f5;
+  color:#0c1c23
 }
 .exam__body {
   grid-template-columns:1fr;
@@ -808,20 +808,20 @@ html {
 }
 .exam__img {
   height:135px;
-  background:#f9f7f0;
+  background:#f1f5f8;
   border-radius:8px
 }
 .exam__q>p {
-  color:#09182e
+  color:#0c1c23
 }
 .exam__opt {
   width:100%;
   font:400 14px var(--text);
   text-align:left;
   cursor:pointer;
-  color:#09182e;
+  color:#0c1c23;
   background:#ffffff;
-  border:1px solid #f1ecda;
+  border:1px solid #dde7ee;
   padding:12px;
   margin-top:8px;
   border-radius:7px;
@@ -831,12 +831,12 @@ html {
   transition:background .2s,border-color .2s
 }
 .exam__opt:hover {
-  background:#f9f7f0
+  background:#f1f5f8
 }
 .exam__opt.is-right {
-  background:#f8f1dd;
-  border-color:#dabc58;
-  color:#0f2a52
+  background:#e3ecf2;
+  border-color:#00d0bb;
+  color:#14313f
 }
 .exam__opt.is-wrong {
   background:#fff0ed;
@@ -844,7 +844,7 @@ html {
 }
 .demo-feedback {
   font-size:13px!important;
-  color:#4a5462!important;
+  color:#4c5960!important;
   margin-top:14px!important;
   min-height:40px
 }
@@ -856,7 +856,7 @@ html {
   font-size:12px
 }
 .exam__sign {
-  background:#e2cb7d
+  background:#88d7cf
 }
 .person img {
   border-radius:14px;
@@ -888,13 +888,13 @@ html {
 }
 .enrollment {
   background:var(--mark);
-  color:#09182e!important
+  color:#0c1c23!important
 }
 .enrollment .apply__intro>p,.enrollment .reach small {
-  color:#a78f3f
+  color:#009c8d
 }
 .enrollment .reach a,.enrollment .reach span {
-  color:#09182e
+  color:#0c1c23
 }
 .enrollment .form-card {
   background:var(--surface);
@@ -914,7 +914,7 @@ html {
   border-radius:9px
 }
 .foot {
-  background:#091930;
+  background:#0c1d25;
   padding-top:70px
 }
 .foot:before {
@@ -926,7 +926,7 @@ html {
   font:800 clamp(60px,14vw,190px)/1 var(--display);
   letter-spacing:-.07em;
   color:var(--mark);
-  border-bottom:1px solid #133569
+  border-bottom:1px solid #1a3e51
 }
 .reveal {
   opacity:1;
@@ -1272,7 +1272,7 @@ html {
     padding:25px
   }
   .route:before {
-    background:repeating-linear-gradient(180deg,#fcfaf2 0 22px,transparent 22px 42px) center/2px 100% no-repeat,var(--asphalt)
+    background:repeating-linear-gradient(180deg,#f4f7fa 0 22px,transparent 22px 42px) center/2px 100% no-repeat,var(--asphalt)
   }
   .cats {
     grid-template-columns:1fr;

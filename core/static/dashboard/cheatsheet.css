@@ -21,11 +21,11 @@
 .cs-hero {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px;
   margin-bottom: 20px; padding: 22px 26px; border: 1px solid var(--ai-line); border-radius: 18px;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--ai-accent, #3b82f6) 10%, var(--ai-surface)), var(--ai-surface) 60%);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--ai-accent, #009889) 10%, var(--ai-surface)), var(--ai-surface) 60%);
 }
 .cs-hero > div { flex: 1 1 380px; }
 .cs-hero h1 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
-.cs-hero h1 i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 22px; color: #fff !important; background: linear-gradient(135deg, var(--ai-brand), var(--ai-accent, #3b82f6)); }
+.cs-hero h1 i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 22px; color: #fff !important; background: linear-gradient(135deg, var(--ai-brand), var(--ai-accent, #009889)); }
 .cs-hero p { margin: 8px 0 0; max-width: 620px; color: var(--ai-ink-2); line-height: 1.5; }
 
 .cs-search { position: relative; flex: 0 1 420px; margin: 0; }

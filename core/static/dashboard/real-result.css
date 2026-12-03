@@ -1,8 +1,8 @@
 .result-page--real {
   --result-road-height: 76px;
-  --result-panel: rgba(17, 29, 49, .92);
-  --result-panel-alt: #1a2940;
-  background: radial-gradient(ellipse at 50% 0%, #253e63, #0b1323 75%);
+  --result-panel: rgba(18, 32, 39, .92);
+  --result-panel-alt: #1b2b33;
+  background: radial-gradient(ellipse at 50% 0%, #27414e, #0c161b 75%);
   padding-bottom: calc(var(--result-road-height) + 24px + env(safe-area-inset-bottom));
 }
 
@@ -51,7 +51,7 @@
   padding: clamp(16px, 3vw, 24px);
   border: 1px solid rgba(248, 113, 113, .3);
   border-radius: 16px;
-  background: linear-gradient(140deg, #392333, #19253a);
+  background: linear-gradient(140deg, #392333, #19272e);
   text-align: left;
 }
 
@@ -80,8 +80,8 @@
 
 /* Licence-style certificate (ID-1 card proportions, numbered fields like the Uzbek driving licence). */
 .dl-card {
-  --dl-ink: #1d2a3a;
-  --dl-dim: #5b6b7d;
+  --dl-ink: #1c282f;
+  --dl-dim: #5e717a;
   position: relative;
   aspect-ratio: 85.6 / 54;
   margin-top: 12px;
@@ -96,7 +96,7 @@
     radial-gradient(circle at 78% 64%, rgba(30, 136, 160, .16) 0 18%, transparent 19%),
     repeating-radial-gradient(circle at 78% 64%, transparent 0 6px, rgba(30, 136, 160, .07) 6px 7px),
     repeating-linear-gradient(115deg, rgba(214, 120, 150, .06) 0 2px, transparent 2px 9px),
-    linear-gradient(135deg, #f7eef1 0%, #e9f3f4 55%, #e3eef7 100%);
+    linear-gradient(135deg, #f7eef1 0%, #e9f3f4 55%, #e2f8f4 100%);
   box-shadow: 0 18px 40px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .7);
   animation: dl-in .9s .15s cubic-bezier(.2, 1.2, .4, 1) both;
 }
@@ -120,7 +120,7 @@
 .dl-card__sub { color: var(--dl-dim); font-size: 2.4cqw; letter-spacing: .14em; }
 .dl-card__uz { display: grid; place-items: center; width: 8.5cqw; aspect-ratio: 1; border-radius: 50%; background: #0f5e7a; color: #fff; font-size: 3.2cqw; font-weight: 800; }
 .dl-card__body { flex: 1; display: grid; grid-template-columns: 25% 1fr auto; gap: 4cqw; align-items: center; margin-top: 2cqw; }
-.dl-card__photo { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: linear-gradient(160deg, #cfdde8, #a9bccd); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.dl-card__photo { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: linear-gradient(160deg, #d1dfe6, #acc0ca); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
 .dl-card__photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
 .dl-card__photo span { color: #fff; font-size: 8cqw; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
 .dl-card__fields { margin: 0; display: grid; gap: .9cqw; min-width: 0; }
@@ -145,8 +145,8 @@
   inset: auto 0 0;
   height: calc(var(--result-road-height) + env(safe-area-inset-bottom));
   overflow: hidden;
-  border-top: 1px solid #314660;
-  background: linear-gradient(#172539, #0b1323);
+  border-top: 1px solid #2f434d;
+  background: linear-gradient(#18262d, #0c161b);
   pointer-events: none;
 }
 
@@ -154,7 +154,7 @@
   position: absolute;
   inset: 48px 0 auto;
   height: 3px;
-  background: repeating-linear-gradient(90deg, #8095ad 0 36px, transparent 36px 78px);
+  background: repeating-linear-gradient(90deg, #849da9 0 36px, transparent 36px 78px);
   background-size: 78px 3px;
   animation: result-road-slide .65s linear infinite;
 }

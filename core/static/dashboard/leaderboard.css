@@ -1,10 +1,10 @@
 /* Leaderboard — shared by the student panel (theme tokens) and the admin panel (.lb--admin).
    Full-width layout: header, filters, my rank + podium side by side, then the ranked table. */
 .lb {
-  --lb-surface: var(--ai-surface, #fff); --lb-soft: var(--ai-bg, #f4f6f9); --lb-line: var(--ai-line, #e6eaf2);
-  --lb-ink: var(--ai-ink, #0f172a); --lb-muted: var(--ai-ink-2, #667085); --lb-brand: var(--ai-brand, #0f9d6e);
+  --lb-surface: var(--ai-surface, #fff); --lb-soft: var(--ai-bg, #f4f7f9); --lb-line: var(--ai-line, #e7eef1);
+  --lb-ink: var(--ai-ink, #101b21); --lb-muted: var(--ai-ink-2, #697a82); --lb-brand: var(--ai-brand, #0f9d6e);
   --lb-brand-soft: var(--ai-brand-50, #e8f7f1);
-  --lb-gold: #1fa58b; --lb-silver: #8b98ad; --lb-bronze: #c2763c;
+  --lb-gold: #1fa58b; --lb-silver: #8ea1aa; --lb-bronze: #c2763c;
   --lb-radius: 16px;
   --lb-cols: 56px minmax(0, 1fr) repeat(4, minmax(84px, 120px)) 96px;
   width: 100%; padding: 8px 0 40px; color: var(--lb-ink);
@@ -70,7 +70,7 @@
 .lb-pod__points small { font-size: 12px; font-weight: 600; }
 .lb-pod--1 { --ring: var(--lb-gold); padding-bottom: 12px; } .lb-pod--1 .lb-av--big { width: 96px; height: 96px; font-size: 34px; }
 .lb-pod--2 { --ring: var(--lb-silver); } .lb-pod--3 { --ring: var(--lb-bronze); }
-.lb-pod--1 .lb-pod__avatar { box-shadow: 0 0 0 7px rgba(217, 154, 28, .14); }
+.lb-pod--1 .lb-pod__avatar { box-shadow: 0 0 0 7px rgba(0, 167, 150, .14); }
 .lb-crown { position: absolute; top: -26px; font-size: 22px; color: var(--lb-gold); z-index: 1; }
 .lb-pod.is-me .lb-pod__name { color: var(--lb-brand); }
 

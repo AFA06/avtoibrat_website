@@ -72,7 +72,7 @@
     expanded = true;
     layer = document.createElement("div");
     layer.id = "examLaunchLayer";
-    layer.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0b1220;";
+    layer.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0c1519;";
     const frame = document.createElement("iframe");
     frame.id = "examLaunchFrame";
     frame.name = "examLaunchFrame";

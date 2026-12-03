@@ -1,11 +1,11 @@
 /* Public documents: user guide and terms of use */
 :root {
-  --lg-bg: #f5f7fa;
+  --lg-bg: #f5f8fa;
   --lg-surface: #ffffff;
-  --lg-ink: #0f172a;
-  --lg-ink-2: #475569;
-  --lg-ink-3: #94a3b8;
-  --lg-line: #e6eaf2;
+  --lg-ink: #101b21;
+  --lg-ink-2: #4a5d66;
+  --lg-ink-3: #97abb5;
+  --lg-line: #e7eef1;
   --lg-brand: #0f9d6e;
   --lg-brand-ink: #0b8259;
   --lg-brand-soft: #e8f7f1;
@@ -18,15 +18,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --lg-bg: #0a101c; --lg-surface: #121a2b; --lg-ink: #e8edf7; --lg-ink-2: #a9b6cc; --lg-ink-3: #74839d;
-    --lg-line: #222e45; --lg-brand: #34d399; --lg-brand-ink: #34d399; --lg-brand-soft: rgba(52, 211, 153, 0.14);
+    --lg-bg: #0b1216; --lg-surface: #121d22; --lg-ink: #e6f9f6; --lg-ink-2: #acbfc9; --lg-ink-3: #788e99;
+    --lg-line: #213037; --lg-brand: #34d399; --lg-brand-ink: #34d399; --lg-brand-soft: rgba(52, 211, 153, 0.14);
     --lg-warn: #f5b04c; --lg-warn-soft: rgba(245, 176, 76, 0.12); --lg-danger: #ff7a6b; --lg-danger-soft: rgba(255, 122, 107, 0.12);
   }
 }
 
 :root[data-theme="dark"] {
-  --lg-bg: #0a101c; --lg-surface: #121a2b; --lg-ink: #e8edf7; --lg-ink-2: #a9b6cc; --lg-ink-3: #74839d;
-  --lg-line: #222e45; --lg-brand: #34d399; --lg-brand-ink: #34d399; --lg-brand-soft: rgba(52, 211, 153, 0.14);
+  --lg-bg: #0b1216; --lg-surface: #121d22; --lg-ink: #e6f9f6; --lg-ink-2: #acbfc9; --lg-ink-3: #788e99;
+  --lg-line: #213037; --lg-brand: #34d399; --lg-brand-ink: #34d399; --lg-brand-soft: rgba(52, 211, 153, 0.14);
   --lg-warn: #f5b04c; --lg-warn-soft: rgba(245, 176, 76, 0.12); --lg-danger: #ff7a6b; --lg-danger-soft: rgba(255, 122, 107, 0.12);
 }
 
@@ -67,7 +67,7 @@ body.lg {
   transition: background 0.2s var(--lg-ease), color 0.2s var(--lg-ease);
 }
 .lg-tabs a:hover { color: var(--lg-ink); }
-.lg-tabs a.is-active { background: var(--lg-surface); color: var(--lg-ink); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+.lg-tabs a.is-active { background: var(--lg-surface); color: var(--lg-ink); box-shadow: 0 1px 3px rgba(16, 27, 33, 0.08); }
 .lg-tabs i { font-size: 17px; }
 
 .lg-top__actions { display: flex; align-items: center; gap: 10px; }
@@ -148,7 +148,7 @@ body.lg {
 .lg-up {
   position: fixed; right: 20px; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-surface); color: var(--lg-ink-2);
-  font-size: 20px; box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.25); cursor: pointer;
+  font-size: 20px; box-shadow: 0 8px 24px -8px rgba(16, 27, 33, 0.25); cursor: pointer;
   opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.25s var(--lg-ease), transform 0.25s var(--lg-ease);
 }
 .lg-up.is-visible { opacity: 1; pointer-events: auto; transform: none; }

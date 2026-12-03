@@ -35,7 +35,7 @@
   const seasons = D.seasons;
   const byKey = Object.fromEntries(seasons.map((s) => [s.key, s]));
   const ORDER = seasons.map((s) => s.key).concat("final");
-  const ZONE_COLOR = { spring: "#3fcf96", summer: "#f0b545", autumn: "#ef8a4e", winter: "#8ec5ff", final: "#e9c46a" };
+  const ZONE_COLOR = { spring: "#3fcf96", summer: "#00d2bd", autumn: "#ef8a4e", winter: "#6ee7db", final: "#7fd4cc" };
   const alive = () => root.isConnected;
 
   // ---------- Small helpers ----------
@@ -226,11 +226,11 @@
     };
     const top = PEAK_Y - 1400;
     grad("jr-sky", { gradientUnits: "userSpaceOnUse", x1: 0, y1: top, x2: 0, y2: geo.H }, [
-      [0, "#060b15"], [0.45, "#0e192b"], [0.72, "#1c2a42"], [0.9, "#36395a"], [1, "#4a3f55"],
+      [0, "#070d10"], [0.45, "#0f1c22"], [0.72, "#1c2c34"], [0.9, "#324249"], [1, "#4a3f55"],
     ]);
     radial("jr-dawn", {}, [[0, "#ffc28f", 0.42], [0.45, "#f19a74", 0.14], [1, "#f19a74", 0]]);
-    grad("jr-far-a", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#33415f"], [0.4, "#1f2a40"], [1, "#151d2e"]]);
-    grad("jr-far-b", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#2a3650"], [0.5, "#182131"], [1, "#111826"]]);
+    grad("jr-far-a", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#31434d"], [0.4, "#1e2c33"], [1, "#151f25"]]);
+    grad("jr-far-b", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#283841"], [0.5, "#172227"], [1, "#111a1e"]]);
 
     // The face changes with altitude: meadow, summer grass, autumn rust, then bare winter rock.
     const y1 = PEAK_Y - 60;
@@ -238,20 +238,20 @@
     const o = (y) => clamp((y - y1) / (y2 - y1), 0, 1).toFixed(4);
     const [b1, b2, b3] = zoneYs;
     grad("jr-face", { gradientUnits: "userSpaceOnUse", x1: 0, y1, x2: 0, y2 }, [
-      [0, "#6b768a"], [o(b3 - 40), "#56607a"], [o(b3 + 40), "#6a4a35"], [o(b2 - 40), "#6f4b2f"],
+      [0, "#6e7f87"], [o(b3 - 40), "#596d77"], [o(b3 + 40), "#6a4a35"], [o(b2 - 40), "#6f4b2f"],
       [o(b2 + 40), "#55673a"], [o(b1 - 40), "#4f6838"], [o(b1 + 40), "#356049"], [1, "#203d31"],
     ]);
-    grad("jr-snow", { gradientUnits: "userSpaceOnUse", x1: 0, y1: PEAK_Y - 60, x2: 0, y2: b3 + 40 }, [[0, "#f6f9fd"], [1, "#c3d1e2"]]);
+    grad("jr-snow", { gradientUnits: "userSpaceOnUse", x1: 0, y1: PEAK_Y - 60, x2: 0, y2: b3 + 40 }, [[0, "#f6fdfc"], [1, "#c6d7df"]]);
     grad("jr-done", { gradientUnits: "userSpaceOnUse", x1: 0, y1: PEAK_Y, x2: 0, y2: geo.baseY }, [
       [o2(PEAK_Y + 60), ZONE_COLOR.final], [o2(PEAK_Y + 110), ZONE_COLOR.winter], [o2(b3), ZONE_COLOR.winter],
       [o2(b3 + 24), ZONE_COLOR.autumn], [o2(b2), ZONE_COLOR.autumn], [o2(b2 + 24), ZONE_COLOR.summer],
       [o2(b1), ZONE_COLOR.summer], [o2(b1 + 24), ZONE_COLOR.spring], [1, ZONE_COLOR.spring],
     ]);
     function o2(y) { return clamp((y - PEAK_Y) / (geo.baseY - PEAK_Y), 0, 1).toFixed(4); }
-    radial("jr-cloud", {}, [[0, "#dfe7f3", 0.5], [0.6, "#dfe7f3", 0.18], [1, "#dfe7f3", 0]]);
+    radial("jr-cloud", {}, [[0, "#dbf7f2", 0.5], [0.6, "#dbf7f2", 0.18], [1, "#dbf7f2", 0]]);
     radial("jr-glow", {}, [[0, "#fff1c7", 0.55], [1, "#fff1c7", 0]]);
     grad("jr-beam", { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, "#fff3c4", 0.55], [1, "#fff3c4", 0]]);
-    grad("jr-paint", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#ffffff"], [0.6, "#e7ebef"], [1, "#b9c2cc"]]);
+    grad("jr-paint", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#ffffff"], [0.6, "#e8ecee"], [1, "#bbc5ca"]]);
     const mask = svg("mask", { id: "jr-road-mask", maskUnits: "userSpaceOnUse", x: -1000, y: PEAK_Y - 1000, width: W + 2000, height: geo.H + 2000 }, defs);
     const clip = svg("clipPath", { id: "jr-mountain-clip" }, defs);
     return { mask, clip };
@@ -481,14 +481,14 @@
       [[1, 0.0], [0.78, 0.55], [0.55, 1.05]].forEach(([w, lift]) => {
         const base = -s * 0.35 - lift * s;
         svg("path", { d: `M${f1(-s * w)} ${f1(base)} L0 ${f1(base - s * 1.05)} L${f1(s * w)} ${f1(base)} Z`, fill: dark }, g);
-        if (t.kind === "winter") svg("path", { d: `M${f1(-s * w * 0.42)} ${f1(base - s * 0.6)} L0 ${f1(base - s * 1.05)} L${f1(s * w * 0.42)} ${f1(base - s * 0.6)} Z`, fill: "#e9f0f8" }, g);
+        if (t.kind === "winter") svg("path", { d: `M${f1(-s * w * 0.42)} ${f1(base - s * 0.6)} L0 ${f1(base - s * 1.05)} L${f1(s * w * 0.42)} ${f1(base - s * 0.6)} Z`, fill: "#e8f9f6" }, g);
       });
       return;
     }
     const palette = {
       spring: [["#6f9d62", "#86b676"], ["#c78d9f", "#e7b3c3"], ["#7da86c", "#9cc58a"], ["#d39aac", "#f0c7d3"]],
       summer: [["#24553a", "#31704a"], ["#2c6240", "#3f7f4f"], ["#335f33", "#477a40"]],
-      autumn: [["#a8512a", "#c96a33"], ["#8f3d27", "#b14d2f"], ["#b9812e", "#d9a043"], ["#9b5f2b", "#c27a35"]],
+      autumn: [["#a8512a", "#c96a33"], ["#8f3d27", "#b14d2f"], ["#b9812e", "#00c1ae"], ["#9b5f2b", "#c27a35"]],
     }[t.kind];
     const [dark, light] = palette[Math.floor(t.r * palette.length) % palette.length];
     svg("rect", { x: f1(-s * 0.08), y: f1(-s * 0.9), width: f1(s * 0.16), height: f1(s * 0.9), fill: "#3b2b22" }, g);
@@ -705,7 +705,7 @@
 
   function dust(count, zone) {
     if (reduced || !M) return;
-    const color = ["#9c8a68", "#a28d5f", "#9a6a43", "#eef4fb"][zone] || "#9c8a68";
+    const color = ["#9c8a68", "#00af9d", "#9a6a43", "#eefbf9"][zone] || "#9c8a68";
     const o = carToWorld(-15, 0);
     const back = carToWorld(-40, 0);
     const bx = (back.x - o.x) / 25;
@@ -1046,9 +1046,9 @@
     const kinds = {
       spring: { colors: ["#f6c7d6", "#f1a9c0", "#ecfccb", "#ffffff"], shape: "petal", fall: 0.25, drift: 0.35, size: [1.8, 3.6], alpha: [0.25, 0.6], count: 40 },
       summer: { colors: ["#fde68a", "#fbbf24", "#fff7d6"], shape: "mote", fall: -0.12, drift: 0.08, size: [0.8, 2], alpha: [0.2, 0.6], count: 34 },
-      autumn: { colors: ["#e07a35", "#c4542a", "#b7832f", "#e9a646"], shape: "leaf", fall: 0.55, drift: 0.45, size: [2.6, 4.8], alpha: [0.45, 0.85], count: 36 },
-      winter: { colors: ["#ffffff", "#e6f1ff", "#dbe7f7"], shape: "snow", fall: 0.7, drift: 0.3, size: [0.8, 2.6], alpha: [0.4, 0.9], count: 90 },
-      final: { colors: ["#fde68a", "#e9c46a", "#ffffff"], shape: "mote", fall: -0.06, drift: 0.05, size: [0.8, 2], alpha: [0.2, 0.8], count: 40 },
+      autumn: { colors: ["#e07a35", "#c4542a", "#009c8d", "#e9a646"], shape: "leaf", fall: 0.55, drift: 0.45, size: [2.6, 4.8], alpha: [0.45, 0.85], count: 36 },
+      winter: { colors: ["#ffffff", "#ebfaf8", "#dbf7f2"], shape: "snow", fall: 0.7, drift: 0.3, size: [0.8, 2.6], alpha: [0.4, 0.9], count: 90 },
+      final: { colors: ["#fde68a", "#7fd4cc", "#ffffff"], shape: "mote", fall: -0.06, drift: 0.05, size: [0.8, 2], alpha: [0.2, 0.8], count: 40 },
     };
     let kind = kinds.spring;
     let flakes = [];

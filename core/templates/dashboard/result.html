@@ -6,9 +6,10 @@
     <meta charset="utf-8" />
     <title>{% trans "Test natijasi" %} - AvtoIbrat</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
+    <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
     <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
     <link href="{% static 'dashboard/result.css' %}" rel="stylesheet" type="text/css" />
+    <link href="{% static 'brand/brand.css' %}" rel="stylesheet" type="text/css" />
     {% if real_result %}<link href="{% static 'dashboard/real-result.css' %}" rel="stylesheet" type="text/css" />{% endif %}
     {% if mistakes %}<link href="{% static 'dashboard/review.css' %}" rel="stylesheet" type="text/css" />{% endif %}
 </head>
@@ -17,7 +18,7 @@
 <main class="result-page{% if real_result %} result-page--real{% endif %}{% if review_open and mistakes %} result-page--review{% endif %}"{% if real_result %} data-intro="1"{% endif %}>
   <div class="result-card">
     <div class="result-card__brand">
-      <img src="{% static 'assets/images/logo-white.png' %}" alt="AvtoIbrat">
+      <img src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat">
     </div>
 
     {% if not has_session %}

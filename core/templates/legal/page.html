@@ -6,12 +6,13 @@
     <meta charset="utf-8">
     <title>{{ title }} — AvtoIbrat</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
+    <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet">
     <link href="{% static 'legal/legal.css' %}" rel="stylesheet">
+    <link href="{% static 'brand/brand.css' %}" rel="stylesheet" type="text/css" />
     <script>(function(){try{var t=localStorage.getItem('avtoibrat.theme');if(t)document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}})()</script>
 </head>
 <body class="lg">
@@ -19,8 +20,8 @@
 <header class="lg-top">
     <div class="lg-top__inner">
         <a class="lg-brand" href="{% url 'home' %}">
-            <img class="lg-brand__light" src="{% static 'assets/images/logo.png' %}" alt="AvtoIbrat">
-            <img class="lg-brand__dark" src="{% static 'assets/images/logo-white.png' %}" alt="AvtoIbrat">
+            <img class="lg-brand__light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat">
+            <img class="lg-brand__dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat">
         </a>
 
         <nav class="lg-tabs" aria-label="{% trans 'Hujjatlar' %}">

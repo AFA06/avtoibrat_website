@@ -6,12 +6,13 @@
     <meta charset="utf-8">
     <title>{% block title %}{% trans "AvtoIbrat - O'quv platforma paneli!" %}{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
+    <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{% static 'assets/css/fontawesome-all.css' %}" rel="stylesheet">
     <link href="{% static 'dashboard/login-auth.css' %}" rel="stylesheet">
+    <link href="{% static 'brand/brand.css' %}" rel="stylesheet" type="text/css" />
 </head>
 <body class="login-auth">
 <div class="login-shell">
@@ -19,7 +20,7 @@
     <section class="login-side">
         <header class="login-top">
             <a class="login-brand" href="{% url 'home' %}">
-                <img src="{% static 'assets/images/logo.png' %}" alt="AvtoIbrat">
+                <img src="{% static 'brand/logo.png' %}" alt="AvtoIbrat">
             </a>
         </header>
 

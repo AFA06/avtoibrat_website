@@ -1,8 +1,8 @@
 /* Raqamli testlar: two part cards side by side, each with its score, mistakes and actions (like a marathon section). */
 .nt {
-  --nt-surface: var(--ai-surface, #fff); --nt-soft: var(--ai-bg, #f3f5f9); --nt-line: var(--ai-line, #e6eaf2);
-  --nt-ink: var(--ai-ink, #0f172a); --nt-muted: var(--ai-ink-2, #475569); --nt-faint: var(--ai-ink-3, #94a3b8);
-  --nt-brand: var(--ai-brand, #1d5fd1); --nt-brand-soft: var(--ai-brand-50, #eaf1fd);
+  --nt-surface: var(--ai-surface, #fff); --nt-soft: var(--ai-bg, #f4f7f8); --nt-line: var(--ai-line, #e7eef1);
+  --nt-ink: var(--ai-ink, #101b21); --nt-muted: var(--ai-ink-2, #4a5d66); --nt-faint: var(--ai-ink-3, #97abb5);
+  --nt-brand: var(--ai-brand, #00776b); --nt-brand-soft: var(--ai-brand-50, #ecfbf8);
   --nt-ok: #16a34a; --nt-bad: #e5484d;
   --nt-accent: #f97316; --nt-accent-soft: color-mix(in srgb, #f97316 13%, var(--nt-surface));
   width: 100%; padding: 8px 0 32px; color: var(--nt-ink);
@@ -32,7 +32,7 @@
 /* The two parts */
 .nt-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1500px; margin: 0 auto; }
 .nt-part { display: flex; flex-direction: column; min-height: 560px; padding: 36px; border: 1px solid var(--nt-line); border-radius: 24px; background: var(--nt-surface); transition: border-color .15s, box-shadow .15s; }
-.nt-part:hover { border-color: color-mix(in srgb, var(--nt-brand) 45%, var(--nt-line)); box-shadow: 0 14px 30px -20px rgba(15, 23, 42, .4); }
+.nt-part:hover { border-color: color-mix(in srgb, var(--nt-brand) 45%, var(--nt-line)); box-shadow: 0 14px 30px -20px rgba(16, 27, 33, .4); }
 .nt-part.is-active { border-color: var(--nt-brand); box-shadow: 0 0 0 3px var(--nt-brand-soft); }
 .nt-part.is-mastered { border-color: color-mix(in srgb, var(--nt-ok) 55%, var(--nt-line)); background: linear-gradient(160deg, color-mix(in srgb, var(--nt-ok) 10%, var(--nt-surface)), var(--nt-surface) 60%); }
 
@@ -112,5 +112,5 @@
 }
 
 /* Dark theme: the brand blue is light there, so filled blue buttons get dark text. */
-[data-theme="dark"] .nt-btn:not(.nt-btn--ghost):not(.nt-btn--warn) { color: #0a1630 !important; }
-[data-theme="dark"] .nt-part.is-active .nt-badge { color: #0a1630; }
+[data-theme="dark"] .nt-btn:not(.nt-btn--ghost):not(.nt-btn--warn) { color: #0d1d25 !important; }
+[data-theme="dark"] .nt-part.is-active .nt-badge { color: #0d1d25; }

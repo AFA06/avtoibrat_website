@@ -1,7 +1,7 @@
 /* Student → Marafon: size picker (/marafon/) and the numbered sections of one size (/marafon/<size>/). */
 .mr {
-  --mr-surface: var(--ai-surface, #fff); --mr-soft: var(--ai-bg, #f4f6f9); --mr-line: var(--ai-line, #e6eaf2);
-  --mr-ink: var(--ai-ink, #0f172a); --mr-muted: var(--ai-ink-2, #667085); --mr-faint: var(--ai-ink-3, #94a3b8);
+  --mr-surface: var(--ai-surface, #fff); --mr-soft: var(--ai-bg, #f4f7f9); --mr-line: var(--ai-line, #e7eef1);
+  --mr-ink: var(--ai-ink, #101b21); --mr-muted: var(--ai-ink-2, #697a82); --mr-faint: var(--ai-ink-3, #97abb5);
   --mr-brand: var(--ai-brand, #0f9d6e); --mr-brand-soft: var(--ai-brand-50, #e8f7f1);
   --mr-accent: #f97316; --mr-accent-soft: color-mix(in srgb, #f97316 13%, var(--mr-surface));
   width: 100%; padding: 8px 0 48px; color: var(--mr-ink);
@@ -57,7 +57,7 @@ a.mr-size:hover .mr-size__go, form.mr-size:hover .mr-size__go { color: var(--mr-
 /* ---------- Sections ---------- */
 .mr-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .mr-sec { display: flex; flex-direction: column; gap: 4px; padding: 18px; border: 1px solid var(--mr-line); border-radius: 16px; background: var(--mr-surface); transition: border-color .15s, box-shadow .15s; }
-.mr-sec:hover { border-color: color-mix(in srgb, var(--mr-accent) 50%, var(--mr-line)); box-shadow: 0 12px 24px -18px rgba(15, 23, 42, .4); }
+.mr-sec:hover { border-color: color-mix(in srgb, var(--mr-accent) 50%, var(--mr-line)); box-shadow: 0 12px 24px -18px rgba(16, 27, 33, .4); }
 .mr-sec.is-active { border-color: var(--mr-brand); box-shadow: 0 0 0 3px var(--mr-brand-soft); }
 .mr-sec__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
 .mr-sec__num { font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }

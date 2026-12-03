@@ -6,16 +6,15 @@
     <title>{% block title %}AvtoIbrat{% endblock %}</title>
     <meta name="description" content="{% block description %}{% trans 'AvtoIbrat — Toshkentdagi haydovchilik maktabi va o‘quvchilar uchun onlayn imtihon platformasi.' %}{% endblock %}">
     <meta name="theme-color" content="#eef0ef" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#11181e" media="(prefers-color-scheme: dark)">
-    <link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
-    <link rel="preload" href="{% static 'site/studio/fonts/golos-text-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#07161d" media="(prefers-color-scheme: dark)">
+    <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
     <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet">
     {% block styles %}
     <link href="{% static 'site/site.css' %}" rel="stylesheet">
     <link href="{% static 'site/redesign.css' %}" rel="stylesheet">
     <link href="{% static 'site/atlas/atlas.css' %}" rel="stylesheet">
-    <link href="{% static 'brand/brand.css' %}" rel="stylesheet">
     {% endblock %}
+    <link href="{% static 'brand/brand.css' %}" rel="stylesheet">
     <link href="{% static 'site/studio/chrome.css' %}" rel="stylesheet">
     <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('avtoibrat.theme');if(t)document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}})()</script>
 </head>
@@ -25,7 +24,7 @@
 <header class="sx-head{% block head_class %}{% endblock %}" id="top">
     <div class="sx-head__in">
         <a class="sx-brand" href="{% url 'home' %}" aria-label="AvtoIbrat — {% trans 'bosh sahifa' %}">
-            <img src="{% static 'brand/icon.png' %}" alt="" width="34" height="34"><span>Avto<b>Ibrat</b></span>
+            {% include "brand/_lockup.html" %}
         </a>
         <nav class="sx-nav" id="top-nav" aria-label="{% trans 'Asosiy menyu' %}">
             <a href="{% url 'home' %}#courses">{% trans "Kurslar" %}</a>
@@ -67,7 +66,7 @@
 <footer class="sx-foot">
     <div class="sx-foot__in">
         <div class="sx-foot__lead">
-            <a class="sx-brand" href="{% url 'home' %}"><img src="{% static 'brand/icon.png' %}" alt="" width="34" height="34" loading="lazy"><span>Avto<b>Ibrat</b></span></a>
+            <a class="sx-brand" href="{% url 'home' %}" aria-label="AvtoIbrat">{% include "brand/_lockup.html" with tone="light" %}</a>
             <p>{% trans "Toshkentdagi haydovchilik maktabi: nazariya, instruktor bilan amaliy haydash va onlayn imtihon mashqlari." %}</p>
             {% if school %}<a class="sx-foot__phone" href="{{ school.phone_href }}">{{ school.phone }}</a>
             <p class="sx-foot__addr">{{ school.l_address }}<br>{{ school.l_hours }}</p>{% endif %}

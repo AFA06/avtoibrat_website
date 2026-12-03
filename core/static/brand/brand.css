@@ -1,50 +1,62 @@
-/* AvtoIbrat brand layer — Direction 2 "Trust & Prestige": Navy #0B1F3B · Royal Gold #D4AF37 · Ivory #F7F5EE · Slate #5B6572 · Montserrat */
-@font-face{font-family:"Montserrat";src:url("Montserrat.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Montserrat";src:url("Montserrat-Italic.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+/* AvtoIbrat brand — Direction 1 "Modern Dynamic"
+   Deep Navy #0B1F29 · Teal #00B5A4 · Mint #E6FAF7 · Ice White #F8FAFC · Montserrat.
+   Loaded by the public site and the student panel. Never by the exam screen (it stays 1:1). */
+@font-face{font-family:"Montserrat";src:url("Montserrat.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("Montserrat-Italic.woff2") format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+
 :root{
-  --brand-navy:#0b1f3b;--brand-navy-2:#132b4f;--brand-teal:#d4af37;--brand-teal-2:#e6c35a;--brand-teal-ink:#8f6f12;--brand-mint:#f4ecd2;--brand-ice:#f7f5ee;--brand-slate:#5b6572;
-  --brand-grad:linear-gradient(135deg,#f1d27a 0%,#d4af37 48%,#a8841f 100%);
-  --brand-grad-dark:linear-gradient(160deg,#0b1f3b 0%,#122b52 60%,#0b1f3b 100%);
+  --brand-navy:#0b1f29;--brand-navy-2:#12303d;--brand-navy-3:#1b3c4a;
+  --brand-teal:#00b5a4;--brand-teal-2:#19d3c1;--brand-teal-ink:#00776b;
+  --brand-mint:#e6faf7;--brand-ice:#f8fafc;--brand-slate:#4a5d66;
+  --brand-grad:linear-gradient(135deg,#19d3c1 0%,#00b5a4 50%,#00968a 100%);
+  --brand-grad-dark:linear-gradient(150deg,#0b1f29 0%,#0f2a36 55%,#08403f 100%);
+  --brand-font:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+
   /* public site */
-  --paper:var(--brand-ice);--surface:#ffffff;--ink:var(--brand-navy);--ink-2:#434d5b;--ink-3:#6b778a;--rule:#eee9d8;
-  --asphalt:var(--brand-navy);--asphalt-2:var(--brand-navy-2);--asphalt-rule:#12315f;--on-asphalt:#f8f5ee;--on-asphalt-2:#aab3c1;
+  --paper:var(--brand-ice);--surface:#fff;--ink:var(--brand-navy);--ink-2:#3d525c;--ink-3:#66787f;--rule:#dfe8ec;
+  --asphalt:var(--brand-navy);--asphalt-2:var(--brand-navy-2);--asphalt-rule:#23414e;--on-asphalt:#eef6f8;--on-asphalt-2:#a6bcc5;
   --teal:var(--brand-teal);--teal-ink:var(--brand-teal-ink);--teal-soft:var(--brand-mint);
   --mark:var(--brand-teal);--mark-ink:var(--brand-navy);
-  --display:"Montserrat",system-ui,sans-serif;--text:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:var(--brand-font);--text:var(--brand-font);
+
   /* student panel */
-  --ai-brand:var(--brand-teal);--ai-brand-600:var(--brand-teal-ink);--ai-brand-50:var(--brand-mint);--ai-accent:var(--brand-teal);
-  --ai-ink:var(--brand-navy);--ai-ink-2:#434d5b;--ai-ink-3:#7f8b9c;--ai-bg:#faf8f2;--ai-line:#f1ecde;
+  --ai-brand:var(--brand-teal-ink);--ai-brand-600:#00665c;--ai-brand-50:var(--brand-mint);--ai-accent:var(--brand-teal);
+  --ai-ink:var(--brand-navy);--ai-ink-2:#3d525c;--ai-ink-3:#7a8c93;--ai-bg:#f3f7f8;--ai-line:#e2eaed;
+
   /* login */
-  --login-brand:var(--brand-teal);--login-brand-dark:var(--brand-teal-ink);--login-brand-tint:var(--brand-mint);--login-navy:var(--brand-navy);--login-navy-soft:var(--brand-navy-2);--login-text:var(--brand-navy);
+  --login-brand:var(--brand-teal-ink);--login-brand-dark:#00665c;--login-brand-tint:var(--brand-mint);
+  --login-navy:var(--brand-navy);--login-navy-soft:var(--brand-navy-2);--login-text:var(--brand-navy);
 }
 html[data-theme="dark"],[data-bs-theme="dark"],body.dark-mode{
-  --paper:#06101e;--surface:#0a1b34;--ink:#f8f5ee;--ink-2:#aeb6c3;--ink-3:#7e8ca0;--rule:#0f2b54;
-  --asphalt:#050d1a;--asphalt-2:#08162c;--teal:#dabc58;--teal-ink:#e2c979;--teal-soft:rgba(211, 174, 54,.14);--mark:#dabc58;
-  --ai-brand:#dabc58;--ai-brand-600:#dabc58;--ai-brand-50:rgba(211, 174, 54,.14);--ai-ink:#f5f2e9;--ai-ink-2:#aeb6c3;--ai-ink-3:#78869b;--ai-bg:#050d1a;--ai-surface:#091930;--ai-line:#0f2950;
+  --paper:#07161d;--surface:#0e2530;--ink:#eef6f8;--ink-2:#a9c0c8;--ink-3:#7d97a1;--rule:#1d3a46;
+  --asphalt:#061219;--asphalt-2:#0b1f29;--teal:#19d3c1;--teal-ink:#3ee3d2;--teal-soft:rgba(0,181,164,.14);--mark:#19d3c1;
+  --ai-brand:#19d3c1;--ai-brand-600:#3ee3d2;--ai-brand-50:rgba(0,181,164,.14);--ai-accent:#19d3c1;
+  --ai-ink:#e8f3f6;--ai-ink-2:#a9c0c8;--ai-ink-3:#7393a0;--ai-bg:#061219;--ai-surface:#0d222c;--ai-line:#1b3744;
 }
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#06101e;--surface:#0a1b34;--ink:#f8f5ee;--ink-2:#aeb6c3;--ink-3:#7e8ca0;--rule:#0f2b54;--teal:#dabc58;--teal-ink:#e2c979;--teal-soft:rgba(211, 174, 54,.14)}}
-body,button,input,select,textarea{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3,.display,.atlas-word{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.02em}
-::selection{background:var(--brand-teal);color:#ffffff}
 
-/* logo lockup in the site header */
-.brand-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-.brand-logo__icon{width:38px;height:38px;border-radius:10px;box-shadow:0 6px 18px -6px rgba(211, 174, 54,.55)}
-.brand-logo__word{font:italic 800 24px/1 "Montserrat",sans-serif;letter-spacing:-.03em;color:var(--ink)}
-.brand-logo__word b{color:var(--brand-teal);font-weight:800}
-@media(max-width:650px){.brand-logo__icon{width:30px;height:30px;border-radius:8px}.brand-logo__word{font-size:19px}}
+body,button,input,select,textarea{font-family:var(--brand-font)}
+h1,h2,h3,h4,.display{font-family:var(--brand-font);letter-spacing:-.02em}
+::selection{background:var(--brand-teal);color:#fff}
 
-/* premium buttons: teal gradient with soft glow */
-.btn--mark,.btn-primary,.btn-success,.login-submit,button[type="submit"].btn,.ai-btn--primary{
-  background:var(--brand-grad)!important;border-color:transparent!important;color:#ffffff!important;
-  box-shadow:0 10px 24px -10px rgba(211, 174, 54,.7),inset 0 1px 0 rgba(255, 255, 255,.25);transition:transform .2s,box-shadow .2s,filter .2s}
-.btn--mark:hover,.btn-primary:hover,.btn-success:hover,.login-submit:hover,.ai-btn--primary:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 14px 30px -10px rgba(211, 174, 54,.85)}
-a{accent-color:var(--brand-teal)}
+/* ---- logo lockup: mark + «Avto» navy / «Ibrat» teal, italic heavy Montserrat ---- */
+.brand-mark{display:block;flex:none}
+.brand-lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;line-height:1}
+.brand-lockup .brand-mark{width:52px;height:auto}
+.brand-lockup__text{display:flex;flex-direction:column;gap:4px}
+.brand-lockup__word{font:italic 800 26px/1 var(--brand-font);letter-spacing:-.035em;color:var(--ink,var(--brand-navy));white-space:nowrap}
+.brand-lockup__word b{color:var(--brand-teal);font-weight:800}
+.brand-lockup__tag{font:700 8.5px/1 var(--brand-font);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3,#66787f);white-space:nowrap}
+.brand-lockup--light .brand-lockup__word{color:#fff}
+.brand-lockup--light .brand-lockup__tag{color:#a6bcc5}
+.brand-lockup--light .brand-mark__a{fill:#fff}
+html[data-theme="dark"] .brand-lockup:not(.brand-lockup--dark) .brand-mark__a{fill:#fff}
+@media (max-width:650px){.brand-lockup .brand-mark{width:38px}.brand-lockup__word{font-size:19px}.brand-lockup__tag{display:none}}
+
+/* ---- primary actions: teal, readable ---- */
+.btn--mark,.btn-primary,.login-submit,.ai-btn--primary{
+  background:var(--brand-teal-ink)!important;border-color:transparent!important;color:#fff!important;
+  box-shadow:0 10px 24px -12px rgba(0,181,164,.75);transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn--mark:hover,.btn-primary:hover,.login-submit:hover,.ai-btn--primary:hover{background:#00665c!important;transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(0,181,164,.85)}
 .reading-progress{background:var(--brand-grad)!important}
-.atlas .primary,.atlas .btn--mark{background:var(--brand-grad)!important;color:#ffffff!important;box-shadow:0 12px 28px -10px rgba(211, 174, 54,.75),inset 0 1px 0 rgba(255, 255, 255,.25)!important}
-.atlas .primary:hover,.atlas .btn--mark:hover{transform:translateY(-1px);filter:brightness(1.07)}
-.atlas,.atlas h1,.atlas h2,.atlas h3,.atlas h4,.atlas p,.atlas a,.atlas button{font-family:"Montserrat",system-ui,sans-serif}
-.atlas h1,.atlas h2{letter-spacing:-.03em!important;font-weight:800}
-/* gold is an accent, not body text: keep small text readable on light backgrounds */
-.login-profile-copy small,.login-profile-copy span:not(:first-child),.login-profile-copy p{color:var(--brand-slate)!important}
-:root:not([data-theme="dark"]) .text-muted{color:var(--brand-slate)!important}
+/* the stock dashboard template pins Roboto on text elements: let them follow the brand font */
+a,p,li,dt,dd,td,th,label,small,blockquote,figcaption,.form-control,.form-select,.btn,.dropdown-item{font-family:inherit}

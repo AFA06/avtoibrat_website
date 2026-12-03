@@ -29,7 +29,7 @@
   padding: 8px 14px;
   border-radius: 10px;
   background: #0e2a25;
-  box-shadow: 0 8px 24px rgba(4, 14, 30, 0.35);
+  box-shadow: 0 8px 24px rgba(6, 17, 23, 0.35);
   color: #fff;
   font-size: 13.5px;
   font-weight: 500;
@@ -165,7 +165,7 @@
     position: fixed;
     inset: 0;
     z-index: 10000;
-    background: rgba(4, 14, 30, 0.5);
+    background: rgba(6, 17, 23, 0.5);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--sidebar-ease);
@@ -187,27 +187,53 @@
   }
 }
 
-/* New brand lockup (same as the public site): shield icon + «AvtoIbrat» wordmark. */
+/* Brand lockup (same as the public site): A-and-road mark + «AvtoIbrat» wordmark, white on the navy sidebar. */
 .left-sidebar .brand .logo .ai-brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.left-sidebar .brand .logo .ai-brand-lockup img {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.left-sidebar .brand .logo .ai-brand-lockup .brand-mark {
+  width: 44px;
+  height: auto;
+}
+
+.left-sidebar .brand .logo .ai-brand-lockup .brand-mark__a {
+  fill: #fff;
 }
 
 .ai-brand-lockup__word {
   color: #fff;
-  font: 700 21px/1 "Golos Text", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  letter-spacing: -0.02em;
+  font: italic 800 22px/1 "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 .left-sidebar .brand .logo .ai-brand-lockup__word b {
-  font-weight: 700;
-  color: #6ca2f2 !important;
+  font-weight: 800;
+  color: #19d3c1 !important;
+}
+
+.left-sidebar .brand .logo {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+.left-sidebar .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+}
+
+html.sidebar-collapsed .left-sidebar .brand .logo {
+  width: 100%;
+}
+
+/* Montserrat runs wider than the old font: keep every menu item on one line. */
+.left-sidebar .menu-body .nav-item .nav-link {
+  font-size: 13.5px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
 }
