@@ -215,3 +215,50 @@ class DashboardProofTests(TestCase):
         self.assertIn("<b>40</b>", acc)
         self.assertIn("<b>34</b>", acc)
         self.assertIn("<b>85%</b>", acc)
+
+
+class ActiveAccountPeriodTests(TestCase):
+    """«Faol akkauntlar» splits students per period: answered questions / only signed in / nothing."""
+
+    def test_periods_cover_the_right_days(self):
+        from datetime import date
+        from .admin_dashboard import activity_periods
+        p = activity_periods(date(2026, 12, 3))  # a Thursday
+        self.assertEqual(p["today"][1:], (date(2026, 12, 3), date(2026, 12, 3)))
+        self.assertEqual(p["yesterday"][1:], (date(2026, 12, 2), date(2026, 12, 2)))
+        self.assertEqual(p["d3"][1:], (date(2026, 12, 1), date(2026, 12, 3)))
+        self.assertEqual(p["d7"][1:], (date(2026, 11, 27), date(2026, 12, 3)))
+        self.assertEqual(p["week"][1:], (date(2026, 11, 30), date(2026, 12, 3)))
+        self.assertEqual(p["lastweek"][1:], (date(2026, 11, 23), date(2026, 11, 29)))
+
+    def test_login_alone_is_not_solving_and_answers_are_counted_on_their_own_day(self):
+        import json
+        from datetime import timedelta
+        from django.utils import timezone
+        from .admin_dashboard import _period_activity
+        from .models import Answer, LoginEvent, Question, TestCategory, TestSession, TestType, UserAnswer
+        now = timezone.now()
+        solver = User.objects.create_user(username="sv", unlimited=True)
+        visitor = User.objects.create_user(username="vs", unlimited=True)
+        idle = User.objects.create_user(username="id", unlimited=True)
+        kind = TestType.objects.create(nomi="B", vaqt_daqiqa=25, savollar_soni=20)
+        bilet = TestCategory.objects.create(nomi="Bilet 1")
+        q1 = Question.objects.create(test_turi=kind, kategoriya=bilet, matn_uzb="q1")
+        q2 = Question.objects.create(test_turi=kind, kategoriya=bilet, matn_uzb="q2")
+        a1 = Answer.objects.create(question=q1, matn_uzb="a", togri=True)
+        a2 = Answer.objects.create(question=q2, matn_uzb="b", togri=False)
+        session = TestSession.objects.create(user=solver, category=bilet, test_kind="shablon", started_at=now, finished_at=now)
+        UserAnswer.objects.create(session=session, question=q1, selected_answer=a1, is_correct=True, answered_at=now)
+        UserAnswer.objects.create(session=session, question=q2, selected_answer=a2, is_correct=False, answered_at=now)
+        LoginEvent.objects.create(user=visitor, at=now - timedelta(days=1))
+
+        students = [solver, visitor, idle]
+        _period_activity(students, timezone.localdate())
+        s, v, i = (json.loads(u.activity_json) for u in students)
+        self.assertEqual(s["today"], [2, 1, 1, 0])
+        self.assertEqual(v["today"], [0, 0, 0, 0])
+        self.assertEqual(v["yesterday"], [0, 0, 0, 1])
+        self.assertEqual(v["d3"][3], 1)
+        self.assertEqual(i["d7"], [0, 0, 0, 0])
+        self.assertEqual(solver.last_answer, now)
+        self.assertIsNone(idle.last_seen)

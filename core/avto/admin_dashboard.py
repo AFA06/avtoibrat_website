@@ -1,11 +1,15 @@
 """Data for the admin home page (templates/admin/index.html)."""
 from django.contrib import admin
+import json
+from datetime import datetime, time, timedelta
+
 from django.db.models import Count, Max, Q
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from . import real_exam
 from .admin_access import groups_for, students_for
-from .models import Question, TestSession, User, UserAnswer
+from .models import LoginEvent, Question, TestSession, User, UserAnswer
 
 EXPIRING_DAYS = 7
 CHART_DAYS = 7
@@ -63,6 +67,75 @@ def _student_stats(lists):
         "expiring_count": len(lists["expiring"]),
         "expiring": lists["expiring"][:RECENT_LIMIT],
     }
+
+
+def activity_periods(today):
+    """The periods of the «Faol akkauntlar» filter: key → (label, first day, last day), both days included."""
+    monday = today - timedelta(days=today.weekday())
+    return {
+        "today": ("Bugun", today, today),
+        "yesterday": ("Kecha", today - timedelta(days=1), today - timedelta(days=1)),
+        "d3": ("Oxirgi 3 kun", today - timedelta(days=2), today),
+        "d7": ("Oxirgi 7 kun", today - timedelta(days=6), today),
+        "week": ("Shu hafta", monday, today),
+        "lastweek": ("O‘tgan hafta", monday - timedelta(days=7), monday - timedelta(days=1)),
+    }
+
+
+def _period_activity(students, today):
+    """What each student really did in every period.
+
+    Activity = answered questions (with the answer's own time, or the test's start for old answers),
+    finished tests and sign-ins, counted per local day and then summed per period. A student counts as
+    «yechgan» only with at least one answered question; a sign-in alone is «faqat kirgan».
+    """
+    periods = activity_periods(today)
+    first = min(start for _, start, _ in periods.values())
+    since = timezone.make_aware(datetime.combine(first, time.min))
+    ids = [u.pk for u in students]
+    days = {}  # (user, date) -> [answers, correct, tests, logins]
+
+    def bump(user_id, moment, index, amount=1):
+        cell = days.setdefault((user_id, timezone.localtime(moment).date()), [0, 0, 0, 0])
+        cell[index] += amount
+
+    answers = (UserAnswer.objects
+               .filter(session__user_id__in=ids, selected_answer__isnull=False)
+               .annotate(moment=Coalesce("answered_at", "session__started_at"))
+               .filter(moment__gte=since)
+               .values_list("session__user_id", "moment", "is_correct"))
+    for user_id, moment, correct in answers:
+        bump(user_id, moment, 0)
+        if correct:
+            bump(user_id, moment, 1)
+    for user_id, moment in TestSession.objects.filter(user_id__in=ids, finished_at__gte=since).values_list("user_id", "finished_at"):
+        bump(user_id, moment, 2)
+    for user_id, moment in LoginEvent.objects.filter(user_id__in=ids, at__gte=since).values_list("user_id", "at"):
+        bump(user_id, moment, 3)
+
+    last_answer = dict(UserAnswer.objects.filter(session__user_id__in=ids, selected_answer__isnull=False)
+                       .values_list("session__user_id").annotate(m=Max(Coalesce("answered_at", "session__started_at"))))
+    last_login = dict(LoginEvent.objects.filter(user_id__in=ids).values_list("user_id").annotate(m=Max("at")))
+
+    for u in students:
+        per = {}
+        for key, (_, start, end) in periods.items():
+            total = [0, 0, 0, 0]
+            day = start
+            while day <= end:
+                cell = days.get((u.pk, day))
+                if cell:
+                    total = [a + b for a, b in zip(total, cell)]
+                day += timedelta(days=1)
+            per[key] = total
+        u.activity_json = json.dumps(per)
+        u.last_answer = last_answer.get(u.pk)
+        u.last_seen = max([m for m in (last_login.get(u.pk), u.last_login) if m], default=None)
+    return [
+        {"key": key, "label": label,
+         "range": start.strftime("%d.%m") if start == end else f"{start:%d.%m} – {end:%d.%m}"}
+        for key, (label, start, end) in periods.items()
+    ]
 
 
 def _test_rows(sessions, limit=PROOF_LIMIT):
@@ -130,6 +203,7 @@ def dashboard_context(staff):
     total_answers = answers.count()
     correct = answers.filter(is_correct=True).count()
     lists = _student_lists(now, students.filter(archived_at__isnull=True))
+    periods = _period_activity(lists["active"], timezone.localdate())
     today = finished.filter(finished_at__date=timezone.localdate())
     real = finished.filter(test_kind="real")
     real_rows = _test_rows(real, limit=None)
@@ -138,6 +212,7 @@ def dashboard_context(staff):
         "students": _student_stats(lists),
         "proof": {
             "students": lists,
+            "periods": periods,
             "tests": _test_rows(finished),
             "today": _test_rows(today, limit=None),
             "real": real_rows[:PROOF_LIMIT],

@@ -31,7 +31,7 @@
         <div class="dp-foot"><a class="sd-btn sd-btn--ghost" href="{% url 'students:list' %}">Talabalar bo‘limiga o‘tish <i class="fas fa-arrow-right"></i></a></div></div>
 
       {% include "admin/dashboard/_panel_head.html" with key="active" icon="fa-user-check" tone="blue" title="Faol akkauntlar" count=students.active note="Hozir tizimga kira oladigan talabalar: muddati boshlangan va hali tugamagan yoki cheksiz." %}
-      <div class="dp-body" data-body="active">{% include "admin/dashboard/_students.html" with rows=p.students.active mode="active" empty="Hozir faol akkaunt yo‘q." %}</div>
+      <div class="dp-body" data-body="active">{% include "admin/dashboard/_active.html" with rows=p.students.active periods=p.periods %}</div>
 
       {% include "admin/dashboard/_panel_head.html" with key="expiring" icon="fa-hourglass-half" tone="amber" title="7 kun ichida muddati tugaydi" count=students.expiring_count note="Muddati keyingi 7 kun ichida tugaydigan talabalar — eng yaqini birinchi." %}
       <div class="dp-body" data-body="expiring">{% include "admin/dashboard/_students.html" with rows=p.students.expiring mode="expiring" empty="Yaqin 7 kunda muddati tugaydigan akkaunt yo‘q." %}</div>
@@ -70,7 +70,7 @@
           {% if p.accuracy %}<tfoot><tr><td><b>Jami</b></td><td><b>{{ total_answers }}</b></td><td class="dp-ok"><b>{{ correct_answers }}</b></td><td class="dp-bad"><b>{{ wrong_answers }}</b></td><td><b>{{ accuracy }}%</b></td><td></td></tr></tfoot>{% endif %}
         </table>
       </div>
-      <p class="dp-nomatch sd-muted" hidden><i class="fas fa-search"></i> Qidiruv bo‘yicha hech kim topilmadi.</p>
+      <p class="dp-nomatch sd-muted" hidden><i class="fas fa-search"></i> Tanlangan filtr bo‘yicha hech kim yo‘q.</p>
     </section>
     {% endwith %}
   </div>
@@ -149,11 +149,60 @@
   function filter(key, query) {
     var rows = parts(key).body.querySelectorAll("tbody tr:not(.dp-none)");
     var q = query.trim().toLowerCase(), shown = 0;
+    var kind = key === "active" ? activity.kind : "";
     rows.forEach(function (r) {
-      var hit = !q || (r.getAttribute("data-search") || "").indexOf(q) !== -1;
+      var hit = (!q || (r.getAttribute("data-search") || "").indexOf(q) !== -1) && (!kind || r.dataset.kind === kind);
       r.hidden = !hit; if (hit) shown++;
     });
-    nomatch.hidden = !(q && rows.length && !shown);
+    nomatch.hidden = !((q || kind) && rows.length && !shown);
+  }
+
+  // «Faol akkauntlar»: who really studied in the chosen period (answered ≥ 1 question), who only signed in, who did nothing.
+  var activity = { period: "today", kind: "" };
+  var box = panel.querySelector("[data-activity]");
+  function showPeriod(period) {
+    activity.period = period;
+    var body = parts("active").body, tbody = body.querySelector("tbody");
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr:not(.dp-none)"));
+    var counts = { solved: 0, login: 0, idle: 0 };
+    rows.forEach(function (r) {
+      var d = JSON.parse(r.getAttribute("data-activity"))[period];  // [answers, correct, tests, logins]
+      var kind = d[0] ? "solved" : d[3] ? "login" : "idle";
+      counts[kind]++;
+      r.dataset.kind = kind; r.dataset.rank = d[0] * 1000 + d[3];
+      var pct = d[0] ? Math.round(d[1] * 100 / d[0]) : 0;
+      var tone = pct >= 90 ? "" : pct >= 70 ? " is-mid" : " is-low";
+      r.querySelector('[data-cell="state"]').innerHTML = {
+        solved: '<span class="sd-status is-green">Test yechgan</span>',
+        login: '<span class="sd-status is-amber">Faqat kirgan</span>',
+        idle: '<span class="sd-status is-red">Kirmagan</span>',
+      }[kind];
+      r.querySelector('[data-cell="answers"]').innerHTML = d[0]
+        ? '<b>' + d[0] + '</b> <span class="dp-meter' + tone + '"><i style="width:' + pct + '%"></i></span><small class="sd-muted">' + pct + '% to‘g‘ri</small>'
+        : '<span class="sd-muted">0</span>';
+      r.querySelector('[data-cell="tests"]').innerHTML = d[2] ? "<b>" + d[2] + "</b>" : '<span class="sd-muted">0</span>';
+      r.querySelector('[data-cell="logins"]').innerHTML = d[3] ? d[3] + " marta" : '<span class="sd-muted">0</span>';
+    });
+    rows.sort(function (a, b) { return b.dataset.rank - a.dataset.rank; }).forEach(function (r) { tbody.appendChild(r); });
+    Object.keys(counts).forEach(function (k) { box.querySelector('[data-n="' + k + '"]').textContent = counts[k]; });
+    box.querySelectorAll("[data-period]").forEach(function (b) {
+      var on = b.dataset.period === period;
+      b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) box.querySelector("[data-range]").textContent = b.title;
+    });
+    filter("active", parts("active").head.querySelector("input").value);
+  }
+  if (box) {
+    showPeriod("today");
+    box.addEventListener("click", function (e) {
+      var p = e.target.closest("[data-period]"), k = e.target.closest("[data-kind]");
+      if (p) showPeriod(p.dataset.period);
+      if (k) {
+        activity.kind = k.dataset.kind;
+        box.querySelectorAll("[data-kind]").forEach(function (b) { b.classList.toggle("is-on", b === k); });
+        filter("active", parts("active").head.querySelector("input").value);
+      }
+    });
   }
 
   function close() {

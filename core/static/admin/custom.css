@@ -99,3 +99,23 @@
   .dp-search input { width: 100%; }
   .sd .dp-card .dp-caret { display: none; }
 }
+
+/* «Faol akkauntlar» period + activity filter */
+.dp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 20px; border-bottom: 1px solid var(--sd-line); background: var(--sd-soft); }
+.dp-periods { display: inline-flex; flex-wrap: wrap; padding: 3px; background: var(--sd-bg); border: 1px solid var(--sd-line); border-radius: 10px; }
+.dp-periods button { height: 32px; padding: 0 13px; border: 0; border-radius: 7px; background: transparent; color: var(--sd-muted); font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+.dp-periods button:hover { color: var(--sd-text); }
+.dp-periods button.is-on { background: var(--sd-brand); color: #fff; box-shadow: 0 4px 10px -4px rgba(15,157,115,.6); }
+.dp-range { font-size: 12.5px; white-space: nowrap; }
+.dp-kinds { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.dp-kinds button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 1px solid var(--sd-line); border-radius: 999px; background: var(--sd-bg); color: var(--sd-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.dp-kinds button i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.dp-kinds button.is-green i { background: var(--sd-green); } .dp-kinds button.is-amber i { background: var(--sd-amber); } .dp-kinds button.is-red i { background: var(--sd-red); }
+.dp-kinds button b { min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--sd-soft); font-size: 12px; text-align: center; }
+.dp-kinds button:hover { border-color: #cfd4dc; }
+.dp-kinds button.is-on { border-color: var(--sd-brand); box-shadow: 0 0 0 3px rgba(15,157,115,.14); }
+.dp-activity td small.d-block, .dp-activity .sd-person small { white-space: nowrap; }
+@media (max-width: 767px) { .dp-kinds { margin-left: 0; } .dp-filter { padding: 12px; } }
+.dp-last span { display: block; white-space: nowrap; font-size: 13px; }
+.dp-last small { display: inline-block; width: 48px; color: var(--sd-muted); font-size: 11.5px; }
+.dp-last em { color: var(--sd-muted); font-style: normal; }
