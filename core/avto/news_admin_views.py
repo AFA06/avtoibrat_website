@@ -1,4 +1,5 @@
 """Admin → Yangiliklar: write, schedule, pin, hide and delete posts; see who has read each one."""
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib import messages
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -116,7 +117,7 @@ def news_form(request, pk=None):
 def news_action(request, pk, action):
     post = get_object_or_404(News, pk=pk)
     back = request.POST.get("next") or reverse("news_admin:list")
-    if not back.startswith("/") or back.startswith("//"):
+    if not back.startswith("/") or not url_has_allowed_host_and_scheme(back, allowed_hosts=set()):
         back = reverse("news_admin:list")
     if action == "publish":
         post.is_published = True

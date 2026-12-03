@@ -25,6 +25,27 @@ def content_type(name):
     return mimetypes.guess_type(name)[0] or "application/octet-stream"
 
 
+INLINE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/gif", "application/pdf"}
+
+
+def harden(response, name):
+    """Uploads are shown inline only when they are pictures, PDFs, audio or video. Anything else (an .html
+    or .svg slipped in as a «video», say) is sent as a download, so it can never run as a page of this site."""
+    kind = content_type(name)
+    if kind not in INLINE_TYPES and not kind.startswith(("audio/", "video/")):
+        response["Content-Type"] = "application/octet-stream"
+        response["Content-Disposition"] = "attachment"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+def serve_media(request, path):
+    """/media/<path> from disk (no CDN yet), with the same rule."""
+    from django.views.static import serve as static_serve
+    from django.conf import settings
+    return harden(static_serve(request, path, document_root=settings.MEDIA_ROOT), path)
+
+
 @deconstructible
 class DatabaseStorage(Storage):
     def __init__(self, private=False, legacy_public=False):
@@ -146,9 +167,8 @@ def serve(request, name):
     response = HttpResponse(bytes(data), content_type=content_type(name), status=status, headers=headers)
     response["Accept-Ranges"] = "bytes"
     response["Content-Length"] = str(len(data))
-    response["X-Content-Type-Options"] = "nosniff"
     response["Cache-Control"] = "private, no-store" if private else "public, max-age=31536000, immutable"
-    return response
+    return harden(response, name)
 
 
 def save_bundled(fieldfile, filename, content, save=True):

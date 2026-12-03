@@ -72,7 +72,7 @@ def set_site_language(request):
     language = request.POST.get("language")
     next_url = request.POST.get("next") or "/"
 
-    if not next_url.startswith("/") or next_url.startswith("//"):
+    if not next_url.startswith("/") or not url_has_allowed_host_and_scheme(next_url, allowed_hosts=set()):
         next_url = "/"
 
     if not language or language not in dict(settings.LANGUAGES):
@@ -535,6 +535,7 @@ def _student_stats(user):
     }
 
 
+@login_required
 def contact_list(request):
     return render(request, "dashboard/contact-list.html", {
         "school_phone": settings.SCHOOL_CONTACT_PHONE,
@@ -542,6 +543,7 @@ def contact_list(request):
     })
 
 
+@login_required
 def manular(request):
     download_id = request.GET.get("download")
 
