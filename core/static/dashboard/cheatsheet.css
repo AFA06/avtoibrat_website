@@ -5,9 +5,9 @@
 }
 
 /* One hue per section; every accent is derived from it so light and dark stay in tune. */
-.cs-s1  { --cs-h: 158; } .cs-s2  { --cs-h: 214; } .cs-s3  { --cs-h: 268; } .cs-s4  { --cs-h: 176; }
-.cs-s5  { --cs-h: 8; }   .cs-s6  { --cs-h: 190; } .cs-s7  { --cs-h: 330; } .cs-s8  { --cs-h: 300; }
-.cs-s9  { --cs-h: 120; } .cs-s10 { --cs-h: 240; }
+.cs-s1  { --cs-h: 174; } .cs-s2  { --cs-h: 22; }  .cs-s3  { --cs-h: 198; } .cs-s4  { --cs-h: 174; }
+.cs-s5  { --cs-h: 8; }   .cs-s6  { --cs-h: 22; }  .cs-s7  { --cs-h: 198; } .cs-s8  { --cs-h: 174; }
+.cs-s9  { --cs-h: 22; }  .cs-s10 { --cs-h: 198; }
 .cs-s1, .cs-s2, .cs-s3, .cs-s4, .cs-s5, .cs-s6, .cs-s7, .cs-s8, .cs-s9, .cs-s10 {
   --cs-accent: hsl(var(--cs-h) 62% 42%);
   --cs-tint: color-mix(in srgb, hsl(var(--cs-h) 70% 50%) 11%, var(--ai-surface));

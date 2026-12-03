@@ -1,13 +1,13 @@
 /* School news: the top-bar bell, the dashboard carousel and the news pages. Theme tokens (light + dark). */
 .nt--blue   { --t: #00887a; --tb: rgba(0, 136, 122, .12); }
-.nt--rose   { --t: #e11d48; --tb: rgba(225, 29, 72, .12); }
-.nt--amber  { --t: #d97706; --tb: rgba(217, 119, 6, .14); }
-.nt--green  { --t: #059669; --tb: rgba(5, 150, 105, .13); }
-.nt--violet { --t: #7c3aed; --tb: rgba(124, 58, 237, .13); }
-.nt--teal   { --t: #0891b2; --tb: rgba(8, 145, 178, .13); }
-[data-theme="dark"] .nt--blue { --t: #5fe5d8; } [data-theme="dark"] .nt--rose { --t: #fb7185; }
-[data-theme="dark"] .nt--amber { --t: #fbbf24; } [data-theme="dark"] .nt--green { --t: #34d399; }
-[data-theme="dark"] .nt--violet { --t: #a78bfa; } [data-theme="dark"] .nt--teal { --t: #22d3ee; }
+.nt--rose   { --t: #e0590f; --tb: rgba(242, 107, 29, .13); }
+.nt--amber  { --t: #b4560f; --tb: rgba(180, 86, 15, .12); }
+.nt--green  { --t: #00a596; --tb: rgba(0, 165, 150, .13); }
+.nt--violet { --t: #1b3c4a; --tb: rgba(11, 31, 41, .09); }
+.nt--teal   { --t: #00776b; --tb: rgba(0, 119, 107, .12); }
+[data-theme="dark"] .nt--blue { --t: #5fe5d8; } [data-theme="dark"] .nt--rose { --t: #ff8a4c; }
+[data-theme="dark"] .nt--amber { --t: #ffb27d; } [data-theme="dark"] .nt--green { --t: #3ee3d2; }
+[data-theme="dark"] .nt--violet { --t: #c9dbe2; } [data-theme="dark"] .nt--teal { --t: #19d3c1; }
 
 /* ---------- Bell ---------- */
 .nb { position: relative; display: flex; align-items: center; }

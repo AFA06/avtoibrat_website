@@ -2,7 +2,7 @@
 .tk {
   --tk-surface: var(--ai-surface, #fff); --tk-soft: var(--ai-bg, #f4f7f9); --tk-line: var(--ai-line, #e7eef1);
   --tk-ink: var(--ai-ink, #101b21); --tk-muted: var(--ai-ink-2, #697a82); --tk-brand: var(--ai-brand, #00776b);
-  --tk-brand-soft: var(--ai-brand-50, #ecfbf8); --tk-amber: #0891b2;
+  --tk-brand-soft: var(--ai-brand-50, #ecfbf8); --tk-amber: var(--brand-carrot, #f26b1d);
   width: 100%; padding: 8px 0 48px; color: var(--tk-ink);
 }
 .tk-head h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
@@ -13,7 +13,7 @@
 .tk-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
 .tk-card h2 { margin: 0; font-size: 18px; font-weight: 700; }
 .tk-card__top p { margin: 4px 0 0; color: var(--tk-muted); }
-.tk-badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 12.5px; font-weight: 600; }
+.tk-badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--ai-brand-50); color: var(--ai-brand); font-size: 12.5px; font-weight: 600; }
 .tk-card.is-done .tk-badge { background: var(--tk-brand-soft); color: var(--tk-brand); }
 
 .tk-progress { height: 12px; border-radius: 99px; background: var(--tk-soft); border: 1px solid var(--tk-line); overflow: hidden; }

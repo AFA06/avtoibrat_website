@@ -40,7 +40,7 @@
 .ds-kpi__icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font-size: 22px; margin-bottom: 14px; }
 .ds-kpi__icon--green { color: #00665c; background: rgba(0, 119, 107, 0.12); }
 .ds-kpi__icon--blue { color: #009889; background: rgba(0, 152, 137, 0.14); }
-.ds-kpi__icon--amber { color: #0891b2; background: rgba(8, 145, 178, 0.14); }
+.ds-kpi__icon--amber { color: var(--brand-carrot-ink, #c4500c); background: rgba(242, 107, 29, 0.13); }
 .ds-kpi__icon--rose { color: #e5484d; background: rgba(229, 72, 77, 0.14); }
 .ds-kpi__value { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ai-ink); line-height: 1.1; }
 .ds-kpi__value small { font-size: 18px; font-weight: 700; margin-left: 2px; color: var(--ai-ink-2); }
@@ -112,7 +112,7 @@
 .ds-row > i { color: var(--ai-ink-3); }
 .ds-score { flex: none; min-width: 54px; text-align: center; padding: 6px 0; border-radius: 10px; font-weight: 800; font-size: 14px; }
 .ds-score--good { color: #0e7a4e; background: rgba(34, 181, 115, 0.16); }
-.ds-score--mid { color: #0369a1; background: rgba(14, 165, 233, 0.14); }
+.ds-score--mid { color: var(--brand-carrot-ink, #c4500c); background: rgba(242, 107, 29, 0.13); }
 .ds-score--low { color: #c0292e; background: rgba(229, 72, 77, 0.16); }
 .ds-weak { padding: 8px 4px; }
 .ds-weak__top { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--ai-ink); font-size: 14.5px; }
@@ -152,10 +152,10 @@
 .ds-journey__main strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; font-weight: 700; color: #fff; }
 .ds-journey__track { display: grid; grid-template-columns: repeat(4, 1fr) 0.5fr; gap: 5px; margin-top: 6px; }
 .ds-journey__seg { --tone: #2dd4a7; height: 5px; border-radius: 99px; background: linear-gradient(90deg, var(--tone) var(--p), rgba(255, 255, 255, 0.1) var(--p)); }
-.ds-journey__seg--summer { --tone: #38bdf8; }
+.ds-journey__seg--summer { --tone: #00b5a4; }
 .ds-journey__seg--autumn { --tone: #f2804a; }
-.ds-journey__seg--winter { --tone: #5ce4d7; }
-.ds-journey__seg--final { --tone: #a78bfa; }
+.ds-journey__seg--winter { --tone: #7fd8ec; }
+.ds-journey__seg--final { --tone: #f26b1d; }
 .ds-journey__go { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: #0f232d; background: #fff; }
 @media (max-width: 575.98px) {
   .ds-journey { flex-wrap: wrap; gap: 14px; padding: 14px 16px; }

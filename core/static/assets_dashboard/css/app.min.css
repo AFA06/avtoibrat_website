@@ -373,7 +373,7 @@ body.dark-topbar .app-search form .form-control:focus {
 }
 
 .left-sidebar .menu-body .nav-item.menuitem-active .nav-link.active {
-    color: #303e67;
+    color: #1b3c4a;
     background-color: rgba(204, 209, 224, .08)
 }
 
@@ -426,7 +426,7 @@ body.dark-topbar .app-search form .form-control:focus {
 
 
 .left-sidebar .navbar-vertical .navbar-nav .nav-link[data-bs-toggle=collapse][aria-expanded=true] {
-    color: #303e67;
+    color: #1b3c4a;
     background: #f5f5f9;
     -webkit-box-shadow: none;
     box-shadow: none
@@ -490,7 +490,7 @@ body.dark-topbar .app-search form .form-control:focus {
 
 .sidebar-user-pro .user-detail h5,
 .sidebar-user-pro .user-detail p {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .update-msg {
@@ -1576,7 +1576,7 @@ h3,
 h4,
 h5,
 h6 {
-    color: #303e67;
+    color: #1b3c4a;
     margin: 10px 0
 }
 
@@ -1598,7 +1598,7 @@ h4 {
 
 a {
     font-family: Roboto, sans-serif;
-    color: #303e67;
+    color: #1b3c4a;
     text-decoration: none
 }
 
@@ -1892,7 +1892,7 @@ mark {
     font-size: 15px;
     font-weight: 600;
     margin: 0;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .card-title-result {
@@ -1901,7 +1901,7 @@ mark {
     font-size: 25px;
     font-weight: 600;
     margin: 0;
-    color: #303e67;
+    color: #1b3c4a;
     text-align-last: center;
 }
 
@@ -2071,7 +2071,7 @@ mark {
 }
 
 .badge-outline-light {
-    color: #303e67 !important
+    color: #1b3c4a !important
 }
 
 .btn-round {
@@ -3319,7 +3319,7 @@ a.badge:hover {
     font-size: 15px;
     border: 1px solid #eceff5;
     background-color: #f5f8fa;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .datepicker-view .dow {
@@ -3510,7 +3510,7 @@ a.badge:hover {
 .mce-panel {
     border: 1px solid #f1f5fa !important;
     background-color: #fff !important;
-    color: #303e67 !important
+    color: #1b3c4a !important
 }
 
 .mce-label {
@@ -3535,19 +3535,19 @@ a.badge:hover {
 }
 
 .mce-caret {
-    border-top: 4px solid #303e67 !important;
+    border-top: 4px solid #1b3c4a !important;
     opacity: .7 !important
 }
 
 .mce-menubar .mce-caret {
-    border-top-color: #303e67 !important;
+    border-top-color: #1b3c4a !important;
     opacity: .7 !important
 }
 
 .mce-btn .mce-txt,
 .mce-ico,
 .mce-menubar .mce-menubtn button span {
-    color: #303e67 !important
+    color: #1b3c4a !important
 }
 
 .mce-btn.mce-disabled button,
@@ -3564,7 +3564,7 @@ a.badge:hover {
 
 .nav.nav-tabs .nav-item.show,
 .nav.nav-tabs .nav-link {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .nav.nav-tabs .nav-item.show.active,
@@ -3668,7 +3668,7 @@ a.badge:hover {
 }
 
 .nav-border .nav-link {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .nav-border .nav-item.show .nav-link,
@@ -4290,7 +4290,7 @@ a.badge:hover {
 
 .apexcharts-datalabel-label,
 .apexcharts-title-text {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .apexcharts-datalabel-value {
@@ -4460,7 +4460,7 @@ a.badge:hover {
 .noUi-tooltip {
     border: 1px solid #eceff5;
     background: #fcfdfd;
-    color: #303e67;
+    color: #1b3c4a;
     padding: 2px 4px;
     font-size: 10px
 }
@@ -4472,7 +4472,7 @@ a.badge:hover {
 .swal2-popup .swal2-title {
     font-size: 20px;
     font-weight: 500;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .swal2-popup .swal2-content {
@@ -5316,7 +5316,7 @@ a.badge:hover {
 
 .litepicker .container__days .day-item {
     font-size: 12px;
-    color: #303e67;
+    color: #1b3c4a;
     -webkit-transition: none;
     transition: none
 }
@@ -5445,7 +5445,7 @@ hr.hr-dashed {
     font-size: 15px;
     font-weight: 500;
     margin-top: 0;
-    color: #303e67;
+    color: #1b3c4a;
     text-shadow: 0 0 1px rgba(241, 245, 250, .1);
     font-family: Roboto, sans-serif
 }
@@ -5457,7 +5457,7 @@ hr.hr-dashed {
 .page-title-box .page-title {
     font-size: 18px;
     margin: 0;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .page-title-box .breadcrumb {
@@ -5480,7 +5480,7 @@ hr.hr-dashed {
 
 .dash-info-carousel .carousel-item h2 {
     font-weight: 500;
-    color: #303e67;
+    color: #1b3c4a;
     font-size: 16px
 }
 
@@ -5514,7 +5514,7 @@ hr.hr-dashed {
     font-family: "Line Awesome Free";
     font-weight: 900;
     font-size: .875rem;
-    color: #303e67;
+    color: #1b3c4a;
     line-height: 1.875rem;
     position: absolute
 }
@@ -5536,7 +5536,7 @@ hr.hr-dashed {
     font-family: "Line Awesome Free";
     font-weight: 900;
     font-size: .875rem;
-    color: #303e67;
+    color: #1b3c4a;
     line-height: 1.875rem
 }
 
@@ -5631,7 +5631,7 @@ pre[class*=language-] {
 code[class*=language-],
 pre[class*=language-] {
     text-shadow: none;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .language-css .token.string,
@@ -5683,12 +5683,12 @@ pre[class*=language-] {
 }
 
 .lightpick .lightpick__month-title-bar .lightpick__month-title>.lightpick__select-months {
-    color: #303e67;
+    color: #1b3c4a;
     font-weight: 500
 }
 
 .lightpick .lightpick__day-of-the-week {
-    color: #303e67;
+    color: #1b3c4a;
     font-weight: 500;
     font-size: 13px
 }
@@ -5724,12 +5724,12 @@ pre[class*=language-] {
 }
 
 .lightpick .lightpick__month-title>.lightpick__select {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .lightpick .lightpick__toolbar .lightpick__next-action,
 .lightpick .lightpick__toolbar .lightpick__previous-action {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .task-box .task-priority-icon i {
@@ -6457,7 +6457,7 @@ html[dir=rtl] .left-sidebar .navbar-vertical .navbar-nav .nav-link[data-bs-toggl
 
 .files-nav .nav .nav-link {
     padding: 10px;
-    color: #303e67;
+    color: #1b3c4a;
     margin-bottom: 10px;
     font-weight: 500;
     display: -webkit-box;
@@ -6471,7 +6471,7 @@ html[dir=rtl] .left-sidebar .navbar-vertical .navbar-nav .nav-link[data-bs-toggl
 }
 
 .files-nav .nav .nav-link h5 {
-    color: #303e67;
+    color: #1b3c4a;
     font-size: 13px;
     font-weight: 500
 }
@@ -6483,7 +6483,7 @@ html[dir=rtl] .left-sidebar .navbar-vertical .navbar-nav .nav-link[data-bs-toggl
 
 .files-nav .nav .nav-link.active {
     background-color: rgba(137, 151, 189, .08);
-    color: #303e67
+    color: #1b3c4a
 }
 
 .files-nav .nav .nav-link.active .icon-dual-file {
@@ -7261,7 +7261,7 @@ input.add-file-input {
 }
 
 .pricingTable1 .title1 {
-    color: #303e67;
+    color: #1b3c4a;
     font-size: 18px;
     font-weight: 600;
     text-transform: capitalize
@@ -7273,7 +7273,7 @@ input.add-file-input {
     font-size: 30px;
     font-weight: 700;
     font-family: Roboto, sans-serif;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .pricingTable1 .amount.amount-border::after {
@@ -7294,7 +7294,7 @@ input.add-file-input {
 }
 
 .pricingTable1 .pricing-content-2 li {
-    color: #303e67;
+    color: #1b3c4a;
     line-height: 40px
 }
 
@@ -7387,7 +7387,7 @@ input.add-file-input {
 
 .activity .activity-info .activity-info-text a,
 .activity .activity-info .activity-info-text span {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .main-timeline {
@@ -7525,12 +7525,12 @@ input.add-file-input {
 .main-timeline .post {
     display: inline-block;
     font-size: 13px;
-    color: #303e67
+    color: #1b3c4a
 }
 
 .main-timeline .description {
     font-size: 14px;
-    color: #303e67;
+    color: #1b3c4a;
     line-height: 24px;
     margin: 0;
     clear: both
@@ -7815,7 +7815,7 @@ input.add-file-input {
 
 .profile-nav .nav .nav-link {
     padding: 10px;
-    color: #303e67;
+    color: #1b3c4a;
     margin-bottom: 10px;
     font-weight: 500
 }
@@ -7836,12 +7836,12 @@ input.add-file-input {
 .profile-card .pro-title {
     font-size: 18px;
     font-weight: 600;
-    color: #303e67;
+    color: #1b3c4a;
     margin-bottom: 5px
 }
 
 .profile-card .socials-data h3 {
-    color: #303e67;
+    color: #1b3c4a;
     font-family: Roboto, sans-serif;
     font-size: 18px
 }
@@ -7862,7 +7862,7 @@ input.add-file-input {
 
 .skills .skill-box .skill-title {
     margin-bottom: 10px;
-    color: #303e67;
+    color: #1b3c4a;
     text-transform: uppercase;
     font-size: 13px;
     font-weight: 600
@@ -7895,7 +7895,7 @@ input.add-file-input {
     right: -15px;
     top: -30px;
     margin-bottom: 10px;
-    color: #303e67;
+    color: #1b3c4a;
     text-transform: uppercase;
     font-size: 13px
 }
@@ -7924,7 +7924,7 @@ input.add-file-input {
 }
 
 .chat-box-left .nav-pills .nav-link {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .chat-box-left .nav-pills .nav-link.active {
@@ -7999,13 +7999,13 @@ input.add-file-input {
 
 .chat-box-left .chat-list .media .media-body h6 {
     font-size: 14px;
-    color: #303e67;
+    color: #1b3c4a;
     margin-bottom: 0
 }
 
 .chat-box-left .chat-list .media .media-body p {
     margin-bottom: 0;
-    color: #303e67;
+    color: #1b3c4a;
     font-size: 12px
 }
 
@@ -8045,7 +8045,7 @@ input.add-file-input {
 
 .chat-box-left .chat-list .media .media-body span {
     font-size: 12px;
-    color: #303e67;
+    color: #1b3c4a;
     display: block
 }
 
@@ -8075,7 +8075,7 @@ input.add-file-input {
 
 .chat-box-right .chat-header .media .media-body h6 {
     font-size: 14px;
-    color: #303e67;
+    color: #1b3c4a;
     margin-bottom: 5px;
     font-weight: 700
 }
@@ -8146,7 +8146,7 @@ input.add-file-input {
     padding: 7px 16px;
     background-color: rgba(85, 126, 248, .01);
     border: 1px solid #e8ebf3;
-    color: #303e67;
+    color: #1b3c4a;
     display: inline-block;
     margin-bottom: 0;
     border-radius: 50px
@@ -8171,7 +8171,7 @@ input.add-file-input {
     padding: 7px 16px;
     background-color: rgba(85, 126, 248, .01);
     border: 1px solid #e8ebf3;
-    color: #303e67;
+    color: #1b3c4a;
     display: inline-block;
     margin-bottom: 0;
     border-radius: 50px
@@ -8195,13 +8195,13 @@ input.add-file-input {
 
 .chat-box-right .chat-footer .media .media-body h6 {
     font-size: 14px;
-    color: #303e67;
+    color: #1b3c4a;
     margin-bottom: 5px
 }
 
 .chat-box-right .chat-footer .media .media-body p {
     margin-bottom: 0;
-    color: #303e67;
+    color: #1b3c4a;
     font-size: 12px
 }
 
@@ -8363,7 +8363,7 @@ input.add-file-input {
 
 .email-leftbar .mail-list a {
     display: block;
-    color: #303e67;
+    color: #1b3c4a;
     font-size: 13px;
     line-height: 24px;
     padding: 5px;
@@ -8410,7 +8410,7 @@ input.add-file-input {
 }
 
 .message-list li a {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .message-list li:hover {
@@ -8572,7 +8572,7 @@ input.add-file-input {
 .note-editor.note-frame .note-editing-area .note-editable {
     padding: 10px;
     overflow: auto;
-    color: #303e67;
+    color: #1b3c4a;
     background-color: #fff
 }
 
@@ -8595,7 +8595,7 @@ input.add-file-input {
     padding: 3px 8px;
     font-size: 12px;
     border-radius: 5px;
-    color: #303e67;
+    color: #1b3c4a;
     font-weight: 500;
     border-color: transparent
 }
@@ -8632,7 +8632,7 @@ input.add-file-input {
     line-height: 40px !important;
     margin-bottom: 0;
     border: none;
-    color: #303e67;
+    color: #1b3c4a;
     border-bottom: 1px solid #eceff5;
     outline: 0;
     padding-left: 10px;
@@ -8650,19 +8650,19 @@ input.add-file-input {
 }
 
 .calculator-block ::-webkit-input-placeholder {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .calculator-block ::-moz-placeholder {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .calculator-block :-ms-input-placeholder {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .calculator-block :-moz-placeholder {
-    color: #303e67
+    color: #1b3c4a
 }
 
 .coin-market-nav .nav-pills .nav-item.show .nav-link,
@@ -8709,7 +8709,7 @@ input.add-file-input {
 
 .ccc-widget div.histoRow:nth-of-type(2) {
     font-weight: 500 !important;
-    color: #303e67 !important;
+    color: #1b3c4a !important;
     font-size: 13px !important;
     background-color: #f9fafb
 }

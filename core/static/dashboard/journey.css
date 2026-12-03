@@ -124,7 +124,7 @@
 .jr-scene[data-season="summer"] { --sc-accent: #38bdf8; --sc-accent-2: #bae6fd; --sc-ink: #f0f9ff; }
 .jr-scene[data-season="autumn"] { --sc-accent: #ef8a4e; --sc-accent-2: #fed7aa; --sc-ink: #fff1ea; }
 .jr-scene[data-season="winter"] { --sc-accent: #6ee7db; --sc-accent-2: #e1f8f4; --sc-ink: #f1fcfa; }
-.jr-scene[data-season="final"] { --sc-accent: #a78bfa; --sc-accent-2: #ede9fe; --sc-ink: #faf5ff; }
+.jr-scene[data-season="final"] { --sc-accent: #ff8a4c; --sc-accent-2: #ffe1cf; --sc-ink: #fff6f0; }
 
 .jr-map { position: absolute; inset: 0; z-index: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .jr-map.is-dragging { cursor: grabbing; }

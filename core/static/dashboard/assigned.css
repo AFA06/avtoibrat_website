@@ -37,18 +37,18 @@
   background: var(--ai-accent, #009889); color: #fff; pointer-events: none;
 }
 .as-tag i { font-size: 13px; }
-.as-tag--ongoing { background: #0891b2; }
+.as-tag--ongoing { background: var(--brand-carrot, #f26b1d); }
 .as-tag--done { background: var(--ai-brand, #00776b); }
 
 .topic-card.is-task { position: relative; }
 .topic-card.is-task-todo { border: 2px solid var(--ai-accent, #009889) !important; box-shadow: 0 0 0 4px rgba(0, 152, 137, 0.12); }
-.topic-card.is-task-ongoing { border: 2px solid #0891b2 !important; box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.16); }
+.topic-card.is-task-ongoing { border: 2px solid var(--brand-carrot, #f26b1d) !important; box-shadow: 0 0 0 4px rgba(242, 107, 29, 0.16); }
 .topic-card.is-task-done { border: 2px solid var(--ai-brand, #00776b) !important; }
 
 /* Topic rows: a coloured left edge and an inline tag. */
 .tp-card .as-tag { position: static; transform: none; border-radius: 999px; padding: 2px 9px; font-size: 11px; }
 .tp-card.is-task-todo { box-shadow: inset 4px 0 0 var(--ai-accent, #009889); background: rgba(0, 152, 137, 0.07); }
-.tp-card.is-task-ongoing { box-shadow: inset 4px 0 0 #0891b2; background: rgba(8, 145, 178, 0.08); }
+.tp-card.is-task-ongoing { box-shadow: inset 4px 0 0 var(--brand-carrot, #f26b1d); background: rgba(242, 107, 29, 0.07); }
 .tp-card.is-task-done { box-shadow: inset 4px 0 0 var(--ai-brand, #00776b); }
 .tp-sheet__task { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(0, 152, 137, 0.09); color: inherit; font-size: 14px; }
 .tp-sheet__task i { color: var(--ai-accent, #009889); margin-right: 6px; }
@@ -62,7 +62,7 @@
 [data-theme="dark"] .bilet-container > .topic-card.is-task-ongoing { border: 2px solid #22d3ee !important; box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18); }
 [data-theme="dark"] .bilet-container > .topic-card.is-task-done { border: 2px solid #4be2d3 !important; }
 [data-theme="dark"] .as-tag { background: #00a292; }
-[data-theme="dark"] .as-tag--ongoing { background: #0891b2; }
+[data-theme="dark"] .as-tag--ongoing { background: var(--brand-carrot, #f26b1d); }
 [data-theme="dark"] .as-tag--done { background: #00776b; }
 [data-theme="dark"] .as-panel { background: rgba(84, 227, 213, 0.1); border-color: #54e3d5; color: var(--ai-ink); }
 [data-theme="dark"] .as-btn { background: transparent; border-color: #54e3d5; color: #79e9de; }

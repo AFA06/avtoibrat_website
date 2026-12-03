@@ -3,7 +3,7 @@
   --sq-surface: var(--ai-surface, #fff); --sq-soft: var(--ai-bg, #f4f7f8); --sq-line: var(--ai-line, #e7eef1);
   --sq-ink: var(--ai-ink, #101b21); --sq-muted: var(--ai-ink-2, #697a82); --sq-brand: var(--ai-brand, #0f9d6e);
   --sq-brand-soft: var(--ai-brand-50, #e8f7f1);
-  --sq-ok: #16a34a; --sq-bad: #e5484d; --sq-empty: var(--sq-line); --sq-violet: #7c5cff;
+  --sq-ok: #16a34a; --sq-bad: #e5484d; --sq-empty: var(--sq-line); --sq-violet: var(--ai-brand, #00776b);
   width: 100%; padding: 8px 0 40px; color: var(--sq-ink);
 }
 .sq * { box-sizing: border-box; }
@@ -115,5 +115,5 @@
 }
 
 /* «Matn bo‘yicha» gets its own colour so it is not mistaken for «Javoblar bo‘yicha». */
-.sq-kind--texts { background: #f5f3ff; color: #6d28d9; }
+.sq-kind--texts { background: var(--brand-carrot-soft, #fff1e8); color: var(--brand-carrot-ink, #c4500c); }
 [data-theme="dark"] .sq-kind--texts { background: rgba(167, 139, 250, .15); color: #c4b5fd; }
