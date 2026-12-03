@@ -607,6 +607,10 @@ class User(AbstractUser):
     )
     must_change_password = models.BooleanField(default=False, db_default=False)
     archived_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.ForeignKey(
+        "self", verbose_name="Kim qo‘shgan", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+        help_text="Talabani panelda yaratgan xodim. Bu maydon qo‘shilishidan oldingi akkauntlarda bo‘sh.",
+    )
     is_express = models.BooleanField(
         "Express kursida",
         default=False,

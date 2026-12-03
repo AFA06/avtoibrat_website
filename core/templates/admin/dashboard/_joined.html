@@ -1,0 +1,37 @@
+{# «Yangi talabalar»: accounts created in the chosen period — who, when, who added them, have they signed in. #}
+<div class="dp-filter" data-joined>
+  <div class="dp-periods" role="tablist" aria-label="Davr">
+    {% for t in tabs %}<button type="button" role="tab" data-jperiod="{{ t.key }}" class="{% if forloop.first %}is-on{% endif %}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" title="{{ t.range }}">{{ t.label }} <b class="dp-tabn">{{ t.count }}</b></button>{% endfor %}
+  </div>
+  <span class="dp-range sd-muted"><i class="far fa-calendar"></i> <span data-jrange>{{ tabs.0.range }}</span></span>
+  <div class="dp-kinds">
+    <button type="button" data-jwho="" class="is-on">Hammasi</button>
+    <button type="button" data-jwho="me" class="is-green"><i></i>Siz qo‘shganlar</button>
+    <button type="button" data-jwho="never" class="is-amber"><i></i>Hali kirmaganlar</button>
+  </div>
+</div>
+<table class="sd-table dp-table">
+  <thead><tr><th>Talaba</th><th>Guruh</th><th>Qo‘shilgan</th><th>Kim qo‘shdi</th><th>Birinchi kirish</th><th>Akkaunt</th><th></th></tr></thead>
+  <tbody>
+  {% for u in rows %}
+    <tr data-search="{{ u.get_full_name|lower }} {{ u.username|lower }} {{ u.phone_display }} {{ u.phone }} {{ u.group.name|default:''|lower }} {% if u.created_by %}{{ u.created_by.get_full_name|default:u.created_by.username|lower }}{% endif %}"
+        data-periods="{{ u.in_periods }}" data-me="{{ u.added_by_me|yesno:'1,' }}" data-never="{{ u.first_seen|yesno:',1' }}">
+      <td><a class="sd-person" href="{% url 'monitoring:student' u.pk %}">
+        <span class="sd-avatar">{{ u.initial }}</span>
+        <span><b>{{ u.get_full_name|default:u.username }}</b><small class="sd-mono">{{ u.phone_display|default:"—" }}</small></span>
+      </a></td>
+      <td>{% if u.group %}{{ u.group.name }}{% else %}<span class="sd-muted">Guruhsiz</span>{% endif %}</td>
+      <td class="sd-mono">{{ u.date_joined|date:"d.m.Y H:i" }}</td>
+      <td>{% if u.created_by %}{{ u.created_by.get_full_name|default:u.created_by.username }}{% if u.added_by_me %} <span class="dash-pill">Siz</span>{% endif %}{% else %}<span class="sd-muted">Noma’lum</span>{% endif %}</td>
+      <td>{% if u.first_seen %}{{ u.first_seen|date:"d.m.Y H:i" }}{% if u.last_test %}<small class="sd-muted d-block">test yechgan</small>{% endif %}{% else %}<span class="sd-status is-amber">Hali kirmagan</span>{% endif %}</td>
+      <td>{% if u.unlimited %}<span class="dash-pill">Cheksiz</span>{% elif u.account_expires_at %}{{ u.account_expires_at|date:"d.m.Y" }} gacha{% else %}<span class="sd-muted">Belgilanmagan</span>{% endif %}</td>
+      <td class="dash-right">
+        <a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' u.pk %}" title="Monitoring"><i class="fas fa-chart-line"></i></a>
+        <a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' u.pk %}">Tahrirlash</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr class="dp-none"><td colspan="7" class="sd-empty"><i class="fas fa-user-plus"></i><p>Shu oy hali yangi talaba qo‘shilmagan.</p></td></tr>
+  {% endfor %}
+  </tbody>
+</table>

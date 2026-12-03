@@ -14,7 +14,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import lockout
 from .admin_access import groups_for, school_admin_required, students_for
-from .models import normalize_phone
+from .models import User, normalize_phone
 from .student_forms import StudentForm, generate_password
 
 PAGE_SIZE = 20
@@ -108,6 +108,7 @@ def student_create(request):
     form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not request.user.is_superuser, initial={"group": request.GET.get("group")})
     if request.method == "POST" and form.is_valid():
         student = form.save()
+        User.objects.filter(pk=student.pk).update(created_by=request.user)
         return _temporary_credentials(request, student.phone_display, form.temporary_password, "students:list")
     return render(request, "admin/students/form.html", _page(request, "Yangi talaba", form=form, student=None))
 

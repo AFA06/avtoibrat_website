@@ -14,9 +14,10 @@
     </div>
   </header>
 
-  <div class="sd-stats sd-stats--4 dp-stats" id="dash-stats">
+  <div class="sd-stats dp-stats dp-stats--9" id="dash-stats">
     {% with p=proof %}
     <button type="button" class="sd-stat dp-card" data-proof="all" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-graduate sd-ico sd-ico--green"></i><div><span>Talabalar</span><b>{{ students.total }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="joined" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-plus sd-ico sd-ico--violet"></i><div><span>Bugun qo‘shildi</span><b>{{ joined_today }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
     <button type="button" class="sd-stat dp-card" data-proof="active" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-check sd-ico sd-ico--blue"></i><div><span>Faol akkauntlar</span><b>{{ students.active }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
     <button type="button" class="sd-stat dp-card" data-proof="expiring" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-hourglass-half sd-ico sd-ico--amber"></i><div><span>7 kunda tugaydi</span><b>{{ students.expiring_count }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
     <button type="button" class="sd-stat dp-card" data-proof="expired" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-clock sd-ico sd-ico--red"></i><div><span>Muddati tugagan</span><b>{{ students.expired }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
@@ -29,6 +30,9 @@
       {% include "admin/dashboard/_panel_head.html" with key="all" icon="fa-user-graduate" tone="green" title="Barcha talabalar" count=students.total note="Arxivlanmagan barcha talabalar — akkaunt holati va oxirgi testi bilan." %}
       <div class="dp-body" data-body="all">{% include "admin/dashboard/_students.html" with rows=p.students.all mode="all" empty="Hali talaba qo‘shilmagan." %}
         <div class="dp-foot"><a class="sd-btn sd-btn--ghost" href="{% url 'students:list' %}">Talabalar bo‘limiga o‘tish <i class="fas fa-arrow-right"></i></a></div></div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="joined" icon="fa-user-plus" tone="violet" title="Yangi qo‘shilgan talabalar" count=joined_today unit="bugun" note="Saytga yangi qo‘shilgan talabalar: qachon, kim qo‘shgani va tizimga kirgan-kirmagani." %}
+      <div class="dp-body" data-body="joined">{% include "admin/dashboard/_joined.html" with rows=p.joined tabs=p.joined_tabs %}</div>
 
       {% include "admin/dashboard/_panel_head.html" with key="active" icon="fa-user-check" tone="blue" title="Faol akkauntlar" count=students.active note="Hozir tizimga kira oladigan talabalar: muddati boshlangan va hali tugamagan yoki cheksiz." %}
       <div class="dp-body" data-body="active">{% include "admin/dashboard/_active.html" with rows=p.students.active periods=p.periods %}</div>
@@ -147,6 +151,7 @@
   }
 
   function filter(key, query) {
+    if (key === "joined") { joinedFilter(); return; }
     var rows = parts(key).body.querySelectorAll("tbody tr:not(.dp-none)");
     var q = query.trim().toLowerCase(), shown = 0;
     var kind = key === "active" ? activity.kind : "";
@@ -191,6 +196,36 @@
       if (on) box.querySelector("[data-range]").textContent = b.title;
     });
     filter("active", parts("active").head.querySelector("input").value);
+  }
+  // «Yangi talabalar»: period tabs and who-filter (added by me / never signed in)
+  var joined = { period: "today", who: "" }, jbox = panel.querySelector("[data-joined]");
+  function joinedFilter() {
+    var q = parts("joined").head.querySelector("input").value.trim().toLowerCase(), shown = 0;
+    var rows = parts("joined").body.querySelectorAll("tbody tr:not(.dp-none)");
+    rows.forEach(function (r) {
+      var hit = (" " + r.dataset.periods + " ").indexOf(" " + joined.period + " ") !== -1
+        && (!joined.who || r.dataset[joined.who] === "1")
+        && (!q || (r.getAttribute("data-search") || "").indexOf(q) !== -1);
+      r.hidden = !hit; if (hit) shown++;
+    });
+    nomatch.hidden = !(rows.length && !shown);
+  }
+  if (jbox) {
+    jbox.addEventListener("click", function (e) {
+      var p = e.target.closest("[data-jperiod]"), w = e.target.closest("[data-jwho]");
+      if (p) {
+        joined.period = p.dataset.jperiod;
+        jbox.querySelectorAll("[data-jperiod]").forEach(function (b) {
+          var on = b === p; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        jbox.querySelector("[data-jrange]").textContent = p.title;
+      }
+      if (w) {
+        joined.who = w.dataset.jwho;
+        jbox.querySelectorAll("[data-jwho]").forEach(function (b) { b.classList.toggle("is-on", b === w); });
+      }
+      if (p || w) joinedFilter();
+    });
   }
   if (box) {
     showPeriod("today");

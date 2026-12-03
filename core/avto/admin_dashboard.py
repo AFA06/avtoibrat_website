@@ -3,7 +3,7 @@ from django.contrib import admin
 import json
 from datetime import datetime, time, timedelta
 
-from django.db.models import Count, Max, Q
+from django.db.models import Count, Max, Min, Q
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
@@ -138,6 +138,41 @@ def _period_activity(students, today):
     ]
 
 
+def joined_periods(today):
+    """Tabs of the «Yangi talabalar» card: key → (label, first day, last day)."""
+    return {
+        "today": ("Bugun", today, today),
+        "yesterday": ("Kecha", today - timedelta(days=1), today - timedelta(days=1)),
+        "d7": ("Oxirgi 7 kun", today - timedelta(days=6), today),
+        "month": ("Shu oy", today.replace(day=1), today),
+    }
+
+
+def _joined(students, today, staff):
+    """Accounts created in the widest period, newest first: who, when, by whom, and whether they have signed in."""
+    periods = joined_periods(today)
+    first = min(start for _, start, _ in periods.values())
+    since = timezone.make_aware(datetime.combine(first, time.min))
+    rows = list(
+        students.filter(date_joined__gte=since)
+        .select_related("group", "created_by")
+        .annotate(first_login=Min("login_events__at"), last_test=Max(
+            "testsession__finished_at", filter=Q(testsession__finished_at__isnull=False)))
+        .order_by("-date_joined")
+    )
+    for u in rows:
+        day = timezone.localtime(u.date_joined).date()
+        u.in_periods = " ".join(key for key, (_, start, end) in periods.items() if start <= day <= end)
+        u.first_seen = u.first_login or (u.last_login if u.last_login and u.last_login >= u.date_joined else None)
+        u.added_by_me = u.created_by_id == staff.pk
+    tabs = [{
+        "key": key, "label": label,
+        "range": start.strftime("%d.%m") if start == end else f"{start:%d.%m} – {end:%d.%m}",
+        "count": sum(1 for u in rows if key in u.in_periods.split()),
+    } for key, (label, start, end) in periods.items()]
+    return rows, tabs
+
+
 def _test_rows(sessions, limit=PROOF_LIMIT):
     """Finished tests with their score, newest first: who solved what, when, and how well."""
     rows = list(
@@ -204,15 +239,19 @@ def dashboard_context(staff):
     correct = answers.filter(is_correct=True).count()
     lists = _student_lists(now, students.filter(archived_at__isnull=True))
     periods = _period_activity(lists["active"], timezone.localdate())
+    joined, joined_tabs = _joined(students.filter(archived_at__isnull=True), timezone.localdate(), staff)
     today = finished.filter(finished_at__date=timezone.localdate())
     real = finished.filter(test_kind="real")
     real_rows = _test_rows(real, limit=None)
     return {
         "now": now,
         "students": _student_stats(lists),
+        "joined_today": joined_tabs[0]["count"],
         "proof": {
             "students": lists,
             "periods": periods,
+            "joined": joined,
+            "joined_tabs": joined_tabs,
             "tests": _test_rows(finished),
             "today": _test_rows(today, limit=None),
             "real": real_rows[:PROOF_LIMIT],

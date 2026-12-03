@@ -262,3 +262,35 @@ class ActiveAccountPeriodTests(TestCase):
         self.assertEqual(i["d7"], [0, 0, 0, 0])
         self.assertEqual(solver.last_answer, now)
         self.assertIsNone(idle.last_seen)
+
+
+class JoinedStudentsTests(TestCase):
+    """«Bugun qo‘shildi»: who joined, when, who added them, and whether they have signed in."""
+
+    def test_today_card_lists_new_students_with_who_added_them(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        from .models import LoginEvent
+        owner = User.objects.create_superuser(username="boss", first_name="Bosh", last_name="Admin", password="x")
+        self.client.force_login(owner)
+        self.client.post(reverse("students:create"), {
+            "first_name": "Yangi", "last_name": "Talaba", "phone": "90-555-44-33", "group_language": "uz",
+            "device_limit": 3,
+        })
+        new = User.objects.get(first_name="Yangi")
+        self.assertEqual(new.created_by, owner)
+        old = User.objects.create_user(username="old", first_name="Eski", unlimited=True)
+        User.objects.filter(pk=old.pk).update(date_joined=timezone.now() - timedelta(days=40))
+        seen = User.objects.create_user(username="seen", first_name="Kirgan", unlimited=True)
+        LoginEvent.objects.create(user=seen)
+
+        html = self.client.get(reverse("admin:index")).content.decode()
+        body = html.split('data-body="joined"', 1)[1].split('class="dp-body"', 1)[0]
+        self.assertIn("Yangi Talaba", body)
+        self.assertIn("Bosh Admin", body)
+        self.assertIn(">Siz<", body)
+        self.assertIn("Hali kirmagan", body)
+        self.assertIn("Kirgan", body)
+        self.assertNotIn("Eski", body)
+        self.assertIn('data-proof="joined"', html)
+        self.assertRegex(html, r"Bugun qo‘shildi</span><b>2</b>")

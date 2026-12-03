@@ -119,3 +119,16 @@
 .dp-last span { display: block; white-space: nowrap; font-size: 13px; }
 .dp-last small { display: inline-block; width: 48px; color: var(--sd-muted); font-size: 11.5px; }
 .dp-last em { color: var(--sd-muted); font-style: normal; }
+
+/* 9 cards: accounts row of 5, tests row of 4 */
+@media (min-width: 1200px) {
+  .sd .dp-stats--9 { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .sd .dp-stats--9 > .dp-card { grid-column: span 4; }
+  .sd .dp-stats--9 > .dp-card:nth-of-type(n+6) { grid-column: span 5; }
+  .dp-stats--9 .sd-stat { gap: 12px; padding: 16px; }
+  .dp-stats--9 .sd-ico { width: 42px; height: 42px; font-size: 16px; border-radius: 12px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) { .sd .dp-stats--9 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .sd .dp-stats--9 { grid-template-columns: 1fr 1fr; } .sd .dp-stats--9 > .dp-card:first-child { grid-column: 1 / -1; } }
+.dp-tabn { margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--sd-soft); color: var(--sd-text); font-size: 11.5px; }
+.dp-periods button.is-on .dp-tabn { background: rgba(255,255,255,.25); color: #fff; }
