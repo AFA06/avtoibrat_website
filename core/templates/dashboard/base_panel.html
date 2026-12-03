@@ -17,6 +17,7 @@
      <link href="{% static 'assets_dashboard/css/app.min.css' %}" rel="stylesheet" type="text/css" />
      <link href="{% static 'dashboard/user-menu.css' %}" rel="stylesheet" type="text/css" />
      <link href="{% static 'dashboard/sidebar.css' %}" rel="stylesheet" type="text/css" />
+     <link href="{% static 'dashboard/news.css' %}" rel="stylesheet" type="text/css" />
      <!-- First, not deferred: inside the test frame it must hand the page to the top window before any page script runs. -->
      <script src="{% static 'dashboard/examlaunch.js' %}"></script>
      <script src="{% static 'dashboard/sidebar.js' %}"></script>
@@ -56,6 +57,7 @@
             <!-- Navbar -->
             <nav class="navbar-custom" id="navbar-custom">
                 <ul class="list-unstyled topbar-nav float-end mb-0">
+                    {% if user.is_authenticated %}{% include "dashboard/_bell.html" %}{% endif %}
 
                     <li class="dropdown">
                         <form action="{% url 'set_language' %}" method="post">
@@ -138,6 +140,7 @@
     <script src="{% static 'dashboard/theme-toggle.js' %}"></script>
     <script src="{% static 'vendor/motion.js' %}"></script>
     <script src="{% static 'dashboard/theme.js' %}" defer></script>
+    <script src="{% static 'dashboard/bell.js' %}" defer></script>
     <script src="{% static 'dashboard/pjax.js' %}" defer></script>
 </body>
 </html>

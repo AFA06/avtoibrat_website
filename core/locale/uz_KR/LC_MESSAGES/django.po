@@ -3651,3 +3651,98 @@ msgstr "Инстаграмда %(n)s обуначи"
 
 msgid "Ustoz doskada shina protektori me’yorlarini tushuntirmoqda"
 msgstr "Устоз доскада шина протектори меъёрларини тушунтирмоқда"
+
+msgid "hozirgina"
+msgstr "ҳозиргина"
+
+msgid "daqiqa oldin"
+msgstr "дақиқа олдин"
+
+msgid "soat oldin"
+msgstr "соат олдин"
+
+msgid "kun oldin"
+msgstr "кун олдин"
+
+msgid "Bildirishnomalar"
+msgstr "Билдиришномалар"
+
+msgid "Hammasi o‘qilgan"
+msgstr "Ҳаммаси ўқилган"
+
+msgid "ta yangi"
+msgstr "та янги"
+
+msgid "Hammasini o‘qildi"
+msgstr "Ҳаммасини ўқилди"
+
+msgid "Hozircha bildirishnoma yo‘q"
+msgstr "Ҳозирча билдиришнома йўқ"
+
+msgid "Maktab yangiliklari va yangi vazifalar shu yerda chiqadi."
+msgstr "Мактаб янгиликлари ва янги вазифалар шу ерда чиқади."
+
+msgid "Barcha yangiliklar"
+msgstr "Барча янгиликлар"
+
+msgid "Tugagan"
+msgstr "Тугаган"
+
+msgid "Yangi"
+msgstr "Янги"
+
+msgid "Mahkamlangan"
+msgstr "Маҳкамланган"
+
+
+
+msgid "Yangiliklar"
+msgstr "Янгиликлар"
+
+msgid "Maktab yangiliklari, chegirmalar, yangi savollar va qoidalar — barchasi shu yerda."
+msgstr "Мактаб янгиликлари, чегирмалар, янги саволлар ва қоидалар — барчаси шу ерда."
+
+msgid "Turlar"
+msgstr "Турлар"
+
+msgid "Hozircha yangilik yo‘q"
+msgstr "Ҳозирча янгилик йўқ"
+
+msgid "Maktab yangilik e’lon qilganda shu yerda va qo‘ng‘iroqchada ko‘radi."
+msgstr "Мактаб янгилик эълон қилганда шу ерда ва қўнғироқчада кўрасиз."
+
+msgid "Bu taklif muddati tugagan:"
+msgstr "Бу таклиф муддати тугаган:"
+
+msgid "Boshqa yangiliklar"
+msgstr "Бошқа янгиликлар"
+
+msgid "Muddat: %(date)s"
+msgstr "Муддат: %(date)s"
+
+msgid "Yangi uy vazifasi"
+msgstr "Янги уй вазифаси"
+
+msgid "Vazifa"
+msgstr "Вазифа"
+
+msgid "Yangilik"
+msgstr "Янгилик"
+
+msgid "Chegirma"
+msgstr "Чегирма"
+
+msgid "Qoidalar"
+msgstr "Қоидалар"
+
+msgid "Yangi savollar"
+msgstr "Янги саволлар"
+
+msgid "Platforma yangilanishi"
+msgstr "Платформа янгиланиши"
+
+msgid "Tadbir"
+msgstr "Тадбир"
+
+msgid "%(date)s gacha amal qiladi"
+msgstr "%(date)s гача амал қилади"

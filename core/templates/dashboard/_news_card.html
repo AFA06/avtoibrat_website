@@ -1,0 +1,16 @@
+{% load i18n %}
+<a class="nw-card nt--{{ post.tone }}{% if lead %} nw-card--lead{% endif %}{% if post.has_ended %} is-ended{% endif %}" href="{% url 'news_detail' post.pk %}">
+  <div class="nw-cover{% if not post.image %} nw-cover--icon{% endif %}">
+    {% if post.image %}<img src="{{ post.image.url }}" alt="" loading="lazy">{% else %}<i class="ti {{ post.icon }}" aria-hidden="true"></i>{% endif %}
+    <span class="nw-tag"><i class="ti {{ post.icon }}" aria-hidden="true"></i>{% trans post.get_category_display %}</span>
+    {% if post.has_ended %}<span class="nw-flag nw-flag--ended">{% trans "Tugagan" %}</span>
+    {% elif post.unread %}<span class="nw-flag nw-flag--new">{% trans "Yangi" %}</span>{% endif %}
+  </div>
+  <div class="nw-text">
+    <span class="nw-date">{% if post.pinned %}<i class="ti ti-pin" aria-label="{% trans 'Mahkamlangan' %}"></i>{% endif %}<i class="ti ti-calendar" aria-hidden="true"></i>{{ post.published_at|date:"d.m.Y" }}</span>
+    <h3 class="nw-title">{{ post.l_title }}</h3>
+    {% if post.excerpt %}<p class="nw-excerpt">{{ post.excerpt }}</p>{% endif %}
+    {% if post.ends_at and not post.has_ended %}<span class="nw-ends"><i class="ti ti-clock" aria-hidden="true"></i>{% blocktrans with date=post.ends_at|date:"d.m.Y H:i" %}{{ date }} gacha amal qiladi{% endblocktrans %}</span>{% endif %}
+    <span class="nw-more">{% trans "Batafsil" %} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+  </div>
+</a>

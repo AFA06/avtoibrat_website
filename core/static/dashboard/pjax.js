@@ -8,8 +8,8 @@
   const content = () => document.querySelector(".page-content-tab");
   if (!content() || !document.querySelector(".left-sidebar") || !window.fetch || !window.DOMParser) return;
 
-  const COMMON_ASSETS = ["bootstrap.min.css", "icons.min.css", "app.min.css", "user-menu.css", "sidebar.css", "theme.css"];
-  const COMMON_SCRIPTS = ["sidebar.js", "protect.js", "app.js", "theme-toggle.js", "motion.js", "theme.js", "jquery", "bootstrap"];
+  const COMMON_ASSETS = ["bootstrap.min.css", "icons.min.css", "app.min.css", "user-menu.css", "sidebar.css", "news.css", "theme.css"];
+  const COMMON_SCRIPTS = ["sidebar.js", "protect.js", "app.js", "theme-toggle.js", "motion.js", "theme.js", "bell.js", "jquery", "bootstrap"];
   const CACHE_MS = 30000;
   const cache = new Map(); // url -> { at, promise }
   let current = location.pathname + location.search;

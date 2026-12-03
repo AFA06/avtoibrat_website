@@ -1,0 +1,128 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/news.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <a class="sd-back" href="{% url 'news_admin:list' %}"><i class="fas fa-arrow-left"></i> Yangiliklar</a>
+  <header class="sd-head">
+    <div>
+      <h1>{% if post %}{{ post.title }}{% else %}Yangi e’lon{% endif %}</h1>
+      <p>{% if post %}Holat: {% if post.status == "live" %}e’lon qilingan{% elif post.status == "scheduled" %}rejalashtirilgan{% elif post.status == "draft" %}qoralama{% else %}muddati tugagan{% endif %} · oxirgi o‘zgarish {{ post.updated_at|date:"d.m.Y H:i" }}{% else %}Chegirma, yangi filial, yangi savollar, qoidalar — talabalar yangiliklar sahifasi, bosh sahifa va qo‘ng‘iroqchada ko‘radi.{% endif %}</p>
+    </div>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="nwa-form" data-news-form>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="sd-flash sd-flash--error">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="nwa-main">
+      <section class="sd-panel sd-card">
+        <h2>Turi</h2>
+        <div class="nwa-cats">
+          {% for key, label in categories %}
+          <label class="nwa-catpick nwa-tone--{% for k, st in styles.items %}{% if k == key %}{{ st.1 }}{% endif %}{% endfor %}">
+            <input type="radio" name="category" value="{{ key }}" {% if form.category.value == key %}checked{% endif %}>
+            <span><i class="fas {% if key == 'discount' %}fa-percent{% elif key == 'rules' %}fa-balance-scale{% elif key == 'questions' %}fa-question{% elif key == 'update' %}fa-magic{% elif key == 'event' %}fa-calendar-alt{% else %}fa-newspaper{% endif %}"></i>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% for e in form.category.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
+      </section>
+
+      <section class="sd-panel sd-card">
+        <div class="nwa-langs" role="tablist">
+          <button type="button" class="is-on" data-lang="uz">O‘zbekcha <em>*</em></button>
+          <button type="button" data-lang="kr">Кирилча</button>
+          <button type="button" data-lang="ru">Русский</button>
+        </div>
+        <div data-lang-pane="uz">
+          {% include "admin/students/_field.html" with f=form.title %}
+          {% include "admin/students/_field.html" with f=form.body %}
+        </div>
+        <div data-lang-pane="kr" hidden>
+          {% include "admin/students/_field.html" with f=form.title_kr %}
+          {% include "admin/students/_field.html" with f=form.body_kr %}
+          <p class="sd-help">Bo‘sh qoldirilsa, kirill tilidagi talabalar lotincha matnni ko‘radi.</p>
+        </div>
+        <div data-lang-pane="ru" hidden>
+          {% include "admin/students/_field.html" with f=form.title_ru %}
+          {% include "admin/students/_field.html" with f=form.body_ru %}
+          <p class="sd-help">Bo‘sh qoldirilsa, rus guruhidagi talabalar lotincha matnni ko‘radi.</p>
+        </div>
+      </section>
+
+      <section class="sd-panel sd-card">
+        <h2>Rasm <span class="sd-muted nwa-opt">ixtiyoriy</span></h2>
+        <label class="nwa-drop{% if post.image %} has-image{% endif %}" data-drop>
+          <img data-preview src="{% if post.image %}{{ post.image.url }}{% endif %}" alt="" {% if not post.image %}hidden{% endif %}>
+          <span class="nwa-drop__hint"><i class="fas fa-cloud-upload-alt"></i><b>Rasm tanlang yoki shu yerga tashlang</b><small>JPG, PNG yoki WEBP · 8 MB gacha · 16:9 eng chiroyli ko‘rinadi</small></span>
+          {{ form.image }}
+        </label>
+        {% for e in form.image.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
+        <div class="nwa-drop__tools">
+          <button type="button" class="sd-btn sd-btn--ghost" data-pick><i class="fas fa-image"></i> {% if post.image %}Boshqa rasm{% else %}Rasm tanlash{% endif %}</button>
+          <label class="nwa-check nwa-remove" {% if not post.image %}hidden{% endif %}>{{ form.remove_image }} Rasmni olib tashlash</label>
+        </div>
+      </section>
+
+      <section class="sd-panel sd-card">
+        <h2>Tugma <span class="sd-muted nwa-opt">ixtiyoriy</span></h2>
+        <div class="sd-grid">
+          {% include "admin/students/_field.html" with f=form.link_url %}
+          {% include "admin/students/_field.html" with f=form.link_label %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="nwa-side">
+      <section class="sd-panel sd-card">
+        <h2>E’lon qilish</h2>
+        {% include "admin/students/_field.html" with f=form.published_at %}
+        {% include "admin/students/_field.html" with f=form.ends_at %}
+        <label class="nwa-check">{{ form.pinned }} <span><b>Yuqoriga mahkamlash</b><small>Karusel va yangiliklar boshida turadi.</small></span></label>
+        <label class="nwa-check">{{ form.notify }} <span><b>Qo‘ng‘iroqchaga yuborish</b><small>Talabalar paneldagi qo‘ng‘iroqchada «yangi» bo‘lib chiqadi.</small></span></label>
+      </section>
+
+      <section class="sd-panel sd-card">
+        <h2>Kimlar uchun</h2>
+        <p class="sd-help nwa-mt0">Hech biri tanlanmasa — barcha talabalar ko‘radi.</p>
+        <div class="nwa-groups">{% for cb in form.groups %}<label class="nwa-check nwa-check--sm">{{ cb.tag }} {{ cb.choice_label }}</label>{% empty %}<span class="sd-muted">Guruhlar yo‘q</span>{% endfor %}</div>
+      </section>
+
+      <section class="sd-panel sd-card nwa-preview-box">
+        <h2>Talaba qanday ko‘radi</h2>
+        <div class="nwa-preview">
+          <div class="nwa-preview__cover" data-pv-cover><img data-pv-img alt="" {% if not post.image %}hidden{% endif %} src="{% if post.image %}{{ post.image.url }}{% endif %}"><span class="nwa-preview__tag" data-pv-tag></span></div>
+          <div class="nwa-preview__text"><small data-pv-date></small><b data-pv-title>Sarlavha</b><p data-pv-body></p></div>
+        </div>
+      </section>
+
+      <div class="nwa-actions">
+        <button class="sd-btn sd-btn--primary" type="submit" name="action" value="publish" data-publish-label><i class="fas fa-bullhorn"></i> <span>E’lon qilish</span></button>
+        <button class="sd-btn sd-btn--ghost" type="submit" name="action" value="draft"><i class="fas fa-save"></i> Qoralama</button>
+      </div>
+    </aside>
+  </form>
+
+  {% if post %}
+  <section class="sd-panel nwa-readers" id="readers">
+    <div class="sd-toolbar"><h2 class="sd-toolbar__title"><i class="fas fa-eye"></i> Kimlar o‘qidi</h2><span class="sd-spacer"></span>
+      <span class="sd-muted"><b>{{ read_count }}</b> / {{ readers|length }} talaba</span></div>
+    <table class="sd-table">
+      <thead><tr><th>Talaba</th><th>Guruh</th><th>Holat</th></tr></thead>
+      <tbody>
+      {% for r in readers %}
+        <tr><td>{{ r.student.get_full_name|default:r.student.username }}</td><td>{{ r.student.group.name|default:"—" }}</td>
+          <td>{% if r.read_at %}<span class="sd-status is-green">O‘qidi · {{ r.read_at|date:"d.m.Y H:i" }}</span>{% else %}<span class="sd-status">Hali o‘qimagan</span>{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="3" class="sd-empty">Bu e’lon uchun talaba yo‘q.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <form method="post" action="{% url 'news_admin:action' post.pk 'delete' %}" data-confirm="«{{ post.title }}» butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi." class="nwa-delete">
+    {% csrf_token %}<button class="sd-btn sd-btn--ghost nwa-danger"><i class="fas fa-trash"></i> E’lonni o‘chirish</button>
+  </form>
+  {% endif %}
+</div></div>
+{% endblock %}
+{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script><script src="{% static 'admin/news.js' %}"></script>{% endblock %}

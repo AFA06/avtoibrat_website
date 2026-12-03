@@ -1,0 +1,32 @@
+{% extends "dashboard/base_panel.html" %}
+{% load i18n %}
+{% block title %}{% trans "Yangiliklar" %} · AvtoIbrat{% endblock %}
+{% block content %}
+<section class="nw-hero">
+  <div>
+    <h1>{% trans "Yangiliklar" %}</h1>
+    <p>{% trans "Maktab yangiliklari, chegirmalar, yangi savollar va qoidalar — barchasi shu yerda." %}</p>
+  </div>
+</section>
+
+{% if categories|length > 1 %}
+<nav class="nw-filters" aria-label="{% trans 'Turlar' %}">
+  <a class="nw-filter{% if not category %} is-on{% endif %}" href="{% url 'news' %}">{% trans "Hammasi" %} <b>{{ total }}</b></a>
+  {% for c in categories %}
+  <a class="nw-filter{% if category == c.key %} is-on{% endif %}" href="?tur={{ c.key }}"><i class="ti {{ c.icon }}" aria-hidden="true"></i>{{ c.label }} <b>{{ c.count }}</b></a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+{% if posts %}
+<div class="nw-grid">
+  {% for post in posts %}{% include "dashboard/_news_card.html" with post=post lead=forloop.first %}{% endfor %}
+</div>
+{% else %}
+<div class="nw-empty">
+  <i class="ti ti-news" aria-hidden="true"></i>
+  <h3>{% trans "Hozircha yangilik yo‘q" %}</h3>
+  <p>{% trans "Maktab yangilik e’lon qilganda shu yerda va qo‘ng‘iroqchada ko‘rasiz." %}</p>
+</div>
+{% endif %}
+{% endblock %}

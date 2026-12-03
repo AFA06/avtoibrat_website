@@ -3658,3 +3658,98 @@ msgstr "%(n)s подписчиков в Instagram"
 
 msgid "Ustoz doskada shina protektori me’yorlarini tushuntirmoqda"
 msgstr "Устоз объясняет у доски нормы протектора шин"
+
+msgid "hozirgina"
+msgstr "только что"
+
+msgid "daqiqa oldin"
+msgstr "мин. назад"
+
+msgid "soat oldin"
+msgstr "ч. назад"
+
+msgid "kun oldin"
+msgstr "дн. назад"
+
+msgid "Bildirishnomalar"
+msgstr "Уведомления"
+
+msgid "Hammasi o‘qilgan"
+msgstr "Всё прочитано"
+
+msgid "ta yangi"
+msgstr "новых"
+
+msgid "Hammasini o‘qildi"
+msgstr "Прочитать все"
+
+msgid "Hozircha bildirishnoma yo‘q"
+msgstr "Пока нет уведомлений"
+
+msgid "Maktab yangiliklari va yangi vazifalar shu yerda chiqadi."
+msgstr "Здесь появятся новости школы и новые задания."
+
+msgid "Barcha yangiliklar"
+msgstr "Все новости"
+
+msgid "Tugagan"
+msgstr "Завершено"
+
+msgid "Yangi"
+msgstr "Новое"
+
+msgid "Mahkamlangan"
+msgstr "Закреплено"
+
+
+
+msgid "Yangiliklar"
+msgstr "Новости"
+
+msgid "Maktab yangiliklari, chegirmalar, yangi savollar va qoidalar — barchasi shu yerda."
+msgstr "Новости школы, скидки, новые вопросы и правила — всё здесь."
+
+msgid "Turlar"
+msgstr "Категории"
+
+msgid "Hozircha yangilik yo‘q"
+msgstr "Пока нет новостей"
+
+msgid "Maktab yangilik e’lon qilganda shu yerda va qo‘ng‘iroqchada ko‘radi."
+msgstr "Когда школа опубликует новость, вы увидите её здесь и в колокольчике."
+
+msgid "Bu taklif muddati tugagan:"
+msgstr "Срок предложения истёк:"
+
+msgid "Boshqa yangiliklar"
+msgstr "Другие новости"
+
+msgid "Muddat: %(date)s"
+msgstr "Срок: %(date)s"
+
+msgid "Yangi uy vazifasi"
+msgstr "Новое домашнее задание"
+
+msgid "Vazifa"
+msgstr "Задание"
+
+msgid "Yangilik"
+msgstr "Новость"
+
+msgid "Chegirma"
+msgstr "Скидка"
+
+msgid "Qoidalar"
+msgstr "Правила"
+
+msgid "Yangi savollar"
+msgstr "Новые вопросы"
+
+msgid "Platforma yangilanishi"
+msgstr "Обновление платформы"
+
+msgid "Tadbir"
+msgstr "Мероприятие"
+
+msgid "%(date)s gacha amal qiladi"
+msgstr "Действует до %(date)s"

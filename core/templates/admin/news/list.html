@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/news.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <header class="sd-head">
+    <div>
+      <h1>Yangiliklar</h1>
+      <p>Talabalar panelidagi yangiliklar sahifasi, bosh sahifa karuseli va qo‘ng‘iroqcha uchun e’lonlar.</p>
+    </div>
+    <a class="sd-btn sd-btn--primary" href="{% url 'news_admin:create' %}"><i class="fas fa-plus"></i> Yangi e’lon</a>
+  </header>
+
+  <section class="sd-stats sd-stats--4">
+    <div class="sd-stat"><i class="fas fa-bullhorn sd-ico sd-ico--green"></i><div><span>E’lon qilingan</span><b>{{ counts.live }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-clock sd-ico sd-ico--blue"></i><div><span>Rejalashtirilgan</span><b>{{ counts.scheduled }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-pen sd-ico sd-ico--amber"></i><div><span>Qoralama</span><b>{{ counts.draft }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-hourglass-end sd-ico sd-ico--red"></i><div><span>Muddati tugagan</span><b>{{ counts.ended }}</b></div></div>
+  </section>
+
+  <section class="sd-panel">
+    <form class="sd-toolbar" method="get">
+      <label class="sd-search"><i class="fas fa-search"></i><input type="search" name="q" value="{{ query }}" placeholder="Sarlavha yoki matn…" autocomplete="off"></label>
+      <div class="sd-tabs" role="tablist">
+        {% for key, label in tabs %}<button name="status" value="{{ key }}" class="{% if status == key %}is-on{% endif %}">{{ label }}</button>{% endfor %}
+      </div>
+    </form>
+
+    <table class="sd-table nwa-table">
+      <thead><tr><th>E’lon</th><th>Holat</th><th>Kimlar uchun</th><th>Vaqt</th><th>O‘qiganlar</th><th></th></tr></thead>
+      <tbody>
+      {% for p in posts %}
+        <tr>
+          <td><a class="nwa-post" href="{% url 'news_admin:edit' p.pk %}">
+            <span class="nwa-thumb nwa-tone--{{ p.tone }}">{% if p.image %}<img src="{{ p.image.url }}" alt="">{% else %}<i class="ti-fallback fas {% if p.category == 'discount' %}fa-percent{% elif p.category == 'rules' %}fa-balance-scale{% elif p.category == 'questions' %}fa-question{% elif p.category == 'update' %}fa-magic{% elif p.category == 'event' %}fa-calendar-alt{% else %}fa-newspaper{% endif %}"></i>{% endif %}</span>
+            <span><b>{% if p.pinned %}<i class="fas fa-thumbtack nwa-pin" title="Mahkamlangan"></i> {% endif %}{{ p.title }}</b>
+              <small><span class="nwa-cat nwa-tone--{{ p.tone }}">{{ p.get_category_display }}</span>{% if not p.notify %} · <i class="fas fa-bell-slash" title="Qo‘ng‘iroqchaga yuborilmaydi"></i>{% endif %}</small></span>
+          </a></td>
+          <td>{% if p.status == "live" %}<span class="sd-status is-green">E’lon qilingan</span>{% elif p.status == "scheduled" %}<span class="sd-status nwa-blue">Rejalashtirilgan</span>{% elif p.status == "draft" %}<span class="sd-status is-amber">Qoralama</span>{% else %}<span class="sd-status is-red">Muddati tugagan</span>{% endif %}</td>
+          <td>{% with gs=p.groups.all %}{% if gs %}{% for g in gs %}<span class="sd-tag">{{ g.name }}</span> {% endfor %}{% else %}<span class="sd-muted">Barcha talabalar</span>{% endif %}{% endwith %}</td>
+          <td class="nwa-when"><span>{{ p.published_at|date:"d.m.Y H:i" }}</span>{% if p.ends_at %}<small>gacha: {{ p.ends_at|date:"d.m.Y H:i" }}</small>{% endif %}</td>
+          <td>{% if p.status == "draft" or p.status == "scheduled" %}<span class="sd-muted">—</span>{% else %}<a class="nwa-reach" href="{% url 'news_admin:edit' p.pk %}#readers"><b>{{ p.read_count }}</b><span class="sd-muted"> / {{ p.audience_count }}</span><span class="sd-meter"><i style="width: {{ p.read_percent }}%"></i></span></a>{% endif %}</td>
+          <td class="sd-row-actions">
+            <a class="sd-btn sd-btn--ghost" href="{% url 'news_admin:edit' p.pk %}">Tahrirlash</a>
+            <div class="sd-dd">
+              <button type="button" class="sd-kebab" data-menu aria-label="Yana"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="sd-menu">
+                {% if p.status == "draft" %}
+                <form method="post" action="{% url 'news_admin:action' p.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button><i class="fas fa-bullhorn"></i> E’lon qilish</button></form>
+                {% elif p.status == "scheduled" %}
+                <form method="post" action="{% url 'news_admin:action' p.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><input type="hidden" name="now" value="1"><button><i class="fas fa-bolt"></i> Hozir e’lon qilish</button></form>
+                <form method="post" action="{% url 'news_admin:action' p.pk 'hide' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button><i class="fas fa-eye-slash"></i> Qoralamaga qaytarish</button></form>
+                {% else %}
+                <form method="post" action="{% url 'news_admin:action' p.pk 'hide' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button><i class="fas fa-eye-slash"></i> Yashirish</button></form>
+                {% endif %}
+                <form method="post" action="{% url 'news_admin:action' p.pk p.pinned|yesno:'unpin,pin' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button><i class="fas fa-thumbtack"></i> {% if p.pinned %}Mahkamlashni olib tashlash{% else %}Yuqoriga mahkamlash{% endif %}</button></form>
+                <form method="post" action="{% url 'news_admin:action' p.pk 'duplicate' %}">{% csrf_token %}<button><i class="fas fa-copy"></i> Nusxa olish</button></form>
+                <hr>
+                <form method="post" action="{% url 'news_admin:action' p.pk 'delete' %}" data-confirm="«{{ p.title }}» butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.">{% csrf_token %}<button class="is-danger"><i class="fas fa-trash"></i> O‘chirish</button></form>
+              </div>
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="sd-empty"><i class="fas fa-bullhorn"></i>
+          <p>{% if total %}Bu filtr bo‘yicha e’lon yo‘q.{% else %}Hali e’lon yo‘q. Birinchi yangilikni yozing — talabalar uni darhol ko‘radi.{% endif %}</p>
+          {% if not total %}<a class="sd-btn sd-btn--primary" href="{% url 'news_admin:create' %}"><i class="fas fa-plus"></i> Yangi e’lon</a>{% endif %}
+        </td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div></div>
+{% endblock %}
+{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script>{% endblock %}

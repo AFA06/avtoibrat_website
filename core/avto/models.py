@@ -1313,3 +1313,4 @@ class TopicQuestionOrder(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=('topic', 'question'), name='unique_topic_question_order')]
+from .news_models import News, NotificationRead  # noqa: E402,F401

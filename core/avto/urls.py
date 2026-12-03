@@ -7,6 +7,7 @@ from .journey_views import journey_page, journey_result
 from .cheatsheet_views import cheatsheet_page
 from .lecture_views import lecture_library, lecture_reader
 from .numeric_views import numeric_page, start_numeric_mistakes, start_numeric_test
+from .news_views import news_list, news_detail, notification_feed, notification_read
 
 
 urlpatterns = [
@@ -26,6 +27,10 @@ urlpatterns = [
     path('logout/', user_logout, name="logout"),
     path('profile/', profile, name="profile"),
     path('dashboard/', dashboard, name="dashboard"),
+    path('yangiliklar/', news_list, name="news"),
+    path('yangiliklar/<int:pk>/', news_detail, name="news_detail"),
+    path('bildirishnomalar/', notification_feed, name="notifications"),
+    path('bildirishnomalar/oqildi/', notification_read, name="notifications_read"),
     path('imtihonga-yol/', journey_page, name="journey"),
     path('imtihonga-yol/natija/<int:session_id>/', journey_result, name="journey_result"),
     path('leaderboard/', student_leaderboard, name="leaderboard"),

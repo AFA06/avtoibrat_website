@@ -1,0 +1,35 @@
+{% extends "dashboard/base_panel.html" %}
+{% load i18n %}
+{% block title %}{{ post.l_title }} · AvtoIbrat{% endblock %}
+{% block content %}
+<article class="na nt--{{ post.tone }}">
+  <a class="na-back" href="{% url 'news' %}"><i class="ti ti-arrow-left" aria-hidden="true"></i>{% trans "Barcha yangiliklar" %}</a>
+  <div class="na-card">
+    {% if post.image %}<div class="na-cover"><img src="{{ post.image.url }}" alt=""></div>{% endif %}
+    <div class="na-body">
+      <div class="na-meta">
+        <span class="na-tag"><i class="ti {{ post.icon }}" aria-hidden="true"></i>{% trans post.get_category_display %}</span>
+        <span><i class="ti ti-calendar" aria-hidden="true"></i> {{ post.published_at|date:"d.m.Y, H:i" }}</span>
+        {% if post.pinned %}<span><i class="ti ti-pin" aria-hidden="true"></i> {% trans "Mahkamlangan" %}</span>{% endif %}
+      </div>
+      <h1>{{ post.l_title }}</h1>
+      {% if post.l_body %}<div class="na-text">{{ post.l_body|urlize|linebreaks }}</div>{% endif %}
+      {% if post.ends_at %}
+        <div class="na-ends"><i class="ti ti-clock" aria-hidden="true"></i>
+          {% if post.has_ended %}{% trans "Bu taklif muddati tugagan:" %} {{ post.ends_at|date:"d.m.Y, H:i" }}{% else %}{% blocktrans with date=post.ends_at|date:"d.m.Y, H:i" %}{{ date }} gacha amal qiladi{% endblocktrans %}{% endif %}
+        </div>
+      {% endif %}
+      {% if post.link_url %}
+        <a class="na-cta" href="{{ post.link_url }}"{% if "://" in post.link_url %} target="_blank" rel="noopener" data-no-pjax{% endif %}>{{ post.link_label|default:_("Batafsil") }} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if more %}
+  <section class="na-more">
+    <h2>{% trans "Boshqa yangiliklar" %}</h2>
+    <div class="nw-grid">{% for p in more %}{% include "dashboard/_news_card.html" with post=p %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

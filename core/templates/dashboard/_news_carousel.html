@@ -1,0 +1,18 @@
+{% load i18n static %}
+{% if news %}
+<section class="nc" data-carousel aria-roledescription="carousel" aria-label="{% trans 'Yangiliklar' %}">
+  <header class="nc-head">
+    <h2><i class="ti ti-speakerphone" aria-hidden="true"></i>{% trans "Yangiliklar" %}</h2>
+    <div class="nc-tools">
+      <a class="nc-all" href="{% url 'news' %}">{% trans "Barchasi" %}</a>
+      <button type="button" class="nc-arrow" data-prev aria-label="{% trans 'Oldingi' %}"><i class="ti ti-chevron-left"></i></button>
+      <button type="button" class="nc-arrow" data-next aria-label="{% trans 'Keyingi' %}"><i class="ti ti-chevron-right"></i></button>
+    </div>
+  </header>
+  <div class="nc-track" tabindex="0">
+    {% for post in news %}{% include "dashboard/_news_card.html" with post=post %}{% endfor %}
+  </div>
+  <div class="nc-dots" role="tablist"></div>
+</section>
+<script src="{% static 'dashboard/news-carousel.js' %}"></script>
+{% endif %}

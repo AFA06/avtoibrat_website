@@ -1,0 +1,26 @@
+{% load i18n %}
+<li class="nb" data-bell data-feed="{% url 'notifications' %}" data-read="{% url 'notifications_read' %}" data-csrf="{{ csrf_token }}"
+    data-i18n-now="{% trans 'hozirgina' %}" data-i18n-min="{% trans 'daqiqa oldin' %}" data-i18n-hour="{% trans 'soat oldin' %}" data-i18n-day="{% trans 'kun oldin' %}">
+    <button type="button" class="nav-link nav-icon nb-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nb-panel" aria-label="{% trans 'Bildirishnomalar' %}">
+        <i class="ti ti-bell" aria-hidden="true"></i>
+        <span class="nb-count" hidden>0</span>
+    </button>
+    <div class="nb-panel" id="nb-panel" role="dialog" aria-label="{% trans 'Bildirishnomalar' %}" hidden>
+        <header class="nb-head">
+            <div>
+                <b>{% trans "Bildirishnomalar" %}</b>
+                <small class="nb-sub" data-none="{% trans 'Hammasi o‘qilgan' %}" data-some="{% trans 'ta yangi' %}"></small>
+            </div>
+            <button type="button" class="nb-all" hidden><i class="ti ti-checks" aria-hidden="true"></i> {% trans "Hammasini o‘qildi" %}</button>
+        </header>
+        <div class="nb-list" role="list">
+            <div class="nb-loading"><span></span><span></span><span></span></div>
+        </div>
+        <div class="nb-empty" hidden>
+            <i class="ti ti-bell-off" aria-hidden="true"></i>
+            <p>{% trans "Hozircha bildirishnoma yo‘q" %}</p>
+            <small>{% trans "Maktab yangiliklari va yangi vazifalar shu yerda chiqadi." %}</small>
+        </div>
+        <a class="nb-foot" href="{% url 'news' %}">{% trans "Barcha yangiliklar" %} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+    </div>
+</li>
