@@ -14,15 +14,65 @@
     </div>
   </header>
 
-  <div class="sd-stats sd-stats--4">
-    <a class="sd-stat sd-stat--link" href="{% url 'students:list' %}"><i class="fas fa-user-graduate sd-ico sd-ico--green"></i><div><span>Talabalar</span><b>{{ students.total }}</b></div></a>
-    <div class="sd-stat"><i class="fas fa-user-check sd-ico sd-ico--blue"></i><div><span>Faol akkauntlar</span><b>{{ students.active }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-hourglass-half sd-ico sd-ico--amber"></i><div><span>7 kunda tugaydi</span><b>{{ students.expiring_count }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-user-clock sd-ico sd-ico--red"></i><div><span>Muddati tugagan</span><b>{{ students.expired }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-clipboard-check sd-ico sd-ico--violet"></i><div><span>Yakunlangan testlar</span><b>{{ tests_total }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-bolt sd-ico sd-ico--green"></i><div><span>Bugungi testlar</span><b>{{ tests_today }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-flag-checkered sd-ico sd-ico--red"></i><div><span>Real imtihonlar</span><b>{{ real_exams }}</b></div></div>
-    <div class="sd-stat"><i class="fas fa-bullseye sd-ico sd-ico--gold"></i><div><span>To‘g‘ri javoblar ulushi</span><b>{% if accuracy is None %}—{% else %}{{ accuracy }}%{% endif %}</b></div></div>
+  <div class="sd-stats sd-stats--4 dp-stats" id="dash-stats">
+    {% with p=proof %}
+    <button type="button" class="sd-stat dp-card" data-proof="all" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-graduate sd-ico sd-ico--green"></i><div><span>Talabalar</span><b>{{ students.total }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="active" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-check sd-ico sd-ico--blue"></i><div><span>Faol akkauntlar</span><b>{{ students.active }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="expiring" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-hourglass-half sd-ico sd-ico--amber"></i><div><span>7 kunda tugaydi</span><b>{{ students.expiring_count }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="expired" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-user-clock sd-ico sd-ico--red"></i><div><span>Muddati tugagan</span><b>{{ students.expired }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="tests" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-clipboard-check sd-ico sd-ico--violet"></i><div><span>Yakunlangan testlar</span><b>{{ tests_total }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="today" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-bolt sd-ico sd-ico--green"></i><div><span>Bugungi testlar</span><b>{{ tests_today }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="real" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-flag-checkered sd-ico sd-ico--red"></i><div><span>Real imtihonlar</span><b>{{ real_exams }}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+    <button type="button" class="sd-stat dp-card" data-proof="accuracy" aria-expanded="false" aria-controls="dash-proof"><i class="fas fa-bullseye sd-ico sd-ico--gold"></i><div><span>To‘g‘ri javoblar ulushi</span><b>{% if accuracy is None %}—{% else %}{{ accuracy }}%{% endif %}</b></div><i class="fas fa-chevron-down dp-caret"></i></button>
+
+    <section class="sd-panel dp" id="dash-proof" hidden aria-live="polite">
+      {% include "admin/dashboard/_panel_head.html" with key="all" icon="fa-user-graduate" tone="green" title="Barcha talabalar" count=students.total note="Arxivlanmagan barcha talabalar — akkaunt holati va oxirgi testi bilan." %}
+      <div class="dp-body" data-body="all">{% include "admin/dashboard/_students.html" with rows=p.students.all mode="all" empty="Hali talaba qo‘shilmagan." %}
+        <div class="dp-foot"><a class="sd-btn sd-btn--ghost" href="{% url 'students:list' %}">Talabalar bo‘limiga o‘tish <i class="fas fa-arrow-right"></i></a></div></div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="active" icon="fa-user-check" tone="blue" title="Faol akkauntlar" count=students.active note="Hozir tizimga kira oladigan talabalar: muddati boshlangan va hali tugamagan yoki cheksiz." %}
+      <div class="dp-body" data-body="active">{% include "admin/dashboard/_students.html" with rows=p.students.active mode="active" empty="Hozir faol akkaunt yo‘q." %}</div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="expiring" icon="fa-hourglass-half" tone="amber" title="7 kun ichida muddati tugaydi" count=students.expiring_count note="Muddati keyingi 7 kun ichida tugaydigan talabalar — eng yaqini birinchi." %}
+      <div class="dp-body" data-body="expiring">{% include "admin/dashboard/_students.html" with rows=p.students.expiring mode="expiring" empty="Yaqin 7 kunda muddati tugaydigan akkaunt yo‘q." %}</div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="expired" icon="fa-user-clock" tone="red" title="Muddati tugagan" count=students.expired note="Akkaunt muddati o‘tib ketgan talabalar — eng yangisi birinchi. «Uzaytirish» orqali qayta ochish mumkin." %}
+      <div class="dp-body" data-body="expired">{% include "admin/dashboard/_students.html" with rows=p.students.expired mode="expired" empty="Muddati tugagan akkaunt yo‘q." %}</div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="tests" icon="fa-clipboard-check" tone="violet" title="Yakunlangan testlar" count=tests_total shown=p.tests|length limit=p.limit note="Har bir yakunlangan test: kim yechdi, qaysi test, nechta to‘g‘ri. «Javoblar» — savolma-savol isbot." %}
+      <div class="dp-body" data-body="tests">{% include "admin/dashboard/_tests.html" with rows=p.tests empty="Hali test yakunlanmagan." %}</div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="today" icon="fa-bolt" tone="green" title="Bugun yechilgan testlar" count=tests_today note="Bugun yakunlangan barcha testlar va real imtihonlar." %}
+      <div class="dp-body" data-body="today">{% include "admin/dashboard/_tests.html" with rows=p.today empty="Bugun hali hech kim test yakunlamagan." %}</div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="real" icon="fa-flag-checkered" tone="red" title="Real imtihonlar" count=real_exams shown=p.real|length limit=p.limit passed=p.real_passed failed=p.real_failed note="Real imtihon formatidagi har bir urinish va uning natijasi." %}
+      <div class="dp-body" data-body="real">{% include "admin/dashboard/_tests.html" with rows=p.real empty="Hali real imtihon topshirilmagan." %}</div>
+
+      {% include "admin/dashboard/_panel_head.html" with key="accuracy" icon="fa-bullseye" tone="gold" title="To‘g‘ri javoblar ulushi" count=p.accuracy|length unit="talaba" note="Har bir talabaning barcha javoblari. Jami ulush shu jadvaldagi raqamlardan hisoblanadi." %}
+      <div class="dp-body" data-body="accuracy">
+        <table class="sd-table dp-table">
+          <thead><tr><th>Talaba</th><th>Javoblar</th><th>To‘g‘ri</th><th>Xato</th><th>Aniqlik</th><th></th></tr></thead>
+          <tbody>
+          {% for r in p.accuracy %}
+            <tr data-search="{{ r.student.get_full_name|lower }} {{ r.student.username|lower }} {{ r.student.group.name|default:''|lower }}">
+              <td><a class="sd-person" href="{% url 'monitoring:student' r.student.pk %}"><span class="sd-avatar">{{ r.student.initial }}</span>
+                <span><b>{{ r.student.get_full_name|default:r.student.username }}</b><small>{{ r.student.group.name|default:"Guruhsiz" }}</small></span></a></td>
+              <td>{{ r.total }}</td>
+              <td class="dp-ok">{{ r.correct }}</td>
+              <td class="{% if r.wrong %}dp-bad{% else %}sd-muted{% endif %}">{{ r.wrong }}</td>
+              <td class="dp-score"><span class="dp-meter {% if r.percent < 70 %}is-low{% elif r.percent < 90 %}is-mid{% endif %}"><i style="width: {{ r.percent }}%"></i></span><b>{{ r.percent }}%</b></td>
+              <td class="dash-right"><a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' r.student.pk %}"><i class="fas fa-chart-line"></i> Monitoring</a></td>
+            </tr>
+          {% empty %}
+            <tr class="dp-none"><td colspan="6" class="sd-empty"><i class="fas fa-bullseye"></i><p>Hali javob berilmagan.</p></td></tr>
+          {% endfor %}
+          </tbody>
+          {% if p.accuracy %}<tfoot><tr><td><b>Jami</b></td><td><b>{{ total_answers }}</b></td><td class="dp-ok"><b>{{ correct_answers }}</b></td><td class="dp-bad"><b>{{ wrong_answers }}</b></td><td><b>{{ accuracy }}%</b></td><td></td></tr></tfoot>{% endif %}
+        </table>
+      </div>
+      <p class="dp-nomatch sd-muted" hidden><i class="fas fa-search"></i> Qidiruv bo‘yicha hech kim topilmadi.</p>
+    </section>
+    {% endwith %}
   </div>
 
   <div class="dash-grid">
@@ -72,4 +122,91 @@
       </tbody></table>
     </section>
   </div>
-</div></div>{% endblock %}
+</div></div>
+<script>
+(function () {
+  var grid = document.getElementById("dash-stats");
+  var panel = document.getElementById("dash-proof");
+  if (!grid || !panel) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".dp-card"));
+  var nomatch = panel.querySelector(".dp-nomatch");
+  var current = null;
+
+  // Put the panel straight after the last card of the clicked card's row, so it opens under that row.
+  function place(card) {
+    var top = card.offsetTop, last = card;
+    cards.forEach(function (c) { if (c.offsetTop === top) last = c; });
+    if (last.nextElementSibling !== panel) last.after(panel);
+  }
+
+  function parts(key) {
+    return {
+      head: panel.querySelector('[data-head="' + key + '"]'),
+      body: panel.querySelector('[data-body="' + key + '"]'),
+    };
+  }
+
+  function filter(key, query) {
+    var rows = parts(key).body.querySelectorAll("tbody tr:not(.dp-none)");
+    var q = query.trim().toLowerCase(), shown = 0;
+    rows.forEach(function (r) {
+      var hit = !q || (r.getAttribute("data-search") || "").indexOf(q) !== -1;
+      r.hidden = !hit; if (hit) shown++;
+    });
+    nomatch.hidden = !(q && rows.length && !shown);
+  }
+
+  function close() {
+    if (!current) return;
+    cards.forEach(function (c) { c.classList.remove("is-on"); c.setAttribute("aria-expanded", "false"); });
+    panel.hidden = true; current = null;
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  function open(key, scroll) {
+    var card = grid.querySelector('.dp-card[data-proof="' + key + '"]');
+    if (!card) return;
+    if (current === key) { close(); return; }
+    current = key;
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle("is-on", on); c.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    panel.querySelectorAll("[data-head],[data-body]").forEach(function (el) { el.hidden = true; });
+    var p = parts(key);
+    p.head.hidden = false; p.body.hidden = false;
+    var input = p.head.querySelector("input");
+    filter(key, input.value);
+    place(card);
+    panel.hidden = false;
+    panel.classList.remove("is-in"); void panel.offsetWidth; panel.classList.add("is-in");
+    history.replaceState(null, "", "#" + key);
+    if (scroll) {
+      var box = panel.getBoundingClientRect();
+      if (box.top > window.innerHeight - 160) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  cards.forEach(function (c) { c.addEventListener("click", function () { open(c.dataset.proof, true); }); });
+  panel.addEventListener("click", function (e) { if (e.target.closest(".dp-close")) close(); });
+  panel.addEventListener("input", function (e) { if (e.target.matches(".dp-search input") && current) filter(current, e.target.value); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && current) {
+      var card = grid.querySelector('.dp-card[data-proof="' + current + '"]');
+      close(); card.focus();
+    }
+  });
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (current) place(grid.querySelector('.dp-card[data-proof="' + current + '"]')); }, 120);
+  });
+  var start = location.hash.slice(1);
+  if (start) open(start, false);
+  window.addEventListener("hashchange", function () {
+    var key = location.hash.slice(1);
+    if (!key) close(); else if (key !== current) open(key, true);
+  });
+})();
+</script>
+{% endblock %}

@@ -141,3 +141,77 @@ class RefreshBiletPicturesTests(TestCase):
                 self.assertEqual(q.matn_uzb, "Teacher edited text")
         finally:
             shutil.rmtree(media, ignore_errors=True)
+
+
+class DashboardProofTests(TestCase):
+    """Every stat card on the dashboard opens the list of students / tests behind its number."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from datetime import timedelta
+        from django.utils import timezone
+        from .models import Question, TestCategory, TestSession, TestType, UserAnswer
+        now = timezone.now()
+        cls.owner = User.objects.create_superuser(username="boss", password="x")
+        cls.active = User.objects.create_user(username="a1", first_name="Aziz", last_name="Faol", phone="901112233",
+                                              account_started_at=now - timedelta(days=30), account_expires_at=now + timedelta(days=60))
+        cls.expiring = User.objects.create_user(username="e1", first_name="Elyor", last_name="Tugaydi", phone="901112244",
+                                                account_started_at=now - timedelta(days=30), account_expires_at=now + timedelta(days=3, hours=2))
+        cls.expired = User.objects.create_user(username="x1", first_name="Xurshid", last_name="Tugagan", phone="901112255",
+                                               account_started_at=now - timedelta(days=60), account_expires_at=now - timedelta(days=5))
+        kind = TestType.objects.create(nomi="B", vaqt_daqiqa=25, savollar_soni=20)
+        bilet = TestCategory.objects.create(nomi="Bilet 7")
+        questions = [Question.objects.create(test_turi=kind, kategoriya=bilet, matn_uzb=f"q{i}") for i in range(20)]
+        order = [q.pk for q in questions]
+        cls.passed = TestSession.objects.create(user=cls.active, category=bilet, test_kind="real", source="bilet",
+                                                started_at=now, finished_at=now, question_order=order)
+        cls.failed = TestSession.objects.create(user=cls.expiring, category=bilet, test_kind="real", source="bilet",
+                                                started_at=now - timedelta(days=2), finished_at=now - timedelta(days=2), question_order=order)
+        for i, q in enumerate(questions):
+            UserAnswer.objects.create(session=cls.passed, question=q, is_correct=i != 0)       # 19/20 → passed
+            UserAnswer.objects.create(session=cls.failed, question=q, is_correct=i >= 5)       # 15/20 → failed
+
+    def setUp(self):
+        self.client.force_login(self.owner)
+        self.html = self.client.get(reverse("admin:index")).content.decode()
+
+    def body(self, key):
+        return self.html.split(f'data-body="{key}"', 1)[1].split('class="dp-body"', 1)[0]
+
+    def test_every_card_is_a_button_that_opens_its_list(self):
+        for key in ("all", "active", "expiring", "expired", "tests", "today", "real", "accuracy"):
+            self.assertIn(f'data-proof="{key}"', self.html)
+            self.assertIn(f'data-body="{key}"', self.html)
+
+    def test_account_lists_name_exactly_the_counted_students(self):
+        self.assertIn("Aziz Faol", self.body("active"))
+        self.assertIn("Elyor Tugaydi", self.body("active"))
+        self.assertNotIn("Xurshid", self.body("active"))
+        self.assertIn("Elyor Tugaydi", self.body("expiring"))
+        self.assertNotIn("Aziz", self.body("expiring"))
+        self.assertIn("3 kun", self.body("expiring"))
+        self.assertIn("Xurshid Tugagan", self.body("expired"))
+        self.assertIn("5 kun oldin", self.body("expired"))
+        self.assertNotIn("Aziz", self.body("expired"))
+        for name in ("Aziz Faol", "Elyor Tugaydi", "Xurshid Tugagan"):
+            self.assertIn(name, self.body("all"))
+
+    def test_test_lists_show_who_solved_what_with_score_and_proof_link(self):
+        today = self.body("today")
+        self.assertIn("Aziz Faol", today)
+        self.assertNotIn("Elyor", today)
+        self.assertIn(reverse("monitoring:session", args=[self.passed.pk]), today)
+        real = self.body("real")
+        self.assertIn("Topshirdi", real)
+        self.assertIn("Yiqildi", real)
+        self.assertIn("1 topshirdi", self.html)
+        self.assertIn("1 yiqildi", self.html)
+        self.assertIn(reverse("monitoring:session", args=[self.failed.pk]), self.body("tests"))
+
+    def test_accuracy_breakdown_adds_up_to_the_headline_share(self):
+        acc = self.body("accuracy")
+        self.assertIn("95%", acc)   # Aziz 19/20
+        self.assertIn("75%", acc)   # Elyor 15/20
+        self.assertIn("<b>40</b>", acc)
+        self.assertIn("<b>34</b>", acc)
+        self.assertIn("<b>85%</b>", acc)

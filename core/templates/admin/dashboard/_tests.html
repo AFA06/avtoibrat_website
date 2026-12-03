@@ -1,0 +1,25 @@
+{# Finished tests with score and a link to the question-by-question review. #}
+<table class="sd-table dp-table">
+  <thead><tr><th>Talaba</th><th>Test</th><th>Natija</th><th>Xato</th><th>Holat</th><th>Yakunlangan</th><th></th></tr></thead>
+  <tbody>
+  {% for s in rows %}
+    <tr data-search="{{ s.user.get_full_name|lower }} {{ s.user.username|lower }} {{ s.user.phone_display }} {{ s.user.group.name|default:''|lower }} {{ s.title|lower }}">
+      <td><a class="sd-person" href="{% url 'monitoring:student' s.user_id %}">
+        <span class="sd-avatar">{{ s.user.initial }}</span>
+        <span><b>{{ s.user.get_full_name|default:s.user.username }}</b><small>{{ s.user.group.name|default:"Guruhsiz" }}</small></span>
+      </a></td>
+      <td><span class="dash-pill {% if s.test_kind == 'real' %}dash-pill--rose{% endif %}">{% if s.test_kind == "real" %}Real imtihon{% else %}{{ s.get_source_display }}{% endif %}</span>
+          <small class="sd-muted d-block dp-title">{{ s.title }}</small></td>
+      <td class="dp-score"><b>{{ s.correct }}</b><span class="sd-muted"> / {{ s.total }}</span>
+          <span class="dp-meter {% if s.percent < 70 %}is-low{% elif s.percent < 90 %}is-mid{% endif %}"><i style="width: {{ s.percent }}%"></i></span>
+          <small class="sd-muted">{{ s.percent }}%</small></td>
+      <td class="{% if s.wrong %}dp-bad{% else %}sd-muted{% endif %}">{{ s.wrong }}{% if s.skipped %}<small class="sd-muted d-block">+{{ s.skipped }} javobsiz</small>{% endif %}</td>
+      <td>{% if s.result == "passed" %}<span class="sd-status is-green">Topshirdi</span>{% elif s.result == "failed" %}<span class="sd-status is-red">Yiqildi</span>{% else %}<span class="sd-status is-green">Yakunlangan</span>{% endif %}</td>
+      <td class="sd-mono">{{ s.finished_at|date:"d.m.Y H:i" }}</td>
+      <td class="dash-right"><a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:session' s.pk %}"><i class="fas fa-eye"></i> Javoblar</a></td>
+    </tr>
+  {% empty %}
+    <tr class="dp-none"><td colspan="7" class="sd-empty"><i class="fas fa-clipboard"></i><p>{{ empty }}</p></td></tr>
+  {% endfor %}
+  </tbody>
+</table>

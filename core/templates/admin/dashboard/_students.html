@@ -1,0 +1,44 @@
+{# Students behind an account card. mode: all | active | expiring | expired #}
+<table class="sd-table dp-table">
+  <thead><tr>
+    <th>Talaba</th><th>Guruh</th>
+    {% if mode == "all" %}<th>Holat</th><th>Akkaunt muddati</th>
+    {% elif mode == "active" %}<th>Boshlangan</th><th>Tugaydi</th>
+    {% elif mode == "expiring" %}<th>Tugaydi</th><th>Qoldi</th>
+    {% else %}<th>Tugagan</th><th>Qancha bo‘ldi</th>{% endif %}
+    <th>Oxirgi test</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for u in rows %}
+    <tr data-search="{{ u.get_full_name|lower }} {{ u.username|lower }} {{ u.phone_display }} {{ u.phone }} {{ u.group.name|default:''|lower }}">
+      <td><a class="sd-person" href="{% url 'monitoring:student' u.pk %}">
+        <span class="sd-avatar">{{ u.initial }}</span>
+        <span><b>{{ u.get_full_name|default:u.username }}</b><small class="sd-mono">{{ u.phone_display|default:"—" }}</small></span>
+      </a></td>
+      <td>{% if u.group %}{{ u.group.name }}{% else %}<span class="sd-muted">Guruhsiz</span>{% endif %}</td>
+
+      {% if mode == "all" %}
+        <td>{% if u.access_state == "active" %}<span class="sd-status is-green">Faol</span>{% elif u.access_state == "blocked" %}<span class="sd-status is-red">Bloklangan</span>{% elif u.account_started_at and u.account_started_at > now %}<span class="sd-status is-amber">Hali boshlanmagan</span>{% else %}<span class="sd-status is-red">Muddati tugagan</span>{% endif %}</td>
+        <td>{% if u.unlimited %}<span class="dash-pill">Cheksiz</span>{% elif u.account_expires_at %}{{ u.account_expires_at|date:"d.m.Y" }}{% if u.expires_in %}<small class="sd-muted d-block">{{ u.expires_in }} qoldi</small>{% else %}<small class="sd-muted d-block">{{ u.expired_ago }} oldin tugagan</small>{% endif %}{% else %}<span class="sd-muted">Belgilanmagan</span>{% endif %}</td>
+      {% elif mode == "active" %}
+        <td>{% if u.account_started_at %}{{ u.account_started_at|date:"d.m.Y" }}{% else %}<span class="sd-muted">—</span>{% endif %}</td>
+        <td>{% if u.unlimited %}<span class="dash-pill">Cheksiz</span>{% else %}{{ u.account_expires_at|date:"d.m.Y" }}<small class="sd-muted d-block">{{ u.expires_in }} qoldi</small>{% endif %}</td>
+      {% elif mode == "expiring" %}
+        <td>{{ u.account_expires_at|date:"d.m.Y, H:i" }}</td>
+        <td><span class="dash-pill dash-pill--amber"><i class="fas fa-hourglass-half"></i> {{ u.expires_in }}</span></td>
+      {% else %}
+        <td>{{ u.account_expires_at|date:"d.m.Y, H:i" }}</td>
+        <td><span class="dash-pill dash-pill--rose">{{ u.expired_ago }} oldin</span></td>
+      {% endif %}
+
+      <td>{% if u.last_test %}{{ u.last_test|date:"d.m.Y H:i" }}{% else %}<span class="sd-muted">Test yechmagan</span>{% endif %}</td>
+      <td class="dash-right">
+        <a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' u.pk %}" title="Monitoring"><i class="fas fa-chart-line"></i></a>
+        <a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' u.pk %}">{% if mode == "expiring" or mode == "expired" %}Uzaytirish{% else %}Tahrirlash{% endif %}</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr class="dp-none"><td colspan="6" class="sd-empty"><i class="fas fa-user-slash"></i><p>{{ empty }}</p></td></tr>
+  {% endfor %}
+  </tbody>
+</table>

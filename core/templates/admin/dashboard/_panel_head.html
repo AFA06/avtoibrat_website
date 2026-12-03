@@ -1,0 +1,9 @@
+<header class="dp-head" data-head="{{ key }}">
+  <i class="fas {{ icon }} sd-ico sd-ico--{{ tone }}"></i>
+  <div class="dp-head__text">
+    <h2>{{ title }} <span class="dp-count">{{ count }}{% if unit %} {{ unit }}{% endif %}</span>{% if key == "real" and count %} <span class="sd-status is-green">{{ passed }} topshirdi</span> <span class="sd-status is-red">{{ failed }} yiqildi</span>{% endif %}</h2>
+    <p>{{ note }}{% if shown and shown < count %} <b>Oxirgi {{ shown }} tasi ko‘rsatilmoqda.</b>{% endif %}</p>
+  </div>
+  <label class="dp-search"><i class="fas fa-search"></i><input type="search" placeholder="Ism, telefon yoki guruh" aria-label="Ro‘yxatdan qidirish"></label>
+  <button type="button" class="dp-close" aria-label="Yopish" title="Yopish (Esc)"><i class="fas fa-times"></i></button>
+</header>
