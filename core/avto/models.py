@@ -1318,3 +1318,17 @@ class TopicQuestionOrder(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=('topic', 'question'), name='unique_topic_question_order')]
 from .news_models import News, NotificationRead  # noqa: E402,F401
+
+
+class TeacherAccess(models.Model):
+    """The admin's choice of what one teacher may do (see teacher_access.py)."""
+    SCOPE_CHOICES = (("own", "Faqat o‘z guruhlari"), ("all", "Barcha talabalar"))
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="teacher_access")
+    permissions = models.JSONField(default=list, blank=True)
+    scope = models.CharField(max_length=4, choices=SCOPE_CHOICES, default="own")
+    updated_at = models.DateTimeField(auto_now=True)
+    updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    def __str__(self):
+        return f"{self.user} · {len(self.permissions)} ta ruxsat"

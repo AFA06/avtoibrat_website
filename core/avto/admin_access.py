@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 
 from .models import Assignment, StudyGroup, User
+from .teacher_access import sees_all
 
 
 def school_admin_required(view):
@@ -21,17 +22,23 @@ def school_admin_required(view):
 
 def groups_for(staff):
     groups = StudyGroup.objects.all()
-    return groups if staff.is_superuser else groups.filter(teacher=staff)
+    return groups if sees_all(staff) else groups.filter(teacher=staff)
 
 
 def students_for(staff):
     students = User.objects.filter(is_staff=False, is_superuser=False)
-    return students if staff.is_superuser else students.filter(group__teacher=staff)
+    return students if sees_all(staff) else students.filter(group__teacher=staff)
+
+
+def assignable_students(staff):
+    """Students a teacher may put into a group: their own, plus anyone not in a group yet."""
+    students = User.objects.filter(is_staff=False, is_superuser=False, archived_at__isnull=True)
+    return students if sees_all(staff) else students.filter(Q(group__teacher=staff) | Q(group__isnull=True))
 
 
 def assignments_for(staff):
     assignments = Assignment.objects.all()
-    return assignments if staff.is_superuser else assignments.filter(
+    return assignments if sees_all(staff) else assignments.filter(
         Q(audience="group", group__teacher=staff)
         | Q(audience="express", recipient_scope="selected", created_by=staff)
     )

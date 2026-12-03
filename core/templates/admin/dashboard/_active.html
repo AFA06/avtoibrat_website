@@ -16,7 +16,7 @@
   <tbody>
   {% for u in rows %}
     <tr data-search="{{ u.get_full_name|lower }} {{ u.username|lower }} {{ u.phone_display }} {{ u.phone }} {{ u.group.name|default:''|lower }}" data-activity='{{ u.activity_json }}'>
-      <td><a class="sd-person" href="{% url 'monitoring:student' u.pk %}">
+      <td><a class="sd-person" {% if can.monitoring_view %}href="{% url 'monitoring:student' u.pk %}"{% endif %}>
         <span class="sd-avatar">{{ u.initial }}</span>
         <span><b>{{ u.get_full_name|default:u.username }}</b><small><span class="sd-mono">{{ u.phone_display|default:"—" }}</span> · {{ u.group.name|default:"Guruhsiz" }}</small></span>
       </a></td>
@@ -30,8 +30,8 @@
         <span><small>Kirish</small>{% if u.last_seen %}{{ u.last_seen|date:"d.m.Y H:i" }}{% else %}<em>yo‘q</em>{% endif %}</span>
       </td>
       <td class="dash-right">
-        <a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' u.pk %}" title="Monitoring"><i class="fas fa-chart-line"></i></a>
-        <a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' u.pk %}">Tahrirlash</a>
+        {% if can.monitoring_view %}<a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' u.pk %}" title="Monitoring"><i class="fas fa-chart-line"></i></a>{% endif %}
+        {% if can.students_edit %}<a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' u.pk %}">Tahrirlash</a>{% endif %}
       </td>
     </tr>
   {% empty %}

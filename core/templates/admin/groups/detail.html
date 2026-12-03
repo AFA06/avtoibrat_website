@@ -12,15 +12,15 @@
       <h1>{{ group.name }} <span class="sd-tag">{{ group.category }}</span></h1>
       <p>{{ group.branch }} · {% if group.lesson_time %}{{ group.lesson_time }} · {% endif %}O‘qituvchi: {% if group.teacher %}{{ group.teacher.get_full_name|default:group.teacher.username }}{% else %}biriktirilmagan{% endif %}</p>
     </div>
-    {% if request.user.is_superuser %}
+    {% if can.groups_manage or can.groups_members %}
     <div class="sd-head__actions">
-      <a class="sd-btn sd-btn--ghost" href="{% url 'groups:edit' group.pk %}"><i class="fas fa-pen"></i> Tahrirlash</a>
-      <button type="button" class="sd-btn sd-btn--primary" data-toggle-panel="add-students"><i class="fas fa-user-plus"></i> Talaba qo‘shish</button>
+      {% if can.groups_manage %}<a class="sd-btn sd-btn--ghost" href="{% url 'groups:edit' group.pk %}"><i class="fas fa-pen"></i> Tahrirlash</a>{% endif %}
+      {% if can.groups_members %}<button type="button" class="sd-btn sd-btn--primary" data-toggle-panel="add-students"><i class="fas fa-user-plus"></i> Talaba qo‘shish</button>{% endif %}
     </div>
     {% endif %}
   </header>
 
-  {% if request.user.is_superuser %}
+  {% if can.groups_members %}
   <section class="sd-panel sd-card" id="add-students" hidden>
     <h2>Mavjud talabalarni guruhga qo‘shish</h2>
     <form method="post" action="{% url 'groups:add_students' group.pk %}">
@@ -58,7 +58,7 @@
     </form>
     </section>
   <div class="lb lb--admin">
-    {% include "leaderboard/_board.html" with admin=True removable=request.user.is_superuser %}
+    {% include "leaderboard/_board.html" with admin=True removable=can.groups_members %}
     {% include "leaderboard/_rules.html" %}
   </div>
 </div></div>

@@ -11,7 +11,7 @@
       <h1>Talabalar</h1>
       <p>Hisoblarni yarating, guruhga biriktiring va kirish parollarini boshqaring.</p>
     </div>
-    <a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}"><i class="fas fa-plus"></i> Yangi talaba</a>
+    {% if can.students_add %}<a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}"><i class="fas fa-plus"></i> Yangi talaba</a>{% endif %}
   </header>
 
   <section class="sd-stats sd-stats--4">
@@ -39,7 +39,7 @@
         <button name="status" value="active" class="{% if status == 'active' %}is-on{% endif %}">Faol</button>
         <button name="status" value="expired" class="{% if status == 'expired' %}is-on{% endif %}">Muddati tugagan</button>
         <button name="status" value="blocked" class="{% if status == 'blocked' %}is-on{% endif %}">Bloklangan</button>
-        {% if request.user.is_superuser %}<button name="status" value="archived" class="{% if status == 'archived' %}is-on{% endif %}">Arxiv</button>{% endif %}
+        {% if can.students_archive %}<button name="status" value="archived" class="{% if status == 'archived' %}is-on{% endif %}">Arxiv</button>{% endif %}
       </div>
     </form>
 
@@ -51,10 +51,10 @@
       {% for s in page %}
         <tr class="{% if s.is_blocked %}is-blocked{% endif %}">
           <td>
-            {% if s.archived_at %}<span class="sd-person">{% else %}<a class="sd-person" href="{% url 'students:edit' s.pk %}">{% endif %}
+            {% if s.archived_at or not can.students_edit %}<span class="sd-person">{% else %}<a class="sd-person" href="{% url 'students:edit' s.pk %}">{% endif %}
               <span class="sd-avatar">{{ s.initial }}</span>
               <span><b>{{ s.get_full_name|default:s.username }}</b>{% if s.birth_date %}<small>{{ s.birth_date|date:"d.m.Y" }}</small>{% endif %}</span>
-            {% if s.archived_at %}</span>{% else %}</a>{% endif %}
+            {% if s.archived_at or not can.students_edit %}</span>{% else %}</a>{% endif %}
           </td>
           <td class="sd-mono">{% if s.phone %}+998 {{ s.phone_display }}{% else %}<span class="sd-muted">—</span>{% endif %}</td>
           <td>{% if s.group %}<b class="sd-group">{{ s.group.name }}</b> <span class="sd-tag">{{ s.group.category }}</span>{% else %}<span class="sd-muted">Biriktirilmagan</span>{% endif %}</td>
@@ -67,20 +67,24 @@
           </td>
           <td class="sd-row-actions">
             {% if s.archived_at %}
-              {% if request.user.is_superuser %}
+              {% if can.students_archive %}
               <form method="post" action="{% url 'students:restore' s.pk %}">
                 {% csrf_token %}<button type="submit" class="sd-btn sd-btn--ghost"><i class="fas fa-undo"></i> Arxivdan qaytarish</button>
               </form>
               {% endif %}
             {% else %}
-            <a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' s.pk %}">Tahrirlash</a>
+            {% if can.students_edit %}<a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' s.pk %}">Tahrirlash</a>{% endif %}
+            {% if can.students_edit or can.students_access or can.students_archive %}
             <div class="sd-dd">
               <button type="button" class="sd-kebab" data-menu aria-label="Yana"><i class="fas fa-ellipsis-v"></i></button>
               <div class="sd-menu">
+                {% if can.students_edit %}
                 <form method="post" action="{% url 'students:reset_password' s.pk %}" data-confirm="{{ s.first_name|default:s.username }} uchun yangi parol yaratilsinmi? Eski parol ishlamay qoladi.">
                   {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
                   <button ><i class="fas fa-key"></i> Parolni yangilash</button>
                 </form>
+                {% endif %}
+                {% if can.students_access %}
                 <div class="sd-menu__label">Kirish muddati</div>
                 {% for days, label in extend_choices.items %}
                 <form method="post" action="{% url 'students:extend' s.pk %}">
@@ -93,7 +97,8 @@
                   {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
                   <button ><i class="fas {% if s.is_blocked %}fa-user-check{% else %}fa-user-slash{% endif %}"></i> {% if s.is_blocked %}Faollashtirish{% else %}Bloklash{% endif %}</button>
                 </form>
-                {% if request.user.is_superuser %}
+                {% endif %}
+                {% if can.students_archive %}
                 <hr>
                 <form method="post" action="{% url 'students:archive' s.pk %}" data-confirm="{{ s.get_full_name|default:s.username }} arxivlansinmi? Hisob yopiladi, natijalari saqlanadi.">
                   {% csrf_token %}<button><i class="fas fa-archive"></i> Arxivlash</button>
@@ -102,13 +107,14 @@
               </div>
             </div>
             {% endif %}
+            {% endif %}
           </td>
         </tr>
       {% empty %}
         <tr><td colspan="5" class="sd-empty">
           <i class="fas fa-user-graduate"></i>
           {% if query or group_id or status %}<p>Qidiruv bo‘yicha hech narsa topilmadi.</p>
-          {% else %}<p>Hali talabalar yo‘q.</p><a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}">Birinchi talabani qo‘shing</a>{% endif %}
+          {% else %}<p>Hali talabalar yo‘q.</p>{% if can.students_add %}<a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}">Birinchi talabani qo‘shing</a>{% endif %}{% endif %}
         </td></tr>
       {% endfor %}
       </tbody>

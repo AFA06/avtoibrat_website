@@ -4,6 +4,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
+from . import teacher_access
 from .leaderboard import EXAM_BONUS, build
 from .models import (
     Answer, Branch, Question, StudyGroup, TestCategory, TestSession, TestType, User, UserAnswer,
@@ -120,7 +121,8 @@ class GroupPagesTests(LeaderboardFixture):
         for url in targets:
             self.assertEqual(self.client.get(url).status_code, 404, url)
         self.assertEqual(self.client.post(reverse("students:reset_password", args=[self.far.pk])).status_code, 404)
-        self.assertEqual(self.client.post(reverse("groups:delete", args=[self.group.pk])).status_code, 403)
+        self.assertEqual(self.client.post(reverse("groups:delete", args=[self.group.pk])).status_code, 302)
+        self.assertTrue(StudyGroup.objects.filter(pk=self.group.pk).exists())
         self.assertEqual(self.client.get(reverse("monitoring:student", args=[self.ali.pk])).status_code, 200)
         old_group = self.ali.group_id
         response = self.client.post(reverse("students:edit", args=[self.ali.pk]), {
@@ -266,6 +268,7 @@ class TeacherPagesTests(LeaderboardFixture):
         self.client.force_login(admin)
         credentials = self.client.post(reverse("teachers:create"), {
             "first_name": "Ibrat", "last_name": "Karimov", "username": "ibrat", "phone": "", "password": "Ibra1980",
+            "permissions": list(teacher_access.DEFAULT), "scope": "own",
         })
         self.assertContains(credentials, "Ibra1980")
         teacher = User.objects.get(username="ibrat")

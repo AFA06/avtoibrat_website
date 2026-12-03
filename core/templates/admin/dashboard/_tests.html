@@ -4,7 +4,7 @@
   <tbody>
   {% for s in rows %}
     <tr data-search="{{ s.user.get_full_name|lower }} {{ s.user.username|lower }} {{ s.user.phone_display }} {{ s.user.group.name|default:''|lower }} {{ s.title|lower }}">
-      <td><a class="sd-person" href="{% url 'monitoring:student' s.user_id %}">
+      <td><a class="sd-person" {% if can.monitoring_view %}href="{% url 'monitoring:student' s.user_id %}"{% endif %}>
         <span class="sd-avatar">{{ s.user.initial }}</span>
         <span><b>{{ s.user.get_full_name|default:s.user.username }}</b><small>{{ s.user.group.name|default:"Guruhsiz" }}</small></span>
       </a></td>
@@ -16,7 +16,7 @@
       <td class="{% if s.wrong %}dp-bad{% else %}sd-muted{% endif %}">{{ s.wrong }}{% if s.skipped %}<small class="sd-muted d-block">+{{ s.skipped }} javobsiz</small>{% endif %}</td>
       <td>{% if s.result == "passed" %}<span class="sd-status is-green">Topshirdi</span>{% elif s.result == "failed" %}<span class="sd-status is-red">Yiqildi</span>{% else %}<span class="sd-status is-green">Yakunlangan</span>{% endif %}</td>
       <td class="sd-mono">{{ s.finished_at|date:"d.m.Y H:i" }}</td>
-      <td class="dash-right"><a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:session' s.pk %}"><i class="fas fa-eye"></i> Javoblar</a></td>
+      <td class="dash-right">{% if can.monitoring_view %}<a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:session' s.pk %}"><i class="fas fa-eye"></i> Javoblar</a>{% endif %}</td>
     </tr>
   {% empty %}
     <tr class="dp-none"><td colspan="7" class="sd-empty"><i class="fas fa-clipboard"></i><p>{{ empty }}</p></td></tr>

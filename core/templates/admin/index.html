@@ -4,13 +4,14 @@
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/students.css' %}">{% endblock %}
 
 {% block page_content %}<div class="container-fluid"><div class="sd dash">
+  {% include "admin/students/_messages.html" %}
   <header class="sd-head">
     <div>
       <h1>Boshqaruv paneli</h1>
       <p>Talabalar, testlar va akkauntlar bo‘yicha umumiy holat.</p>
     </div>
     <div class="sd-head__actions">
-      <a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}"><i class="fas fa-plus"></i> Yangi talaba</a>
+      {% if can.students_add %}<a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}"><i class="fas fa-plus"></i> Yangi talaba</a>{% endif %}
     </div>
   </header>
 
@@ -29,7 +30,7 @@
     <section class="sd-panel dp" id="dash-proof" hidden aria-live="polite">
       {% include "admin/dashboard/_panel_head.html" with key="all" icon="fa-user-graduate" tone="green" title="Barcha talabalar" count=students.total note="Arxivlanmagan barcha talabalar — akkaunt holati va oxirgi testi bilan." %}
       <div class="dp-body" data-body="all">{% include "admin/dashboard/_students.html" with rows=p.students.all mode="all" empty="Hali talaba qo‘shilmagan." %}
-        <div class="dp-foot"><a class="sd-btn sd-btn--ghost" href="{% url 'students:list' %}">Talabalar bo‘limiga o‘tish <i class="fas fa-arrow-right"></i></a></div></div>
+        {% if can.students_view %}<div class="dp-foot"><a class="sd-btn sd-btn--ghost" href="{% url 'students:list' %}">Talabalar bo‘limiga o‘tish <i class="fas fa-arrow-right"></i></a></div>{% endif %}</div>
 
       {% include "admin/dashboard/_panel_head.html" with key="joined" icon="fa-user-plus" tone="violet" title="Yangi qo‘shilgan talabalar" count=joined_today unit="bugun" note="Saytga yangi qo‘shilgan talabalar: qachon, kim qo‘shgani va tizimga kirgan-kirmagani." %}
       <div class="dp-body" data-body="joined">{% include "admin/dashboard/_joined.html" with rows=p.joined tabs=p.joined_tabs %}</div>
@@ -59,13 +60,13 @@
           <tbody>
           {% for r in p.accuracy %}
             <tr data-search="{{ r.student.get_full_name|lower }} {{ r.student.username|lower }} {{ r.student.group.name|default:''|lower }}">
-              <td><a class="sd-person" href="{% url 'monitoring:student' r.student.pk %}"><span class="sd-avatar">{{ r.student.initial }}</span>
+              <td><a class="sd-person" {% if can.monitoring_view %}href="{% url 'monitoring:student' r.student.pk %}"{% endif %}><span class="sd-avatar">{{ r.student.initial }}</span>
                 <span><b>{{ r.student.get_full_name|default:r.student.username }}</b><small>{{ r.student.group.name|default:"Guruhsiz" }}</small></span></a></td>
               <td>{{ r.total }}</td>
               <td class="dp-ok">{{ r.correct }}</td>
               <td class="{% if r.wrong %}dp-bad{% else %}sd-muted{% endif %}">{{ r.wrong }}</td>
               <td class="dp-score"><span class="dp-meter {% if r.percent < 70 %}is-low{% elif r.percent < 90 %}is-mid{% endif %}"><i style="width: {{ r.percent }}%"></i></span><b>{{ r.percent }}%</b></td>
-              <td class="dash-right"><a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' r.student.pk %}"><i class="fas fa-chart-line"></i> Monitoring</a></td>
+              <td class="dash-right">{% if can.monitoring_view %}<a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' r.student.pk %}"><i class="fas fa-chart-line"></i> Monitoring</a>{% endif %}</td>
             </tr>
           {% empty %}
             <tr class="dp-none"><td colspan="6" class="sd-empty"><i class="fas fa-bullseye"></i><p>Hali javob berilmagan.</p></td></tr>
@@ -107,7 +108,7 @@
       <table class="dash-table"><tbody>
         {% for s in recent_tests %}
           <tr>
-            <td><a href="{% url 'monitoring:student' s.user_id %}">{{ s.user.get_full_name|default:s.user.username }}</a></td>
+            <td><a {% if can.monitoring_view %}href="{% url 'monitoring:student' s.user_id %}"{% endif %}>{{ s.user.get_full_name|default:s.user.username }}</a></td>
             <td class="sd-muted">{{ s.title }}</td>
             <td><span class="dash-pill {% if s.test_kind == 'real' %}dash-pill--rose{% endif %}">{{ s.get_test_kind_display }}</span></td>
             <td class="sd-muted dash-right">{{ s.finished_at|date:"d.m H:i" }}</td>
@@ -120,7 +121,7 @@
       <header><h2>Tez orada muddati tugaydi</h2></header>
       <table class="dash-table"><tbody>
         {% for u in students.expiring %}
-          <tr><td><a href="{% url 'students:edit' u.pk %}">{{ u.get_full_name|default:u.username }}</a></td>
+          <tr><td><a {% if can.students_edit %}href="{% url 'students:edit' u.pk %}"{% endif %}>{{ u.get_full_name|default:u.username }}</a></td>
               <td class="dash-right"><span class="dash-pill dash-pill--amber">{{ u.account_expires_at|date:"d.m.Y" }}</span></td></tr>
         {% empty %}<tr><td class="sd-muted">Yaqin kunlarda tugaydigan akkaunt yo‘q</td></tr>{% endfor %}
       </tbody></table>

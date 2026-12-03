@@ -20,29 +20,35 @@
             <i class="nav-icon fas fa-th-large"></i><p>{% trans 'Dashboard' %}</p>
           </a>
         </li>
+        {% if can.students_view %}
         <li class="nav-item">
           <a href="{% url 'students:list' %}" class="nav-link {% if '/admin/students/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-user-graduate"></i><p>Talabalar</p>
           </a>
         </li>
+        {% endif %}
+        {% if can.groups_view %}
         <li class="nav-item">
           <a href="{% url 'groups:list' %}" class="nav-link {% if '/admin/groups/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-users"></i><p>Guruhlar</p>
           </a>
         </li>
+        {% endif %}
 
-        {% if request.user.is_superuser %}
+        {% if can.express_manage %}
         <li class="nav-item">
           <a href="{% url 'express:list' %}" class="nav-link {% if '/admin/express/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-bolt"></i><p>Express</p>
           </a>
         </li>
         {% endif %}
+        {% if can.tasks_view %}
         <li class="nav-item">
           <a href="{% url 'assignments:list' %}" class="nav-link {% if '/admin/assignments/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-tasks"></i><p>Vazifalar</p>
           </a>
         </li>
+        {% endif %}
         {% if request.user.is_superuser %}
         <li class="nav-item">
           <a href="{% url 'questions:list' %}" class="nav-link {% if '/admin/questions/' in request.path %}active{% endif %}">
@@ -58,11 +64,13 @@
           </a>
         </li>
         {% endif %}
+        {% if can.monitoring_view %}
         <li class="nav-item">
           <a href="{% url 'monitoring:overview' %}" class="nav-link {% if '/admin/monitoring/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-chart-line"></i><p>Monitoring</p>
           </a>
         </li>
+        {% endif %}
         {% if request.user.is_superuser %}
         <li class="nav-item">
           <a href="{% url 'teachers:list' %}" class="nav-link {% if '/admin/teachers/' in request.path %}active{% endif %}">
@@ -70,18 +78,22 @@
           </a>
         </li>
         {% endif %}
+        {% if can.leaderboard_view %}
         <li class="nav-item">
           <a href="{% url 'admin_leaderboard' %}" class="nav-link {% if '/admin/leaderboard/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-trophy"></i><p>Reyting</p>
           </a>
         </li>
+        {% endif %}
 
-        {% if request.user.is_superuser %}
+        {% if can.news_manage %}
         <li class="nav-item">
           <a href="{% url 'news_admin:list' %}" class="nav-link {% if '/admin/news/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-bullhorn"></i><p>Yangiliklar</p>
           </a>
         </li>
+        {% endif %}
+        {% if request.user.is_superuser %}
         <li class="nav-item">
           <a href="{% url 'website:overview' %}" class="nav-link {% if '/admin/website/' in request.path or '/avto/graduateachievement/' in request.path or '/avto/teammember/' in request.path or '/avto/testimonial/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-globe"></i><p>Sayt kontenti</p>

@@ -1,20 +1,22 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}">{% endblock %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/teachers.css' %}">{% endblock %}
 {% block page_content %}
 <div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
   <a class="sd-back" href="{% url 'teachers:list' %}"><i class="fas fa-arrow-left"></i> O‘qituvchilar</a>
   <header class="sd-head"><div>
     <h1>{% if teacher %}{{ teacher.get_full_name }}{% else %}Yangi o‘qituvchi{% endif %}</h1>
-    <p>O‘qituvchi admin panelga login va parol bilan kiradi.</p>
+    <p>Login va parol bering, so‘ng o‘qituvchi panelda nimalarni ko‘rishi va qila olishini belgilang.</p>
   </div></header>
 
-  <form method="post" novalidate data-suggest-url="{% url 'students:suggest_password' %}">
+  <form method="post" novalidate data-suggest-url="{% url 'students:suggest_password' %}" data-teacher-form>
     {% csrf_token %}
-    {{ form.non_field_errors }}
+    {% if form.non_field_errors %}<div class="sd-flash sd-flash--error">{{ form.non_field_errors }}</div>{% endif %}
+
     <section class="sd-panel sd-card">
-      <h2>Ma’lumotlar</h2>
+      <h2><i class="fas fa-id-card tc-h-ico"></i> Kirish ma’lumotlari</h2>
       <div class="sd-grid">
         {% include "admin/students/_field.html" with f=form.first_name %}
         {% include "admin/students/_field.html" with f=form.last_name %}
@@ -26,18 +28,77 @@
           {% for e in form.phone.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
         </div>
       </div>
-    </section>
-    <section class="sd-panel sd-card">
-      <h2>Kirish paroli</h2>
       <div class="sd-field {% if form.password.errors %}has-error{% endif %}">
+        <label for="id_password">{% if teacher %}Yangi parol{% else %}Parol{% endif %}</label>
         <div class="sd-password">
-          <input type="text" id="id_password" name="password" autocomplete="new-password" minlength="6" maxlength="64" aria-label="Vaqtinchalik parol">
+          <input type="text" id="id_password" name="password" autocomplete="new-password" minlength="6" maxlength="64">
           <button type="button" class="sd-btn sd-btn--ghost" id="generate-password"><i class="fas fa-random"></i> Generatsiya</button>
         </div>
-        <small>{% if teacher %}Bo‘sh qoldirilsa, joriy parol saqlanadi.{% else %}Bo‘sh qoldirilsa, vaqtinchalik parol yaratiladi.{% endif %}</small>
+        <p class="sd-help">{% if teacher %}Bo‘sh qoldirilsa, joriy parol o‘zgarmaydi.{% else %}Bo‘sh qoldirilsa, parol avtomatik yaratiladi.{% endif %} Saqlangandan keyin login va parol bir marta ko‘rsatiladi — o‘qituvchiga bering. Birinchi kirishda u parolni o‘zi almashtiradi.</p>
         {% for e in form.password.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
       </div>
+      <div class="tc-hint"><i class="fas fa-info-circle"></i> O‘qituvchi kirish sahifasida <b>«Xodim»</b>ni tanlab, shu login va parol bilan kiradi.</div>
     </section>
+
+    <section class="sd-panel sd-card">
+      <div class="tc-perm-head">
+        <h2><i class="fas fa-user-shield tc-h-ico"></i> Ruxsatlar <span class="tc-count"><b data-perm-count>0</b> / {{ form.fields.permissions.choices|length }}</span></h2>
+        <div class="tc-presets">
+          <span class="sd-muted">Tayyor to‘plam:</span>
+          {% for key, p in presets.items %}<button type="button" class="tc-preset" data-preset="{{ p.codes|join:',' }}">{{ p.label }}</button>{% endfor %}
+          <button type="button" class="tc-preset tc-preset--none" data-preset="">Hammasini o‘chirish</button>
+        </div>
+      </div>
+      <p class="sd-help tc-mt0">Yoqilmagan bo‘limlar o‘qituvchi panelida umuman ko‘rinmaydi, havolani bilsa ham ochilmaydi.</p>
+      <div class="tc-sections">
+        {% for sec in sections %}
+        <div class="tc-sec" data-section>
+          <header>
+            <span class="tc-sec__ico"><i class="fas {{ sec.icon }}"></i></span>
+            <b>{{ sec.title }}</b>
+            <label class="tc-switch tc-switch--sec" title="Bo‘limdagi hammasi"><input type="checkbox" data-section-all aria-label="{{ sec.title }}: hammasi"><span></span></label>
+          </header>
+          {% for p in sec.perms %}
+          <label class="tc-perm">
+            <span class="tc-switch"><input type="checkbox" name="permissions" value="{{ p.code }}" {% if p.on %}checked{% endif %} {% if p.needs %}data-needs="{{ p.needs }}"{% endif %}><span></span></span>
+            <span class="tc-perm__text"><b>{{ p.label }}</b>{% if p.help %}<small>{{ p.help }}</small>{% endif %}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <p class="sd-help">Savollar, konspektlar, belgilar, sayt kontenti, zaxira nusxa va o‘qituvchilar bo‘limi faqat administrator uchun.</p>
+    </section>
+
+    <section class="sd-panel sd-card">
+      <h2><i class="fas fa-eye tc-h-ico"></i> Ko‘rish doirasi</h2>
+      <div class="tc-scopes">
+        {% for key, label, help in scopes %}
+        <label class="tc-scope">
+          <input type="radio" name="scope" value="{{ key }}" {% if scope == key %}checked{% endif %}>
+          <span><b>{{ label }}</b><small>{{ help }}</small></span>
+        </label>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="sd-panel sd-card">
+      <div class="tc-perm-head">
+        <h2><i class="fas fa-users tc-h-ico"></i> Guruhlari <span class="tc-count"><b data-group-count>0</b> ta tanlandi</span></h2>
+        {% if groups %}<label class="sd-search"><i class="fas fa-search"></i><input type="search" data-filter-input=".tc-group" placeholder="Guruh qidirish…" autocomplete="off"></label>{% endif %}
+      </div>
+      <p class="sd-help tc-mt0">Belgilangan guruhlar shu o‘qituvchiga biriktiriladi. Belgi olib tashlansa, guruh o‘qituvchisiz qoladi.</p>
+      <div class="tc-groups">
+        {% for row in groups %}
+        <label class="tc-group">
+          <input type="checkbox" name="groups" value="{{ row.group.pk }}" {% if row.on %}checked{% endif %}>
+          <span><b>{{ row.group.name }}</b> <span class="sd-tag">{{ row.group.category }}</span><small>{{ row.group.branch.name }}{% if row.elsewhere %} · hozir: {{ row.elsewhere.get_full_name|default:row.elsewhere.username }}{% endif %}</small></span>
+          {% if row.elsewhere %}<em class="tc-move" title="Tanlansa, guruh shu o‘qituvchiga o‘tadi">o‘tkaziladi</em>{% endif %}
+        </label>
+        {% empty %}<p class="sd-muted">Hali guruh yo‘q. Guruhlar bo‘limida yarating.</p>{% endfor %}
+      </div>
+    </section>
+
     <div class="sd-submit">
       <button type="submit" class="sd-btn sd-btn--primary"><i class="fas fa-check"></i> Saqlash</button>
       <a class="sd-btn sd-btn--ghost" href="{% url 'teachers:list' %}">Bekor qilish</a>
@@ -46,4 +107,4 @@
 </div></div>
 {% endblock %}
 
-{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script>{% endblock %}
+{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script><script src="{% static 'admin/teachers.js' %}"></script>{% endblock %}

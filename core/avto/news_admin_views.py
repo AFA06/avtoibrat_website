@@ -6,7 +6,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .admin_access import school_admin_required
+from .teacher_access import teacher_can
 from .models import User
 from .news_forms import NewsForm
 from .news_models import News, NotificationRead
@@ -50,7 +50,7 @@ def _with_reach(posts):
     return posts
 
 
-@school_admin_required
+@teacher_can("news_manage")
 def news_list(request):
     posts = list(News.objects.prefetch_related("groups").select_related("created_by"))
     counts = {key: 0 for key, _ in STATUS_TABS if key}
@@ -68,7 +68,7 @@ def news_list(request):
     ))
 
 
-@school_admin_required
+@teacher_can("news_manage")
 def news_form(request, pk=None):
     post = get_object_or_404(News, pk=pk) if pk else None
     old_image = post.image.name if post and post.image else ""
@@ -111,7 +111,7 @@ def news_form(request, pk=None):
     ))
 
 
-@school_admin_required
+@teacher_can("news_manage")
 @require_POST
 def news_action(request, pk, action):
     post = get_object_or_404(News, pk=pk)

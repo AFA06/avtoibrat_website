@@ -11,7 +11,7 @@
       <h1>Vazifalar</h1>
       <p>Express, guruh yoki alohida talabalar uchun aniq biletlar va mavzularni belgilang.</p>
     </div>
-    <a class="sd-btn sd-btn--primary" href="{% url 'assignments:create' %}"><i class="fas fa-plus"></i> Yangi vazifa</a>
+    {% if can.tasks_manage %}<a class="sd-btn sd-btn--primary" href="{% url 'assignments:create' %}"><i class="fas fa-plus"></i> Yangi vazifa</a>{% endif %}
   </header>
 
   <section class="sd-stats sd-stats--2">
@@ -45,14 +45,14 @@
           </td>
           <td class="sd-row-actions">
             <a class="sd-btn sd-btn--ghost" href="{% url 'assignments:detail' a.pk %}">Natijalar</a>
-            <a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' a.pk %}">Tahrirlash</a>
+            {% if can.tasks_manage %}<a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' a.pk %}">Tahrirlash</a>{% endif %}
           </td>
         </tr>
       {% empty %}
         <tr><td colspan="6" class="sd-empty">
           <i class="fas fa-tasks"></i>
           <p>Hali vazifa yo‘q.</p>
-          <a class="sd-btn sd-btn--primary" href="{% url 'assignments:create' %}">Birinchi vazifani yarating</a>
+          {% if can.tasks_manage %}<a class="sd-btn sd-btn--primary" href="{% url 'assignments:create' %}">Birinchi vazifani yarating</a>{% endif %}
         </td></tr>
       {% endfor %}
       </tbody>

@@ -2,7 +2,6 @@
 from datetime import timedelta
 
 from django.contrib import admin, messages
-from django.contrib.admin.views.decorators import staff_member_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
@@ -12,8 +11,9 @@ from django.utils.cache import add_never_cache_headers
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
+from .teacher_access import can, sees_all, teacher_can
 from . import lockout
-from .admin_access import groups_for, school_admin_required, students_for
+from .admin_access import groups_for, students_for
 from .models import User, normalize_phone
 from .student_forms import StudentForm, generate_password
 
@@ -63,11 +63,13 @@ def _editable_student(request, pk):
     return get_object_or_404(students_for(request.user), pk=pk, archived_at__isnull=True)
 
 
-@staff_member_required
+@teacher_can("students_view")
 def student_list(request):
     query = request.GET.get("q", "").strip()
     group_id = request.GET.get("group", "")
     status = request.GET.get("status", "")
+    if status == "archived" and not can(request.user, "students_archive"):
+        status = ""
 
     students = students_for(request.user).select_related("group__branch")
     if query:
@@ -103,9 +105,9 @@ def student_list(request):
     ))
 
 
-@staff_member_required
+@teacher_can("students_add")
 def student_create(request):
-    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not request.user.is_superuser, initial={"group": request.GET.get("group")})
+    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not sees_all(request.user), initial={"group": request.GET.get("group")})
     if request.method == "POST" and form.is_valid():
         student = form.save()
         User.objects.filter(pk=student.pk).update(created_by=request.user)
@@ -113,10 +115,10 @@ def student_create(request):
     return render(request, "admin/students/form.html", _page(request, "Yangi talaba", form=form, student=None))
 
 
-@staff_member_required
+@teacher_can("students_edit")
 def student_edit(request, pk):
     student = _editable_student(request, pk)
-    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not request.user.is_superuser, instance=student)
+    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not sees_all(request.user), instance=student)
     if request.method == "POST" and form.is_valid():
         student = form.save()
         if form.temporary_password:
@@ -130,7 +132,7 @@ def student_edit(request, pk):
     ))
 
 
-@staff_member_required
+@teacher_can("students_access")
 @require_POST
 def student_toggle(request, pk):
     student = _editable_student(request, pk)
@@ -142,7 +144,7 @@ def student_toggle(request, pk):
     return _return_to_students(request)
 
 
-@staff_member_required
+@teacher_can("students_access")
 @require_POST
 def student_extend(request, pk):
     """Open-ended by default; the teacher pushes the end date out until the student is done."""
@@ -164,7 +166,7 @@ def student_extend(request, pk):
     return _return_to_students(request)
 
 
-@staff_member_required
+@teacher_can("students_edit")
 @require_POST
 def student_reset_password(request, pk):
     student = _editable_student(request, pk)
@@ -176,7 +178,7 @@ def student_reset_password(request, pk):
     return _temporary_credentials(request, student.phone_display, password, "students:list")
 
 
-@staff_member_required
+@teacher_can("students_edit")
 @require_POST
 def student_remove_device(request, pk, device_id):
     """Forget one of the student's devices, freeing a place so they can sign in on a new one."""
@@ -186,7 +188,7 @@ def student_remove_device(request, pk, device_id):
     return redirect("students:edit", pk=student.pk)
 
 
-@school_admin_required
+@teacher_can("students_archive")
 @require_POST
 def student_archive(request, pk):
     student = get_object_or_404(students_for(request.user).select_related("group__branch"), pk=pk)
@@ -197,7 +199,7 @@ def student_archive(request, pk):
     return redirect("students:list")
 
 
-@school_admin_required
+@teacher_can("students_archive")
 @require_POST
 def student_restore(request, pk):
     student = get_object_or_404(students_for(request.user), pk=pk, archived_at__isnull=False)
@@ -208,7 +210,7 @@ def student_restore(request, pk):
     return redirect("students:list")
 
 
-@staff_member_required
+@teacher_can("students_add", "students_edit")
 @require_GET
 def suggest_password(request):
     response = JsonResponse({"password": generate_password()})

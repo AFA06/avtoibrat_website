@@ -5,9 +5,10 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from .teacher_access import teacher_can
 from .assignments import finished_per_day, progress
 from .models import Assignment, TestSession
-from .admin_access import school_admin_required, students_for
+from .admin_access import students_for
 from .student_views import _page
 
 
@@ -45,7 +46,7 @@ def _roster(staff, today, tasks):
     return students
 
 
-@school_admin_required
+@teacher_can("express_manage")
 def express_list(request):
     today = timezone.localdate()
     target = daily_target(today)
@@ -61,7 +62,7 @@ def express_list(request):
     ))
 
 
-@school_admin_required
+@teacher_can("express_manage")
 @require_POST
 def express_add(request):
     added = students_for(request.user).filter(
@@ -74,7 +75,7 @@ def express_add(request):
     return redirect("express:list")
 
 
-@school_admin_required
+@teacher_can("express_manage")
 @require_POST
 def express_remove(request, pk):
     removed = students_for(request.user).filter(pk=pk, is_express=True).update(is_express=False)

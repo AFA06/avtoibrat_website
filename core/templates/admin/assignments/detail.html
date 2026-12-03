@@ -13,7 +13,7 @@
       <p>{{ assignment.audience_label }} · {{ assignment.content_label }} · {{ assignment.start_date|date:"d.m.Y" }} – {% if assignment.due_at %}{{ assignment.due_at|date:"d.m.Y H:i" }}{% else %}muddatsiz{% endif %}{% if assignment.note %}<br>{{ assignment.note }}{% endif %}</p>
     </div>
     <div class="sd-head__actions">
-      <a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' assignment.pk %}"><i class="fas fa-pen"></i> Tahrirlash</a>
+      {% if can.tasks_manage %}<a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' assignment.pk %}"><i class="fas fa-pen"></i> Tahrirlash</a>{% endif %}
     </div>
   </header>
 
@@ -63,7 +63,7 @@
         <tr><td colspan="4" class="sd-empty">
           <i class="fas fa-user-graduate"></i>
           <p>Bu vazifani hozir oladigan talabalar yo‘q. Talabalar tanlovini yoki ularning guruh/Express holatini tekshiring.</p>
-          {% if assignment.audience == "express" %}<a class="sd-btn sd-btn--primary" href="{% url 'express:list' %}">Talaba qo‘shish</a>{% endif %}
+          {% if assignment.audience == "express" and can.express_manage %}<a class="sd-btn sd-btn--primary" href="{% url 'express:list' %}">Talaba qo‘shish</a>{% endif %}
         </td></tr>
       {% endfor %}
       </tbody>

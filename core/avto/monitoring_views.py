@@ -1,8 +1,8 @@
 """Admin → Monitoring: pick a group, see every student's practice, drill into one student."""
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, render
 
+from .teacher_access import teacher_can
 from . import monitoring
 from .admin_access import groups_for, students_for
 from .models import Question, TestSession
@@ -53,7 +53,7 @@ def _sort(activities, key):
     return sorted(activities, key=keys.get(key, keys["attention"]))
 
 
-@staff_member_required
+@teacher_can("monitoring_view")
 def overview(request):
     """Step 1: choose a group."""
     activity = collect(students_for(request.user).select_related("group"), GROUP_DAYS)
@@ -70,7 +70,7 @@ def overview(request):
     ))
 
 
-@staff_member_required
+@teacher_can("monitoring_view")
 def group_monitor(request, pk=None):
     """Step 2: every student of the group with their regularity at a glance."""
     group = get_object_or_404(groups_for(request.user).select_related("teacher", "branch"), pk=pk) if pk else None
@@ -93,7 +93,7 @@ def group_monitor(request, pk=None):
     ))
 
 
-@staff_member_required
+@teacher_can("monitoring_view")
 def student_monitor(request, pk):
     """Step 3: everything about one student."""
     student = get_object_or_404(students_for(request.user).select_related("group__teacher"), pk=pk)
@@ -113,7 +113,7 @@ def student_monitor(request, pk):
     ))
 
 
-@staff_member_required
+@teacher_can("monitoring_view")
 def session_detail(request, pk):
     """One test, question by question."""
     session = get_object_or_404(TestSession.objects.select_related("user", "category"), pk=pk, user__in=students_for(request.user))

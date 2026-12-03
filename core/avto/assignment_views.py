@@ -1,11 +1,11 @@
 """School task editor and audience-scoped assignment results."""
 from django.contrib import messages
-from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.db import transaction
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from .teacher_access import teacher_can
 from .assignments import progress, summary, selection_items
 from .assignment_forms import AssignmentForm, LegacyAssignmentForm
 from .admin_access import assignments_for
@@ -21,7 +21,7 @@ def _with_summary(assignment, today):
     return assignment
 
 
-@staff_member_required
+@teacher_can("tasks_view")
 def assignment_list(request):
     today = timezone.localdate()
     assignments = [_with_summary(a, today) for a in assignments_for(request.user).select_related("group", "created_by").prefetch_related("bilets", "topics")]
@@ -31,7 +31,7 @@ def assignment_list(request):
     ))
 
 
-@staff_member_required
+@teacher_can("tasks_manage")
 def assignment_form(request, pk=None):
     assignment = get_object_or_404(assignments_for(request.user), pk=pk) if pk else None
     converting = bool(assignment and not assignment.is_selection and request.GET.get("select") == "1")
@@ -54,7 +54,7 @@ def assignment_form(request, pk=None):
     ))
 
 
-@staff_member_required
+@teacher_can("tasks_view")
 def assignment_detail(request, pk):
     assignment = get_object_or_404(assignments_for(request.user).select_related("group", "created_by").prefetch_related("bilets", "topics"), pk=pk)
     today = timezone.localdate()
@@ -66,7 +66,7 @@ def assignment_detail(request, pk):
     ))
 
 
-@staff_member_required
+@teacher_can("tasks_manage")
 @require_POST
 def assignment_delete(request, pk):
     assignment = get_object_or_404(assignments_for(request.user), pk=pk)

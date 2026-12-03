@@ -98,7 +98,9 @@ class StudentSectionTests(TestCase):
         category = TestCategory.objects.create(nomi="Bilet")
         attempt = TestSession.objects.create(user=student, category=category, test_kind="shablon")
         archive = reverse("students:archive", args=[student.pk])
-        self.assertEqual(self.client.post(archive).status_code, 403)
+        self.client.post(archive)  # a standard teacher may not archive
+        student.refresh_from_db()
+        self.assertIsNone(student.archived_at)
         self.client.force_login(User.objects.create_superuser(username="owner", password="x"))
         self.client.post(archive)
         student.refresh_from_db()

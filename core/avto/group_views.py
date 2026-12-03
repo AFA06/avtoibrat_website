@@ -1,14 +1,14 @@
 """Admin panel: study groups (list, create, edit, delete, group page) and the leaderboard."""
 from django import forms
 from django.contrib import messages
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Count, F, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from .teacher_access import can, teacher_can
 from .leaderboard import PERIODS, SORTS, build, split_podium
 from .models import StudyGroup, User
-from .admin_access import groups_for, school_admin_required, students_for
+from .admin_access import assignable_students, groups_for, students_for
 from .student_views import _page
 
 
@@ -33,9 +33,17 @@ class GroupForm(forms.ModelForm):
             "branch": "Filial", "teacher": "O‘qituvchi",
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, staff=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.staff = staff
         self.fields["teacher"].queryset = User.objects.filter(is_staff=True).order_by("first_name")
+        if staff is not None and not staff.is_superuser:
+            # Only the admin hands groups to teachers: a teacher's new group is theirs, an existing one keeps its teacher.
+            owner = self.instance.teacher_id if self.instance.pk else staff.pk
+            self.fields["teacher"].queryset = User.objects.filter(pk=owner)
+            self.fields["teacher"].disabled = True
+            self.fields["teacher"].required = False
+            self.initial["teacher"] = owner
         self.fields["teacher"].empty_label = "— Biriktirilmagan —"
         self.fields["teacher"].label_from_instance = lambda u: u.get_full_name() or u.username
         if self.instance.pk:
@@ -56,6 +64,8 @@ class GroupForm(forms.ModelForm):
     def save(self, commit=True):
         group = super().save(commit=False)
         group.lesson_days = "".join(sorted(self.cleaned_data["lesson_days"]))
+        if self.staff is not None and not self.staff.is_superuser and not self.instance.pk:
+            group.teacher = self.staff
         if commit:
             group.save()
         return group
@@ -76,7 +86,7 @@ def _summaries(groups, students):
     return groups
 
 
-@staff_member_required
+@teacher_can("groups_view")
 def group_list(request):
     query = request.GET.get("q", "").strip()
     category = request.GET.get("category", "")
@@ -97,10 +107,10 @@ def group_list(request):
     ))
 
 
-@school_admin_required
+@teacher_can("groups_manage")
 def group_form(request, pk=None):
     group = get_object_or_404(groups_for(request.user), pk=pk) if pk else None
-    form = GroupForm(request.POST or None, instance=group)
+    form = GroupForm(request.POST or None, instance=group, staff=request.user)
     if request.method == "POST" and form.is_valid():
         saved = form.save()
         messages.success(request, f"«{saved.name}» guruhi saqlandi.")
@@ -111,7 +121,7 @@ def group_form(request, pk=None):
     ))
 
 
-@staff_member_required
+@teacher_can("groups_view")
 def group_detail(request, pk):
     group = get_object_or_404(groups_for(request.user).select_related("branch", "teacher"), pk=pk)
     period = request.GET.get("period", "all")
@@ -124,18 +134,18 @@ def group_detail(request, pk):
         group=group, rows=rows, podium=podium, rest=rest, period=period, sort=sort,
         periods=PERIODS, sorts=SORTS, period_label=PERIODS.get(period, PERIODS['all'])[0].lower(),
         accuracy_avg=round(sum(accuracies) / len(accuracies)) if accuracies else None,
-        candidates=(students_for(request.user).exclude(group=group).order_by(F("group").asc(nulls_first=True), "first_name")
-                    if request.user.is_superuser else []),
+        candidates=(assignable_students(request.user).exclude(group=group).order_by(F("group").asc(nulls_first=True), "first_name")
+                    if can(request.user, "groups_members") else []),
         solved_total=sum(r.solved for r in rows),
         active_count=sum(1 for r in rows if r.tests),
     ))
 
 
-@school_admin_required
+@teacher_can("groups_members")
 @require_POST
 def group_add_students(request, pk):
     group = get_object_or_404(groups_for(request.user), pk=pk)
-    moved = students_for(request.user).filter(pk__in=request.POST.getlist("students")).update(group=group)
+    moved = assignable_students(request.user).filter(pk__in=request.POST.getlist("students")).update(group=group)
     if moved:
         messages.success(request, f"{moved} ta talaba «{group.name}» guruhiga qo‘shildi.")
     else:
@@ -143,7 +153,7 @@ def group_add_students(request, pk):
     return redirect("groups:detail", pk=group.pk)
 
 
-@school_admin_required
+@teacher_can("groups_members")
 @require_POST
 def group_remove_student(request, pk, student_id):
     group = get_object_or_404(groups_for(request.user), pk=pk)
@@ -152,7 +162,7 @@ def group_remove_student(request, pk, student_id):
     return redirect("groups:detail", pk=group.pk)
 
 
-@school_admin_required
+@teacher_can("groups_manage")
 @require_POST
 def group_delete(request, pk):
     group = get_object_or_404(groups_for(request.user), pk=pk)
@@ -162,7 +172,7 @@ def group_delete(request, pk):
     return redirect("groups:list")
 
 
-@staff_member_required
+@teacher_can("leaderboard_view")
 def leaderboard(request):
     group_id = request.GET.get("group", "")
     period = request.GET.get("period", "all")

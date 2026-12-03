@@ -42,7 +42,9 @@ class AdminPanelTests(TestCase):
         for url in expected:
             with self.subTest(url=url):
                 self.assertEqual(self.sidebar_links(self.client.get(url)), expected)
-        for name in ("express:list", "questions:list", "signs:list", "lectures:list"):
+        # Express is a permission the admin can switch on; it is off for a standard teacher.
+        self.assertRedirects(self.client.get(reverse("express:list")), reverse("admin:index"), fetch_redirect_response=False)
+        for name in ("questions:list", "signs:list", "lectures:list"):
             self.assertEqual(self.client.get(reverse(name)).status_code, 403)
 
     def test_retired_pages_cannot_be_opened_or_used_to_delete_data(self):

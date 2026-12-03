@@ -1,12 +1,12 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}">{% endblock %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/teachers.css' %}">{% endblock %}
 {% block page_content %}
 <div class="container-fluid"><div class="sd">
   {% include "admin/students/_messages.html" %}
   <header class="sd-head">
-    <div><h1>O‘qituvchilar</h1><p>O‘qituvchi yarating, so‘ng guruh yaratayotganda shu ro‘yxatdan tanlang.</p></div>
+    <div><h1>O‘qituvchilar</h1><p>O‘qituvchiga login bering, guruhlarini biriktiring va panelda nimalar qila olishini belgilang.</p></div>
     <a class="sd-btn sd-btn--primary" href="{% url 'teachers:create' %}"><i class="fas fa-plus"></i> Yangi o‘qituvchi</a>
   </header>
 
@@ -17,7 +17,7 @@
       <span class="sd-muted">{{ total }} ta o‘qituvchi</span>
     </form>
     <table class="sd-table">
-      <thead><tr><th>O‘qituvchi</th><th>Login</th><th>Guruhlar</th><th>Holat</th><th></th></tr></thead>
+      <thead><tr><th>O‘qituvchi</th><th>Login</th><th>Guruhlar</th><th>Ruxsatlar</th><th>Holat</th><th></th></tr></thead>
       <tbody>
       {% for t in teachers %}
         <tr class="{% if t.is_blocked %}is-blocked{% endif %}">
@@ -25,6 +25,8 @@
             <span><b>{{ t.get_full_name|default:t.username }}</b>{% if t.phone %}<small>+998 {{ t.phone_display }}</small>{% endif %}</span></a></td>
           <td class="sd-mono">{{ t.username }}</td>
           <td>{{ t.group_count }}</td>
+          <td><div class="tc-chips">{% for sec in t.sections %}<span class="tc-chip {% if not sec.on %}is-off{% elif sec.on < sec.of %}is-part{% endif %}" title="{{ sec.on }} / {{ sec.of }}"><i class="fas {{ sec.icon }}"></i>{{ sec.title }}</span>{% endfor %}</div>
+            <small class="sd-muted">{{ t.perm_count }} / {{ perm_total }} ruxsat · {% if t.scope_all %}barcha talabalar{% else %}faqat o‘z guruhlari{% endif %}</small></td>
           <td>{% if t.is_blocked %}<span class="sd-status is-red">Bloklangan</span>{% else %}<span class="sd-status is-green">Faol</span>{% endif %}</td>
           <td class="sd-row-actions">
             <a class="sd-btn sd-btn--ghost" href="{% url 'teachers:edit' t.pk %}">Tahrirlash</a>
@@ -41,7 +43,7 @@
           </td>
         </tr>
       {% empty %}
-        <tr><td colspan="5" class="sd-empty"><i class="fas fa-chalkboard-teacher"></i>
+        <tr><td colspan="6" class="sd-empty"><i class="fas fa-chalkboard-teacher"></i>
           {% if query %}<p>Hech narsa topilmadi.</p>{% else %}<p>Hali o‘qituvchilar yo‘q.</p><a class="sd-btn sd-btn--primary" href="{% url 'teachers:create' %}">Birinchi o‘qituvchini qo‘shing</a>{% endif %}</td></tr>
       {% endfor %}
       </tbody>

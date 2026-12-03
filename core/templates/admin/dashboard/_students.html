@@ -11,7 +11,7 @@
   <tbody>
   {% for u in rows %}
     <tr data-search="{{ u.get_full_name|lower }} {{ u.username|lower }} {{ u.phone_display }} {{ u.phone }} {{ u.group.name|default:''|lower }}">
-      <td><a class="sd-person" href="{% url 'monitoring:student' u.pk %}">
+      <td><a class="sd-person" {% if can.monitoring_view %}href="{% url 'monitoring:student' u.pk %}"{% endif %}>
         <span class="sd-avatar">{{ u.initial }}</span>
         <span><b>{{ u.get_full_name|default:u.username }}</b><small class="sd-mono">{{ u.phone_display|default:"—" }}</small></span>
       </a></td>
@@ -33,8 +33,8 @@
 
       <td>{% if u.last_test %}{{ u.last_test|date:"d.m.Y H:i" }}{% else %}<span class="sd-muted">Test yechmagan</span>{% endif %}</td>
       <td class="dash-right">
-        <a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' u.pk %}" title="Monitoring"><i class="fas fa-chart-line"></i></a>
-        <a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' u.pk %}">{% if mode == "expiring" or mode == "expired" %}Uzaytirish{% else %}Tahrirlash{% endif %}</a>
+        {% if can.monitoring_view %}<a class="sd-btn sd-btn--ghost" href="{% url 'monitoring:student' u.pk %}" title="Monitoring"><i class="fas fa-chart-line"></i></a>{% endif %}
+        {% if can.students_edit %}<a class="sd-btn sd-btn--ghost" href="{% url 'students:edit' u.pk %}">{% if mode == "expiring" or mode == "expired" %}Uzaytirish{% else %}Tahrirlash{% endif %}</a>{% endif %}
       </td>
     </tr>
   {% empty %}
