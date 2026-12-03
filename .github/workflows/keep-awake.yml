@@ -1,0 +1,32 @@
+# Keeps the Render free instance awake, so students never wait ~30–50 s for a sleeping site.
+#
+# Render puts a free web service to sleep after 15 minutes without requests. This pings it every
+# 10 minutes. It asks for a small static file on purpose: that reaches the app server (keeping it
+# awake) without touching the database, so Neon's free compute hours are not spent keeping it awake too.
+#
+# One always-on service uses ~744 of the 750 free instance hours Render gives a workspace each month.
+# Delete this file once the site moves to its own server.
+name: Keep site awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping the site
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 \
+              "https://avtoibrat.onrender.com/static/brand/favicon.png") || code=000
+            echo "attempt $attempt: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1
