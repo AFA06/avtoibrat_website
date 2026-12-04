@@ -40,11 +40,12 @@
 
 /* details */
 .xc-kicker { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 6px; font-size: 13px; color: #a9c0c8; }
-.xc-kicker span { display: inline-flex; align-items: center; gap: 6px; }
+.xc-kicker span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
 .xc-badge { padding: 4px 10px; border-radius: 999px; font-weight: 700; color: #ffd7bd; background: rgba(242, 107, 29, .16); box-shadow: inset 0 0 0 1px rgba(255, 138, 76, .35); }
 .xc-title { margin: 0 0 14px; font-size: clamp(20px, 2vw, 26px); font-weight: 800; letter-spacing: -.02em; color: #fff; }
 
 .xc-clock { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.xc-clock[hidden] { display: none; }
 .xc-cell { min-width: 72px; padding: 10px 8px 8px; border-radius: 14px; text-align: center; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); backdrop-filter: blur(6px); }
 .xc-cell b { display: block; font: 800 clamp(24px, 2.6vw, 32px)/1 var(--brand-font, "Montserrat", sans-serif); font-variant-numeric: tabular-nums; color: #fff; }
 .xc-cell span { display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8fb0bb; }
@@ -61,7 +62,7 @@
 .xc-ready__bar { stroke: #19d3c1; stroke-linecap: round; stroke-dasharray: var(--p) 100; transition: stroke-dasharray 1.2s ease; }
 .xc-ready b { position: relative; font-size: 14px; font-weight: 800; color: #fff; }
 .xc-ready small { font-size: 10px; }
-.xc-plan__text { display: grid; gap: 2px; flex: 1 1 220px; }
+.xc-plan__text { display: grid; gap: 2px; flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
 .xc-plan__text b { font-size: 14px; color: #fff; }
 .xc-plan__text span { font-size: 13px; color: #ffc59e; }
 .xc-cta {
@@ -80,6 +81,7 @@
 [data-theme="dark"] .xc .xc-ready b,
 [data-theme="dark"] .xc .xc-ready small { color: #fff !important; }
 [data-theme="dark"] .xc .xc-msg { color: #d6e5ea; }
+[data-theme="dark"] .xc.is-started .xc-title { color: #ffd27a !important; }
 
 /* exam day, after the start time */
 .xc.is-started .xc-title { color: #ffd27a; }
