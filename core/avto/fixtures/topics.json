@@ -38,15 +38,9 @@
    },
    {
     "slug": "servis-belgilari",
-    "uz": "Servis belgilari",
-    "kr": "Сервис белгилари",
-    "ru": "Знаки сервиса"
-   },
-   {
-    "slug": "qoshimcha-axborot-belgilari",
-    "uz": "Qo‘shimcha axborot belgilari",
-    "kr": "Қўшимча ахборот белгилари",
-    "ru": "Знаки дополнительной информации"
+    "uz": "Servis belgilari, qo‘shimcha axborot belgilari",
+    "kr": "Сервис белгилари, қўшимча ахборот белгилари",
+    "ru": "Знаки сервиса и дополнительной информации"
    }
   ]
  },
@@ -58,34 +52,16 @@
   "ru": "Перекрёстки",
   "topics": [
    {
-    "slug": "chorrahalarda-harakatlanish",
-    "uz": "Chorrahalarda harakatlanish",
-    "kr": "Чорраҳаларда ҳаракатланиш",
-    "ru": "Проезд перекрёстков"
-   },
-   {
-    "slug": "tartibga-solingan-chorrahalar",
-    "uz": "Tartibga solingan chorrahalar",
-    "kr": "Тартибга солинган чорраҳалар",
-    "ru": "Регулируемые перекрёстки"
+    "slug": "teng-ahamiyatli-bolmagan-chorrahalar",
+    "uz": "Tartibga solinmagan teng ahamiyatga ega bo‘lmagan chorrahalar",
+    "kr": "Тартибга солинмаган тенг аҳамиятга эга бўлмаган чорраҳалар",
+    "ru": "Нерегулируемые перекрёстки неравнозначных дорог"
    },
    {
     "slug": "teng-ahamiyatli-chorrahalar",
-    "uz": "Tartibga solinmagan teng ahamiyatli chorrahalar",
-    "kr": "Тартибга солинмаган тенг аҳамиятли чорраҳалар",
+    "uz": "Tartibga solinmagan teng ahamiyatga ega bo‘lgan chorrahalar",
+    "kr": "Тартибга солинмаган тенг аҳамиятга эга бўлган чорраҳалар",
     "ru": "Нерегулируемые перекрёстки равнозначных дорог"
-   },
-   {
-    "slug": "asosiy-yol-togri-yonalishda",
-    "uz": "Tartibga solinmagan chorrahalar (asosiy yo‘l to‘g‘ri yo‘nalishda)",
-    "kr": "Тартибга солинмаган чорраҳалар (асосий йўл тўғри йўналишда)",
-    "ru": "Нерегулируемые перекрёстки (главная дорога прямо)"
-   },
-   {
-    "slug": "asosiy-yol-yonalishi-ozgaradi",
-    "uz": "Tartibga solinmagan chorrahalar (asosiy yo‘l yo‘nalishi o‘zgarishi)",
-    "kr": "Тартибга солинмаган чорраҳалар (асосий йўл йўналиши ўзгариши)",
-    "ru": "Нерегулируемые перекрёстки (главная дорога меняет направление)"
    }
   ]
  },
@@ -115,16 +91,10 @@
     "ru": "Предупредительные и аварийные сигналы"
    },
    {
-    "slug": "yotiq-chiziqlar",
-    "uz": "Yotiq chiziqlar",
-    "kr": "Ётиқ чизиқлар",
-    "ru": "Горизонтальная разметка"
-   },
-   {
-    "slug": "tik-chiziqlar",
-    "uz": "Tik chiziqlar",
-    "kr": "Тик чизиқлар",
-    "ru": "Вертикальная разметка"
+    "slug": "yol-chiziqlari",
+    "uz": "Yo‘l chiziqlari",
+    "kr": "Йўл чизиқлари",
+    "ru": "Дорожная разметка"
    }
   ]
  },
@@ -244,10 +214,22 @@
     "ru": "Общие обязанности водителей"
    },
    {
+    "slug": "yth-haydovchi-majburiyatlari",
+    "uz": "Yo‘l-transport hodisasi sodir bo‘lganda haydovchining majburiyatlari",
+    "kr": "Йўл-транспорт ҳодисаси содир бўлганда ҳайдовчининг мажбуриятлари",
+    "ru": "Обязанности водителя при дорожно-транспортном происшествии"
+   },
+   {
     "slug": "piyodalarning-umumiy-vazifalari",
-    "uz": "Piyodalarning umumiy vazifalari",
-    "kr": "Пиёдаларнинг умумий вазифалари",
+    "uz": "Piyodalarning majburiyatlari",
+    "kr": "Пиёдаларнинг мажбуриятлари",
     "ru": "Обязанности пешеходов"
+   },
+   {
+    "slug": "yolovchilarning-majburiyatlari",
+    "uz": "Yo‘lovchilarning majburiyatlari",
+    "kr": "Йўловчиларнинг мажбуриятлари",
+    "ru": "Обязанности пассажиров"
    }
   ]
  },
@@ -304,12 +286,6 @@
     "ru": "Первая медицинская помощь"
    },
    {
-    "slug": "harakat-xavfsizligi-asoslari",
-    "uz": "Harakat xavfsizligi asoslari",
-    "kr": "Ҳаракат хавфсизлиги асослари",
-    "ru": "Основы безопасности движения"
-   },
-   {
     "slug": "foydalanishni-taqiqlovchi-nosozliklar",
     "uz": "Transport vositalaridan foydalanishni taqiqlovchi shartlar",
     "kr": "Транспорт воситаларидан фойдаланишни тақиқловчи шартлар",
@@ -317,9 +293,9 @@
    },
    {
     "slug": "taniqlik-belgilari",
-    "uz": "Taniqlik belgilari",
-    "kr": "Таниқлик белгилари",
-    "ru": "Опознавательные знаки"
+    "uz": "Transport vositalarini yo‘lga chiqarish, raqam va taniqlik belgilari",
+    "kr": "Транспорт воситаларини йўлга чиқариш, рақам ва таниқлик белгилари",
+    "ru": "Допуск транспортных средств, номерные и опознавательные знаки"
    }
   ]
  }

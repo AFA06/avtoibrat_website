@@ -35,7 +35,7 @@ def _bilets():
 
 
 def _topics():
-    return Topic.objects.select_related("group").order_by("group__tartib", "tartib", "id")
+    return Topic.objects.filter(aktiv=True).select_related("group").order_by("group__tartib", "tartib", "id")
 
 
 def _topic_choices():

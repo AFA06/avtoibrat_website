@@ -46,7 +46,7 @@
       "correct": true
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Yo'naltirgichlar bilan ko'rsatilgan yo'nalishlarning qaysi biri bo'yicha harakatlanishga ruxsat etiladi?",
@@ -193,7 +193,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Harakatlanish taqiqlangan:",
@@ -258,7 +258,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Shu joyda to'xtab turishga ruxsat etiladimi?",
@@ -480,7 +480,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Mazkur chiziq nima haqida ogohlantiradi?",
@@ -517,7 +517,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Avtomagistralda quyidagilar taqiqlanadi:",
@@ -600,7 +600,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo‘l berishi kerak?",
@@ -628,7 +628,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Transport vositasini orqaga harakatlantirish paytida haydovchi qanday talablarni bajarishi kerak?",
@@ -748,7 +748,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi shartlarda transport vositalaridan foydalanish taqiqlanadi?",
@@ -1057,7 +1057,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Avtomobilning qaysi g‘ildiraklari “sirpanib” tormozlanishiga ko‘proq moyil?",
@@ -1085,7 +1085,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi transport vositalarini qatnov qismining chetida ikki qator qilib qo'yishga ruxsat etiladi?",
@@ -1233,7 +1233,7 @@
       "correct": true
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Qaysi transport vositalariga to‘xtab turishga ruxsat etilgan?",
@@ -1288,7 +1288,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ushbu yo‘l belgisi nima haqida ogohlantiradi?",
@@ -1353,7 +1353,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasiga harakatlanish ruxsat etiladi?",
@@ -1408,7 +1408,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo'l berishi kerak?",
@@ -1436,7 +1436,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Harakat ikki tomonlama bo‘lgan, uch tasmali yo‘lda Siz o‘ngga burilishingiz zarur. Ushbu harakatni qaysi tasmadan amalga oshirasiz?",
@@ -1593,7 +1593,7 @@
       "correct": true
      }
     ],
-    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    }
   ]
  },
@@ -1663,7 +1663,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Qaysi belgi transport vositalarining belgida ko'rsatilgandan kam oraliq masofada harakatlanishini taqiqlaydi?",
@@ -1949,7 +1949,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi hollarda velosipedchilarga qatnov qismining o'ng chekkasidan chiqishga yo'l qo'yiladi?",
@@ -2051,7 +2051,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ushbu belgilar aholi punktlarida xavfli yo'l qismi boshlanishdan qancha masofa oldin o'rnatiladi?",
@@ -2189,7 +2189,7 @@
       "correct": false
      }
     ],
-    "topic": "yonalishli-transport-imtiyozlari"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qaysi transport vositalariga harakatlanish ruxsat etiladi?",
@@ -2452,7 +2452,7 @@
       "correct": true
      }
     ],
-    "topic": "odam-tashish"
+    "topic": "yolovchilarning-majburiyatlari"
    },
    {
     "uz": "Qaysi javobda ruxsat etilgan harakatlanish yo‘nalishlari to‘g‘ri ko‘rsatilgan?",
@@ -2507,7 +2507,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ushbu yo‘l belgisi qo‘shimcha axborot belgisi bilan nimani bildiradi?",
@@ -2544,7 +2544,7 @@
       "correct": true
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Belgilangan yo'nalish bo'yicha harakatlanayotgan yo'nalishli transport vositalarining haydovchilari piyodalar o'tish joyidan tashqarida oq hassa bilan ishora berayotgan ko'zi ojiz piyodalarni o'tkazib yuborishlari kerakmi?",
@@ -2618,7 +2618,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Harakatlanish kimga ruxsat etilgan?",
@@ -2701,7 +2701,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Agar transport vositasi o‘lchamlari kattaligidan yoki boshqa sabablarga ko‘ra (eng chekka tasmalardagi tirbandliklar bundan mustasno) chetki holatda burilishni bajara olmagan bo‘lsa, bu qoidadan chetga chiqqan holda burilishga yo‘l qo‘yiladimi?",
@@ -2968,7 +2968,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Oldida transport vositasi to‘xtab turgan tartibga solinmaydigan piyodalar o‘tish joyiga yaqinlashib kelmoqdasiz. Siz nima qilishingiz kerak?",
@@ -3088,7 +3088,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qanday hollarda quvib o‘tish taqiqlanadi?",
@@ -3199,7 +3199,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Qanday hollarda transport vositalaridan foydalanishga ruxsat etiladi?",
@@ -3324,7 +3324,7 @@
       "correct": true
      }
     ],
-    "topic": "tartibga-soluvchining-ishoralari"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Ushbu holatda quvib o'tishga ruxsat etiladimi?",
@@ -3361,7 +3361,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ushbu svetofor qaysi harakatlanishni tartibga solish uchun qo‘llanadi?",
@@ -3435,7 +3435,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ko‘rsatilgan avtosisternalardan qaysi biri burilishda ag‘darilib ketish xavfi kamroq, turg‘unroq?",
@@ -3463,7 +3463,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "yuk-tashish"
    },
    {
     "uz": "Shunday yo'l belgisi bo'lgan yo'l qismlarida ruxsat etilgan to'la vazni 3,5 tonnadan oshmaydigan yuk avtomobillariga qanday eng katta tezlik bilan harakat qilishga ruxsat etiladi?",
@@ -3619,7 +3619,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Bir tirkamali avtopoyezdning qanday eng katta uzunligida DYHXX ruxsatisiz harakatlanishiga yo‘l qo‘yiladi?",
@@ -3757,7 +3757,7 @@
       "correct": false
      }
     ],
-    "topic": "boshqarishni-orgatish"
+    "topic": "turar-joy-dahalarida-harakatlanish"
    },
    {
     "uz": "Qaysi belgi teng ahamiyatli yo‘llar kesishish chorrahagasiga yaqinlashib kelayotganlik haqida ogohlantiradi?",
@@ -3895,7 +3895,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qanday hollarda haydovchisi bo‘lmagan transport vositalarini shatakka olish mumkin?",
@@ -4158,7 +4158,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Bu belgi nimani bildiradi?",
@@ -4232,7 +4232,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ushbu svetofor qaysi yo'nalishda harakatlanishni taqiqlaydi?",
@@ -4315,7 +4315,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Yetarlicha ko‘rinmaydigan sharoitda yo‘lning yoritilmagan qismida to‘xtagan yoki to‘xtab turgan mexanik transport vositasining haydovchisi bajarishi kerak:",
@@ -4619,7 +4619,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Haydovchiga transport vositalarining to'xtab turish joylari chegarasini bildiradigan uzluksiz chiziqni kesib o'tishga ruxsat etiladimi?",
@@ -4665,7 +4665,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Temir yo‘l kesishmasi oldida turgan transport vositalarini qarama-qarshi harakatlanish tasmasiga chiqib aylanib o‘tishga ruxsat etiladimi?",
@@ -4757,7 +4757,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Haydovchi piyodalarga qachon yo‘l berishi kerak?",
@@ -4812,7 +4812,7 @@
       "correct": true
      }
     ],
-    "topic": "piyodalar-otish-joylari-va-bekatlar"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Ko'rsatilgan holatda yengil avtomobilga to'xtab turishga ruxsat etiladimi?",
@@ -4932,7 +4932,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "N2; N3 toifadagi avtotransport vositalarining boshqaruv qurilmasida qanday eng katta umumiy lyuft yig‘indisiga yo‘l qo‘yiladi?",
@@ -5029,7 +5029,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Yo‘l yoqasida qaysi transport vositalarining haydovchilari qoidani buzib to‘xtadilar?",
@@ -5231,7 +5231,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Haydovchi orqa g'ildiraklari yetakchi bo'lgan avtomobilning orqa o'qi sirpanib ketishi boshlanganida to'xtatish uchun nima qilishi kerak?",
@@ -5268,7 +5268,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Ko‘rsatilgan holatda o‘zib ketishga ruxsat etiladimi?",
@@ -5333,7 +5333,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Shikastlangan kishining o'mrov suyagi singanda nima qilish kerak?",
@@ -5481,7 +5481,7 @@
       "correct": true
      }
     ],
-    "topic": "qatnov-qismida-joylashuv"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Qarama-qarshi yo‘nalishdagi transportlar oqimi ikkita sidirg‘a chiziqlar bilan ajratilgan yo‘l nechta harakatlanish tasmasiga ega?",
@@ -5527,7 +5527,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi transport vositalariga harakatlanish uchun ruxsat berilgan?",
@@ -5564,7 +5564,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Avtomobillar chorrahadan quyidagi tartibda o‘tadilar:",
@@ -5601,7 +5601,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Sirpanchiq yo‘lda tormozlardan qanday foydalanish kerak?",
@@ -5638,7 +5638,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Transport vositasining bitta o‘qiga har xil naqshli shinalarni o‘rnatishga ruxsat etiladimi?",
@@ -5721,7 +5721,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Shatakka olish taqiqlanadi:",
@@ -5892,7 +5892,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Yotiq chiziqning uzluksiz sariq chizig‘i nimani bildiradi?",
@@ -5929,7 +5929,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi yo'nalishda harakatlanishga ruxsat berilgan?",
@@ -5975,7 +5975,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Transport vositalari chorrahadan qanday tartibda o'tadilar?",
@@ -6012,7 +6012,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Haydovchi manyovrni bajarishda burilish ko‘rsatkichi yorug‘lik ishoralarini har doim berishi kerakmi?",
@@ -6197,7 +6197,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qisman ortish usuli bilan avtomobilni shatakka olishda yo‘lovchilar qayerda bo‘lishlari mumkin?",
@@ -6326,7 +6326,7 @@
       "correct": true
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Temir yo‘l izlarini qayerda kesib o‘tishga ruxsat etiladi?",
@@ -6409,7 +6409,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi holda avtomobilning ag'anab ketishiga qarshi turg'unligi ortadi?",
@@ -6446,7 +6446,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "yuk-tashish"
    },
    {
     "uz": "Hamma tasmalar band bo‘lgan serqatnov harakatlanish vaqtida qayrilib olishga ruxsat etiladimi?",
@@ -6538,7 +6538,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Tos suyaklari singanda birinchi yordam qanday ko'rsatiladi?",
@@ -6718,7 +6718,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Qaysi belgi gabarit uzunligi belgida ko‘rsatilganidan uzunroq bo‘lgan transport vositalarining harakatlanishini taqiqlaydi?",
@@ -6847,7 +6847,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Sutkaning qorong‘i vaqtida yo‘lning yoritilgan qismida harakatlanayotgan mexanik transport vositasida qaysi fara chiroqlar yoqilgan bo‘lishi kerak?",
@@ -6958,7 +6958,7 @@
       "correct": false
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Quyidagi 3.27 \"To'xtash taqiqlangan\" belgisining amal qilish chegarasi qayerda tugaydi?",
@@ -7078,7 +7078,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Shu joyda to‘xtab turishga ruxsat etiladimi?",
@@ -7235,7 +7235,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Sutkaning qorong‘i vaqtida yo‘lning yoritilmagan qismlarida harakatlanayotganda mexanik transport vositasining qaysi fara chiroqlari yoqilgan bo‘lishi kerak?",
@@ -7480,7 +7480,7 @@
       "correct": false
      }
     ],
-    "topic": "haydovchilarning-umumiy-vazifalari"
+    "topic": "yth-haydovchi-majburiyatlari"
    },
    {
     "uz": "Belgi ostidagi qo‘shimcha axborot belgisi nimani bildiradi?",
@@ -7517,7 +7517,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qaysi belgi “To‘siqni chapdan aylanib o‘tish” deb ataladi?",
@@ -7600,7 +7600,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Chorrahadan birinchi bo'lib o'tadi:",
@@ -7646,7 +7646,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ishchi tormozi to‘satdan ishlamay qolganda avtomobilni qanday to‘xtatish kerak?",
@@ -7674,7 +7674,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qayrilish taqiqlanadi:",
@@ -7757,7 +7757,7 @@
       "correct": true
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Qon oqishini to'xtatuvchi jgut qo'l - oyoqlarning qayeriga bog'lanadi?",
@@ -7877,7 +7877,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Bu belgilarning qaysi biri “Bir tomonlama harakatli yo‘lga chiqish”ni bildiradi?",
@@ -7969,7 +7969,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Quyidagi hollarning qaysi birida temir yo‘l kesishmasiga kirish taqiqlanadi?",
@@ -8043,7 +8043,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Yo'lovchilarning va mahkamlanmagan yukning shiddat bilan oldinga surilib ketishiga nima sabab bo'lishi mumkin?",
@@ -8080,7 +8080,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "yuk-tashish"
    },
    {
     "uz": "Sutkaning yorug‘ vaqtida yuk avtomobilining old yoki orqa tomoniga 1 metrdan ortiq chiqib turgan yuk qanday belgilanadi?",
@@ -8154,7 +8154,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Sirpanchiq yo‘lda karbyuratorning drossel zaslonkasini keskin ochish qanday xavfli oqibatlarga olib kelishi mumkin?",
@@ -8191,7 +8191,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "O‘zib ketish deb nimaga aytiladi?",
@@ -8289,7 +8289,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Yo'naltirgichlar bilan ko'rsatilgan yo'nalishlarning qaysi biridan harakat qilish mumkin?",
@@ -8326,7 +8326,7 @@
       "correct": false
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -8363,7 +8363,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Chorrahani ikkinchi bo'lib kesib o'tadi:",
@@ -8400,7 +8400,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Yo‘lning yoritilmagan qismlarida sutkaning qorong‘i vaqtida to‘xtaganda gabarit chiroqlari nosoz bo‘lsa:",
@@ -8437,7 +8437,7 @@
       "correct": true
      }
     ],
-    "topic": "tashqi-yoritish-asboblari"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Bu joyda avtomobil to‘xtashiga ruxsat etiladimi?",
@@ -8511,7 +8511,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Orqa tomondagi tumanga qarshi chiroqlar quyidagi hollarda qo‘llanishi mumkin:",
@@ -8640,7 +8640,7 @@
       "correct": false
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Ruxsat etilgan harakatlanish yo'nalishini ko'rsating:",
@@ -8824,7 +8824,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Haydovchi ko‘zi qamashganda bajarishi shart:",
@@ -8907,7 +8907,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Transport vositalarida sun’iy yoritilgan tunnelda harakatlanayotganda qanday yoritish asboblari yoqilishi kerak?",
@@ -9133,7 +9133,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Rasmda ko'rsatilgan holatda yo'lovchilarni tushirish uchun to'xtashga ruxsat etiladimi?",
@@ -9161,7 +9161,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "yonalishli-transport-imtiyozlari"
    },
    {
     "uz": "Haydovchilardan qaysi biri to'xtashga majbur?",
@@ -9198,7 +9198,7 @@
       "correct": false
      }
     ],
-    "topic": "imtiyoz-belgilari"
+    "topic": "piyodalar-otish-joylari-va-bekatlar"
    },
    {
     "uz": "Qaysi avtomobil chorrahadan oxirgi bo‘lib o‘tadi?",
@@ -9235,7 +9235,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ko'rsatilgan avtomobillarning qaysi biri ag'darilishga qarshi turg'unroq?",
@@ -9272,7 +9272,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "yuk-tashish"
    },
    {
     "uz": "Ko‘k avtomobil haydovchisi chapga burilish ishorasini berib, burilishga kirishgandan keyin, qizil avtomobil haydovchisi o‘ng tomondan o‘zib ketishi mumkinmi?",
@@ -9328,7 +9328,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Boshqaruv qurilmasi nosoz mexanik transport vositasi shatakka olinishi kerak:",
@@ -9522,7 +9522,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Quyidagilar poyezdni to‘xtatish ishorasi bo‘lib xizmat qiladi:",
@@ -9614,7 +9614,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Harakatda imtiyozga ega bo‘ladi:",
@@ -9688,7 +9688,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Bekat maydonchalaridan harakatlanish yo‘nalishi bo‘ylab qanchadan kam masofada (yetmasdan va o‘tib ketib) to‘xtash va to‘xtab turish taqiqlanadi?",
@@ -9780,7 +9780,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "birinchi-tibbiy-yordam"
    },
    {
     "uz": "Velosiped yo‘lkasi yo‘l bilan kesishgan joylarda velosiped va moped haydovchilari qanday hollarda transport vositalariga yo‘l berishlari kerak?",
@@ -9960,7 +9960,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo'l berishi kerak?",
@@ -9988,7 +9988,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Chorrahani ikkinchi bo'lib kesib o'tadi:",
@@ -10025,7 +10025,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Tumanga qarshi fara chiroqlardan foydalanish mumkin?",
@@ -10127,7 +10127,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Yo‘l quruq bo‘lganda g‘ildirak aylanmay, sirpanib tormozlanish tormoz yo‘liga qanday ta’sir etadi?",
@@ -10164,7 +10164,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Yonilg‘i uzatish tizimi zich (germetik) emasligi ma’lum bo‘lganda, haydovchi nimalarni bajarishi shart?",
@@ -10266,7 +10266,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Reversiv harakatlanish amalga oshiriladigan harakat bo‘laklari chegaralarini belgilash uchun bu yotiq chiziqlarning qay biridan foydalaniladi?",
@@ -10321,7 +10321,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Shlagbaumni o‘zboshimchalik bilan ochish yoki aylanib o‘tishga ruxsat beriladimi?",
@@ -10404,7 +10404,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Oraliq masofa, deb nimaga aytiladi?",
@@ -10441,7 +10441,7 @@
       "correct": false
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Quvib o‘tishni boshlashdan oldin haydovchi shunga ishonch hosil qilishi kerakki:",
@@ -10552,7 +10552,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Sanab o‘tilgan qaysi hollarda transport vositasidan foydalanishga ruxsat etiladi?",
@@ -10714,7 +10714,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Avtomobil haydovchisi harakatining tartibi qaysi javobda to'g'ri ko'rsatilgan?",
@@ -10751,7 +10751,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Avtomobillar chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -10788,7 +10788,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Haydovchi boshqa haydovchilarning ko‘zini qamashtirishi mumkin bo‘lgan uzoqni yorituvchi fara chiroqlarini yaqinni yorituvchi fara chiroqlariga qachon almashtirishi kerak?",
@@ -10917,7 +10917,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "5 % li yod eritmasi (yod nastoykasi) nima uchun qo'llaniladi?",
@@ -11042,7 +11042,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi belgi “Velosiped yo‘lkasi bilan kesishuv”ni bildiradi?",
@@ -11143,7 +11143,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
@@ -11180,7 +11180,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Avtomobillar chorrahani quyidagi tartibda kesib o‘tadilar:",
@@ -11217,7 +11217,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Haydovchi yaqinlashib kelayotgan poyezdni o‘tkazib yuborishi uchun “To‘xtash” yotiq chizig‘i yoki “To‘xtamasdan harakatlanish taqiqlangan” belgisidan qanday masofada to‘xtashi kerak?",
@@ -11346,7 +11346,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Egiluvchan yoki qattiq ulagichda shatakka olingan mexanik transport vositasida odamlar tashishga ruxsat etiladimi?",
@@ -11526,7 +11526,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "To‘xtashni taqiqlovchi sidirg‘a sariq chiziq qayerda chiziladi?",
@@ -11572,7 +11572,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Avtomagistrallarda to'xtashga ruxsat etiladimi?",
@@ -11646,7 +11646,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Projektor-fara chiroqdan foydalanishga ruxsat etiladi:",
@@ -11795,7 +11795,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "turar-joy-dahalarida-harakatlanish"
    },
    {
     "uz": "Yo‘lovchi tashishga mo‘ljallanmagan yuk avtomobilida yukni kuzatib boruvchi yoki qabul qilib oluvchi shaxslarning tashilishiga ruxsat beriladimi?",
@@ -11860,7 +11860,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Ushbu belgi qaysi transport vositalarini quvib o'tishni taqiqlaydi?",
@@ -11943,7 +11943,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Chorrahani uchinchi bo'lib kesib o'tadi:",
@@ -11980,7 +11980,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ko‘rsatilgan yo‘nalishlar bo‘yicha qaysi transport vositalariga harakatlanishga ruxsat etiladi?",
@@ -12054,7 +12054,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Kim yo‘l berishi kerak?",
@@ -12082,7 +12082,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Bu joyda yengil avtomobilning to'xtab turishiga ruxsat berilganmi?",
@@ -12110,7 +12110,7 @@
       "correct": true
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Burilishda harakat qilganda avtopoyezdning tirkamasi siljiydimi?",
@@ -12147,7 +12147,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Taqiqlovchi belgi bilan o‘rnatilgan qo‘shimcha axborot belgisi nima maqsadda qo‘yilgan?",
@@ -12175,7 +12175,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    }
   ]
  },
@@ -12208,7 +12208,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qaysi belgi yo‘lning xavfli burilishiga yaqinlashayotganlik haqida ogohlantiradi?",
@@ -12346,7 +12346,7 @@
       "correct": false
      }
     ],
-    "topic": "boshqarishni-orgatish"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "Avtomobillar chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -12383,7 +12383,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Ushbu belgi o‘rnatilgan joyda shatakka olishni amalga oshirishning eng yuqori tezligi qanday?",
@@ -12429,7 +12429,7 @@
       "correct": false
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Yo‘l yoqasi mavjud bo‘lganda haydovchi transport vositasini qayerda to‘xtatishi kerak?",
@@ -12628,7 +12628,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Bu belgi nimani bildiradi?",
@@ -12748,7 +12748,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Chorrahadan uchinchi bo'lib o'tadi:",
@@ -12785,7 +12785,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Yengil avtomobil haydovchilarining qaysi biri aholi punktlarida harakatlanish qoidalarini buzmoqda?",
@@ -12822,7 +12822,7 @@
       "correct": true
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Haydovchi harakat tezligini tanlashda nimani hisobga olishi kerak?",
@@ -12924,7 +12924,7 @@
       "correct": true
      }
     ],
-    "topic": "qatnov-qismida-joylashuv"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Yengil avtomobillarning oldingi o‘rindig‘ida bolalarni tashishga ruxsat etiladimi?",
@@ -13003,7 +13003,7 @@
       "correct": true
      }
     ],
-    "topic": "odam-tashish"
+    "topic": "yolovchilarning-majburiyatlari"
    },
    {
     "uz": "Qaysi transport vositalariga ushbu belgining amal qilishi tatbiq etilmaydi?",
@@ -13104,7 +13104,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Enli uzuq-uzuq chiziq ko'rinishidagi yotiq chiziq nimani bildiradi?",
@@ -13141,7 +13141,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi birinchi navbatda harakatlanish huquqiga ega?",
@@ -13169,7 +13169,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Bunday vaziyatda qizil avtomobilning haydovchisiga quvib o‘tish ruxsat etiladimi?",
@@ -13206,7 +13206,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Ushbu yo‘l belgisi qanday nomlanadi?",
@@ -13326,7 +13326,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Mototsiklning orqa o‘rindig‘ida bolalarni tashishga ruxsat etiladimi?",
@@ -13409,7 +13409,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Chorrahada qaysi yo'nalishlarda harakat qilish ruxsat etiladi?",
@@ -13446,7 +13446,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Qatnov qismi o‘ng tasmasi bo‘ylab harakatlanishga qaysi transport vositasiga ruxsat etilgan?",
@@ -13492,7 +13492,7 @@
       "correct": true
      }
     ],
-    "topic": "yonalishli-transport-imtiyozlari"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -13529,7 +13529,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisiga belgida ko'rsatilgan tezlik bilan harakatlanishga ruxsat berilgan?",
@@ -13603,7 +13603,7 @@
       "correct": false
      }
     ],
-    "topic": "boshqarishni-orgatish"
+    "topic": "turar-joy-dahalarida-harakatlanish"
    },
    {
     "uz": "Chorrahani kesib o‘tishda tramvay yo‘li bo‘ylab harakatlanishga ruxsat etiladimi?",
@@ -13723,7 +13723,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "birinchi-tibbiy-yordam"
    },
    {
     "uz": "Tashilayotgan yuk DYHX xizmatining ruxsatisiz yuk avtomobillarining oldi va orqa nuqtasidan qancha eng katta uzunlikda chiqib turishi mumkin?",
@@ -13825,7 +13825,7 @@
       "correct": true
      }
     ],
-    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
+    "topic": "taniqlik-belgilari"
    },
    {
     "uz": "Belgi va uning ostidagi qo‘shimcha axborot belgisi nima haqida ogohlantiradi?",
@@ -13862,7 +13862,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Har bir chiziq uzunligi ular orasidagi masofadan uch barobar katta bo‘lgan uzuq-uzuq chiziq nimani bildiradi?",
@@ -13899,7 +13899,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Yo‘l o‘rtasidagi to‘xtash joyida to‘xtagan shu yo‘nalishdagi tramvayga yaqinlashib qolgan haydovchi nima qilishi kerak?",
@@ -13973,7 +13973,7 @@
       "correct": true
      }
     ],
-    "topic": "yonalishli-transport-imtiyozlari"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Transport vositasining haydovchisi, agar svetoforning ruxsat etuvchi ishorasi yoqilsa-yu, shu yo‘nalishda qatnov qismidan o‘tishga ulgurmagan piyodalar bo‘lsa, nima qilishi kerak?",
@@ -14120,7 +14120,7 @@
       "correct": true
      }
     ],
-    "topic": "qatnov-qismida-joylashuv"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Tormoz yo‘li deb nimaga aytiladi?",
@@ -14148,7 +14148,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "DYHX xizmatining ruxsatisiz transport vositasining yuk bilan yoki yuksiz yo‘l sathidan qanday eng yuqori o‘lchamdagi balandlik bilan harakatlanishiga yo‘l qo‘yiladi?",
@@ -14236,7 +14236,7 @@
       "correct": false
      }
     ],
-    "topic": "maxsus-transport-imtiyozlari"
+    "topic": "piyodalarning-umumiy-vazifalari"
    },
    {
     "uz": "Belgilarning qaysi biri ogohlantiruvchi belgilar bilan belgilangan xavfli yo‘l qismining uzunligini ko‘rsatadi?",
@@ -14291,7 +14291,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Bu yo‘l chizig‘i:",
@@ -14328,7 +14328,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Haydovchilardan qay biri birinchi bo'lib harakatlanish uchun imtiyozga ega?",
@@ -14356,7 +14356,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Navbat bilan miltillovchi ikkita qizil ishoralar quyidagi ma’noga ega?",
@@ -14587,7 +14587,7 @@
       "correct": false
      }
     ],
-    "topic": "piyodalar-otish-joylari-va-bekatlar"
+    "topic": "turar-joy-dahalarida-harakatlanish"
    }
   ]
  },
@@ -14675,7 +14675,7 @@
       "correct": false
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Bu yotiq chiziq nimani bildiradi?",
@@ -14712,7 +14712,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi joylarda orqa bilan harakatlanish taqiqlanadi?",
@@ -14823,7 +14823,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "yonalishli-transport-imtiyozlari"
    },
    {
     "uz": "Bunday yo'l belgisi o'rnatilgan yo'l qismlarida mototsikllarga qanday yuqori tezlik bilan harakatlanishga ruxsat etiladi?",
@@ -14915,7 +14915,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Serqatnov harakatda transport vositasini keskin tormozlash:",
@@ -14952,7 +14952,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Qanday holatlarda yuk avtomobillarida tashilayotkan yuk “Katta o‘lchamli yuk” taniqlik belgisi bilan sutkaning qorong‘i vaqtida, yetarlicha ko‘rinmaydigan sharoitlarda esa yorug‘lik qaytargich yoki chiroqlar bilan belgilanishi kerak?",
@@ -15017,7 +15017,7 @@
       "correct": true
      }
     ],
-    "topic": "odam-tashish"
+    "topic": "yolovchilarning-majburiyatlari"
    },
    {
     "uz": "Ruxsat etilgan to‘liq vazni 3,5 tonnadan ortiq yuk avtomobilining qaysi yo‘nalishlarda harakatlanishiga ruxsat etiladi?",
@@ -15091,7 +15091,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadilar:",
@@ -15137,7 +15137,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Rasmda ko‘rsatilgan holatda qizil avtomobilning haydovchisi qanday yo‘l tutishi kerak?",
@@ -15174,7 +15174,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Temir yo‘l kesishmasi oldida to‘xtagandan keyin harakatni boshlashdan oldin haydovchi:",
@@ -15539,7 +15539,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Svetoforning bu ishorasida qaysi transport vositasining harakatlanishga ruxsat etilgan?",
@@ -15733,7 +15733,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Transport vositalari ushbu taniqlik belgilari bilan belgilanadi:",
@@ -15816,7 +15816,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi belgi yo‘lning tor qismida ro‘paradan harakatlanayotgan transport vositalariga yo‘l berishni talab qiladi?",
@@ -15871,7 +15871,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Yotiq chiziqlarning sidirg‘a chizig‘ini bosib o‘tishga ruxsat etiladimi?",
@@ -15908,7 +15908,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ko‘rsatilgan vaziyatda haydovchi qanday yo‘l tutishi kerak?",
@@ -15936,7 +15936,7 @@
       "correct": false
      }
     ],
-    "topic": "piyodalar-otish-joylari-va-bekatlar"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qizil avtomobil chorrahani kesib o'tadi:",
@@ -15982,7 +15982,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Agar piyodalar o‘tish joylaridan keyin tirbandlik vujudga kelib, haydovchini piyodalar o‘tish joyida to‘xtashga majbur qilsa, haydovchi majbur:",
@@ -16144,7 +16144,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Transport vositasi ushbu taniqlik belgisi bilan belgilanadi:",
@@ -16232,7 +16232,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ko‘rsatilgan yo‘l belgilaridan qaysi biri taqiqlovchi belgilar ilgari kiritgan barcha cheklovlarni bekor qiladi?",
@@ -16324,7 +16324,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -16361,7 +16361,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Agar yo‘l tasmasi sidirg‘a chiziq bilan ajratilib, ushbu belgi bilan belgilangan bo‘lsa, avtobus haydovchisining shu tasma bo‘ylab harakatlanishiga ruxsat etiladimi?",
@@ -16584,7 +16584,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Sutkaning qorong‘i vaqtida va yetarlicha ko‘rinmaslik sharoitlarida yo‘lda qoldirilgan yo‘l mashinalari, qurilish materiallari, qurilma va hokazolar belgilanishi kerak:",
@@ -16630,7 +16630,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "taniqlik-belgilari"
    },
    {
     "uz": "Haydovchi qanday holda bu belgining talablarini to'g'ri bajaradi?",
@@ -16695,7 +16695,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo‘l berishi kerak?",
@@ -16723,7 +16723,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Harakatlanish kimga ruxsat etilgan?",
@@ -17088,7 +17088,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
@@ -17116,7 +17116,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Bunday vaziyatda haydovchi nima qilishi kerak?",
@@ -17190,7 +17190,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Avtobus haydovchisiga yo‘lovchilarini tushirish uchun to‘xtashga ruxsat etiladimi?",
@@ -17463,7 +17463,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ruxsat etilgan to‘la vazni 3,5 tonnadan kam bo‘lgan yuk avtomobili haydovchisiga avtomagistrallarda nima taqiqlangan?",
@@ -17574,7 +17574,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "tik-balandlik-va-nishabliklar"
    },
    {
     "uz": "Chorrahani kesib o'tish navbatini ko'rsating:",
@@ -17611,7 +17611,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qayta tizilishda haydovchi boshqa transport vositalariga yo‘l berishi kerakmi?",
@@ -17703,7 +17703,7 @@
       "correct": true
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Mazkur taniqlik belgisi nimani bildiradi?",
@@ -17939,7 +17939,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo‘lda tezlashish tasmasi bo‘lganda unga chiqish qoidasini buzdi?",
@@ -18216,7 +18216,7 @@
       "correct": false
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Bu yo‘l chizig‘i nimani bildiradi?",
@@ -18262,7 +18262,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Chorrahani ikkinchi bo'lib kesib o'tadi:",
@@ -18308,7 +18308,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Mototsiklning haydovchisi qanday holda chapga to'g'ri burildi?",
@@ -18391,7 +18391,7 @@
       "correct": false
      }
     ],
-    "topic": "tartibga-soluvchining-ishoralari"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Qayta tizilish oldidan ogohlantiruvchi ishora qachon berilishi kerak?",
@@ -18507,7 +18507,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Furgon yukxonasida odamlarni tashishga ruxsat etiladimi?",
@@ -18687,7 +18687,7 @@
       "correct": true
      }
     ],
-    "topic": "tik-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Transport vositalarining haydovchilari avtobus yoki trolleybusga yo‘l berishlari kerak:",
@@ -18761,7 +18761,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo'l berishi kerak?",
@@ -18789,7 +18789,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Ko'k avtomobil haydovchisiga quvib o'tish ruxsat etiladimi?",
@@ -18826,7 +18826,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Quyidagi qaysi suratda haydovchi avtomobilni qoidaga xilof ravishda to‘xtab turishga qo‘ygan?",
@@ -18900,7 +18900,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "DYHXX xizmati ruxsatisiz transport vositasining yuk bilan yoki yuksiz holda harakatlanishiga qanday yuqori maksimal kenglikda yo‘l qo‘yiladi?",
@@ -18988,7 +18988,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qaysi belgi to‘xtamasdan o‘tishni taqiqlaydi?",
@@ -19089,7 +19089,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Haydovchi oq hassa bilan ishora berayotgan ko‘zi ojiz piyodalarni o‘tkazib yuborishi kerakmi?",
@@ -19163,7 +19163,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Qaysi avtomobil to‘xtab turishga to‘g‘ri qo‘yilgan?",
@@ -19399,7 +19399,7 @@
       "correct": true
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Bu belgi qaysi transport vositalariga ta’sir qilmaydi?",
@@ -19528,7 +19528,7 @@
       "correct": true
      }
     ],
-    "topic": "ogohlantiruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Harakatlanish taqiqlangan:",
@@ -19565,7 +19565,7 @@
       "correct": false
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Sekinlashish bo‘lagi bo‘lgan yo‘lda qaysi transport vositasining haydovchisi burilish qoidasini buzdi?",
@@ -19639,7 +19639,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Haydovchining o‘zi aniqlay oladigan harakatlanish uchun to‘sqinlik yoki xavf tug‘ilganda qanday choralar ko‘rishi kerak?",
@@ -19897,7 +19897,7 @@
       "correct": false
      }
     ],
-    "topic": "yonalishli-transport-imtiyozlari"
+    "topic": "toxtash-va-toxtab-turish"
    },
    {
     "uz": "Chorrahani transport vositalari quyidagi tartibda kesib o'tadilar:",
@@ -19943,7 +19943,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Harakatlanish ruxsat etilgan:",
@@ -20063,7 +20063,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Transport vositalarining temir yo‘l kesishmasiga qanchadan kam masofa qolganda to‘xtab turishlari ta’qiqlanadi?",
@@ -20118,7 +20118,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "temir-yol-kesishmalari"
    },
    {
     "uz": "Agar jonlantirishni (reanimatsiyani) 2 kishi bir vaqtda olib borganda, yurakni bilvosita massaj qilish va sun'iy nafas oldirish qanday bajariladi?",
@@ -20289,7 +20289,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Bu belgi o‘rnatilgan yo‘lda avtobuslarga harakatlanish ruxsat etiladimi?",
@@ -20326,7 +20326,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Chorrahani oxirgi bo'lib kesib o'tadi:",
@@ -20363,7 +20363,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qaysi transport vositalariga harakatlanish ruxsat etiladi?",
@@ -20659,7 +20659,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Belgilardan qaysi biri bevosita yo'lning xavfli qismi oldida o'rnatiladi?",
@@ -20742,7 +20742,7 @@
       "correct": true
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadi:",
@@ -20770,7 +20770,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Transport vositalariga qaysi yo'nalish bo'yicha harakatlanishga ruxsat etiladi?",
@@ -21139,7 +21139,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Avtomagistralda qatnov qismining chetini bildiruvchi sidirg'a oq chiziqni bosib o'tishga ruxsat etiladimi?",
@@ -21176,7 +21176,7 @@
       "correct": false
      }
     ],
-    "topic": "avtomagistrallarda-harakatlanish"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -21204,7 +21204,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Harakatlanishga ruxsat etilgan barcha transport vositalari qaysi javobda ko'rsatilgan?",
@@ -21250,7 +21250,7 @@
       "correct": false
      }
     ],
-    "topic": "tartibga-soluvchining-ishoralari"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Aholi punktlarida ma'lum harakat tezligiga rioya etayotgan yirik o'lchamli transport vositasining haydovchisi qanday yo'l tutishi kerak?",
@@ -21278,7 +21278,7 @@
       "correct": true
      }
     ],
-    "topic": "qatnov-qismida-joylashuv"
+    "topic": "quvib-otish"
    },
    {
     "uz": "Mazkur vaziyatda quvib o‘tishga ruxsat etilganmi?",
@@ -21389,7 +21389,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Yo‘lovchi tashishga mo‘ljallanmagan yuk avtomobilida yukni kuzatib boruvchi yoki qabul qilib oluvchi shaxslarning tashilishiga ruxsat beriladimi?",
@@ -21546,7 +21546,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Avtomobillar chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -21583,7 +21583,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qaysi rasmda haydovchi o'ngga to'g'ri burilyapti?",
@@ -21611,7 +21611,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi to‘xtash qoidasini buzdi?",
@@ -22018,7 +22018,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Chorrahani oxiri kesib o'tadi:",
@@ -22055,7 +22055,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Bu yo'l belgisi:",
@@ -22129,7 +22129,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Egiluvchan ulagichda shatakka olganda transport vositalari orasidagi masofa qanday bo‘lishi kerak?",
@@ -22254,7 +22254,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Ko‘rsatilgan belgilardan qaysi biri mehmonxona yoki motelni bildiradi?",
@@ -22346,7 +22346,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Chorrahani oxirgi bo'lib kesib o'tadi:",
@@ -22383,7 +22383,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qizil avtomobil chorrahani kesib o'tadi:",
@@ -22411,7 +22411,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Shaharlararo qatnaydigan avtobusning haydovchisiga aholi punktlaridan tashqarida tezlikni 80 km/soatdan oshirishga ruxsat etiladimi?",
@@ -22476,7 +22476,7 @@
       "correct": true
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Aholi punktidan tashqarida transport vositalarining uzoq to‘xtab turishi (dam olish, tunash va hokazo)ga qayerda ruxsat etiladi?",
@@ -22605,7 +22605,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    }
   ]
  },
@@ -22702,7 +22702,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Yotiq uzluksiz sariq chiziq “To‘xtash taqiqlangan” belgisi bilan birga to‘xtashga ruxsat etadi:",
@@ -22748,7 +22748,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Sekin yurar transport vositalarining temir yo‘l kesishmasi orqali harakatlanishiga faqat temir yo‘l distansiyasi boshlig‘ining ruxsati bilan harakat tezligi quyidagidan kam bo‘lganda yo‘l qo‘yiladi:",
@@ -22831,7 +22831,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Bu belgi bilan belgilangan yo‘l qismlarida ajratuvchi mintaqaning uzilish joyida qayrilishga ruxsat etiladimi?",
@@ -22873,7 +22873,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "Transport vositalarining trotuar va piyodalar yo‘lkasi bo‘ylab harakatlanishiga yo‘l qo‘yiladimi?",
@@ -23118,7 +23118,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Mazkur yotiq chiziq nimani anglatadi?",
@@ -23155,7 +23155,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Chorrahani ikkinchi bo'lib kesib o'tadi:",
@@ -23192,7 +23192,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Chorrahani birinchi bo‘lib kesib o‘tadi:",
@@ -23229,7 +23229,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Temir yo‘l kesishmasidan o‘tishda haydovchi nimaga amal qilishi kerak?",
@@ -23507,7 +23507,7 @@
       "correct": true
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Sariq uzuq-uzuq yotiq chiziq qaysi yo'l belgisi bilan qo'llanilishi mumkin?",
@@ -23544,7 +23544,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Kesishma orqali harakatlanish hollarida haydovchi “To‘xtash chizig‘i”, 2.5 “To‘xtamasdan harakatlanish taqiqlangan” yo‘l belgisi yoki svetofor bo‘lmaganda, o‘tib ketayotgan poyezdni o‘tkazib yuborishga qoida bo‘yicha shlagbaumgacha kamida qancha masofa qolganda to‘xtash kerak?",
@@ -23876,7 +23876,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Harakatlanish qaysi yo'nalishda ruxsat etilgan?",
@@ -23922,7 +23922,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Bu belgida qaysi avtomobilga harakatlanishga ruxsat etilgan?",
@@ -23987,7 +23987,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Svetoforning qizil va sariq yoritgichlaridagi yo'naltirgichlar izi nima haqida axborot beradi?",
@@ -24153,7 +24153,7 @@
       "correct": true
      }
     ],
-    "topic": "odam-tashish"
+    "topic": "tashqi-yoritish-asboblari"
    },
    {
     "uz": "Qishda boldirga qon to'xtatadigan jgut qancha muddatga qo'yish mumkin?",
@@ -24296,7 +24296,7 @@
       "correct": true
      }
     ],
-    "topic": "tartibga-soluvchining-ishoralari"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Qaysi belgi qayrilishga ruxsat etadi?",
@@ -24351,7 +24351,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Agar avtomobilning balandligi (yuki bilan yoki yuksiz) belgida ko‘rsatilganidan ortiq bo‘lsa, haydovchi:",
@@ -24425,7 +24425,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Harakatlanishda ustunlikka ega:",
@@ -24462,7 +24462,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Yo‘l belgilari va chiziqlarning ma’nolari bir-birini inkor etganda haydovchi qaysi biriga rioya etishi kerak?",
@@ -24490,7 +24490,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi quvib o‘tishni to‘g‘ri bajaryapti?",
@@ -24628,7 +24628,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi belgi yo‘l boshi yoki oxirigacha bo‘lgan masofani bildiradi?",
@@ -24720,7 +24720,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Belgilardan qaysi birining belgilangan yo‘nalishdagi transport vositalariga daxli yo‘q?",
@@ -24803,7 +24803,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Avtomobillar chorrahani quyidagi tartibda kesib o'tadi:",
@@ -24840,7 +24840,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qizil avtomobilning haydovchisiga shu vaziyatda piyodalar o'tish joyi orqali harakatlanishni davom ettirishiga ruxsat etiladimi?",
@@ -25095,7 +25095,7 @@
       "correct": false
      }
     ],
-    "topic": "haydovchilarning-umumiy-vazifalari"
+    "topic": "birinchi-tibbiy-yordam"
    },
    {
     "uz": "Bu belgida ko‘k fon bilan ajratilgan aholi punkti nimani bildiradi?",
@@ -25169,7 +25169,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadilar:",
@@ -25215,7 +25215,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ko‘rsatilgan vaziyatda o‘ngga burilar ekan, haydovchi qanday yo‘l tutishi kerak?",
@@ -25252,7 +25252,7 @@
       "correct": true
      }
     ],
-    "topic": "piyodalar-otish-joylari-va-bekatlar"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Agar transport vositasida “Tezlik cheklangan” taniqlik belgisi o‘rnatilgan bo‘lsa, bu transport vositasining haydovchisiga:",
@@ -25280,7 +25280,7 @@
       "correct": true
      }
     ],
-    "topic": "taniqlik-belgilari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Aholi punktlarida “Avariya sababli to‘xtash” belgisi transport vositasidan (yon kajavasiz mototsikldan tashqari) kamida qanday masofada qo‘yilishi kerak?",
@@ -25520,7 +25520,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Mazkur chiziq nimani bildiradi?",
@@ -25557,7 +25557,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qizil avtomobil chorrahani kesib o'tadi:",
@@ -25594,7 +25594,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Svetoforning qaysi ishorasida avtomobil haydovchisi qayrilishni tugallashi mumkin?",
@@ -25788,7 +25788,7 @@
       "correct": true
      }
     ],
-    "topic": "taniqlik-belgilari"
+    "topic": "tashqi-yoritish-asboblari"
    },
    {
     "uz": "Ikkinchi daraja ta’mirlash yo‘li bilan tiklangan shinalarni M1 toifadagi avtotransport vositalariga o‘rnatishga ruxsat etiladimi?",
@@ -25885,7 +25885,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi belgi “Bir tomonlama harakatlanish yo‘lining oxiri” deb ataladi",
@@ -26005,7 +26005,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Bu chorrahada chapga burilishga ruxsat etiladimi?",
@@ -26033,7 +26033,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Transport vositalarining tezligi texnik tavsifnomasiga yoki holatiga ko‘ra 40 km/soatdan kam bo‘lganda avtomagistral bo‘ylab harakatlanishga ruxsat etiladimi?",
@@ -26181,7 +26181,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "N2; N3; O3; O4; M2; M3 toifadagi avtotransport vositalarining (mikroavtobuslardan tashqari)orqa devorida yozilishi kerak:",
@@ -26218,7 +26218,7 @@
       "correct": false
      }
     ],
-    "topic": "taniqlik-belgilari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Agar yo‘l-transport hodisasi natijasida hech kim jabrlanmasa, moddiy zarar esa ahamiyatsiz bo‘lsa, haydovchilarning o‘zlari hodisa ro‘y bergan joyni tark etib, eng yaqin DYHXX yoki Ichki ishlar organlari idorasiga hodisani qayd qilish uchun bora oladilarmi?",
@@ -26255,7 +26255,7 @@
       "correct": true
      }
     ],
-    "topic": "haydovchilarning-umumiy-vazifalari"
+    "topic": "yth-haydovchi-majburiyatlari"
    },
    {
     "uz": "Qaysi transport vositalarining haydovchilari to'xtab turish qoidasini buzdilar?",
@@ -26356,7 +26356,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Chorrahani birinchi bo'lib kesib o'tadi:",
@@ -26393,7 +26393,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Mazkur svetoforning qizil yoritgichida harakat taqiqlanadi:",
@@ -26504,7 +26504,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Harakat tezligini tanlashda haydovchiga nima taqiqlanadi?",
@@ -26740,7 +26740,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qizil avtomobil chorrahani kesib o'tadi:",
@@ -26777,7 +26777,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Mazkur svetofor quyidagi transport vositalari harakatini tartibga solish uchun qo‘llaniladi?",
@@ -26971,7 +26971,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Qanday hollarda transport vositasidan foydalanish ruxsat etiladi?",
@@ -27082,7 +27082,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Ko‘rsatilgan belgilardan qaysi biri orqaga harakatlanishni taqiqlaydi?",
@@ -27137,7 +27137,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Avtomobillar chorrahani quyidagi tartibda kesib o'tadi:",
@@ -27174,7 +27174,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "O'tish navbati qaysi javobda to'g'ri ko'rsatilgan?",
@@ -27211,7 +27211,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Yengil avtomobilning oldingi o‘rindig‘ida bolalarni ushlab turuvchi maxsus qurilma o‘rnatilmagan bo‘lsa, ularni tashish qaysi yoshdan ruxsat etiladi?",
@@ -27386,7 +27386,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Bolalarni tashishda transport vositasi qaysi taniqlik belgisi bilan belgilanadi?",
@@ -27423,7 +27423,7 @@
       "correct": true
      }
     ],
-    "topic": "taniqlik-belgilari"
+    "topic": "taqiqlovchi-belgilar"
    }
   ]
  },
@@ -27538,7 +27538,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ko‘rsatilgan yo‘l belgisi qaysi transport vositalariga harakatlanishni taqiqlaydi:",
@@ -27612,7 +27612,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Transport vositalari chorrahani quyidagi tartibda kesib o'tadi:",
@@ -27649,7 +27649,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Egiluvchan ulagichda shatakka olinganda qanday yuqori tezlik bilan harakatlanishga ruxsat etilgan?",
@@ -27704,7 +27704,7 @@
       "correct": false
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Qaysi rasmda haydovchi chapga burilish haqida ogohlantirish ishorasini bermoqda?",
@@ -27944,7 +27944,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Belgi ostida qo‘shimcha axborot belgisi nimani anglatadi?",
@@ -27981,7 +27981,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Chorrahani ikkinchi bo'lib kesib o'tadi:",
@@ -28018,7 +28018,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi yo'l berishi kerak?",
@@ -28046,7 +28046,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Mazkur tik chiziq nimani bildiradi?",
@@ -28074,7 +28074,7 @@
       "correct": true
      }
     ],
-    "topic": "tik-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "To‘xtash va to‘xtab turish quyidagi hollarda taqiqlangan:",
@@ -28194,7 +28194,7 @@
       "correct": true
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qoidalar transport vositalarining harakatlanishni davom ettirishni qanday hollarda taqiqlaydi?",
@@ -28282,7 +28282,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ushbu ko‘rsatilgan holatda Siz mototsiklga yo‘l berishingiz kerakmi?",
@@ -28310,7 +28310,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "Yo‘lda, “STOP” yozuvi ko‘rinishdagi yo‘l chizig‘i nimani bildiradi?",
@@ -28347,7 +28347,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Sanab o‘tilgan qaysi hollarda egiluvchan ulagichda shatakka olish taqiqlanadi?",
@@ -28430,7 +28430,7 @@
       "correct": false
      }
     ],
-    "topic": "qatnov-qismida-joylashuv"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Siz chorrahada chapga burilmoqchisiz. Ushbu vaziyatda Siz kimga yo‘l berasiz?",
@@ -28467,7 +28467,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Svetaforning yashil miltillovchi ishorasi nimani bildiradi?",
@@ -28532,7 +28532,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Ushbu belgilardan qaysi biri bir tomonlama harakat tashkil qilingan yo‘lning boshida o‘rnatiladi?",
@@ -28643,7 +28643,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Sanab o‘tilgan qaysi holatda transport vositasidan foydalanishga ruxsat etiladi?",
@@ -28717,7 +28717,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Ko‘rsatilgan qaysi belgilar sizga yashash manzilingizga avtomobilda o‘tishga ruxsat beradi?",
@@ -28874,7 +28874,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Chorrahaga kirganingizda tartibga soluvchi qo‘lini yuqoriga ko‘tardi, sizga harakatlanishga ruxsat etiladimi?",
@@ -29119,7 +29119,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Yo‘l harakati qoidalari bo‘yicha “yonlama oraliq masofa” ni ko‘rsating:",
@@ -29165,7 +29165,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Tumanga qarshi faralar va orqa tumanga qarshi chiroqlar birga yoqilishi mumkin:",
@@ -29350,7 +29350,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Shatakka olib harakatlanishingiz mumkin:",
@@ -29387,7 +29387,7 @@
       "correct": false
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Sizga ruxsat etilgan to‘la vazni 3,5 tonnadan ortiq yuk avtomobilida harakatlanish:",
@@ -29470,7 +29470,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Ushbu yo‘l chizig‘i sizga qanday manyovrni bajarishni taqiqlaydi?",
@@ -29516,7 +29516,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ushbu belgi axborot beradi:",
@@ -29599,7 +29599,7 @@
       "correct": false
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "108 km/s tezlikda harakatlanayotgan transport vositasi 1 soniyada qancha masofani bosib o‘tadi?",
@@ -29636,7 +29636,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "M3 toifadagi avtotransport vositalarining boshqaruv qurilmasidagi qanday eng katta lyuft yig‘indisiga yo‘l quyiladi:",
@@ -29756,7 +29756,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Qaysi yo‘nalishda harakatlanishni davom ettirishingiz mumkin?",
@@ -29927,7 +29927,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Piyodalar turar joy dahasida qayerda harakatlanishlari mumkin?",
@@ -30001,7 +30001,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Kunning yorug‘ vaqtida quyidagi hollarda yaqinni yorituvchi chiroqlar yoqilishi kerak:",
@@ -30084,7 +30084,7 @@
       "correct": true
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Qanday alomatlar charchash belgilari hisoblanadi?",
@@ -30121,7 +30121,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "birinchi-tibbiy-yordam"
    },
    {
     "uz": "Chorrahadagi uzuq-uzuq chiziqlar nimani bildiradi?",
@@ -30149,7 +30149,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Yo‘l - transport hodisasiga daxldor haydovchilar birinchi navbatda nima qilishlari kerak?",
@@ -30186,7 +30186,7 @@
       "correct": false
      }
     ],
-    "topic": "haydovchilarning-umumiy-vazifalari"
+    "topic": "yth-haydovchi-majburiyatlari"
    },
    {
     "uz": "Kunning qorong‘i vaqtida aholi punktlarida yo‘lning yoritilgan qismida Siz qanday tashqi yoritish chiroqlaridan foydalanishingiz kerak?",
@@ -30260,7 +30260,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Qaysi hollarda Sizga harakatni davom ettirish taqiqlanadi, hatto ta’mirlash ustaxonasiga ham, agarda faralar va orqa gabarit chiroqlar nosoz bo‘lsa?",
@@ -30297,7 +30297,7 @@
       "correct": true
      }
     ],
-    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Kunning yorug‘ vaqtida aholi punktlaridan tashqarida quvib o‘tilayotgan transport vositasi haydovchisining e'tiborini qanday jalb qilasiz?",
@@ -30334,7 +30334,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Sanab o‘tilgan qaysi transport vositalarini o‘t o‘chirgichsiz tasarruf etishga ruxsat etiladi?",
@@ -30417,7 +30417,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Birinchi uzatmada uzoq tezlanishda yurish yoqilg‘i sarfiga qanday ta’sir etadi?",
@@ -30454,7 +30454,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Ko‘rsatilgan yo‘l belgilaridan qaysilari Siz yo‘lning tor qismida yo‘l berishingizni talab qiladi?",
@@ -30500,7 +30500,7 @@
       "correct": false
      }
     ],
-    "topic": "imtiyoz-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qanday hollarda yo‘lning burilish qismlarida yengil avtomobil ag‘darilishga qarshi turg‘unroq?",
@@ -30537,7 +30537,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi yo‘l belgisi piyodalar yo‘lkasini bildiradi?",
@@ -30699,7 +30699,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Tuman sharoitida, agar ko‘rinish masofasi 300 metrdan kam bo‘lsa kunduzgi chiroqlarni yoqish yetarlimi?",
@@ -30792,7 +30792,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Qaysi yo‘l belgisi barcha transport vositalarining harakatini istisnosiz taqiqlaydi?",
@@ -30866,7 +30866,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Yo‘lning keskin burilishida yuzaga keladigan sirpanishning oldini olish uchun haydovchi nima qilishi kerak?",
@@ -30903,7 +30903,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Kunning qorong‘i vaqtida va bulutli ob-havoda ro‘paradan kelayotgan avtomobil tezligi qanday tuyuladi?",
@@ -30940,7 +30940,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Siz ro‘paradan yaqinlashayotgan yuk avtomobiliga yo‘l berishingiz kerakmi?",
@@ -30968,7 +30968,7 @@
       "correct": true
      }
     ],
-    "topic": "imtiyoz-belgilari"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Ushbu holatda Sizga temir yo‘l kesishmasiga chiqishga ruxsat etiladimi?",
@@ -31042,7 +31042,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Avtomobilning ABS tizimi burilishida sirpanish va yonga siljishning oldini oladimi?",
@@ -31079,7 +31079,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Chorrahaning ko‘rsatilgan joyida Sizga to‘xtashga ruxsat etiladimi?",
@@ -31153,7 +31153,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Yengil avtomobilning orqa oynasiga parda yoki chiyparda (jalyuzi)lar o‘rnatish mumkinmi?",
@@ -31218,7 +31218,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Shatakka olingan avtomobilni falokat yorug‘lik ishoralari nosoz bo‘lganda transport vositasi qanday belgilanishi kerak?",
@@ -31255,7 +31255,7 @@
       "correct": true
      }
     ],
-    "topic": "shatakka-olish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Ko‘rsatilgan qaysi joyda siz avtomobilni qoidaga binoan to‘xtatishingiz mumkin?",
@@ -31334,7 +31334,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Ushbu vaziyatda quvib o‘tishdan so‘ng Siz o‘rta bo‘lakda qolishingiz mumkinmi?",
@@ -31362,7 +31362,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Cheklangan ko‘rinish sharoitida orqaga harakatlanishda harakat xavfsizligini ta’minlash uchun:",
@@ -31436,7 +31436,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Piyodalar to‘xtab turgan avtobus va trolleybusning qaysi tomonidan yo‘lni kesib o‘tishlari kerak?",
@@ -31566,7 +31566,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Yo‘lning qanday qismida harakatlanganda kuchli yonlama shamol xavfi ortadi?",
@@ -31603,7 +31603,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Kunning yorug‘ vaqtida aholi punktlaridan tashqarida quvib o‘tilayotgan transport vositasi haydovchisining e'tiborini qanday jalb qilasiz?",
@@ -31640,7 +31640,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "To‘xtab turish qoidasini kim buzdi?",
@@ -31677,7 +31677,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Tormoz tizimi ishlamaydigan avtomobilning vazni sizning avtomobilingizni yarim vaznidan og‘ir bo‘lsa uni shatakka olishingizga ruxsat etiladimi?",
@@ -31756,7 +31756,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Yengil avtomobilga qaysi yo‘nalishlarda harakatlanishga ruxsat etiladi?",
@@ -31839,7 +31839,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Yo‘nalishli transport vositasi bekatidan tashqarida yo‘l chetidan qo‘zg‘alayotgan yo‘nalishli transport vositasiga yo‘l berishingiz kerakmi?",
@@ -31904,7 +31904,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Aholi punktlariga tegishli yo‘l harakati qoidalari qayerdan boshlanadi?",
@@ -31941,7 +31941,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Ushbu yo‘l belgisi ta'sir oralig‘ida sizga odam tushirish (chiqarish)ga yoki yuk ortish (tushirish)ga ruxsat etiladimi?",
@@ -32224,7 +32224,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Piyodalar o‘tish joyi – bu ...",
@@ -32335,7 +32335,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Siz chorrahada chapga burilishda qaysi transport vositasiga yo‘l berishingiz kerak?",
@@ -32372,7 +32372,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Bosh miya jarohatlanishining asosiy alomatlari:",
@@ -32455,7 +32455,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Ushbu ko‘rsatilgan yo‘llar nechta qatnov qismiga ega?",
@@ -32529,7 +32529,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "To‘xtab turish tormoz tizimi N toifadagi avtotransport vositalarini aslahalangan holatda qanday qiyalikda harakatsiz holatda ushlab tura olmasa foydalanish taqiqlanadi?",
@@ -32875,7 +32875,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qaysi belgi velosiped yo‘lkasini ko‘rsatadi?",
@@ -32949,7 +32949,7 @@
       "correct": true
      }
     ],
-    "topic": "imtiyoz-belgilari"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Shokning belgilari:",
@@ -33078,7 +33078,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Quvib o‘tishga taalluqli belgilarni ko‘rsating?",
@@ -33272,7 +33272,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Svetoforning miltillovchi sariq ishorasi nima haqida ogohlantiradi?",
@@ -33485,7 +33485,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Qaysi belgi to‘xtash chizig‘i oldida, u bo‘lmaganda, kesib o‘tiladigan qatnov qismining chetida to‘xtamasdan harakatlanishni taqiqlaydi?",
@@ -33647,7 +33647,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Ko‘rsatilgan qaysi belgi yo‘lning o‘ta sirpanchiq bo‘lgan qismini bildiradi?",
@@ -33869,7 +33869,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Sekinlashish bo‘lagi bo‘lgan yo‘llarda burilmoqchi bo‘lgan haydovchi qachon tezlikni kamaytirishi lozim?",
@@ -33962,7 +33962,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Venoz qon ketish alomatlarini ko‘rsating:",
@@ -34036,7 +34036,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Chorrahada qaysi avtomobil yo‘l berishi kerak?",
@@ -34064,7 +34064,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Agar biror-bir to‘siq sababli qarama–qarshi yo‘nalishlarda harakatlanish qiyin bo‘lsa kim yo‘l berishi kerak?",
@@ -34092,7 +34092,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Ko‘rsatilgan belgilardan qaysi biri haydovchilarni oldinda to‘suvchi qurilma borligi haqida ogohlantiradi?",
@@ -34320,7 +34320,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Mexanik transport vositasi – bu ...",
@@ -34394,7 +34394,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Tormoz yo‘li deb nimaga aytiladi?",
@@ -34422,7 +34422,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Ushbu holatda ko‘k avtomobil haydovchisi kimga yo‘l berishi lozim?",
@@ -34459,7 +34459,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ushbu belgilardan qaysi biri “Notekis yo‘l” deb nomlanadi?",
@@ -34579,7 +34579,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Yengil avtomobilga qaysi yo‘nalishlarda harakatlanishga ruxsat etiladi?",
@@ -34662,7 +34662,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Haydovchining o‘rtacha reaksiya vaqti deb qabul qilingan:",
@@ -34699,7 +34699,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "birinchi-tibbiy-yordam"
    },
    {
     "uz": "Ushbu tik chiziq sizni nima haqida ogohlantiradi?",
@@ -34736,7 +34736,7 @@
       "correct": true
      }
     ],
-    "topic": "tik-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Yondosh hudud bu - ...?",
@@ -34967,7 +34967,7 @@
       "correct": false
      }
     ],
-    "topic": "imtiyoz-belgilari"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ushbu yo‘l belgisi qanday maqsadda qo‘llaniladi?",
@@ -35092,7 +35092,7 @@
       "correct": false
      }
     ],
-    "topic": "turar-joy-dahalarida-harakatlanish"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Kunning qorong‘i vaqtida harakatlanayotgan transport vositasining haydovchisi tezlikni tanlashda qanday eng asosiy hal qiluvchi omilni e'tiborga olishi kerak?",
@@ -35203,7 +35203,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Agar avtomobilning o‘ng g‘ildiraklari nam qoplamali yo‘l yoqasiga chiqib qolsa, tavsiya etiladi:",
@@ -35240,7 +35240,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Ushbu qo‘shimcha axborot yo‘l belgisi bildiradi:",
@@ -35277,7 +35277,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Aylanma harakatlanish chorrahasida...",
@@ -35305,7 +35305,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Muskul va paylarning ezilishi hamda cho‘zilishi alomatlari qanday?",
@@ -35361,7 +35361,7 @@
       "correct": false
      }
     ],
-    "topic": "piyodalar-otish-joylari-va-bekatlar"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Tik nishabliklarda dvigatel bilan tormozlashda qiyalikka nisbatan qanday uzatma tanlanadi?",
@@ -35398,7 +35398,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Tumanga qarshi old chiroqlarni qorong‘i vaqtda, yo‘lning yoritilmagan qismlarida uzoqni yoki yaqinni yorituvchi chiroqlar bilan birga qo‘llash mumkinmi?",
@@ -35611,7 +35611,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "Balandlikda (nishablikda) trotuar yo'q yo'lda to'xtagan avtomobilni o'z-o'zidan harakatlanib ketishini oldini olish maqsadida oldingi g'ildiraklarni qanday burib qo'yish kerak?",
@@ -35657,7 +35657,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "toxtash-va-toxtab-turish"
    },
    {
     "uz": "Shokning belgilari:",
@@ -35911,7 +35911,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Qizil avtomobil chorraxani nechinchi bo‘lib kesib o‘tadi?",
@@ -35948,7 +35948,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "To‘xtash qoidasini qaysi transport vositasining haydovchisi buzdi?",
@@ -36087,7 +36087,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "“Imtiyoz” atamasiga tegishli tarifni ko‘rsating",
@@ -36189,7 +36189,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Ushbu svetafor qaysi yo‘nalishida harakatlanishga ruxsat beradi?",
@@ -36327,7 +36327,7 @@
       "correct": false
      }
     ],
-    "topic": "ogohlantiruvchi-belgilar"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Miltillovchi sariq ishorali svetafor:",
@@ -36410,7 +36410,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Bu vaziyatda o‘ngga burilayotib, siz:",
@@ -36447,7 +36447,7 @@
       "correct": true
      }
     ],
-    "topic": "piyodalar-otish-joylari-va-bekatlar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi belgi yo‘lning ko‘rsatilgan yo‘nalishida oxiri berk ko‘chaligini bildiradi?",
@@ -36572,7 +36572,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ushbu qo‘shimcha axborot yo‘l belgisi:",
@@ -36600,7 +36600,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qaysi belgi ikkinchi darajali yo‘l bilan tutashuvni bildiradi?",
@@ -36655,7 +36655,7 @@
       "correct": false
      }
     ],
-    "topic": "ogohlantiruvchi-belgilar"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Ushbu qo‘shimcha axborot yo‘l belgisi bildiradi:",
@@ -36692,7 +36692,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qaysi rasmda ajratuvchi mintaqa ko‘rsatilgan?",
@@ -36766,7 +36766,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ko‘k avtomobil chorraxani kesib o‘tadi:",
@@ -36803,7 +36803,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Yo‘nalishli bo‘lmagan transport vositalari “A” xarfi bilan belgilangan o‘ng bo‘lakda qaysi holatlarda harakatlanishlari mumkin?",
@@ -36877,7 +36877,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Turar joy dahalarida qanday eng katta tezlikda harakatlanishga ruxsat etiladi?",
@@ -36923,7 +36923,7 @@
       "correct": false
      }
     ],
-    "topic": "turar-joy-dahalarida-harakatlanish"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Qaysi belgi yo‘lning kichik radiusli xavfli burilish joyiga yaqinlashayotganlik haqida ogohlantiradi?",
@@ -37006,7 +37006,7 @@
       "correct": true
      }
     ],
-    "topic": "tik-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi belgilar axborot-ko‘rsatkich belgilari hisoblanadi?",
@@ -37098,7 +37098,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Avtomobilning ABS tizimi burilishida sirpanish va yonga siljishning oldini oladimi?",
@@ -37135,7 +37135,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Qaysi yo‘l belgilari yo‘lning tor qismida haydovchiga ustunlik beradi?",
@@ -37209,7 +37209,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Rasmda ko‘rsatilgan chorraxa - ...",
@@ -37246,7 +37246,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Ushbu yo‘l belgisi qanday maqsadda qo‘llaniladi?",
@@ -37283,7 +37283,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Mototsikl haydovchisi qo‘lini yuqoriga ko‘tarib nima haqida axborot berayapti?",
@@ -37362,7 +37362,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi javobda orqaga harakatlanish taqiqlangan joylar ko‘rsatilgan?",
@@ -37445,7 +37445,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "harakatlanish-tezligi"
    },
    {
     "uz": "Qaysi transport vositasiga harakatlanish taqiqlangan?",
@@ -37482,7 +37482,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Haydovchi o‘zidan oldinda harakatlanayotgan transport vositasi bilan qancha oraliq masofa saqlab harakatlanishi kerak?",
@@ -37593,7 +37593,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Chap tomondagi yondosh hududdan foydalanib qayrilib olishning ko‘rsatilgan qaysi usuli harakat xavfsizligini ta'minlaydi?",
@@ -37824,7 +37824,7 @@
       "correct": false
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    },
    {
     "uz": "Ushbu yo‘l belgisi qanday nomlanadi?",
@@ -37972,7 +37972,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Haydovchi yo‘lning relssiz transport vositalari harakatlanayotgan tasmalar sonini belgilaydigan chiziqlar yoki yo‘l belgilar bo‘lmasa, tasmalar sonini qanday aniqlash kerak?",
@@ -38046,7 +38046,7 @@
       "correct": false
      }
     ],
-    "topic": "tik-balandlik-va-nishabliklar"
+    "topic": "toxtash-va-toxtab-turish"
    },
    {
     "uz": "Qaysi yo‘l belgilari yo‘nalishsiz transport vositalariga chapga burilishni taqiqlaydi?",
@@ -38092,7 +38092,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    }
   ]
  },
@@ -38143,7 +38143,7 @@
       "correct": true
      }
     ],
-    "topic": "odam-tashish"
+    "topic": "umumiy-qoidalar"
    },
    {
     "uz": "Ko‘rsatilgan qaysi belgilar faqat shu o‘rnatilgan tasmani o‘ziga ta’sir qiladi?",
@@ -38180,7 +38180,7 @@
       "correct": true
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Mexanik transport vositalarini shatakka olishda egiluvchan ulagichga kamida nechta ogohlantiruvchi qurilma o‘rnatiladi?",
@@ -38254,7 +38254,7 @@
       "correct": true
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Turar joy dahasidan yo‘lga chiqishda yo‘l berish zarur:",
@@ -38365,7 +38365,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Sariq avtomobil chorrahani nechanchi bo‘lib kesib o‘tadi?",
@@ -38402,7 +38402,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Temir yo‘l kesishmalari va ularga yaqin joylarda quvib o‘tishga tegishli qanday yo‘l harakati qoidalari amal qiladi?",
@@ -38439,7 +38439,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "temir-yol-kesishmalari"
    },
    {
     "uz": "Harakatlanish tasmasi:",
@@ -38513,7 +38513,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Agar piyodalar o‘tish joylaridan keyin tirbandlik paydo bo‘lsa haydovchi qayerda to‘xtashi kerak?",
@@ -38587,7 +38587,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "To‘la vazni 3,5 tonnadan oshmaydigan yuk avtomobillarini quyidagilar bilan jihozlanmagan bo‘lsa xam foydalanishga ruxsat etiladi:",
@@ -38716,7 +38716,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Avtomagistralda to‘xtashga ruxsat berilgan:",
@@ -38897,7 +38897,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ushbu “50” yozuvli yo‘l chizig‘i nimani bildiradi?",
@@ -38934,7 +38934,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi rasmdagi avtomobil haydovchisi yuk tashish qoidasini buzayapti?",
@@ -39045,7 +39045,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "Qaysi holatlarda aholi punktlarida tovushli ishoralardan foydalanish mumkin?",
@@ -39230,7 +39230,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Tartibga solinmagan chorrahada qaysi belgi albatta to‘xtashni talab qiladi?",
@@ -39350,7 +39350,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qatnov qismi yo‘l chiziqlari bilan ajratilgan bo‘lsa haydovchilar qanday holatlarda qat’iy tasmalar bo‘yicha harakatlanishlari kerak?",
@@ -39424,7 +39424,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Chorrahadan ikkinchi bo‘lib qaysi transport vositasi kesib o‘tadi?",
@@ -39461,7 +39461,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Asosiy yo‘l -",
@@ -39544,7 +39544,7 @@
       "correct": true
      }
     ],
-    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
+    "topic": "haydovchilarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi belgi tartibga solinmagan piyodalar o‘tish joyiga yaqinlashayotganlik haqida ogohlantiradi?",
@@ -39618,7 +39618,7 @@
       "correct": false
      }
     ],
-    "topic": "harakat-xavfsizligi-asoslari"
+    "topic": "foydalanishni-taqiqlovchi-nosozliklar"
    }
   ]
  },
@@ -39835,7 +39835,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Bu yotiq chiziq bildiradi:",
@@ -39872,7 +39872,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Kesishayotgan qatnov qismi chetiga qanchadan kam masofa qolganda to‘xtash taqiqlanadi?",
@@ -40398,7 +40398,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qoidalarga ko‘ra shatakka olish vaqtida bir-biriga ulangan mexanik transport vositalari tarkibining qanday umumiy uzunligiga yo‘l qo‘yiladi?",
@@ -40495,7 +40495,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Ushbu yo‘l belgisi qanday nomlanadi?",
@@ -40569,7 +40569,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Qanday hollarda quvib o‘tish taqiqlanadi?",
@@ -40707,7 +40707,7 @@
       "correct": false
      }
     ],
-    "topic": "ogohlantiruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Velosipedlarda yuk tashilganda gabaritidan bo‘yiga va eniga qanchadan ortiq chiqib tursa, yuk tashish taqiqlanadi?",
@@ -40790,7 +40790,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Siz chorrahadan chapga burilmoqchisiz. Sizning harakatlaringiz?",
@@ -40827,7 +40827,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Mayoqchasi yoqilgan transport vositasiga harakatni to‘g‘riga davom ettirishga ruxsat beriladimi?",
@@ -40855,7 +40855,7 @@
       "correct": true
      }
     ],
-    "topic": "maxsus-transport-imtiyozlari"
+    "topic": "tartibga-soluvchining-ishoralari"
    },
    {
     "uz": "Ushbu holatda tramvayning old qismidan yo‘lni kesib o‘tishga ruxsat beriladimi?",
@@ -41003,7 +41003,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "avtomagistrallarda-harakatlanish"
    },
    {
     "uz": "To'xtab turish joyida boshqa avtomobil bilan harakatni bir vaqtda boshlayotganda, Siz qanday harakat qilishingiz kerak?",
@@ -41077,7 +41077,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi belgi “Avtomobillar uchun yo‘l” deb ataladi?",
@@ -41151,7 +41151,7 @@
       "correct": true
      }
     ],
-    "topic": "velosiped-moped-arava"
+    "topic": "quvib-otish"
    },
    {
     "uz": "Belgilardan qaysi biri qatnov qismi kesishmasi hududini bildiradi?",
@@ -41295,7 +41295,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Belgilardan qaysi biri er usti avtomobil qo‘yish joyini bildiradi?",
@@ -41645,7 +41645,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qatnov qismi chetida harakatlanayotgan piyodalar qanday yurishlari kerak?",
@@ -41719,7 +41719,7 @@
       "correct": false
      }
     ],
-    "topic": "axborot-korsatkich-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Agar haydovchi o‘zi harakatlanayotgan yo‘lning qoplamasini bor-yo‘qligini aniqlay olmasa (qorong‘i vaqt, loy, qor) va imtiyoz belgilari bo‘lmasa?",
@@ -41756,7 +41756,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Qaysi haydovchi belgi talabini buzmay to‘xtadi?",
@@ -41802,7 +41802,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Ogohlantiruvchi belgilarni toping:",
@@ -41885,7 +41885,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Bu taniqlik belgisi o‘rnatiladi:",
@@ -41987,7 +41987,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Ushbu vaziyatda kim yo‘l berishi kerak?",
@@ -42015,7 +42015,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    }
   ]
  },
@@ -42242,7 +42242,7 @@
       "correct": true
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi yo‘l yotiq chizig‘i avtomobil yo‘llarida 3D ko‘rinishdagi baland piyodalar o‘tish joyini bildiradi?",
@@ -42279,7 +42279,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qaysi yo‘l yotiq chizig‘i baland piyodalar o‘tish joyini o‘tish joyini bildiradi?",
@@ -42316,7 +42316,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ko'rsatilgan holatda qayrilib olishga ruxsat etiladimi?",
@@ -42344,7 +42344,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Ushbu kesishmadan o‘ngga burilishga ruxsat beriladimi?",
@@ -42372,7 +42372,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Chorrahadan to‘g‘riga harakatlanmochisiz – sizning harakatingiz:",
@@ -42400,7 +42400,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Siz chorrahadan chapga burilmoqchisiz, kimga yo‘l berishingiz kerak?",
@@ -42446,7 +42446,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Ushbu joyda quvib o‘tishga ruxsat beriladimi?",
@@ -42520,7 +42520,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Ushbu transport vositasi qaysi yo‘nalishda harakatlanishiga ruxsat etiladi?",
@@ -42566,7 +42566,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ushbu belgi aholi punktlarida xavfli yo‘l qismi boshlanishidan qancha masofada oldin o‘rnatiladi?",
@@ -42668,7 +42668,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "ogohlantiruvchi-belgilar"
    },
    {
     "uz": "Moped haydovchisi majbur:",
@@ -42769,7 +42769,7 @@
       "correct": true
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "buyuruvchi-belgilar"
    }
   ]
  },
@@ -42820,7 +42820,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "2 Ushbu vaziyatda qaysi yo‘nalishda harakatlanishingiz mumkin?",
@@ -42894,7 +42894,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Harakatlanish vaqtida velosipedchi bilan avtomobil yo‘llari kesishganda kim yo‘l berishi kerak?",
@@ -43070,7 +43070,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "imtiyoz-belgilari"
    },
    {
     "uz": "Ushbu belgi qanday nomlanadi?",
@@ -43162,7 +43162,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Qaysi transport vositasining haydovchisi aholi punktlarida to‘xtash qoidasini buzmoqda?",
@@ -43263,7 +43263,7 @@
       "correct": false
      }
     ],
-    "topic": "svetofor-ishoralari"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Qaysi transport vositalariga yo‘lovchilarni tushirishga ruxsat etiladi?",
@@ -43355,7 +43355,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Velosiped yo‘lkasi bilan kesishuvga qanchadan kam masofa qolganda to‘xtash taqiqlanadi?",
@@ -43429,7 +43429,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Ushbu transport vositasi qaysi yo‘nalishda harakatlanishiga ruxsat etiladi?",
@@ -43475,7 +43475,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Ushbu vaziyatda haydovchilar birinchi temir yo‘l iziga eng kamida necha metr qolganda to‘xtashlari kerak?",
@@ -43646,7 +43646,7 @@
       "correct": false
      }
     ],
-    "topic": "maxsus-transport-imtiyozlari"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi rasmda haydovchilar to‘xtash qoidasini buzdilar?",
@@ -43756,7 +43756,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi avtomobil haydovchisiga burilishga ruxsat etilgan?",
@@ -43802,7 +43802,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Ushbu belgi qanday nomlanadi?",
@@ -44032,7 +44032,7 @@
       "correct": true
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Ushbu transport vositasi qaysi toifaga kiradi?",
@@ -44290,7 +44290,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Quyidagi 3.24. “Yuqori tezlik cheklangan” yo‘l belgisining ta’siri qaysi belgilar bekor qiladi?",
@@ -44382,7 +44382,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Bu xavflilik belgisi qanday nomlanadi?",
@@ -44535,7 +44535,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Avtomobil haydovchisi qaysi yo‘nalishlarda harakatlanishga ruxsat beradi?",
@@ -44655,7 +44655,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi avtomobil chorrahada burilish qoidasini buzdi?",
@@ -44766,7 +44766,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "piyodalar-otish-joylari-va-bekatlar"
    },
    {
     "uz": "Qaysi transport vositasi qoidani buzmoqda?",
@@ -44812,7 +44812,7 @@
       "correct": false
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Qaysi yo‘nalishda qayrilib olishga ruxsat beradi?",
@@ -44997,7 +44997,7 @@
       "correct": false
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Qaysi yo‘nalish bo‘yicha harakatlanishga ruxsat berilgan?",
@@ -45034,7 +45034,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Avtomobil haydovchisiga qaysi yo‘nalish bo‘yicha harakatlanishga ruxsat etiladi?",
@@ -45071,7 +45071,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Sariq mashina haydovchisi o‘tib ketayotgan mashina orqasida to‘xtagan bo‘lsa, \"STOP\" belgisida ham to‘xtashi kerakmi?",
@@ -45136,7 +45136,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Qaysi belgida haydovchiga quvib o‘tish taqiqlangan?",
@@ -45316,7 +45316,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Avtomobil haydovchisi qaysi yo‘nalish bo‘yicha qoidani buzib burilmoqda?",
@@ -45399,7 +45399,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Aholi punktlaridan tashqarida qaysi avtomobil to‘xtab turish qoidasini buzmadi?",
@@ -45491,7 +45491,7 @@
       "correct": false
      }
     ],
-    "topic": "toxtash-va-toxtab-turish"
+    "topic": "piyodalar-otish-joylari-va-bekatlar"
    },
    {
     "uz": "Qaysi yo‘nalishlarda harakat qilish mumkin?",
@@ -45555,7 +45555,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Yengil avtomobil qaysi yo‘nalish bo‘yicha to‘g‘ri burilmoqda?",
@@ -45749,7 +45749,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi rasmda sariq avtomobil haydovchisi qizil avtomobilga yo‘l berishi kerak?",
@@ -45786,7 +45786,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
    },
    {
     "uz": "Qaysi avtomobil haydovchisi yo‘l berishi kerak?",
@@ -45814,7 +45814,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Avtomobillarga qaysi yo‘nalishlarda harakatlanishga ruxsat beriladi?",
@@ -45860,7 +45860,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Avtomobilga qaysi yo‘nalishlarda harakatlanishga ruxsat etiladi?",
@@ -46124,7 +46124,7 @@
       "correct": true
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Miltillovchi qizil ishora?",
@@ -46207,7 +46207,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Vazirlar Mahkamasining 172-sonli qaroriga muvofiq, Yo‘l harakati qoidalari nechta banddan iborat?",
@@ -46428,7 +46428,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "9 Yondosh hududlardan yo‘lga chiqish joylarida yoki yo‘lning dala, o‘rmon yo‘llari va boshqa doimiy harakatlanish, o‘tib ketish uchun mo‘ljallanmagan yo‘llar bilan kesishgan (tutashgan) joylarida, ularning oldida tegishli belgilar o‘rnatilmagan bo‘lsa, bu belgilarning ta’siri yo‘qoladimi?",
@@ -46456,7 +46456,7 @@
       "correct": true
      }
     ],
-    "topic": "imtiyoz-belgilari"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Qizil avtomobil haydovchisi yaqinlashib kelayotgan poyezdni o‘tkazib yuborish uchun to‘g‘ri to‘xtadimi?",
@@ -46530,7 +46530,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Yuk avtomobiliga qaysi yo‘nalishlar bo‘yicha harakatlanishga ruxsat etiladi?",
@@ -46567,7 +46567,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "harakatlanishni-boshlash-manyovr"
    },
    {
     "uz": "Ushbu belgi o‘rnatiladi:",
@@ -46715,7 +46715,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Qaysi transport vositasi o‘ngga to‘g‘ri burilmoqda?",
@@ -46770,7 +46770,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Qaysi transport vositasi o‘ngga to‘g‘ri burilmoqda?",
@@ -46816,7 +46816,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "buyuruvchi-belgilar"
    },
    {
     "uz": "Qaysi avtomobil haydovchisi qoidani buzmay harakatlanmoqda?",
@@ -46853,7 +46853,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "piyodalarning-umumiy-vazifalari"
    },
    {
     "uz": "Qaysi rasmda to‘rt tasmali yo‘l ko‘rsatilgan?",
@@ -46987,7 +46987,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Belgilangan yo‘nalishlarda harakatlanishga ruxsat etiladimi?",
@@ -47024,7 +47024,7 @@
       "correct": true
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Aholi punktlarida quvib o‘tishda qanday ogohlantirish ishoralaridan foydalanish mumkin?",
@@ -47061,7 +47061,7 @@
       "correct": false
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Aholi punktlaridan tashqarida quvib o‘tishda qanday ogohlantirish ishoralaridan foydalanish mumkin?",
@@ -47098,7 +47098,7 @@
       "correct": true
      }
     ],
-    "topic": "quvib-otish"
+    "topic": "ogohlantiruvchi-va-avariya-ishoralari"
    },
    {
     "uz": "Qaysi yo‘nalish bo‘yicha harakatlanishga ruxsat berilgan?",
@@ -47144,7 +47144,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "axborot-korsatkich-belgilari"
    },
    {
     "uz": "Ushbu vaziyatda oxirgi bo‘lib kim o‘tadi?",
@@ -47190,7 +47190,7 @@
       "correct": false
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Ko‘k avtomobil haydovchisi qaysi yo‘nalishlarda harakatlanishga ruxsat etilmaydi?",
@@ -47273,7 +47273,7 @@
       "correct": false
      }
     ],
-    "topic": "qoshimcha-axborot-belgilari"
+    "topic": "servis-belgilari"
    },
    {
     "uz": "Sariq avtomobil haydovchisiga avtoturargohga kirishga ruxsat etiladimi?",
@@ -47301,7 +47301,7 @@
       "correct": true
      }
     ],
-    "topic": "taqiqlovchi-belgilar"
+    "topic": "teng-ahamiyatli-chorrahalar"
    },
    {
     "uz": "Qizil avtomobil qaysi yo‘nalishlar bo‘yicha harakatlanishga ruxsat etiladi?",
@@ -47347,7 +47347,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Avtomobillar harakatlanayotgan qatnov qismida nechta harakatlanish tasmasi bor?",
@@ -47384,7 +47384,7 @@
       "correct": true
      }
     ],
-    "topic": "umumiy-qoidalar"
+    "topic": "qatnov-qismida-joylashuv"
    },
    {
     "uz": "Qaysi haydovchi birinchi bo‘lib harakatni davom ettiradi?",
@@ -47412,7 +47412,7 @@
       "correct": true
      }
     ],
-    "topic": "chorrahalarda-harakatlanish"
+    "topic": "svetofor-ishoralari"
    },
    {
     "uz": "Qaysi yo‘nalishlarda sizga harakatni davom ettirishga ruxsat etiladi?",
@@ -47449,7 +47449,7 @@
       "correct": false
      }
     ],
-    "topic": "buyuruvchi-belgilar"
+    "topic": "taqiqlovchi-belgilar"
    },
    {
     "uz": "Qaysi haydovchi burilishni to‘g‘ri bajardi?",
@@ -47541,7 +47541,7 @@
       "correct": false
      }
     ],
-    "topic": "harakatlanishni-boshlash-manyovr"
+    "topic": "quvib-otish"
    },
    {
     "uz": "Qaysi yo‘l chizig‘i haydovchining hushyorligini oshiradi?",
@@ -47587,7 +47587,7 @@
       "correct": false
      }
     ],
-    "topic": "yotiq-chiziqlar"
+    "topic": "yol-chiziqlari"
    },
    {
     "uz": "Qizil va yashil avtomobillar haydovchilariga o‘ngga burilishni amalga oshirishga ruxsat etilganmi?",
