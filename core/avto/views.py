@@ -41,7 +41,7 @@ from .public_site import CATEGORIES, CONTACT_TOPICS, handle_consult_form, handle
 from .road_signs import ordered_categories, sorted_signs
 from . import instagram, journey, legal, review, topic_tests
 from .marathon import MINUTES_PER_QUESTION
-from .news_views import carousel_posts
+from .news_views import unseen_carousel_posts
 
 User = get_user_model()
 
@@ -401,7 +401,7 @@ def dashboard(request):
     return render(request, "dashboard/dashboard.html", {
         "user": user,
         "journey": journey.build(user),
-        "news": carousel_posts(user),
+        "news": unseen_carousel_posts(user),
         "countdown": exam_countdown.build(user),
         **_student_stats(user),
     })

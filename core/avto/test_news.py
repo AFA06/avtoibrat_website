@@ -67,6 +67,23 @@ class NewsVisibilityTests(TestCase):
         self.assertContains(dash, "data-carousel")
         self.assertEqual(self.client.get(reverse("news_detail", args=[draft.pk])).status_code, 404)
 
+    def test_dashboard_shows_a_post_once_then_only_the_news_page_has_it(self):
+        post(title="Yangi filial ochildi")
+        self.client.force_login(self.student)
+        self.assertContains(self.client.get(reverse("dashboard")), "Yangi filial ochildi")
+        again = self.client.get(reverse("dashboard"))
+        self.assertNotContains(again, "Yangi filial ochildi")
+        self.assertNotContains(again, "data-carousel")
+        self.assertContains(self.client.get(reverse("news")), "Yangi filial ochildi")
+        # Seeing it on the dashboard does not clear the bell.
+        self.assertEqual(sum(i["unread"] for i in notifications.feed(self.student)), 1)
+
+    def test_a_post_opened_from_the_bell_does_not_appear_on_the_dashboard(self):
+        p = post(title="Bell first")
+        self.client.force_login(self.student)
+        self.client.get(reverse("news_detail", args=[p.pk]))
+        self.assertNotContains(self.client.get(reverse("dashboard")), "Bell first")
+
     def test_news_page_filters_by_category(self):
         post(title="Chegirma 20%", category="discount")
         post(title="Yangi savollar qo‘shildi", category="questions")

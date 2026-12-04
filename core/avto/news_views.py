@@ -20,6 +20,18 @@ def carousel_posts(user):
     return list(News.current(News.visible_to(user, now), now).order_by("-pinned", "-published_at")[:CAROUSEL_LIMIT])
 
 
+def unseen_carousel_posts(user):
+    """The strip's posts the student has not seen yet, marked as seen now: each post shows on the
+    dashboard once and then lives on the news page only. Opening a post or reading it in the bell
+    also counts as seen."""
+    posts = carousel_posts(user)
+    keys = [p.seen_key for p in posts] + [p.notification_key for p in posts]
+    done = set(NotificationRead.objects.filter(user=user, key__in=keys).values_list("key", flat=True))
+    fresh = [p for p in posts if p.seen_key not in done and p.notification_key not in done]
+    NotificationRead.objects.bulk_create([NotificationRead(user=user, key=p.seen_key) for p in fresh], ignore_conflicts=True)
+    return fresh
+
+
 def _read_keys(user, posts):
     return set(NotificationRead.objects.filter(user=user, key__in=[p.notification_key for p in posts]).values_list("key", flat=True))
 

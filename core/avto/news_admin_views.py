@@ -147,7 +147,7 @@ def news_action(request, pk, action):
         return redirect("news_admin:edit", pk=post.pk)
     elif action == "delete":
         title = post.title
-        NotificationRead.objects.filter(key=post.notification_key).delete()
+        NotificationRead.objects.filter(key__in=[post.notification_key, post.seen_key]).delete()
         image = post.image.name if post.image else ""
         post.delete()
         if image and not News.objects.filter(image=image).exists():

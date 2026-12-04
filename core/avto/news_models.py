@@ -122,6 +122,11 @@ class News(models.Model):
     def notification_key(self):
         return f"news:{self.pk}"
 
+    @property
+    def seen_key(self):
+        """Marks that the dashboard strip has shown the post to the student once."""
+        return f"seen:news:{self.pk}"
+
     # -- text in the reader's language ----------------------------------------------------------
     def _localized(self, field):
         suffix = {"uz-kr": "_kr", "ru": "_ru"}.get(translation.get_language() or "uz", "")
@@ -142,7 +147,8 @@ class News(models.Model):
 
 
 class NotificationRead(models.Model):
-    """A student has seen one bell item: `news:<id>` or `task:<id>`."""
+    """A student has read one bell item (`news:<id>`, `task:<id>`) or the dashboard strip has shown
+    them a post (`seen:news:<id>`)."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notification_reads")
     key = models.CharField(max_length=40)
     read_at = models.DateTimeField(default=timezone.now)
