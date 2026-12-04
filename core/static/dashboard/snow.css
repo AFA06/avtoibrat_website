@@ -1,0 +1,7 @@
+/* A quiet layer behind the dashboard cards. */
+.page-content-tab > .container-fluid:has(> .ds-snow) { position: relative; isolation: isolate; }
+.ds-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.ds-snow ~ * { position: relative; z-index: 1; }
+:root { --ds-snow-color: 0, 119, 107; }
+[data-theme="dark"] { --ds-snow-color: 220, 246, 248; }
+@media (prefers-reduced-motion: reduce) { .ds-snow { display: none; } }
