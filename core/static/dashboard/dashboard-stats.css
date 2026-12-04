@@ -50,7 +50,7 @@
 
 .ds-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .ds-panel { padding: 20px 22px; }
-.ds-panel--wide { grid-column: span 2; }
+.ds-panel--wide { grid-column: 1 / -1; }
 .ds-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .ds-panel__head h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ai-ink); }
 
@@ -121,7 +121,7 @@
 .ds-btn { padding: 9px 18px; border-radius: 10px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #00887a, var(--ai-brand-600)); }
 .ds-btn:hover { color: #fff; filter: brightness(1.06); }
 
-@media (max-width: 1100px) { .ds-kpis { grid-template-columns: repeat(2, 1fr); } .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-panel--wide { grid-column: span 2; } }
+@media (max-width: 1100px) { .ds-kpis { grid-template-columns: repeat(2, 1fr); } .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-panel--wide { grid-column: 1 / -1; } }
 @media (max-width: 680px) {
   .ds-kpis, .ds-grid { grid-template-columns: minmax(0, 1fr); } .ds-panel--wide { grid-column: auto; }
   .ds-hero { padding: 20px; }

@@ -85,35 +85,6 @@
 </a>
 
 <div class="ds-grid">
-  <section class="ds-panel ds-panel--wide">
-    <header class="ds-panel__head">
-      <h2>{% trans "Oxirgi 7 kunlik faollik" %}</h2>
-    </header>
-    {% if week_has_data %}
-    <div class="ds-week-totals">
-      <span><b>{{ week_totals.tests }}</b> {% trans "test" %}</span>
-      <span><b>{{ week_totals.correct }}</b> {% trans "To‘g‘ri" %}</span>
-      <span><b>{{ week_totals.wrong }}</b> {% trans "Xato" %}</span>
-    </div>
-    <div class="ds-week" aria-label="{% trans 'Kunlik toʻgʻri va xato javoblar' %}">
-      {% for d in week_days %}
-      <div class="ds-week__day{% if d.is_today %} is-today{% endif %}">
-        <div class="ds-week__date"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></div>
-        <p class="ds-week__tests"><strong>{{ d.tests }}</strong> {% trans "test" %}</p>
-        <div class="ds-week__count"><span><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}</span><b>{{ d.correct }}</b></div>
-        <div class="ds-week__count"><span><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</span><b>{{ d.wrong }}</b></div>
-      </div>
-      {% endfor %}
-    </div>
-    {% else %}
-    <div class="ds-empty">
-      <i class="ti ti-chart-bar"></i>
-      <p>{% trans "Oxirgi 7 kunda test yechilmagan. Birinchi testni boshlang — natijalar shu yerda ko‘rinadi." %}</p>
-      <a class="ds-btn" href="{% url 'shablon_test' %}">{% trans "Testni boshlash" %}</a>
-    </div>
-    {% endif %}
-  </section>
-
   <section class="ds-panel">
     <header class="ds-panel__head"><h2>{% trans "Umumiy aniqlik" %}</h2></header>
     <div class="ds-donut">
@@ -171,6 +142,35 @@
     </ul>
     {% else %}
     <div class="ds-empty"><i class="ti ti-mood-smile"></i><p>{% trans "Hozircha xatolar yo‘q. Ajoyib!" %}</p></div>
+    {% endif %}
+  </section>
+
+  <section class="ds-panel ds-panel--wide">
+    <header class="ds-panel__head">
+      <h2>{% trans "Oxirgi 7 kunlik faollik" %}</h2>
+    </header>
+    {% if week_has_data %}
+    <div class="ds-week-totals">
+      <span><b>{{ week_totals.tests }}</b> {% trans "test" %}</span>
+      <span><b>{{ week_totals.correct }}</b> {% trans "To‘g‘ri" %}</span>
+      <span><b>{{ week_totals.wrong }}</b> {% trans "Xato" %}</span>
+    </div>
+    <div class="ds-week" aria-label="{% trans 'Kunlik toʻgʻri va xato javoblar' %}">
+      {% for d in week_days %}
+      <div class="ds-week__day{% if d.is_today %} is-today{% endif %}">
+        <div class="ds-week__date"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></div>
+        <p class="ds-week__tests"><strong>{{ d.tests }}</strong> {% trans "test" %}</p>
+        <div class="ds-week__count"><span><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}</span><b>{{ d.correct }}</b></div>
+        <div class="ds-week__count"><span><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</span><b>{{ d.wrong }}</b></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="ds-empty">
+      <i class="ti ti-chart-bar"></i>
+      <p>{% trans "Oxirgi 7 kunda test yechilmagan. Birinchi testni boshlang — natijalar shu yerda ko‘rinadi." %}</p>
+      <a class="ds-btn" href="{% url 'shablon_test' %}">{% trans "Testni boshlash" %}</a>
+    </div>
     {% endif %}
   </section>
 </div>
