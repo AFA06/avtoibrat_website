@@ -61,26 +61,21 @@
 .ds-dot--bad { background: #ef5a5f; }
 .ds-dot--mute { background: var(--ai-ink-3); }
 
-/* weekly chart: grouped bars, gridlines behind */
-.ds-chart {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 260px; padding-top: 6px;
-  background: repeating-linear-gradient(to top, var(--ai-line) 0 1px, transparent 1px 25%);
-  background-size: 100% calc(100% - 30px); background-repeat: no-repeat;
-}
-.ds-chart__col { display: flex; flex-direction: column; min-width: 0; }
-.ds-chart__bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
-.ds-bar {
-  position: relative; width: min(26px, 38%); height: var(--h); min-height: 0; border-radius: 8px 8px 3px 3px;
-  transform-origin: bottom; animation: ds-grow 0.7s var(--ai-ease) both;
-}
-.ds-bar[style*="--h:0%"] { display: none; }
-.ds-bar--ok { background: linear-gradient(180deg, #34d399, #16a36b); }
-.ds-bar--bad { background: linear-gradient(180deg, #ff8086, #e5484d); }
-.ds-bar em { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 12px; font-style: normal; font-weight: 700; color: var(--ai-ink-2); }
-.ds-chart__label { height: 30px; display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--ai-ink-3); }
-.ds-chart__col.is-today .ds-chart__label { color: var(--ai-brand); }
-.ds-chart__col:hover .ds-bar { filter: brightness(1.08); }
-@keyframes ds-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* Seven actual calendar days, with counts visible without hovering. */
+.ds-week-totals { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 16px; }
+.ds-week-totals span { padding: 7px 11px; border-radius: 9px; background: var(--ai-bg); color: var(--ai-ink-2); font-size: 13px; }
+.ds-week-totals b { color: var(--ai-ink); font-size: 15px; }
+.ds-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.ds-week__day { min-width: 0; padding: 12px; border: 1px solid var(--ai-line); border-radius: 12px; background: var(--ai-bg); }
+.ds-week__day.is-today { border-color: var(--ai-brand); box-shadow: inset 0 2px 0 var(--ai-brand); }
+.ds-week__date { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; color: var(--ai-ink); font-size: 12px; }
+.ds-week__date small { color: var(--ai-ink-3); font-size: 11px; }
+.ds-week__tests { margin: 11px 0; color: var(--ai-ink-2); font-size: 12px; }
+.ds-week__tests strong { color: var(--ai-ink); font-size: 21px; line-height: 1; }
+.ds-week__count { display: flex; justify-content: space-between; align-items: center; gap: 3px; margin-top: 5px; font-size: 11px; color: var(--ai-ink-2); }
+.ds-week__count span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.ds-week__count .ds-dot { width: 6px; height: 6px; flex: none; }
+.ds-week__count b { color: var(--ai-ink); font-size: 12px; }
 
 /* donut */
 .ds-donut { position: relative; width: 168px; margin: 0 auto 18px; }
@@ -129,9 +124,10 @@
 @media (max-width: 1100px) { .ds-kpis { grid-template-columns: repeat(2, 1fr); } .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-panel--wide { grid-column: span 2; } }
 @media (max-width: 680px) {
   .ds-kpis, .ds-grid { grid-template-columns: minmax(0, 1fr); } .ds-panel--wide { grid-column: auto; }
-  .ds-hero { padding: 20px; } .ds-chart { height: 220px; gap: 4px; }
+  .ds-hero { padding: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .ds-bar { animation: none; } }
+@media (max-width: 1250px) { .ds-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .ds-week { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Imtihonga yo‘l: one-line summary of the season journey, links to the full map. */
 .ds-journey {

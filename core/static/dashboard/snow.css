@@ -3,6 +3,7 @@
 [data-theme="dark"] { --ds-snow-rgb: 235, 250, 252; }
 .page-content-tab > .container-fluid:has(> .ds-snow) { position: relative; isolation: isolate; }
 .ds-snow { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+.ds-snow ~ .ds-grid .ds-panel--wide { position: relative; z-index: 21; }
 .ds-snow::before, .ds-snow::after {
   content: ""; position: absolute; inset: -600px 0 0;
   background-repeat: repeat; will-change: transform;

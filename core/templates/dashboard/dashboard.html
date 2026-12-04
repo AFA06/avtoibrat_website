@@ -88,21 +88,20 @@
   <section class="ds-panel ds-panel--wide">
     <header class="ds-panel__head">
       <h2>{% trans "Oxirgi 7 kunlik faollik" %}</h2>
-      <ul class="ds-legend">
-        <li><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}</li>
-        <li><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</li>
-      </ul>
     </header>
     {% if week_has_data %}
-    <div class="ds-chart" role="img" aria-label="{% trans 'Kunlik toʻgʻri va xato javoblar' %}">
+    <div class="ds-week-totals">
+      <span><b>{{ week_totals.tests }}</b> {% trans "test" %}</span>
+      <span><b>{{ week_totals.correct }}</b> {% trans "To‘g‘ri" %}</span>
+      <span><b>{{ week_totals.wrong }}</b> {% trans "Xato" %}</span>
+    </div>
+    <div class="ds-week" aria-label="{% trans 'Kunlik toʻgʻri va xato javoblar' %}">
       {% for d in week_days %}
-      <div class="ds-chart__col{% if d.is_today %} is-today{% endif %}"
-           title="{{ d.label }}: {{ d.correct }} {% trans 'to‘g‘ri' %}, {{ d.wrong }} {% trans 'xato' %}, {{ d.tests }} {% trans 'test' %}">
-        <div class="ds-chart__bars">
-          <span class="ds-bar ds-bar--ok" style="--h:{{ d.correct_h }}%"><em>{% if d.correct %}{{ d.correct }}{% endif %}</em></span>
-          <span class="ds-bar ds-bar--bad" style="--h:{{ d.wrong_h }}%"><em>{% if d.wrong %}{{ d.wrong }}{% endif %}</em></span>
-        </div>
-        <span class="ds-chart__label">{{ d.label }}</span>
+      <div class="ds-week__day{% if d.is_today %} is-today{% endif %}">
+        <div class="ds-week__date"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></div>
+        <p class="ds-week__tests"><strong>{{ d.tests }}</strong> {% trans "test" %}</p>
+        <div class="ds-week__count"><span><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}</span><b>{{ d.correct }}</b></div>
+        <div class="ds-week__count"><span><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</span><b>{{ d.wrong }}</b></div>
       </div>
       {% endfor %}
     </div>

@@ -429,16 +429,26 @@ def _student_stats(user):
     answers = list(
         UserAnswer.objects
         .filter(session_id__in=session_ids)
-        .values("session_id", "is_correct", "selected_answer_id")
+        .values("session_id", "is_correct", "selected_answer_id", "answered_at")
     )
 
+    week = {today - timezone.timedelta(days=i): {"correct": 0, "wrong": 0, "tests": 0} for i in range(6, -1, -1)}
+    finished_at = {s.id: s.finished_at for s in sessions}
     per_session = {s.id: {"correct": 0, "wrong": 0} for s in sessions}
     for a in answers:
         bucket = per_session[a["session_id"]]
+        result = None
         if a["is_correct"]:
             bucket["correct"] += 1
+            result = "correct"
         elif a["selected_answer_id"]:
             bucket["wrong"] += 1
+            result = "wrong"
+        if result:
+            # Older answers have no timestamp; use their test's finish date for those only.
+            day = timezone.localtime(a["answered_at"] or finished_at[a["session_id"]]).date()
+            if day in week:
+                week[day][result] += 1
 
     total_correct = sum(v["correct"] for v in per_session.values())
     total_wrong = sum(v["wrong"] for v in per_session.values())
@@ -449,7 +459,6 @@ def _student_stats(user):
     recent, scores, seconds_total, seconds_today = [], [], 0, 0
     by_category = {}
     days_with_tests = set()
-    week = {today - timezone.timedelta(days=i): {"correct": 0, "wrong": 0, "tests": 0} for i in range(6, -1, -1)}
 
     for s in sessions:
         counts = per_session[s.id]
@@ -463,8 +472,6 @@ def _student_stats(user):
             seconds_today += duration
         days_with_tests.add(finished.date())
         if finished.date() in week:
-            week[finished.date()]["correct"] += counts["correct"]
-            week[finished.date()]["wrong"] += counts["wrong"]
             week[finished.date()]["tests"] += 1
         key = ("topic", s.topic_id) if s.topic_id else ("bilet", s.category_id)
         cat = by_category.setdefault(key, {"name": s.title, "correct": 0, "wrong": 0})
@@ -497,7 +504,6 @@ def _student_stats(user):
         key=lambda c: (c["accuracy"], -c["wrong"]),
     )[:4]
 
-    max_day = max([d["correct"] + d["wrong"] for d in week.values()] + [1])
     labels = [_("DUSH"), _("SESH"), _("CHOR"), _("PAY"), _("JUM"), _("SHAN"), _("YAK")]
     week_days = [
         {
@@ -507,11 +513,10 @@ def _student_stats(user):
             "correct": v["correct"],
             "wrong": v["wrong"],
             "tests": v["tests"],
-            "correct_h": round(v["correct"] * 100 / max_day),
-            "wrong_h": round(v["wrong"] * 100 / max_day),
         }
         for d, v in week.items()
     ]
+    week_totals = {key: sum(day[key] for day in week.values()) for key in ("tests", "correct", "wrong")}
 
     circumference = 2 * 3.14159 * 52
     accuracy = round(total_correct * 100 / answered) if answered else 0
@@ -533,7 +538,8 @@ def _student_stats(user):
         "recent": recent,
         "weak": weak,
         "week_days": week_days,
-        "week_has_data": any(d["correct"] or d["wrong"] for d in week_days),
+        "week_totals": week_totals,
+        "week_has_data": any(week_totals.values()),
     }
 
 
