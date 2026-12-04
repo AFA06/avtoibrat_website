@@ -1,6 +1,32 @@
-/* A light, click-through layer over the dashboard so flakes remain visible on cards. */
+/* Visible, click-through snowfall on the student dashboard only. */
+:root { --ds-snow-rgb: 0, 119, 107; }
+[data-theme="dark"] { --ds-snow-rgb: 235, 250, 252; }
 .page-content-tab > .container-fluid:has(> .ds-snow) { position: relative; isolation: isolate; }
-.ds-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-:root { --ds-snow-color: 0, 119, 107; }
-[data-theme="dark"] { --ds-snow-color: 220, 246, 248; }
-@media (prefers-reduced-motion: reduce) { .ds-snow { display: none; } }
+.ds-snow { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+.ds-snow::before, .ds-snow::after {
+  content: ""; position: absolute; inset: -600px 0 0;
+  background-repeat: repeat; will-change: transform;
+  animation: ds-snowfall 18s linear infinite;
+}
+.ds-snow::before {
+  background-image:
+    radial-gradient(2px 2px at 23px 47px, rgba(var(--ds-snow-rgb), .8) 98%, transparent),
+    radial-gradient(3px 3px at 107px 171px, rgba(var(--ds-snow-rgb), .72) 98%, transparent),
+    radial-gradient(2px 2px at 191px 309px, rgba(var(--ds-snow-rgb), .9) 98%, transparent),
+    radial-gradient(3px 3px at 319px 77px, rgba(var(--ds-snow-rgb), .75) 98%, transparent),
+    radial-gradient(2px 2px at 371px 441px, rgba(var(--ds-snow-rgb), .85) 98%, transparent),
+    radial-gradient(3px 3px at 249px 529px, rgba(var(--ds-snow-rgb), .7) 98%, transparent);
+  background-size: 400px 600px;
+}
+.ds-snow::after {
+  opacity: .65; animation-duration: 27s; animation-delay: -9s;
+  background-image:
+    radial-gradient(2px 2px at 63px 219px, rgba(var(--ds-snow-rgb), .8) 98%, transparent),
+    radial-gradient(2px 2px at 147px 407px, rgba(var(--ds-snow-rgb), .85) 98%, transparent),
+    radial-gradient(3px 3px at 287px 129px, rgba(var(--ds-snow-rgb), .72) 98%, transparent),
+    radial-gradient(2px 2px at 337px 357px, rgba(var(--ds-snow-rgb), .9) 98%, transparent);
+  background-size: 400px 600px;
+}
+@keyframes ds-snowfall { to { transform: translate3d(0, 600px, 0); } }
+@media (max-width: 600px) { .ds-snow::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ds-snow::before, .ds-snow::after { animation: none; will-change: auto; } }

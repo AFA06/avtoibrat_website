@@ -8,8 +8,7 @@
 {% endblock %}
 
 {% block content %}
-<canvas class="ds-snow" aria-hidden="true"></canvas>
-<script src="{% static 'dashboard/snow.js' %}" defer></script>
+<div class="ds-snow" aria-hidden="true"></div>
 <section class="ds-hero">
   <div class="ds-hero__who">
     <div class="ds-hero__avatar">{% if user.photo %}<img src="{{ user.photo.url }}" alt="">{% else %}<span>{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</span>{% endif %}</div>
