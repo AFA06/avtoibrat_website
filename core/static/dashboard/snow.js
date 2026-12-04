@@ -12,8 +12,8 @@
 
   function makeFlake(anywhere) {
     return { x: random(0, width), y: anywhere ? random(0, height) : -8,
-      radius: random(0.8, 2.4), speed: random(0.35, 1.05), drift: random(-0.28, 0.28),
-      alpha: random(0.18, 0.48) };
+      radius: random(1.2, 3.2), speed: random(0.35, 1.05), drift: random(-0.28, 0.28),
+      alpha: random(0.38, 0.72) };
   }
 
   function resize() {
@@ -23,7 +23,7 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    flakes = Array.from({ length: mobile.matches ? 28 : 65 }, () => makeFlake(true));
+    flakes = Array.from({ length: mobile.matches ? 28 : Math.min(140, Math.max(65, Math.round(width / 14))) }, () => makeFlake(true));
   }
 
   function draw(now) {
