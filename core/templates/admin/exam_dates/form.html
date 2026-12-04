@@ -1,0 +1,119 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'dashboard/exam-countdown.css' %}"><link rel="stylesheet" href="{% static 'admin/exam-dates.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <a class="sd-back" href="{% url 'exam_dates:list' %}"><i class="fas fa-arrow-left"></i> Imtihon sanasi</a>
+  <header class="sd-head"><div>
+    <h1>{% if item %}Imtihon sanasini tahrirlash{% else %}Imtihon sanasini belgilash{% endif %}</h1>
+    <p>Kun va vaqtni tanlang — talabalar bosh sahifasida hisoblagich shu zahoti yonadi. O‘ng tomonda ular ko‘radigan ko‘rinish.</p>
+  </div></header>
+
+  <div class="ed-layout">
+    <form method="post" novalidate class="ed-form" data-ed-form>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="sd-flash sd-flash--error">{{ form.non_field_errors }}</div>{% endif %}
+
+      <section class="sd-panel sd-card">
+        <h2><i class="fas fa-flag-checkered ed-h-ico"></i> Imtihon</h2>
+        <div class="ed-choices">
+          {% for value, label in form.fields.kind.choices %}
+          <label class="ed-choice"><input type="radio" name="kind" value="{{ value }}" {% if form.kind.value == value %}checked{% endif %} data-label="{{ label }}">
+            <span><i class="fas {% if value == 'theory' %}fa-laptop{% else %}fa-car{% endif %}"></i><b>{{ label }}</b></span></label>
+          {% endfor %}
+        </div>
+        <div class="sd-grid">
+          <div class="sd-field {% if form.exam_at.errors %}has-error{% endif %}">
+            <label for="id_exam_at">Kun va vaqt</label>
+            {{ form.exam_at }}
+            {% for e in form.exam_at.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
+          </div>
+          <div class="sd-field {% if form.place.errors %}has-error{% endif %}">
+            <label for="id_place">Manzil <span class="sd-muted">(ixtiyoriy)</span></label>
+            {{ form.place }}
+          </div>
+        </div>
+        <div class="ed-quick" aria-label="Tez tanlash">
+          <span class="sd-muted">Tez tanlash:</span>
+          <button type="button" data-days="7">1 haftadan keyin</button>
+          <button type="button" data-days="14">2 hafta</button>
+          <button type="button" data-days="30">1 oy</button>
+          <button type="button" data-days="60">2 oy</button>
+        </div>
+      </section>
+
+      <section class="sd-panel sd-card">
+        <h2><i class="fas fa-users ed-h-ico"></i> Kimlar uchun</h2>
+        <div class="ed-choices ed-choices--aud">
+          {% for value, label in form.fields.audience.choices %}
+          <label class="ed-choice"><input type="radio" name="audience" value="{{ value }}" {% if form.audience.value == value %}checked{% endif %} data-audience>
+            <span><i class="fas {% if value == 'student' %}fa-user{% elif value == 'group' %}fa-users{% else %}fa-school{% endif %}"></i><b>{{ label }}</b>
+              <small>{% if value == 'all' %}Maktabdagi har bir talaba{% elif value == 'group' %}Guruhdagi barcha talabalar{% else %}Faqat shu talaba{% endif %}</small></span></label>
+          {% endfor %}
+        </div>
+        <div class="sd-field {% if form.group.errors %}has-error{% endif %}" data-for="group">
+          <label for="id_group">Guruh</label>{{ form.group }}
+          {% for e in form.group.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
+        </div>
+        <div class="sd-field {% if form.student.errors %}has-error{% endif %}" data-for="student">
+          <label for="id_student">Talaba</label>
+          <input type="search" class="ed-filter" placeholder="Ism bo‘yicha qidirish…" data-filter="#id_student" autocomplete="off">
+          {{ form.student }}
+          {% for e in form.student.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
+        </div>
+        <p class="sd-help">Bir talabaga bir nechta sana to‘g‘ri kelsa, eng aniq biri ko‘rinadi: shaxsiy sana guruhnikidan, guruhniki umumiydan ustun.</p>
+      </section>
+
+      <section class="sd-panel sd-card">
+        <label class="ed-switch"><input type="checkbox" name="is_active" {% if form.is_active.value %}checked{% endif %}><span></span>
+          <b>Hisoblagich yoqilgan</b><small>O‘chirilsa, talabalar bu sanani ko‘rmaydi (o‘chirmasdan to‘xtatish).</small></label>
+      </section>
+
+      <div class="sd-submit">
+        <button type="submit" class="sd-btn sd-btn--primary"><i class="fas fa-fire-alt"></i> Saqlash va hisoblashni boshlash</button>
+        <a class="sd-btn sd-btn--ghost" href="{% url 'exam_dates:list' %}">Bekor qilish</a>
+      </div>
+    </form>
+
+    <aside class="ed-preview">
+      <p class="ed-preview__label"><i class="fas fa-eye"></i> Talaba ko‘radigan ko‘rinish</p>
+      <section class="xc xc--flame" data-ed-preview>
+        <div class="xc-glow" aria-hidden="true"></div>
+        <div class="xc-in">
+          <div class="xc-count">
+            <svg class="xc-flame" viewBox="0 0 64 80" aria-hidden="true">
+              <defs>
+                <radialGradient id="xcFlameOuter" cx="50%" cy="78%" r="70%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#ff9a3d"/><stop offset="1" stop-color="#e8410f"/></radialGradient>
+                <radialGradient id="xcFlameInner" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#ffc35a"/></radialGradient>
+              </defs>
+              <path class="xc-flame__outer" fill="url(#xcFlameOuter)" d="M32 2C36 18 54 26 54 48a22 22 0 0 1-44 0c0-10 5-17 10-22 1 7 4 11 8 12-3-13 2-25 8-36Z"/>
+              <path class="xc-flame__inner" fill="url(#xcFlameInner)" d="M32 34c3 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-10 7-13 0 4 2 7 4 7-1-6 0-11 1-16Z"/>
+            </svg>
+            <b class="xc-days" data-p="days">—</b>
+            <span class="xc-unit" data-p="unit">kun qoldi</span>
+          </div>
+          <div class="xc-body">
+            <p class="xc-kicker"><span class="xc-badge"><i class="fas fa-fire-alt"></i> <span data-p="kind">Nazariy imtihon</span></span><span data-p="when">Sana tanlanmagan</span></p>
+            <h2 class="xc-title">Imtihongacha</h2>
+            <div class="xc-clock">
+              <div class="xc-cell"><b data-p="d">--</b><span>kun</span></div>
+              <div class="xc-cell"><b data-p="h">--</b><span>soat</span></div>
+              <div class="xc-cell"><b data-p="m">--</b><span>daqiqa</span></div>
+              <div class="xc-cell"><b data-p="s">--</b><span>soniya</span></div>
+            </div>
+            <p class="xc-msg" data-p="heat">Olov darajasi kun yaqinlashgan sari kuchayadi.</p>
+          </div>
+        </div>
+      </section>
+      <ul class="ed-heat">
+        <li class="ed-left--ember"><i class="fas fa-fire-alt"></i> 30+ kun — cho‘g‘</li>
+        <li class="ed-left--flame"><i class="fas fa-fire-alt"></i> 8–30 kun — olov</li>
+        <li class="ed-left--blaze"><i class="fas fa-fire-alt"></i> 2–7 kun — alanga</li>
+        <li class="ed-left--inferno"><i class="fas fa-fire-alt"></i> ertaga / bugun — gulxan</li>
+      </ul>
+    </aside>
+  </div>
+</div></div>
+{% endblock %}
+{% block extrajs %}<script src="{% static 'admin/exam-dates.js' %}"></script>{% endblock %}

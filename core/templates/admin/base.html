@@ -93,6 +93,13 @@
           </a>
         </li>
         {% endif %}
+        {% if can.exams_manage %}
+        <li class="nav-item">
+          <a href="{% url 'exam_dates:list' %}" class="nav-link {% if '/admin/exam-dates/' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-hourglass-half"></i><p>Imtihon sanasi</p>
+          </a>
+        </li>
+        {% endif %}
         {% if request.user.is_superuser %}
         <li class="nav-item">
           <a href="{% url 'website:overview' %}" class="nav-link {% if '/admin/website/' in request.path or '/avto/graduateachievement/' in request.path or '/avto/teammember/' in request.path or '/avto/testimonial/' in request.path %}active{% endif %}">

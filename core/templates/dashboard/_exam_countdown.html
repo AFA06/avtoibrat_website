@@ -1,0 +1,63 @@
+{% load i18n %}{% with c=countdown %}
+<section class="xc xc--{{ c.level }}{% if c.started %} is-started{% endif %}" data-xc
+         data-target="{{ c.target_ms }}" data-now="{{ c.now_ms }}" data-days="{{ c.days_left }}"
+         aria-label="{% trans 'Imtihongacha qolgan vaqt' %}">
+  <canvas class="xc-fire" aria-hidden="true"></canvas>
+  <div class="xc-glow" aria-hidden="true"></div>
+
+  <div class="xc-in">
+    <div class="xc-count">
+      <svg class="xc-flame" viewBox="0 0 64 80" aria-hidden="true">
+        <defs>
+          <radialGradient id="xcFlameOuter" cx="50%" cy="78%" r="70%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#ff9a3d"/><stop offset="1" stop-color="#e8410f"/></radialGradient>
+          <radialGradient id="xcFlameInner" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#ffc35a"/></radialGradient>
+        </defs>
+        <path class="xc-flame__outer" fill="url(#xcFlameOuter)" d="M32 2C36 18 54 26 54 48a22 22 0 0 1-44 0c0-10 5-17 10-22 1 7 4 11 8 12-3-13 2-25 8-36Z"/>
+        <path class="xc-flame__inner" fill="url(#xcFlameInner)" d="M32 34c3 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-10 7-13 0 4 2 7 4 7-1-6 0-11 1-16Z"/>
+      </svg>
+      {% if c.is_today %}
+        <b class="xc-days xc-days--word">{% trans "BUGUN" %}</b>
+        <span class="xc-unit">{% trans "imtihon kuni" %}</span>
+      {% else %}
+        <b class="xc-days" data-xc-days>{{ c.days_left }}</b>
+        <span class="xc-unit">{% blocktrans count n=c.days_left %}kun qoldi{% plural %}kun qoldi{% endblocktrans %}</span>
+      {% endif %}
+    </div>
+
+    <div class="xc-body">
+      <p class="xc-kicker">
+        <span class="xc-badge"><i class="ti ti-flame"></i> {{ c.exam.get_kind_display }}</span>
+        <span><i class="ti ti-calendar-event"></i> {{ c.local_at|date:"d.m.Y" }} · {{ c.local_at|date:"H:i" }}</span>
+        {% if c.exam.place %}<span><i class="ti ti-map-pin"></i> {{ c.exam.place }}</span>{% endif %}
+      </p>
+      <h2 class="xc-title">{% if c.started %}{% trans "Imtihon boshlandi — omad!" %}{% else %}{% trans "Imtihongacha" %}{% endif %}</h2>
+
+      <div class="xc-clock" role="timer" aria-live="off"{% if c.started %} hidden{% endif %}>
+        <div class="xc-cell"><b data-xc="d">--</b><span>{% trans "kun" context "countdown unit" %}</span></div>
+        <i class="xc-sep">:</i>
+        <div class="xc-cell"><b data-xc="h">--</b><span>{% trans "soat" context "countdown unit" %}</span></div>
+        <i class="xc-sep">:</i>
+        <div class="xc-cell"><b data-xc="m">--</b><span>{% trans "daqiqa" context "countdown unit" %}</span></div>
+        <i class="xc-sep">:</i>
+        <div class="xc-cell"><b data-xc="s">--</b><span>{% trans "soniya" context "countdown unit" %}</span></div>
+      </div>
+
+      <p class="xc-msg">{{ c.message }}</p>
+
+      <div class="xc-plan">
+        <div class="xc-ready" style="--p: {{ c.ready_percent }}">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="xc-ready__track" cx="22" cy="22" r="19"/><circle class="xc-ready__bar" cx="22" cy="22" r="19" pathLength="100"/></svg>
+          <b>{{ c.ready_percent }}<small>%</small></b>
+        </div>
+        <div class="xc-plan__text">
+          <b>{% blocktrans with p=c.perfect t=c.total %}{{ p }} / {{ t }} bilet 100% to‘g‘ri{% endblocktrans %}</b>
+          <span>{% if c.per_day %}{% blocktrans count n=c.per_day %}Rejaga ko‘ra: kuniga {{ n }} ta bilet{% plural %}Rejaga ko‘ra: kuniga {{ n }} ta bilet{% endblocktrans %}{% elif c.remaining %}{% trans "Bugun qolgan biletlarni takrorlang" %}{% else %}{% trans "Hammasi tayyor — real imtihon bilan mustahkamlang" %}{% endif %}</span>
+        </div>
+        <a class="xc-cta" href="{% if c.remaining %}{% url 'shablon_test' %}{% else %}{% url 'real_imtihon' %}{% endif %}">
+          <i class="ti ti-player-play"></i> {% if c.remaining %}{% trans "Bugungi rejani boshlash" %}{% else %}{% trans "Real imtihon" %}{% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endwith %}

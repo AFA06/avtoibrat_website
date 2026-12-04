@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/exam-dates.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <header class="sd-head">
+    <div>
+      <h1>Imtihon sanasi</h1>
+      <p>Sana belgilangan zahoti talabalarning bosh sahifasida imtihongacha qolgan vaqt hisoblana boshlaydi.</p>
+    </div>
+    <a class="sd-btn sd-btn--primary" href="{% url 'exam_dates:create' %}"><i class="fas fa-plus"></i> Imtihon sanasini belgilash</a>
+  </header>
+
+  {% if nearest %}
+  <section class="ed-spot ed-spot--{% if nearest_left <= 1 %}inferno{% elif nearest_left <= 7 %}blaze{% elif nearest_left <= 30 %}flame{% else %}ember{% endif %}">
+    <div class="ed-spot__num"><i class="fas fa-fire-alt"></i><b>{% if nearest_left == 0 %}Bugun{% else %}{{ nearest_left }}{% endif %}</b>{% if nearest_left %}<span>kun qoldi</span>{% endif %}</div>
+    <div class="ed-spot__body">
+      <small>Eng yaqin imtihon</small>
+      <h2>{{ nearest.get_kind_display }} · {{ nearest.exam_at|date:"d.m.Y, H:i" }}</h2>
+      <p><i class="fas fa-users"></i> {{ nearest.audience_label }}{% if nearest.place %} · <i class="fas fa-map-marker-alt"></i> {{ nearest.place }}{% endif %}</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="sd-stats sd-stats--3">
+    <div class="sd-stat"><i class="fas fa-hourglass-half sd-ico ed-ico"></i><div><span>Kutilayotgan imtihonlar</span><b>{{ counts.upcoming }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-user-graduate sd-ico sd-ico--green"></i><div><span>Hisoblagichni ko‘rayotgan talabalar</span><b>{{ covered }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-history sd-ico sd-ico--blue"></i><div><span>O‘tgan imtihonlar</span><b>{{ counts.past }}</b></div></div>
+  </section>
+
+  <section class="sd-panel">
+    <div class="sd-toolbar">
+      <div class="sd-tabs">
+        <a href="?tab=upcoming" class="{% if tab != 'past' %}is-on{% endif %}">Kutilayotgan ({{ counts.upcoming }})</a>
+        <a href="?tab=past" class="{% if tab == 'past' %}is-on{% endif %}">O‘tgan ({{ counts.past }})</a>
+      </div>
+    </div>
+
+    <table class="sd-table ed-table">
+      <thead><tr><th>Imtihon</th><th>Qolgan vaqt</th><th>Kimlar uchun</th><th>Holat</th><th></th></tr></thead>
+      <tbody>
+      {% for d in items %}
+        <tr class="{% if not d.is_active %}is-off{% endif %}">
+          <td><div class="ed-exam">
+            <span class="ed-date"><b>{{ d.exam_at|date:"d" }}</b><small>{{ d.exam_at|date:"m.Y" }}</small></span>
+            <span><b>{{ d.get_kind_display }}</b><small>{{ d.exam_at|date:"H:i" }}{% if d.place %} · {{ d.place }}{% endif %}</small></span>
+          </div></td>
+          <td>{% if d.left > 0 %}<span class="ed-left ed-left--{% if d.left <= 1 %}inferno{% elif d.left <= 7 %}blaze{% elif d.left <= 30 %}flame{% else %}ember{% endif %}"><i class="fas fa-fire-alt"></i> {{ d.left }} kun</span>{% elif d.left == 0 %}<span class="ed-left ed-left--inferno"><i class="fas fa-fire-alt"></i> Bugun</span>{% else %}<span class="sd-muted">{{ d.ago }} kun oldin</span>{% endif %}</td>
+          <td><span class="ed-aud ed-aud--{{ d.audience }}"><i class="fas {% if d.audience == 'student' %}fa-user{% elif d.audience == 'group' %}fa-users{% else %}fa-school{% endif %}"></i> {{ d.audience_label }}</span><small class="sd-muted ed-reach">{{ d.reach }} talaba</small></td>
+          <td>{% if not d.is_active %}<span class="sd-status is-amber">To‘xtatilgan</span>{% elif d.left >= 0 %}<span class="sd-status is-green">Hisoblanmoqda</span>{% else %}<span class="sd-status">Tugagan</span>{% endif %}</td>
+          <td class="sd-row-actions">
+            {% if d.can_edit %}
+            <a class="sd-btn sd-btn--ghost" href="{% url 'exam_dates:edit' d.pk %}">Tahrirlash</a>
+            <div class="sd-dd">
+              <button type="button" class="sd-kebab" data-menu aria-label="Yana"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="sd-menu">
+                <form method="post" action="{% url 'exam_dates:action' d.pk 'toggle' %}">{% csrf_token %}<button><i class="fas {% if d.is_active %}fa-pause{% else %}fa-play{% endif %}"></i> {% if d.is_active %}To‘xtatish{% else %}Yoqish{% endif %}</button></form>
+                <hr>
+                <form method="post" action="{% url 'exam_dates:action' d.pk 'delete' %}" data-confirm="Bu imtihon sanasi o‘chirilsinmi? Talabalar hisoblagichni ko‘rmay qoladi.">{% csrf_token %}<button class="is-danger"><i class="fas fa-trash"></i> O‘chirish</button></form>
+              </div>
+            </div>
+            {% else %}<span class="sd-muted" title="Administrator belgilagan">Faqat ko‘rish</span>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="sd-empty"><i class="fas fa-hourglass-start"></i>
+          <p>{% if tab == 'past' %}O‘tgan imtihonlar yo‘q.{% else %}Hali imtihon sanasi belgilanmagan. Belgilang — talabalar bosh sahifasida hisoblagich yonadi.{% endif %}</p>
+          {% if tab != 'past' %}<a class="sd-btn sd-btn--primary" href="{% url 'exam_dates:create' %}"><i class="fas fa-plus"></i> Imtihon sanasini belgilash</a>{% endif %}
+        </td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div></div>
+{% endblock %}
+{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script>{% endblock %}

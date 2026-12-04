@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:19+0500\n"
+"POT-Creation-Date: 2026-12-03 22:22+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -832,7 +832,7 @@ msgid "20 savolli imtihon"
 msgstr "20 саволли имтиҳон"
 
 #: avto/cheatsheet.py:218 avto/cheatsheet.py:223 avto/cheatsheet.py:228
-#: templates/dashboard/dashboard.html:95
+#: templates/dashboard/dashboard.html:98
 msgid "xato"
 msgstr "хато"
 
@@ -844,8 +844,8 @@ msgstr "Рухсат этилган хатолар; 3-хатода имтиҳо�
 msgid "Oʻtish uchun kamida 18 ta toʻgʻri javob"
 msgstr "Ўтиш учун камида 18 та тўғри жавоб"
 
-#: avto/cheatsheet.py:220 avto/cheatsheet.py:225 avto/views.py:412
-#: avto/views.py:413
+#: avto/cheatsheet.py:220 avto/cheatsheet.py:225 avto/views.py:414
+#: avto/views.py:415
 msgid "daqiqa"
 msgstr "дақиқа"
 
@@ -872,6 +872,43 @@ msgstr "Билет (Имтиҳонга йўл)"
 #: avto/cheatsheet.py:228
 msgid "Bosqichni oʻtish uchun biletda koʻpi bilan 2 ta xato"
 msgstr "Босқични ўтиш учун билетда кўпи билан 2 та хато"
+
+#: avto/exam_countdown.py:41
+msgid "Bugun imtihon! Chuqur nafas oling — siz tayyorsiz. Omad!"
+msgstr "Бугун имтиҳон! Чуқур нафас олинг — сиз тайёрсиз. Омад!"
+
+#: avto/exam_countdown.py:43
+msgid "Ertaga imtihon. Bugun xatolaringizni takrorlang va erta uxlang."
+msgstr "Эртага имтиҳон. Бугун хатоларингизни такрорланг ва эрта ухланг."
+
+#: avto/exam_countdown.py:45
+msgid ""
+"Barcha biletlar 100% to‘g‘ri! Endi real imtihon bilan o‘zingizni sinang."
+msgstr "Барча билетлар 100% тўғри! Энди реал имтиҳон билан ўзингизни синанг."
+
+#: avto/exam_countdown.py:47
+msgid ""
+"Vaqt bor, lekin u tez o‘tadi. Har kuni oz-ozdan — va imtihon kuni xotirjam "
+"bo‘lasiz."
+msgstr ""
+"Вақт бор, лекин у тез ўтади. Ҳар куни оз-оздан — ва имтиҳон куни хотиржам "
+"бўласиз."
+
+#: avto/exam_countdown.py:48
+msgid "Olov yondi! Har kuni reja bo‘yicha yeching — natija o‘zi keladi."
+msgstr "Олов ёнди! Ҳар куни режа бўйича ечинг — натижа ўзи келади."
+
+#: avto/exam_countdown.py:49
+msgid "Oxirgi hafta! Xatolar ustida ishlang va real imtihonni takrorlang."
+msgstr "Охирги ҳафта! Хатолар устида ишланг ва реал имтиҳонни такрорланг."
+
+#: avto/exam_date_models.py:18
+msgid "Nazariy imtihon"
+msgstr "Назарий имтиҳон"
+
+#: avto/exam_date_models.py:19
+msgid "Amaliy imtihon"
+msgstr "Амалий имтиҳон"
 
 #: avto/journey.py:33
 msgid "Bahor"
@@ -988,7 +1025,7 @@ msgstr "Ёпиш"
 msgid "Siz shu yerdasiz"
 msgstr "Сиз шу ердасиз"
 
-#: avto/journey_views.py:29 templates/dashboard/dashboard.html:76
+#: avto/journey_views.py:29 templates/dashboard/dashboard.html:79
 #: templates/dashboard/journey.html:104
 msgid "Marra"
 msgstr "Марра"
@@ -1025,7 +1062,7 @@ msgstr "якунланди"
 msgid "yulduz"
 msgstr "юлдуз"
 
-#: avto/journey_views.py:38 templates/dashboard/dashboard.html:70
+#: avto/journey_views.py:38 templates/dashboard/dashboard.html:73
 msgid "Siz imtihonga tayyorsiz!"
 msgstr "Сиз имтиҳонга тайёрсиз!"
 
@@ -1114,7 +1151,7 @@ msgstr "C — юк автомобили"
 msgid "D — avtobus"
 msgstr "D — автобус"
 
-#: avto/models.py:955 avto/models.py:966 avto/views.py:620
+#: avto/models.py:955 avto/models.py:966 avto/views.py:624
 msgid "Aralash savollar"
 msgstr "Аралаш саволлар"
 
@@ -1261,39 +1298,40 @@ msgstr "Телефон рақамни тўлиқ ёзинг, масалан +998
 msgid "Hozir so‘rovlar juda ko‘p. Iltimos, bizga qo‘ng‘iroq qiling."
 msgstr "Ҳозир сўровлар жуда кўп. Илтимос, бизга қўнғироқ қилинг."
 
-#: avto/views.py:110 templates/dashboard/_sidebar_nav.html:13
+#: avto/views.py:111 templates/dashboard/_sidebar_nav.html:13
 msgid "Shablon testlar"
 msgstr "Шаблон тестлар"
 
-#: avto/views.py:111 templates/dashboard/_sidebar_nav.html:16
+#: avto/views.py:112 templates/dashboard/_sidebar_nav.html:16
 #: templates/dashboard/mavzulashtirilgan.html:4
 #: templates/dashboard/mavzulashtirilgan.html:14
 msgid "Mavzulashtirilgan testlar"
 msgstr "Мавзулаштирилган тестлар"
 
-#: avto/views.py:112
+#: avto/views.py:113
 msgid "Oʻxshash savollar"
 msgstr "Ўхшаш саволлар"
 
-#: avto/views.py:113 templates/dashboard/_sidebar_nav.html:28
+#: avto/views.py:114 templates/dashboard/_sidebar_nav.html:28
 #: templates/dashboard/saqlangan.html:161
 msgid "Saqlangan testlar"
 msgstr "Сақланган тестлар"
 
-#: avto/views.py:114 templates/dashboard/_sidebar_nav.html:19
+#: avto/views.py:115 templates/dashboard/_sidebar_nav.html:19
 #: templates/dashboard/marathon.html:4 templates/dashboard/marathon.html:14
 #: templates/dashboard/marathon_sections.html:4
 #: templates/dashboard/marathon_sections.html:16
 msgid "Marafon"
 msgstr "Марафон"
 
-#: avto/views.py:115 templates/dashboard/_sidebar_nav.html:25
+#: avto/views.py:116 templates/dashboard/_sidebar_nav.html:25
 #: templates/dashboard/raqamli-testlar.html:4
 #: templates/dashboard/raqamli-testlar.html:14
 msgid "Raqamli testlar"
 msgstr "Рақамли тестлар"
 
-#: avto/views.py:116 templates/dashboard/_sidebar_nav.html:33
+#: avto/views.py:117 templates/dashboard/_exam_countdown.html:57
+#: templates/dashboard/_sidebar_nav.html:33
 #: templates/dashboard/journey.html:104 templates/dashboard/journey.html:165
 #: templates/dashboard/real-imtihon.html:4
 #: templates/dashboard/real-imtihon.html:12 templates/leaderboard/_list.html:7
@@ -1301,84 +1339,84 @@ msgstr "Рақамли тестлар"
 msgid "Real imtihon"
 msgstr "Реал имтиҳон"
 
-#: avto/views.py:125
+#: avto/views.py:126
 msgid ""
 "Rahmat! So‘rovingiz qabul qilindi — tez orada sizga qo‘ng‘iroq qilamiz."
 msgstr "Раҳмат! Сўровингиз қабул қилинди — тез орада сизга қўнғироқ қиламиз."
 
-#: avto/views.py:160 templates/dashboard/_sidebar_nav.html:68
+#: avto/views.py:161 templates/dashboard/_sidebar_nav.html:68
 #: templates/legal/page.html:75 templates/site/base.html:85
 msgid "Foydalanish shartlari"
 msgstr "Фойдаланиш шартлари"
 
-#: avto/views.py:161 templates/dashboard/_sidebar_nav.html:65
+#: avto/views.py:162 templates/dashboard/_sidebar_nav.html:65
 msgid "Foydalanish yo‘riqnomasi"
 msgstr "Фойдаланиш йўриқномаси"
 
-#: avto/views.py:199
+#: avto/views.py:200
 msgid "Rahmat! Xabaringiz yuborildi — tez orada javob beramiz."
 msgstr "Раҳмат! Хабарингиз юборилди — тез орада жавоб берамиз."
 
-#: avto/views.py:355
+#: avto/views.py:356
 msgid "Vaqtinchalik paroldan boshqa parol tanlang."
 msgstr "Вақтинчалик паролдан бошқа парол танланг."
 
-#: avto/views.py:412
+#: avto/views.py:414
 msgid "soat"
 msgstr "соат"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "DUSH"
 msgstr "ДУШ"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "SESH"
 msgstr "СЕШ"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "CHOR"
 msgstr "ЧОР"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "PAY"
 msgstr "ПАЙ"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "JUM"
 msgstr "ЖУМ"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "SHAN"
 msgstr "ШАН"
 
-#: avto/views.py:499
+#: avto/views.py:501
 msgid "YAK"
 msgstr "ЯК"
 
-#: avto/views.py:620
+#: avto/views.py:624
 msgid "O‘qituvchi tanlagan aralash savollar jamlanmasi."
 msgstr "Ўқитувчи танлаган аралаш саволлар жамланмаси."
 
-#: avto/views.py:621
+#: avto/views.py:625
 msgid "Rasmi o‘xshash yo‘l belgilarini va ular haqidagi savollarni farqlang."
 msgstr "Расми ўхшаш йўл белгиларини ва улар ҳақидаги саволларни фарқланг."
 
-#: avto/views.py:622
+#: avto/views.py:626
 msgid "Faqat yo‘l belgilari"
 msgstr "Фақат йўл белгилари"
 
-#: avto/views.py:623
+#: avto/views.py:627
 msgid ""
 "Rasmi bir xil, lekin savoli boshqacha savollar — rasmga emas, savolga "
 "qarang."
 msgstr ""
 "Расми бир хил, лекин саволи бошқача саволлар — расмга эмас, саволга қаранг."
 
-#: avto/views.py:624
+#: avto/views.py:628
 msgid "Bir xil rasm · Boshqa savol"
 msgstr "Бир хил расм · Бошқа савол"
 
-#: avto/views.py:625
+#: avto/views.py:629
 msgid ""
 "Savollar har xil, javob variantlari esa bir xil — qaysi savolga qaysi javob "
 "to‘g‘ri ekanini farqlang."
@@ -1386,11 +1424,11 @@ msgstr ""
 "Саволлар ҳар хил, жавоб вариантлари эса бир хил — қайси саволга қайси жавоб "
 "тўғри эканини фарқланг."
 
-#: avto/views.py:626
+#: avto/views.py:630
 msgid "Bir xil javoblar · Boshqa savol"
 msgstr "Бир хил жавоблар · Бошқа савол"
 
-#: avto/views.py:627
+#: avto/views.py:631
 msgid ""
 "Savollar matni deyarli bir xil — bitta so‘z yoki raqam farq qiladi. Savolni "
 "oxirigacha o‘qing."
@@ -1398,11 +1436,11 @@ msgstr ""
 "Саволлар матни деярли бир хил — битта сўз ёки рақам фарқ қилади. Саволни "
 "охиригача ўқинг."
 
-#: avto/views.py:628
+#: avto/views.py:632
 msgid "Bir xil matn · Boshqa so‘z"
 msgstr "Бир хил матн · Бошқа сўз"
 
-#: avto/views.py:629
+#: avto/views.py:633
 msgid ""
 "Svetofor, tartibga soluvchi, chorraha va boshqa yo‘l vaziyatlaridagi "
 "farqlarni toping."
@@ -1410,11 +1448,11 @@ msgstr ""
 "Светофор, тартибга солувчи, чорраҳа ва бошқа йўл вазиятларидаги фарқларни "
 "топинг."
 
-#: avto/views.py:630
+#: avto/views.py:634
 msgid "Svetofor · Tartibga soluvchi · Yo‘l vaziyatlari"
 msgstr "Светофор · Тартибга солувчи · Йўл вазиятлари"
 
-#: avto/views.py:1186
+#: avto/views.py:1190
 msgid "Vazifaga qaytish"
 msgstr "Вазифага қайтиш"
 
@@ -1636,6 +1674,76 @@ msgstr "Мактаб янгиликлари ва янги вазифалар ш�
 msgid "Barcha yangiliklar"
 msgstr "Барча янгиликлар"
 
+#: templates/dashboard/_exam_countdown.html:4
+msgid "Imtihongacha qolgan vaqt"
+msgstr "Имтиҳонгача қолган вақт"
+
+#: templates/dashboard/_exam_countdown.html:19
+msgid "BUGUN"
+msgstr "БУГУН"
+
+#: templates/dashboard/_exam_countdown.html:20
+msgid "imtihon kuni"
+msgstr "имтиҳон куни"
+
+#: templates/dashboard/_exam_countdown.html:23
+msgid "kun qoldi"
+msgid_plural "kun qoldi"
+msgstr[0] "кун қолди"
+msgstr[1] "кун қолди"
+
+#: templates/dashboard/_exam_countdown.html:33
+msgid "Imtihon boshlandi — omad!"
+msgstr "Имтиҳон бошланди — омад!"
+
+#: templates/dashboard/_exam_countdown.html:33
+msgid "Imtihongacha"
+msgstr "Имтиҳонгача"
+
+#: templates/dashboard/_exam_countdown.html:36
+msgctxt "countdown unit"
+msgid "kun"
+msgstr "кун"
+
+#: templates/dashboard/_exam_countdown.html:38
+msgctxt "countdown unit"
+msgid "soat"
+msgstr "соат"
+
+#: templates/dashboard/_exam_countdown.html:40
+msgctxt "countdown unit"
+msgid "daqiqa"
+msgstr "дақиқа"
+
+#: templates/dashboard/_exam_countdown.html:42
+msgctxt "countdown unit"
+msgid "soniya"
+msgstr "сония"
+
+#: templates/dashboard/_exam_countdown.html:53
+#, python-format
+msgid "%(p)s / %(t)s bilet 100%% to‘g‘ri"
+msgstr "%(p)s / %(t)s билет 100%% тўғри"
+
+#: templates/dashboard/_exam_countdown.html:54
+#, python-format
+msgid "Rejaga ko‘ra: kuniga %(n)s ta bilet"
+msgid_plural "Rejaga ko‘ra: kuniga %(n)s ta bilet"
+msgstr[0] "Режага кўра: кунига %(n)s та билет"
+msgstr[1] "Режага кўра: кунига %(n)s та билет"
+
+#: templates/dashboard/_exam_countdown.html:54
+msgid "Bugun qolgan biletlarni takrorlang"
+msgstr "Бугун қолган билетларни такрорланг"
+
+#: templates/dashboard/_exam_countdown.html:54
+msgid "Hammasi tayyor — real imtihon bilan mustahkamlang"
+msgstr "Ҳаммаси тайёр — реал имтиҳон билан мустаҳкамланг"
+
+#: templates/dashboard/_exam_countdown.html:57
+msgid "Bugungi rejani boshlash"
+msgstr "Бугунги режани бошлаш"
+
 #: templates/dashboard/_journey_result.html:7
 msgid "Bosqich o‘tilmadi"
 msgstr "Босқич ўтилмади"
@@ -1690,7 +1798,7 @@ msgid "%(n)s talik xatolar idishi"
 msgstr "%(n)s талик хатолар идиши"
 
 #: templates/dashboard/_marathon_jar.html:40
-#: templates/dashboard/dashboard.html:164
+#: templates/dashboard/dashboard.html:167
 msgid "ta xato"
 msgstr "та хато"
 
@@ -1931,7 +2039,7 @@ msgid "Natijalar va reyting"
 msgstr "Натижалар ва рейтинг"
 
 #: templates/dashboard/_sidebar_nav.html:54
-#: templates/dashboard/dashboard.html:68 templates/dashboard/journey.html:4
+#: templates/dashboard/dashboard.html:71 templates/dashboard/journey.html:4
 #: templates/dashboard/journey.html:17
 msgid "Imtihonga yo‘l"
 msgstr "Имтиҳонга йўл"
@@ -2125,99 +2233,99 @@ msgstr "Автомактаб администратори"
 msgid "Telegram orqali bog‘lanish"
 msgstr "Телеграм орқали боғланиш"
 
-#: templates/dashboard/dashboard.html:14
+#: templates/dashboard/dashboard.html:15
 msgid "AvtoIbrat o‘quvchisi"
 msgstr "AvtoIbrat ўқувчиси"
 
-#: templates/dashboard/dashboard.html:17
+#: templates/dashboard/dashboard.html:18
 msgid "Umrbod faol"
 msgstr "Умрбод фаол"
 
-#: templates/dashboard/dashboard.html:19
+#: templates/dashboard/dashboard.html:20
 msgid "Vaqt bo‘yicha faol"
 msgstr "Вақт бўйича фаол"
 
-#: templates/dashboard/dashboard.html:21
+#: templates/dashboard/dashboard.html:22
 msgid "Faol emas"
 msgstr "Фаол эмас"
 
-#: templates/dashboard/dashboard.html:24
+#: templates/dashboard/dashboard.html:25
 msgid "Tugaydi:"
 msgstr "Тугайди:"
 
-#: templates/dashboard/dashboard.html:30 templates/dashboard/tasks.html:14
+#: templates/dashboard/dashboard.html:31 templates/dashboard/tasks.html:14
 msgid "Test yechishni boshlash"
 msgstr "Тест ечишни бошлаш"
 
-#: templates/dashboard/dashboard.html:36
+#: templates/dashboard/dashboard.html:39
 msgid "Asosiy koʻrsatkichlar"
 msgstr "Асосий кўрсаткичлар"
 
-#: templates/dashboard/dashboard.html:40
+#: templates/dashboard/dashboard.html:43
 msgid "Topshirilgan testlar"
 msgstr "Топширилган тестлар"
 
-#: templates/dashboard/dashboard.html:45
+#: templates/dashboard/dashboard.html:48
 #: templates/dashboard/ohshash-savollar.html:22
 msgid "O‘rtacha natija"
 msgstr "Ўртача натижа"
 
-#: templates/dashboard/dashboard.html:46
+#: templates/dashboard/dashboard.html:49
 msgid "Eng yaxshi"
 msgstr "Энг яхши"
 
-#: templates/dashboard/dashboard.html:51
+#: templates/dashboard/dashboard.html:54
 msgid "Jami o‘qish vaqti"
 msgstr "Жами ўқиш вақти"
 
-#: templates/dashboard/dashboard.html:52
+#: templates/dashboard/dashboard.html:55
 msgid "Bugun"
 msgstr "Бугун"
 
-#: templates/dashboard/dashboard.html:57
+#: templates/dashboard/dashboard.html:60
 msgid "Ketma-ket kunlar"
 msgstr "Кетма-кет кунлар"
 
-#: templates/dashboard/dashboard.html:58
+#: templates/dashboard/dashboard.html:61
 msgid "Davom eting!"
 msgstr "Давом этинг!"
 
-#: templates/dashboard/dashboard.html:58
+#: templates/dashboard/dashboard.html:61
 msgid "Bugun test yeching"
 msgstr "Бугун тест ечинг"
 
-#: templates/dashboard/dashboard.html:71
+#: templates/dashboard/dashboard.html:74
 msgid "navbatda"
 msgstr "навбатда"
 
-#: templates/dashboard/dashboard.html:72
+#: templates/dashboard/dashboard.html:75
 msgid "Yakuniy marra: real imtihon"
 msgstr "Якуний марра: реал имтиҳон"
 
-#: templates/dashboard/dashboard.html:79
+#: templates/dashboard/dashboard.html:82
 msgid "Yo‘lni ochish"
 msgstr "Йўлни очиш"
 
-#: templates/dashboard/dashboard.html:85
+#: templates/dashboard/dashboard.html:88
 msgid "Oxirgi 7 kunlik faollik"
 msgstr "Охирги 7 кунлик фаоллик"
 
-#: templates/dashboard/dashboard.html:87
-#: templates/dashboard/dashboard.html:124
+#: templates/dashboard/dashboard.html:90
+#: templates/dashboard/dashboard.html:127
 #: templates/dashboard/raqamli-testlar.html:52
 msgid "To‘g‘ri"
 msgstr "Тўғри"
 
-#: templates/dashboard/dashboard.html:88
-#: templates/dashboard/dashboard.html:125
+#: templates/dashboard/dashboard.html:91
+#: templates/dashboard/dashboard.html:128
 msgid "Xato"
 msgstr "Хато"
 
-#: templates/dashboard/dashboard.html:92
+#: templates/dashboard/dashboard.html:95
 msgid "Kunlik toʻgʻri va xato javoblar"
 msgstr "Кунлик тўғри ва хато жавоблар"
 
-#: templates/dashboard/dashboard.html:95
+#: templates/dashboard/dashboard.html:98
 #: templates/dashboard/marathon_sections.html:47
 #: templates/dashboard/raqamli-testlar.html:47
 #: templates/dashboard/raqamli-testlar.html:49
@@ -2225,11 +2333,11 @@ msgstr "Кунлик тўғри ва хато жавоблар"
 msgid "to‘g‘ri"
 msgstr "тўғри"
 
-#: templates/dashboard/dashboard.html:95
+#: templates/dashboard/dashboard.html:98
 msgid "test"
 msgstr "тест"
 
-#: templates/dashboard/dashboard.html:107
+#: templates/dashboard/dashboard.html:110
 msgid ""
 "Oxirgi 7 kunda test yechilmagan. Birinchi testni boshlang — natijalar shu "
 "yerda ko‘rinadi."
@@ -2237,39 +2345,39 @@ msgstr ""
 "Охирги 7 кунда тест ечилмаган. Биринчи тестни бошланг — натижалар шу ерда "
 "кўринади."
 
-#: templates/dashboard/dashboard.html:108
+#: templates/dashboard/dashboard.html:111
 msgid "Testni boshlash"
 msgstr "Тестни бошлаш"
 
-#: templates/dashboard/dashboard.html:114
+#: templates/dashboard/dashboard.html:117
 msgid "Umumiy aniqlik"
 msgstr "Умумий аниқлик"
 
-#: templates/dashboard/dashboard.html:121
+#: templates/dashboard/dashboard.html:124
 msgid "to‘g‘ri javob"
 msgstr "тўғри жавоб"
 
-#: templates/dashboard/dashboard.html:126
+#: templates/dashboard/dashboard.html:129
 msgid "Javobsiz"
 msgstr "Жавобсиз"
 
-#: templates/dashboard/dashboard.html:129
+#: templates/dashboard/dashboard.html:132
 msgid "Saqlangan savollar"
 msgstr "Сақланган саволлар"
 
-#: templates/dashboard/dashboard.html:135
+#: templates/dashboard/dashboard.html:138
 msgid "Oxirgi natijalar"
 msgstr "Охирги натижалар"
 
-#: templates/dashboard/dashboard.html:152
+#: templates/dashboard/dashboard.html:155
 msgid "Hali yakunlangan testlar yo‘q."
 msgstr "Ҳали якунланган тестлар йўқ."
 
-#: templates/dashboard/dashboard.html:157
+#: templates/dashboard/dashboard.html:160
 msgid "Ko‘proq xato qilingan testlar"
 msgstr "Кўпроқ хато қилинган тестлар"
 
-#: templates/dashboard/dashboard.html:169
+#: templates/dashboard/dashboard.html:172
 msgid "Hozircha xatolar yo‘q. Ajoyib!"
 msgstr "Ҳозирча хатолар йўқ. Ажойиб!"
 

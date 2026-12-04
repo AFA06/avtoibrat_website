@@ -24,6 +24,7 @@ from django.views.decorators.http import require_POST, require_http_methods, req
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Q, Sum, F, ExpressionWrapper, DurationField
 
+from . import exam_countdown
 from .leaderboard import PERIODS, build as build_leaderboard
 from .animation_scenarios import scenario_for
 from . import real_exam
@@ -401,6 +402,7 @@ def dashboard(request):
         "user": user,
         "journey": journey.build(user),
         "news": carousel_posts(user),
+        "countdown": exam_countdown.build(user),
         **_student_stats(user),
     })
 

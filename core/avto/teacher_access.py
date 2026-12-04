@@ -41,6 +41,10 @@ SECTIONS = (
     ("news", "Yangiliklar", "fa-bullhorn", (
         ("news_manage", "Yangilik e’lon qilish", "Barcha talabalarga ko‘rinadigan e’lonlarni yozadi va o‘chiradi."),
     )),
+    ("exams", "Imtihon sanasi", "fa-hourglass-half", (
+        ("exams_manage", "Imtihon sanasini belgilash",
+         "Talabalar bosh sahifasida imtihongacha qolgan vaqt hisoblanadi. O‘z guruhlari va talabalari uchun."),
+    )),
 )
 
 ALL = tuple(code for _, _, _, perms in SECTIONS for code, _, _ in perms)

@@ -1,0 +1,96 @@
+/* Student dashboard → «Imtihongacha» countdown. Always a dark card (navy) so the fire reads in light and dark mode.
+   Heat levels: ember (>30 days) · flame (8–30) · blaze (2–7) · inferno (tomorrow / today). */
+.xc {
+  --xc-heat: .35; --xc-glow: rgba(242, 107, 29, .28);
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: 0 0 24px; border-radius: 22px;
+  color: #eef6f8;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(0, 181, 164, .22), transparent 55%),
+    linear-gradient(160deg, #0b1f29 0%, #0f2a36 58%, #1a1f24 100%);
+  box-shadow: 0 24px 60px -28px rgba(11, 31, 41, .75), inset 0 1px 0 rgba(255, 255, 255, .06);
+  animation: xc-in .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.xc--flame   { --xc-heat: .55; --xc-glow: rgba(242, 107, 29, .38); }
+.xc--blaze   { --xc-heat: .8;  --xc-glow: rgba(255, 120, 40, .5); }
+.xc--inferno { --xc-heat: 1;   --xc-glow: rgba(255, 90, 30, .62); }
+
+.xc-fire { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.xc-glow {
+  position: absolute; z-index: -1; left: -10%; right: -10%; bottom: -55%; height: 100%; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, var(--xc-glow), transparent 70%);
+  opacity: var(--xc-heat); animation: xc-breathe 3.2s ease-in-out infinite;
+}
+
+.xc-in { display: grid; grid-template-columns: minmax(180px, 230px) 1fr; gap: 28px; align-items: center; padding: 26px 30px; }
+
+/* big number */
+.xc-count { position: relative; display: grid; justify-items: center; text-align: center; padding: 6px 0 4px; }
+.xc-flame { width: 62px; height: 78px; margin-bottom: -6px; filter: drop-shadow(0 6px 18px rgba(255, 110, 30, .55)); transform-origin: 50% 100%; animation: xc-flicker 1.6s ease-in-out infinite; }
+.xc-flame__inner { transform-origin: 50% 100%; animation: xc-flicker 1.1s ease-in-out infinite reverse; }
+.xc-days {
+  font: italic 800 clamp(64px, 8vw, 96px)/.9 var(--brand-font, "Montserrat", sans-serif); letter-spacing: -.05em;
+  background: linear-gradient(180deg, #fff7e0 0%, #ffd27a 45%, #ff8a4c 80%, #f26b1d 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(255, 120, 40, calc(.25 + var(--xc-heat) * .35)));
+  font-variant-numeric: tabular-nums;
+}
+.xc-days--word { font-size: clamp(44px, 5.4vw, 64px); }
+.xc-unit { margin-top: 6px; font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #ffc59e; }
+
+/* details */
+.xc-kicker { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 6px; font-size: 13px; color: #a9c0c8; }
+.xc-kicker span { display: inline-flex; align-items: center; gap: 6px; }
+.xc-badge { padding: 4px 10px; border-radius: 999px; font-weight: 700; color: #ffd7bd; background: rgba(242, 107, 29, .16); box-shadow: inset 0 0 0 1px rgba(255, 138, 76, .35); }
+.xc-title { margin: 0 0 14px; font-size: clamp(20px, 2vw, 26px); font-weight: 800; letter-spacing: -.02em; color: #fff; }
+
+.xc-clock { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.xc-cell { min-width: 72px; padding: 10px 8px 8px; border-radius: 14px; text-align: center; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); backdrop-filter: blur(6px); }
+.xc-cell b { display: block; font: 800 clamp(24px, 2.6vw, 32px)/1 var(--brand-font, "Montserrat", sans-serif); font-variant-numeric: tabular-nums; color: #fff; }
+.xc-cell span { display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8fb0bb; }
+.xc-cell b.is-tick { animation: xc-tick .35s ease-out; }
+.xc-sep { padding-top: 12px; font-style: normal; font-weight: 800; font-size: 22px; color: rgba(255, 180, 120, .6); animation: xc-blink 1s steps(1) infinite; }
+
+.xc-msg { margin: 0 0 16px; max-width: 60ch; font-size: 14.5px; line-height: 1.55; color: #d6e5ea; }
+
+.xc-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 12px 14px; border-radius: 16px; background: rgba(0, 0, 0, .18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.xc-ready { position: relative; width: 54px; height: 54px; flex: none; display: grid; place-items: center; }
+.xc-ready svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.xc-ready circle { fill: none; stroke-width: 4; }
+.xc-ready__track { stroke: rgba(255, 255, 255, .12); }
+.xc-ready__bar { stroke: #19d3c1; stroke-linecap: round; stroke-dasharray: var(--p) 100; transition: stroke-dasharray 1.2s ease; }
+.xc-ready b { position: relative; font-size: 14px; font-weight: 800; color: #fff; }
+.xc-ready small { font-size: 10px; }
+.xc-plan__text { display: grid; gap: 2px; flex: 1 1 220px; }
+.xc-plan__text b { font-size: 14px; color: #fff; }
+.xc-plan__text span { font-size: 13px; color: #ffc59e; }
+.xc-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+  font-weight: 700; font-size: 14px; color: #1a0d05 !important; text-decoration: none !important;
+  background: linear-gradient(180deg, #ffb066, #f26b1d); box-shadow: 0 10px 26px -10px rgba(242, 107, 29, .9);
+  transition: transform .2s, box-shadow .2s;
+}
+.xc-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(242, 107, 29, 1); }
+
+/* exam day, after the start time */
+.xc.is-started .xc-title { color: #ffd27a; }
+
+@keyframes xc-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes xc-breathe { 50% { opacity: calc(var(--xc-heat) * .7); transform: scale(1.04); } }
+@keyframes xc-flicker { 0%, 100% { transform: scale(1, 1) rotate(0); } 25% { transform: scale(.96, 1.05) rotate(-1.5deg); } 50% { transform: scale(1.03, .97) rotate(1deg); } 75% { transform: scale(.98, 1.04) rotate(-.5deg); } }
+@keyframes xc-tick { from { transform: translateY(-30%); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes xc-blink { 50% { opacity: .25; } }
+
+@media (max-width: 760px) {
+  .xc-in { grid-template-columns: 1fr; gap: 14px; padding: 22px 18px; }
+  .xc-kicker { justify-content: center; }
+  .xc-title { text-align: center; }
+  .xc-clock { justify-content: center; gap: 6px; }
+  .xc-cell { min-width: 0; flex: 1; padding: 8px 4px 6px; }
+  .xc-sep { display: none; }
+  .xc-msg { text-align: center; margin-inline: auto; }
+  .xc-cta { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xc, .xc-glow, .xc-flame, .xc-flame__inner, .xc-sep, .xc-cell b.is-tick { animation: none !important; }
+}

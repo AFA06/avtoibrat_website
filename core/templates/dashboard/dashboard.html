@@ -3,6 +3,7 @@
 
 {% block extra_css %}
 <link href="{% static 'dashboard/dashboard-stats.css' %}" rel="stylesheet" type="text/css" />
+{% if countdown %}<link href="{% static 'dashboard/exam-countdown.css' %}" rel="stylesheet" type="text/css" />{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -30,6 +31,8 @@
     <i class="ti ti-player-play"></i> {% trans "Test yechishni boshlash" %}
   </a>
 </section>
+
+{% if countdown %}{% include "dashboard/_exam_countdown.html" %}<script src="{% static 'dashboard/exam-countdown.js' %}" defer></script>{% endif %}
 
 {% include "dashboard/_news_carousel.html" %}
 
