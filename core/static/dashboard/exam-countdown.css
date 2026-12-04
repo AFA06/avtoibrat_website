@@ -22,7 +22,7 @@
   opacity: var(--xc-heat); animation: xc-breathe 3.2s ease-in-out infinite;
 }
 
-.xc-in { display: grid; grid-template-columns: minmax(180px, 230px) 1fr; gap: 28px; align-items: center; padding: 26px 30px; }
+.xc-in { display: grid; grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 26px 30px; }
 
 /* big number */
 .xc-count { position: relative; display: grid; justify-items: center; text-align: center; padding: 6px 0 4px; }
@@ -72,6 +72,15 @@
 }
 .xc-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(242, 107, 29, 1); }
 
+/* The panel's generic dark-mode text rules must not dim this always-dark card. */
+[data-theme="dark"] .xc .xc-days { color: transparent !important; }
+[data-theme="dark"] .xc .xc-title,
+[data-theme="dark"] .xc .xc-cell b,
+[data-theme="dark"] .xc .xc-plan__text b,
+[data-theme="dark"] .xc .xc-ready b,
+[data-theme="dark"] .xc .xc-ready small { color: #fff !important; }
+[data-theme="dark"] .xc .xc-msg { color: #d6e5ea; }
+
 /* exam day, after the start time */
 .xc.is-started .xc-title { color: #ffd27a; }
 
@@ -81,7 +90,7 @@
 @keyframes xc-tick { from { transform: translateY(-30%); opacity: .2; } to { transform: none; opacity: 1; } }
 @keyframes xc-blink { 50% { opacity: .25; } }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .xc-in { grid-template-columns: 1fr; gap: 14px; padding: 22px 18px; }
   .xc-kicker { justify-content: center; }
   .xc-title { text-align: center; }
