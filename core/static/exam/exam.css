@@ -917,8 +917,18 @@ body {
   transform: scale(1);
 }
 
+/* Practice tests (everything except the real exam): the zoomed picture is a bit larger,
+   stretched past its own pixel size; the real exam keeps its lightbox as it is. */
+.exam--practice .exam-lightbox__img {
+  width: min(78vw, 1200px);
+  height: auto;
+  max-width: none;
+  max-height: 92vh;
+}
+
 @media (max-width: 640px) {
   .exam-lightbox { padding: 10px; }
+  .exam--practice .exam-lightbox__img { width: 100%; }
   .exam-lightbox__img { padding: 6px; border-radius: 10px; }
 }
 
