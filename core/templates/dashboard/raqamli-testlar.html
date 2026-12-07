@@ -43,20 +43,6 @@
       </header>
       <span class="nt-part__meta">{% blocktrans with n=p.total %}{{ n }} ta savol{% endblocktrans %} · {% blocktrans with m=p.minutes %}{{ m }} daqiqa{% endblocktrans %}</span>
 
-      <div class="nt-score">
-        <div class="nt-ring" style="--p: {{ p.percent }}" role="img" aria-label="{{ p.percent }}% {% trans 'to‘g‘ri' %}">
-          <b>{{ p.percent }}<small>%</small></b>
-          <span>{% trans "to‘g‘ri" %}</span>
-        </div>
-        <ul class="nt-stats">
-          <li class="is-ok"><i class="ti ti-check"></i><span>{% trans "To‘g‘ri" %}</span><b>{{ p.correct }}</b></li>
-          <li class="is-bad"><i class="ti ti-x"></i><span>{% trans "Xatolar" %}</span><b>{{ p.mistakes }}</b></li>
-          <li><i class="ti ti-list-check"></i><span>{% trans "Javob berilgan" %}</span><b>{{ p.answered }}<small>/{{ p.total }}</small></b></li>
-        </ul>
-      </div>
-
-      <div class="nt-bar" title="{% blocktrans with a=p.answered n=p.total %}{{ a }} / {{ n }} javob berilgan{% endblocktrans %}"><i style="width: {{ p.progress }}%"></i></div>
-
       <div class="nt-actions">
         {% if p.retry_session %}
         <a class="nt-btn nt-btn--warn" href="{% url 'test_page' p.retry_session.id %}"><i class="ti ti-player-play"></i> {% trans "Xatolarni davom ettirish" %}</a>
@@ -74,6 +60,21 @@
         <a class="nt-btn" href="{% url 'start_raqamli_test' p.number %}"><i class="ti ti-player-play"></i> {% trans "Boshlash" %}</a>
         {% endif %}
       </div>
+
+      <div class="nt-score">
+        <div class="nt-ring" style="--p: {{ p.percent }}" role="img" aria-label="{{ p.percent }}% {% trans 'to‘g‘ri' %}">
+          <b>{{ p.percent }}<small>%</small></b>
+          <span>{% trans "to‘g‘ri" %}</span>
+        </div>
+        <ul class="nt-stats">
+          <li class="is-ok"><i class="ti ti-check"></i><span>{% trans "To‘g‘ri" %}</span><b>{{ p.correct }}</b></li>
+          <li class="is-bad"><i class="ti ti-x"></i><span>{% trans "Xatolar" %}</span><b>{{ p.mistakes }}</b></li>
+          <li><i class="ti ti-list-check"></i><span>{% trans "Javob berilgan" %}</span><b>{{ p.answered }}<small>/{{ p.total }}</small></b></li>
+        </ul>
+      </div>
+
+      <div class="nt-bar" title="{% blocktrans with a=p.answered n=p.total %}{{ a }} / {{ n }} javob berilgan{% endblocktrans %}"><i style="width: {{ p.progress }}%"></i></div>
+
     </article>
     {% endfor %}
   </div>
