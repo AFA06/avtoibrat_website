@@ -467,7 +467,6 @@ def _student_stats(user):
     answered = total_correct + total_wrong
 
     recent, scores, seconds_total, seconds_today = [], [], 0, 0
-    by_category = {}
     days_with_tests = set()
 
     for s in sessions:
@@ -483,10 +482,6 @@ def _student_stats(user):
         days_with_tests.add(finished.date())
         if finished.date() in week:
             week[finished.date()]["tests"] += 1
-        key = ("topic", s.topic_id) if s.topic_id else ("bilet", s.category_id)
-        cat = by_category.setdefault(key, {"name": s.title, "correct": 0, "wrong": 0})
-        cat["correct"] += counts["correct"]
-        cat["wrong"] += counts["wrong"]
         if len(recent) < 5:
             recent.append({
                 "id": s.id,
@@ -506,13 +501,6 @@ def _student_stats(user):
         streak += 1
         day -= timezone.timedelta(days=1)
 
-    weak = sorted(
-        (
-            {**c, "accuracy": round(c["correct"] * 100 / (c["correct"] + c["wrong"]))}
-            for c in by_category.values() if c["wrong"] > 0
-        ),
-        key=lambda c: (c["accuracy"], -c["wrong"]),
-    )[:4]
 
     labels = [_("DUSH"), _("SESH"), _("CHOR"), _("PAY"), _("JUM"), _("SHAN"), _("YAK")]
     week_days = [
@@ -546,7 +534,6 @@ def _student_stats(user):
         "streak": streak,
         "saved_count": SavedQuestion.objects.filter(user=user, question__is_archived=False).count(),
         "recent": recent,
-        "weak": weak,
         "week_days": week_days,
         "week_totals": week_totals,
         "week_has_data": any(week_totals.values()),

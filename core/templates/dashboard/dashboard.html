@@ -129,23 +129,6 @@
   </section>
 
   <section class="ds-panel">
-    <header class="ds-panel__head"><h2>{% trans "Ko‘proq xato qilingan testlar" %}</h2></header>
-    {% if weak %}
-    <ul class="ds-list">
-      {% for w in weak %}
-      <li class="ds-weak">
-        <div class="ds-weak__top"><strong>{{ w.name|ticket }}</strong><span>{{ w.accuracy }}%</span></div>
-        <div class="ds-meter"><span style="width:{{ w.accuracy }}%"></span></div>
-        <small>{{ w.wrong }} {% trans "ta xato" %}</small>
-      </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <div class="ds-empty"><i class="ti ti-mood-smile"></i><p>{% trans "Hozircha xatolar yo‘q. Ajoyib!" %}</p></div>
-    {% endif %}
-  </section>
-
-  <section class="ds-panel ds-panel--wide">
     <header class="ds-panel__head"><h2>{% trans "Ko‘proq xato qilingan mavzular" %}</h2></header>
     {% if weak_topics %}
     <ul class="ds-list ds-topics">
