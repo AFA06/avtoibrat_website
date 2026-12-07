@@ -128,10 +128,10 @@
     {% endif %}
   </section>
 
-  <section class="ds-panel">
+  <section class="ds-panel ds-panel--topics">
     <header class="ds-panel__head"><h2>{% trans "Ko‘proq xato qilingan mavzular" %}</h2></header>
     {% if weak_topics %}
-    <ul class="ds-list ds-topics">
+    <ul class="ds-list ds-topics" tabindex="0" aria-label="{% trans 'Ko‘proq xato qilingan mavzular' %}">
       {% for t in weak_topics %}
       <li>
         <a class="ds-topic" href="{% url 'mavzulashtirilgan' %}?focus={{ t.id }}">

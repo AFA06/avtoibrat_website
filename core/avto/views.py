@@ -408,13 +408,13 @@ def dashboard(request):
     })
 
 
-def _weak_topics(user, limit=6):
+def _weak_topics(user):
     """The topics (of Mavzulashtirilgan testlar) where the student's latest answers are wrong most often,
     counting every test they solved: bilets, raqamli, marathon, topic tests …"""
     topics = [t for g in topic_tests.page_groups(user) for t in g["topics"] if t["mistakes"]]
     for t in topics:
         t["error_rate"] = round(t["mistakes"] * 100 / t["attempted"])
-    return sorted(topics, key=lambda t: (-t["mistakes"], -t["error_rate"], t["number"]))[:limit]
+    return sorted(topics, key=lambda t: (-t["mistakes"], -t["error_rate"], t["number"]))
 
 
 def _format_duration(seconds):
