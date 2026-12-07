@@ -47701,5 +47701,3519 @@
     "topic": "harakatlanishni-boshlash-manyovr"
    }
   ]
+ },
+ {
+  "bilet": 61,
+  "questions": [
+   {
+    "uz": "Bunday holatda qaysi haydovchi yo‘l berishi kerak?",
+    "kr": "Бундай ҳолатда қайси ҳайдовчи йўл бериши керак?",
+    "ru": "В данной ситуации кто должен уступить дорогу?",
+    "answers": [
+     {
+      "uz": "Tramvay haydovchisi",
+      "kr": "Трамвай ҳайдовчиси",
+      "correct": false
+     },
+     {
+      "uz": "Avtomobil haydovchisi",
+      "kr": "Автомобил ҳайдовчиси",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Водитель трамвая",
+      "correct": false
+     },
+     {
+      "ru": "Водитель автомобиля",
+      "correct": true
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Ushbu belgi o‘rnatilgan hududda qaysi toifalarga ega avtotransport vositalari harakatlanishi mumkin?",
+    "kr": "Ушбу белги ўрнатилган ҳудудда қайси тоифаларга эга автотранспорт воситалари ҳаракатланиши мумкин?",
+    "ru": "Какие категории автотранспортных средств могут двигаться в зоне действия данного знака?",
+    "answers": [
+     {
+      "uz": "Toza",
+      "kr": "Тоза",
+      "correct": true
+     },
+     {
+      "uz": "O‘rta",
+      "kr": "Ўрта",
+      "correct": false
+     },
+     {
+      "uz": "Zararli",
+      "kr": "Зарарли",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Чистые",
+      "correct": true
+     },
+     {
+      "ru": "Средние",
+      "correct": false
+     },
+     {
+      "ru": "Вредные",
+      "correct": false
+     }
+    ],
+    "topic": "taqiqlovchi-belgilar"
+   },
+   {
+    "uz": "Ushbu yo‘l nechta harakatlanish tasmasiga ega?",
+    "kr": "Ушбу йўл нечта ҳаракатланиш тасмасига эга?",
+    "ru": "Сколько полос движения имеет данная дорога?",
+    "answers": [
+     {
+      "uz": "Bitta harakatlanish tasmasiga",
+      "kr": "Битта ҳаракатланиш тасмасига",
+      "correct": false
+     },
+     {
+      "uz": "Uchta harakatlanish tasmasiga",
+      "kr": "Учта ҳаракатланиш тасмасига",
+      "correct": false
+     },
+     {
+      "uz": "Ikkita harakatlanish tasmasiga",
+      "kr": "Иккита ҳаракатланиш тасмасига",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Одна полоса движения",
+      "correct": false
+     },
+     {
+      "ru": "Три полосы движения",
+      "correct": false
+     },
+     {
+      "ru": "Две полосы движения",
+      "correct": true
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   },
+   {
+    "uz": "Yo‘lovchilarga taqiqlanadi:",
+    "kr": "Йўловчиларга тақиқланади:",
+    "ru": "Пассажирам запрещается:",
+    "answers": [
+     {
+      "uz": "Transport vositasi harakatlanayotgan vaqtda haydovchini boshqarishdan chalg‘itish va unga xalaqit berish",
+      "kr": "Транспорт воситаси ҳаракатланаётган вақтда ҳайдовчини бошқаришдан чалғитиш ва унга халақит бериш",
+      "correct": false
+     },
+     {
+      "uz": "Harakatlanayotgan bortli yuk avtomobillarida tik turish, bortlarda yoki undan yuqoridagi yuk ustida o‘tirish",
+      "kr": "Ҳаракатланаётган бортли юк автомобилларида тик туриш, бортларда ёки ундан юқоридаги юк устида ўтириш",
+      "correct": false
+     },
+     {
+      "uz": "Transport vositasi harakatlanayotgan vaqtda uning eshiklarini ochish",
+      "kr": "Транспорт воситаси ҳаракатланаётган вақтда унинг эшикларини очиш",
+      "correct": false
+     },
+     {
+      "uz": "Barcha ko‘rsatilgan javoblar to‘g‘ri",
+      "kr": "Барча кўрсатилган жавоблар тўғри",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Во время движения транспортного средства отвлекать водителя от управления и мешать ему",
+      "correct": false
+     },
+     {
+      "ru": "Стоять в движущихся бортовых грузовых автомобилях, сидеть на бортах или на грузе выше бортов",
+      "correct": false
+     },
+     {
+      "ru": "Во время движения транспортного средства открывать его двери",
+      "correct": false
+     },
+     {
+      "ru": "Все указанные ответы верны",
+      "correct": true
+     }
+    ],
+    "topic": "yolovchilarning-majburiyatlari"
+   },
+   {
+    "uz": "Qaysi transport vositasi yo‘l berishi kerak?",
+    "kr": "Қайси транспорт воситаси йўл бериши керак?",
+    "ru": "Какое транспортное средство должно уступить дорогу?",
+    "answers": [
+     {
+      "uz": "Oq avtomobil",
+      "kr": "Оқ автомобил",
+      "correct": true
+     },
+     {
+      "uz": "Ko‘k avtomobil",
+      "kr": "Кўк автомобил",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Белый автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Синий автомобиль",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Bu joyda avtomobilning to‘xtab turishiga ruxsat etiladimi?",
+    "kr": "Бу жойда автомобилнинг тўхтаб туришига рухсат этиладими?",
+    "ru": "Разрешена ли стоянка автомобиля в этом месте?",
+    "answers": [
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Запрещена",
+      "correct": false
+     },
+     {
+      "ru": "Разрешена",
+      "correct": true
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Ushbu qora transport vositasining haydovchisining yo‘nalishni o‘zgartirishi qanday nomlanadi?",
+    "kr": "Ушбу қора транспорт воситасининг ҳайдовчисининг йўналишни ўзгартириши қандай номланади?",
+    "ru": "Как называется изменение направления движения водителем данного чёрного транспортного средства?",
+    "answers": [
+     {
+      "uz": "Manyovr qilish",
+      "kr": "Манёвр қилиш",
+      "correct": false
+     },
+     {
+      "uz": "Tasmani o‘zgartirish",
+      "kr": "Тасмани ўзгартириш",
+      "correct": false
+     },
+     {
+      "uz": "Xavfli harakatlanish",
+      "kr": "Хавфли ҳаракатланиш",
+      "correct": false
+     },
+     {
+      "uz": "Avariya holatini yuzaga keltirish",
+      "kr": "Авария ҳолатини юзага келтириш",
+      "correct": true
+     },
+     {
+      "uz": "Barcha javoblar to‘g‘ri",
+      "kr": "Барча жавоблар тўғри",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Маневрирование",
+      "correct": false
+     },
+     {
+      "ru": "Перестроение",
+      "correct": false
+     },
+     {
+      "ru": "Опасное движение",
+      "correct": false
+     },
+     {
+      "ru": "Создание аварийной ситуации",
+      "correct": true
+     },
+     {
+      "ru": "Все ответы верны",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Ushbu xavflilik belgisi qaysi turdagi moddalarni bildiradi?",
+    "kr": "Ушбу хавфлилик белгиси қайси турдаги моддаларни билдиради?",
+    "ru": "Какой вид веществ обозначает данный знак опасности?",
+    "answers": [
+     {
+      "uz": "Toksik moddalar",
+      "kr": "Токсик моддалар",
+      "correct": false
+     },
+     {
+      "uz": "Organik peroksidlar",
+      "kr": "Органик пероксидлар",
+      "correct": false
+     },
+     {
+      "uz": "Oksidlovchi moddalar",
+      "kr": "Оксидловчи моддалар",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Токсичные вещества",
+      "correct": false
+     },
+     {
+      "ru": "Органические пероксиды",
+      "correct": false
+     },
+     {
+      "ru": "Окисляющие вещества",
+      "correct": true
+     }
+    ],
+    "topic": "yuk-tashish"
+   },
+   {
+    "uz": "Ushbu yo‘l belgilarining qaysi birida harakatlanish mumkin bo‘lgan eng kam tezlik ko‘rsatilgan?",
+    "kr": "Ушбу йўл белгиларининг қайси бирида ҳаракатланиш мумкин бўлган энг кам тезлик кўрсатилган?",
+    "ru": "На каком из указанных дорожных знаков указана минимально допустимая скорость движения?",
+    "answers": [
+     {
+      "uz": "Chapdagi belgida",
+      "kr": "Чапдаги белгида",
+      "correct": false
+     },
+     {
+      "uz": "O‘ngdagi belgida",
+      "kr": "Ўнгдаги белгида",
+      "correct": true
+     },
+     {
+      "uz": "Har ikkisida",
+      "kr": "Ҳар иккаласида",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На левом знаке",
+      "correct": false
+     },
+     {
+      "ru": "На правом знаке",
+      "correct": true
+     },
+     {
+      "ru": "На обоих",
+      "correct": false
+     }
+    ],
+    "topic": "buyuruvchi-belgilar"
+   },
+   {
+    "uz": "Ushbu yo‘l belgisi chorrahalarda o‘ngga burilayotgan relssiz transport vositalariga svetaforning qaysi ishorasida harakatlanishga ruxsat etiladi?",
+    "kr": "Ушбу йўл белгиси чорраҳаларда ўнгга бурилаётган рельссиз транспорт воситаларига светофорнинг қайси ишорасида ҳаракатланишга рухсат этилади?",
+    "ru": "При каком сигнале светофора безрельсовым транспортным средствам, поворачивающим направо на перекрёстках, разрешается движение при наличии данного дорожного знака?",
+    "answers": [
+     {
+      "uz": "Qizil ishorasida",
+      "kr": "Қизил ишорасида",
+      "correct": false
+     },
+     {
+      "uz": "Sariq ishorasida",
+      "kr": "Сариқ ишорасида",
+      "correct": false
+     },
+     {
+      "uz": "Yashil ishorasida",
+      "kr": "Яшил ишорасида",
+      "correct": false
+     },
+     {
+      "uz": "Ko‘rsatilgan barchasida",
+      "kr": "Кўрсатилган барчасида",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "При красном сигнале",
+      "correct": false
+     },
+     {
+      "ru": "При жёлтом сигнале",
+      "correct": false
+     },
+     {
+      "ru": "При зелёном сигнале",
+      "correct": false
+     },
+     {
+      "ru": "При всех указанных",
+      "correct": true
+     }
+    ],
+    "topic": "svetofor-ishoralari"
+   },
+   {
+    "uz": "Transport vositasi haydovchisi tomonidan chiqarilgan havodagi etanol bugʻlari konsentratsiyasi qancha miqdorni koʻrsatgan hollarda DYHXX xodimi haydovchiga nisbatan alkogolli ichimlik isteʼmol qilganligi fakti yuzasidan maʼmuriy bayonnoma rasmiylashtiradi?",
+    "kr": "Транспорт воситаси ҳайдовчиси томонидан чиқарилган ҳаводаги этанол буғлари концентрацияси қанча миқдорни кўрсатган ҳолларда ДЙҲХХ ходими ҳайдовчига нисбатан алкоголли ичимлик истеъмол қилганлиги факти юзасидан маъмурий баённома расмийлаштиради?",
+    "ru": "При каком значении концентрации паров этанола в выдыхаемом водителем транспортного средства воздухе сотрудник Государственной службы безопасности дорожного движения оформляет в отношении водителя административный протокол по факту употребления алкогольных напитков?",
+    "answers": [
+     {
+      "uz": "Puflangan havoning bir litrida 0,105 milligramm va undan yuqori boʻlgan hollarda",
+      "kr": "Пуфланган ҳавонинг бир литрида 0,105 миллиграмм ва ундан юқори бўлган ҳолларда",
+      "correct": false
+     },
+     {
+      "uz": "Puflangan havoning bir litrida 0,135 milligramm va undan yuqori boʻlgan hollarda",
+      "kr": "Пуфланган ҳавонинг бир литрида 0,135 миллиграмм ва ундан юқори бўлган ҳолларда",
+      "correct": true
+     },
+     {
+      "uz": "Puflangan havoning bir litrida 0,255 milligramm va undan yuqori boʻlgan hollarda",
+      "kr": "Пуфланган ҳавонинг бир литрида 0,255 миллиграмм ва ундан юқори бўлган ҳолларда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "При содержании 0,105 миллиграмма и выше в одном литре выдыхаемого воздуха",
+      "correct": false
+     },
+     {
+      "ru": "При содержании 0,135 миллиграмма и выше в одном литре выдыхаемого воздуха",
+      "correct": true
+     },
+     {
+      "ru": "При содержании 0,255 миллиграмма и выше в одном литре выдыхаемого воздуха",
+      "correct": false
+     }
+    ],
+    "topic": "haydovchilarning-umumiy-vazifalari"
+   },
+   {
+    "uz": "L- toifasi bu?",
+    "kr": "L-тоифаси бу?",
+    "ru": "Категория L — это?",
+    "answers": [
+     {
+      "uz": "Yuk avtomobillari",
+      "kr": "Юк автомобиллари",
+      "correct": false
+     },
+     {
+      "uz": "Mototransport vositalari",
+      "kr": "Мототранспорт воситалари",
+      "correct": true
+     },
+     {
+      "uz": "Yo‘lovchi tashuvchi transport vositalari",
+      "kr": "Йўловчи ташувчи транспорт воситалари",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Грузовые автомобили",
+      "correct": false
+     },
+     {
+      "ru": "Мототранспортные средства",
+      "correct": true
+     },
+     {
+      "ru": "Пассажирские транспортные средства",
+      "correct": false
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   },
+   {
+    "uz": "Qaysi rasmda quvib o‘tishning to‘g‘ri holati ko‘rsatilgan?",
+    "kr": "Қайси расмда қувиб ўтишнинг тўғри ҳолати кўрсатилган?",
+    "ru": "На каком рисунке показан правильный вариант обгона?",
+    "answers": [
+     {
+      "uz": "1",
+      "kr": "1",
+      "correct": false
+     },
+     {
+      "uz": "3",
+      "kr": "3",
+      "correct": false
+     },
+     {
+      "uz": "2 va 3",
+      "kr": "2 ва 3",
+      "correct": true
+     },
+     {
+      "uz": "3 va 4",
+      "kr": "3 ва 4",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "1",
+      "correct": false
+     },
+     {
+      "ru": "3",
+      "correct": false
+     },
+     {
+      "ru": "2 и 3",
+      "correct": true
+     },
+     {
+      "ru": "3 и 4",
+      "correct": false
+     }
+    ],
+    "topic": "quvib-otish"
+   },
+   {
+    "uz": "Ushbu ko‘rsatilgan holatda qaysi transport vositasi yo‘l berishi kerak?",
+    "kr": "Ушбу кўрсатилган ҳолатда қайси транспорт воситаси йўл бериши керак?",
+    "ru": "В показанной ситуации какое транспортное средство должно уступить дорогу?",
+    "answers": [
+     {
+      "uz": "Yashil avtomobil",
+      "kr": "Яшил автомобил",
+      "correct": true
+     },
+     {
+      "uz": "Qizil avtomobil",
+      "kr": "Қизил автомобил",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Зелёный автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Красный автомобиль",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Ushbu ko‘rsatilgan joyda to‘xtashga ruxsat etiladimi?",
+    "kr": "Ушбу кўрсатилган жойда тўхташга рухсат этиладими?",
+    "ru": "Разрешена ли остановка в указанном месте?",
+    "answers": [
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Запрещена",
+      "correct": false
+     },
+     {
+      "ru": "Разрешена",
+      "correct": true
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Ikki tomonlama yo‘lda harakatsiz holda bo‘lgan jism bor (bochka, meshok, ...). Siz bu narsalarni qaysi tomonidan aylanib o‘tasiz?",
+    "kr": "Икки томонлама йўлда ҳаракатсиз ҳолда бўлган жисм бор (бочка, қоп, ...). Сиз бу нарсани қайси томонидан айланиб ўтасиз?",
+    "ru": "На двусторонней дороге имеется неподвижный предмет (бочка, мешок и т.п.). С какой стороны вы объедете это препятствие?",
+    "answers": [
+     {
+      "uz": "O‘ng va chap tomonidan",
+      "kr": "Ўнг ва чап томонидан",
+      "correct": false
+     },
+     {
+      "uz": "O‘ng tomonidan",
+      "kr": "Ўнг томонидан",
+      "correct": true
+     },
+     {
+      "uz": "Chap tomonidan",
+      "kr": "Чап томонидан",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "С правой и с левой стороны",
+      "correct": false
+     },
+     {
+      "ru": "С правой стороны",
+      "correct": true
+     },
+     {
+      "ru": "С левой стороны",
+      "correct": false
+     }
+    ],
+    "topic": "qatnov-qismida-joylashuv"
+   },
+   {
+    "uz": "Yoʻl-patrul xizmati xodimlari “Yoʻl-patrul xizmati xodimlarining yoʻl harakati qatnashchilari bilan oʻzaro munosabatlari hamda maxsus moslamalardan foydalanishi tartibi toʻgʻrisida”gi nizomga ko‘ra qanday huquqlarga ega?",
+    "kr": "Йўл-патруль хизмати ходимлари “Йўл-патруль хизмати ходимларининг йўл ҳаракати қатнашчилари билан ўзаро муносабатлари ҳамда махсус мосламалардан фойдаланиши тартиби тўғрисида”ги низомга кўра қандай ҳуқуқларга эга?",
+    "ru": "Какими правами обладают сотрудники дорожно-патрульной службы согласно Положению «О порядке взаимодействия сотрудников дорожно-патрульной службы с участниками дорожного движения и использовании специальных средств»?",
+    "answers": [
+     {
+      "uz": "Yo‘l-transport hodisasining oldini olish va harakat xavfsizligini ta’minlash",
+      "kr": "Йўл-транспорт ҳодисасининг олдини олиш ва ҳаракат хавфсизлигини таъминлаш",
+      "correct": false
+     },
+     {
+      "uz": "Maxsus tadbirlar o‘tkazish",
+      "kr": "Махсус тадбирлар ўтказиш",
+      "correct": false
+     },
+     {
+      "uz": "Ta’qib qilish",
+      "kr": "Таъқиб қилиш",
+      "correct": false
+     },
+     {
+      "uz": "Kuzatish",
+      "kr": "Кузатиш",
+      "correct": false
+     },
+     {
+      "uz": "Ko‘rsatilgan barcha javoblar",
+      "kr": "Кўрсатилган барча жавоблар",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Предотвращение дорожно-транспортных происшествий и обеспечение безопасности движения",
+      "correct": false
+     },
+     {
+      "ru": "Проведение специальных мероприятий",
+      "correct": false
+     },
+     {
+      "ru": "Преследование",
+      "correct": false
+     },
+     {
+      "ru": "Наблюдение",
+      "correct": false
+     },
+     {
+      "ru": "Все указанные ответы",
+      "correct": true
+     }
+    ],
+    "topic": "haydovchilarning-umumiy-vazifalari"
+   },
+   {
+    "uz": "Mexanik transport vositasi egasining yonida haydovchilik guvohnomasi bo‘lmaganida qanday hujjat bilan boshqarishga ruxsat etiladi?",
+    "kr": "Механик транспорт воситаси эгасининг ёнида ҳайдовчилик гувоҳномаси бўлмаганида, қандай ҳужжат билан бошқаришга рухсат этилади?",
+    "ru": "Каким документом разрешается управлять механическим транспортным средством, если у владельца при себе отсутствует водительское удостоверение?",
+    "answers": [
+     {
+      "uz": "ID karta",
+      "kr": "ID карта",
+      "correct": false
+     },
+     {
+      "uz": "Biometrik pasport",
+      "kr": "Биометрик паспорт",
+      "correct": false
+     },
+     {
+      "uz": "Egalik huquqi",
+      "kr": "Эгалик ҳуқуқи",
+      "correct": false
+     },
+     {
+      "uz": "Biometrik pasport va ID karta bilan",
+      "kr": "Биометрик паспорт ва ID карта билан",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "ID-карта",
+      "correct": false
+     },
+     {
+      "ru": "Биометрический паспорт",
+      "correct": false
+     },
+     {
+      "ru": "Документ, подтверждающий право собственности",
+      "correct": false
+     },
+     {
+      "ru": "Биометрический паспорт и ID-карта",
+      "correct": true
+     }
+    ],
+    "topic": "haydovchilarning-umumiy-vazifalari"
+   },
+   {
+    "uz": "Avtomobilda bolalarni himoya qilish tizimini joylashtirish uchun qaysi joy eng xavfsiz hisoblanadi?",
+    "kr": "Автомобилда болаларни ҳимоя қилиш тизимини жойлаштириш учун қайси жой энг хавфсиз ҳисобланади?",
+    "ru": "Какое место является самым безопасным для расположения детской удерживающей системы в автомобиле?",
+    "answers": [
+     {
+      "uz": "Orqa o'rta o'rindiq.",
+      "kr": "Орқа ўрта ўриндиқ.",
+      "correct": true
+     },
+     {
+      "uz": "Oldi o'rindiq.",
+      "kr": "Олди ўриндиқ.",
+      "correct": false
+     },
+     {
+      "uz": "Haydovchi orqasidagi o'rindiq.",
+      "kr": "Ҳайдовчи орқасидаги ўриндиқ.",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Среднее заднее сиденье.",
+      "correct": true
+     },
+     {
+      "ru": "Переднее сиденье.",
+      "correct": false
+     },
+     {
+      "ru": "Сиденье позади водителя.",
+      "correct": false
+     }
+    ],
+    "topic": "odam-tashish"
+   },
+   {
+    "uz": "Piyodalarga qatnov qismini kesib o‘tishga ruxsat etiladimi?",
+    "kr": "Пиёдаларга қатнов қисмини кесиб ўтишга рухсат этиладими?",
+    "ru": "Разрешается ли пешеходам пересекать проезжую часть?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": true
+     },
+     {
+      "uz": "Barcha holatda ruxsat etiladi",
+      "kr": "Барча ҳолатда рухсат этилади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается",
+      "correct": false
+     },
+     {
+      "ru": "Запрещается",
+      "correct": true
+     },
+     {
+      "ru": "Разрешается во всех случаях",
+      "correct": false
+     }
+    ],
+    "topic": "piyodalarning-umumiy-vazifalari"
+   }
+  ]
+ },
+ {
+  "bilet": 62,
+  "questions": [
+   {
+    "uz": "Ushbu ko‘rsatilgan joyda to‘xtashga ruxsat etiladimi?",
+    "kr": "Ушбу кўрсатилган жойда тўхташга рухсат этиладими?",
+    "ru": "Разрешена ли остановка в указанном месте?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешена",
+      "correct": true
+     },
+     {
+      "ru": "Запрещена",
+      "correct": false
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Chorrahada harakatlanish navbatini to‘g‘ri belgilang:",
+    "kr": "Чорраҳада ҳаракатланиш навбатини тўғри белгиланг:",
+    "ru": "Укажите правильную очерёдность проезда перекрёстка:",
+    "answers": [
+     {
+      "uz": "Velosiped, oq avtomobil, qizil avtomobil",
+      "kr": "Велосипед, оқ автомобил, қизил автомобил",
+      "correct": true
+     },
+     {
+      "uz": "Velosiped, qizil avtomobil, oq avtomobil",
+      "kr": "Велосипед, қизил автомобил, оқ автомобил",
+      "correct": false
+     },
+     {
+      "uz": "Qizil avtomobil, velosiped, oq avtomobil",
+      "kr": "Қизил автомобил, велосипед, оқ автомобил",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Велосипед, белый автомобиль, красный автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Велосипед, красный автомобиль, белый автомобиль",
+      "correct": false
+     },
+     {
+      "ru": "Красный автомобиль, велосипед, белый автомобиль",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Tartibga soluvchining ushbu ishorasida qaysi transport vositalariga harakatlanishga ruxsat etiladi?",
+    "kr": "Тартибга солувчининг ушбу ишорасида қайси транспорт воситаларига ҳаракатланишга рухсат этилади?",
+    "ru": "При данном сигнале регулировщика каким транспортным средствам разрешается движение?",
+    "answers": [
+     {
+      "uz": "Yashil va oq avtomobillarga",
+      "kr": "Яшил ва оқ автомобилларга",
+      "correct": false
+     },
+     {
+      "uz": "Qizil avtomobil va YPX avtomobiliga",
+      "kr": "Қизил автомобил ва ЙПХ автомобилига",
+      "correct": false
+     },
+     {
+      "uz": "Faqat YPX avtomobiliga",
+      "kr": "Фақат ЙПХ автомобилига",
+      "correct": false
+     },
+     {
+      "uz": "Hech biriga ruxsat etilmaydi",
+      "kr": "Ҳеч бирига рухсат этилмайди",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Зеленому и белому автомобилям",
+      "correct": false
+     },
+     {
+      "ru": "Красному автомобилю и автомобилю ДПС",
+      "correct": false
+     },
+     {
+      "ru": "Только автомобилю ДПС",
+      "correct": false
+     },
+     {
+      "ru": "Никому не разрешается",
+      "correct": true
+     }
+    ],
+    "topic": "tartibga-soluvchining-ishoralari"
+   },
+   {
+    "uz": "Ushbu vaziyatda avtomobil haydovchisiga qaysi yo‘nalishlarga harakatlanish taqiqlanadi?",
+    "kr": "Ушбу вазиятда автомобил ҳайдовчисига қайси йўналишларга ҳаракатланиш тақиқланади?",
+    "ru": "В данной ситуации в каких направлениях водителю автомобиля запрещено движение?",
+    "answers": [
+     {
+      "uz": "Faqat 3 va 4-yo‘nalishlarga",
+      "kr": "Фақат 3 ва 4-йўналишларга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat 1-yo‘nalishga",
+      "kr": "Фақат 1-йўналишга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat 2-yo‘nalishga",
+      "kr": "Фақат 2-йўналишга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat 1, 3 va 4-yo‘nalishlarga",
+      "kr": "Фақат 1, 3 ва 4-йўналишларга",
+      "correct": true
+     },
+     {
+      "uz": "Faqat 3-yo‘nalishga",
+      "kr": "Фақат 3-йўналишга",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только в направлениях 3 и 4",
+      "correct": false
+     },
+     {
+      "ru": "Только в направлении 1",
+      "correct": false
+     },
+     {
+      "ru": "Только в направлении 2",
+      "correct": false
+     },
+     {
+      "ru": "Только в направлениях 1, 3 и 4",
+      "correct": true
+     },
+     {
+      "ru": "Только в направлении 3",
+      "correct": false
+     }
+    ],
+    "topic": "taqiqlovchi-belgilar"
+   },
+   {
+    "uz": "Qaysi rasmdagi yo‘l to‘rtta harakatlanish tasmasiga ega?",
+    "kr": "Қайси расмдаги йўл тўртта ҳаракатланиш тасмасига эга?",
+    "ru": "На каком рисунке дорога имеет четыре полосы для движения?",
+    "answers": [
+     {
+      "uz": "Faqat ikkinchi rasmda",
+      "kr": "Фақат иккинчи расмда",
+      "correct": false
+     },
+     {
+      "uz": "Faqat uchinchi rasmda",
+      "kr": "Фақат учинчи расмда",
+      "correct": false
+     },
+     {
+      "uz": "Barcha rasmlarda",
+      "kr": "Барча расмларда",
+      "correct": true
+     },
+     {
+      "uz": "Faqat birinchi rasmda",
+      "kr": "Фақат биринчи расмда",
+      "correct": false
+     },
+     {
+      "uz": "Faqat ikkinchi va uchinchi rasmda",
+      "kr": "Фақат иккинчи ва учинчи расмда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только на втором рисунке",
+      "correct": false
+     },
+     {
+      "ru": "Только на третьем рисунке",
+      "correct": false
+     },
+     {
+      "ru": "На всех рисунках",
+      "correct": true
+     },
+     {
+      "ru": "Только на первом рисунке",
+      "correct": false
+     },
+     {
+      "ru": "Только на втором и третьем рисунках",
+      "correct": false
+     }
+    ],
+    "topic": "qatnov-qismida-joylashuv"
+   },
+   {
+    "uz": "Qaysi avtomobil haydovchisi burilish manevrini to‘g‘ri bajarmoqda?",
+    "kr": "Қайси автомобил ҳайдовчиси бурилиш манёврини тўғри бажармоқда?",
+    "ru": "Какой водитель автомобиля правильно выполняет манёвр поворота?",
+    "answers": [
+     {
+      "uz": "Faqat ko‘k avtomobil haydovchisi",
+      "kr": "Фақат кўк автомобил ҳайдовчиси",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki haydovchi to‘g‘ri bajarmoqda",
+      "kr": "Ҳар икки ҳайдовчи тўғри бажармоқда",
+      "correct": true
+     },
+     {
+      "uz": "Har ikki haydovchi noto‘g‘ri bajarmoqda",
+      "kr": "Ҳар икки ҳайдовчи нотўғри бажармоқда",
+      "correct": false
+     },
+     {
+      "uz": "Faqat qizil avtomobil haydovchisi",
+      "kr": "Фақат қизил автомобил ҳайдовчиси",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только водитель синего автомобиля",
+      "correct": false
+     },
+     {
+      "ru": "Оба водителя выполняют манёвр правильно",
+      "correct": true
+     },
+     {
+      "ru": "Оба водителя выполняют манёвр неправильно",
+      "correct": false
+     },
+     {
+      "ru": "Только водитель красного автомобиля",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Mazkur joyda yo‘lovchilarni tushirish yoki chiqarish uchun to‘xtashga ruxsat etiladimi?",
+    "kr": "Мазкур жойда йўловчиларни тушириш ёки чиқариш учун тўхташга рухсат этиладими?",
+    "ru": "Разрешена ли остановка для посадки или высадки пассажиров в данном месте?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": true
+     },
+     {
+      "uz": "Faqat taksi haydovchilariga ruxsat etiladi",
+      "kr": "Фақат такси ҳайдовчиларига рухсат этилади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешена",
+      "correct": false
+     },
+     {
+      "ru": "Запрещена",
+      "correct": true
+     },
+     {
+      "ru": "Разрешена только водителям такси",
+      "correct": false
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Ushbu vaziyatda qaysi avtomobil haydovchisiga qayrilib olish taqiqlangan?",
+    "kr": "Ушбу вазиятда қайси автомобил ҳайдовчисига қайрилиб олиш тақиқланган?",
+    "ru": "В данной ситуации какому водителю автомобиля запрещён разворот?",
+    "answers": [
+     {
+      "uz": "Har ikki haydovchilarga ruxsat etilgan",
+      "kr": "Ҳар икки ҳайдовчига рухсат этилган",
+      "correct": false
+     },
+     {
+      "uz": "Faqat ko‘k avtomobil haydovchisiga",
+      "kr": "Фақат кўк автомобил ҳайдовчисига",
+      "correct": false
+     },
+     {
+      "uz": "Faqat qora avtomobil haydovchisiga",
+      "kr": "Фақат қора автомобил ҳайдовчисига",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki haydovchiga taqiqlangan",
+      "kr": "Ҳар икки ҳайдовчига тақиқланган",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Обоим водителям разрешено",
+      "correct": false
+     },
+     {
+      "ru": "Только водителю синего автомобиля",
+      "correct": false
+     },
+     {
+      "ru": "Только водителю чёрного автомобиля",
+      "correct": false
+     },
+     {
+      "ru": "Обоим водителям запрещено",
+      "correct": true
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Qaysi avtomobil haydovchisi yo‘l berishi kerak?",
+    "kr": "Қайси автомобил ҳайдовчиси йўл бериши керак?",
+    "ru": "Водитель какого автомобиля должен уступить дорогу?",
+    "answers": [
+     {
+      "uz": "Qizil avtomobil haydovchisi",
+      "kr": "Қизил автомобил ҳайдовчиси",
+      "correct": true
+     },
+     {
+      "uz": "Ko‘k avtomobil haydovchisi",
+      "kr": "Кўк автомобил ҳайдовчиси",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Водитель красного автомобиля",
+      "correct": true
+     },
+     {
+      "ru": "Водитель синего автомобиля",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-chorrahalar"
+   },
+   {
+    "uz": "Ushbu belgilardan qaysi biri “Sun’iy yo‘l notekisligi” deb ataladi?",
+    "kr": "Ушбу белгилардан қайси бири “Сунъий йўл нотекислиги” деб аталади?",
+    "ru": "Какой из этих знаков называется “Искусственная неровность”?",
+    "answers": [
+     {
+      "uz": "Ikkinchi belgi",
+      "kr": "Иккинчи белги",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkala belgi",
+      "kr": "Ҳар иккала белги",
+      "correct": false
+     },
+     {
+      "uz": "Birinchi belgi",
+      "kr": "Биринчи белги",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Второй знак",
+      "correct": false
+     },
+     {
+      "ru": "Оба знака",
+      "correct": false
+     },
+     {
+      "ru": "Первый знак",
+      "correct": true
+     }
+    ],
+    "topic": "ogohlantiruvchi-belgilar"
+   },
+   {
+    "uz": "Qaysi yo‘nalishlarga harakatlanishga ruxsat etiladi?",
+    "kr": "Қайси йўналишларга ҳаракатланишга рухсат этилади?",
+    "ru": "В каких направлениях разрешено движение?",
+    "answers": [
+     {
+      "uz": "Barcha yo‘nalishlarga, o‘ngga burilish va qayrilishdan tashqari",
+      "kr": "Барча йўналишларга ўнгга бурилиш ва қайрилишдан ташқари",
+      "correct": false
+     },
+     {
+      "uz": "Barcha yo‘nalishlarga",
+      "kr": "Барча йўналишларга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat to‘g‘riga",
+      "kr": "Фақат тўғрига",
+      "correct": true
+     },
+     {
+      "uz": "To‘g‘riga, chapga va qayrilishga",
+      "kr": "Тўғрига, чапга ва қайрилишга",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Во всех направлениях, кроме поворота направо и разворота",
+      "correct": false
+     },
+     {
+      "ru": "Во всех направлениях",
+      "correct": false
+     },
+     {
+      "ru": "Только прямо",
+      "correct": true
+     },
+     {
+      "ru": "Прямо, налево и разворот",
+      "correct": false
+     }
+    ],
+    "topic": "buyuruvchi-belgilar"
+   },
+   {
+    "uz": "Avtomagistrallarda yuk avtomobillariga yo‘lning chetki chap qatorida harakatlanishga ruxsat etiladimi?",
+    "kr": "Автомагистралларда юк автомобилларига йўлнинг четки чап қаторида ҳаракатланишга рухсат этиладими?",
+    "ru": "Разрешается ли на автомагистралях движение грузовых автомобилей по крайнему левому ряду дороги?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi.",
+      "kr": "Рухсат этилади.",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi.",
+      "kr": "Тақиқланади.",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается.",
+      "correct": false
+     },
+     {
+      "ru": "Запрещается.",
+      "correct": true
+     }
+    ],
+    "topic": "avtomagistrallarda-harakatlanish"
+   },
+   {
+    "uz": "Qaysi yo‘nalishlarda sizga harakatni davom ettirishga ruxsat etiladi?",
+    "kr": "Қайси йўналишларда сизга ҳаракатни давом эттиришга рухсат этилади?",
+    "ru": "В каких направлениях вам разрешено продолжить движение?",
+    "answers": [
+     {
+      "uz": "Faqat chapga",
+      "kr": "Фақат чапга",
+      "correct": true
+     },
+     {
+      "uz": "To‘g‘riga va chapga",
+      "kr": "Тўғрига ва чапга",
+      "correct": false
+     },
+     {
+      "uz": "Chapga va orqaga qayrilib olishga",
+      "kr": "Чапга ва орқага қайрилиб олишга",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только налево",
+      "correct": true
+     },
+     {
+      "ru": "Прямо и налево",
+      "correct": false
+     },
+     {
+      "ru": "Налево и с разворотом",
+      "correct": false
+     }
+    ],
+    "topic": "taqiqlovchi-belgilar"
+   },
+   {
+    "uz": "Qaysi transport vositasi to‘g‘ri harakatlanmoqda?",
+    "kr": "Қайси транспорт воситаси тўғри ҳаракатланмоқда?",
+    "ru": "Какое транспортное средство движется правильно?",
+    "answers": [
+     {
+      "uz": "Sariq",
+      "kr": "Сариқ",
+      "correct": false
+     },
+     {
+      "uz": "Yashil va sariq",
+      "kr": "Яшил ва сариқ",
+      "correct": true
+     },
+     {
+      "uz": "Yashil",
+      "kr": "Яшил",
+      "correct": false
+     },
+     {
+      "uz": "Barchasi noto‘g‘ri",
+      "kr": "Барчаси нотўғри",
+      "correct": false
+     },
+     {
+      "uz": "Barchasi to‘g‘ri",
+      "kr": "Барчаси тўғри",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Жёлтое",
+      "correct": false
+     },
+     {
+      "ru": "Зелёное и жёлтое",
+      "correct": true
+     },
+     {
+      "ru": "Зелёное",
+      "correct": false
+     },
+     {
+      "ru": "Все неправильно",
+      "correct": false
+     },
+     {
+      "ru": "Все правильно",
+      "correct": false
+     }
+    ],
+    "topic": "qatnov-qismida-joylashuv"
+   },
+   {
+    "uz": "Qizil avtomobil qaysi yo‘nalishlar bo‘yicha harakatlanishga ruxsat etiladi?",
+    "kr": "Қизил автомобил қайси йўналишлар бўйича ҳаракатланишга рухсат этилади?",
+    "ru": "В каких направлениях разрешено движение красному автомобилю?",
+    "answers": [
+     {
+      "uz": "To‘g‘riga va chapga",
+      "kr": "Тўғрига ва чапга",
+      "correct": false
+     },
+     {
+      "uz": "To‘g‘riga va qayrilib olishga",
+      "kr": "Тўғрига ва қайрилиб олишга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat to‘g‘riga",
+      "kr": "Фақат тўғрига",
+      "correct": false
+     },
+     {
+      "uz": "Faqat chapga",
+      "kr": "Фақат чапга",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Прямо и налево",
+      "correct": false
+     },
+     {
+      "ru": "Прямо и разворот",
+      "correct": false
+     },
+     {
+      "ru": "Только прямо",
+      "correct": false
+     },
+     {
+      "ru": "Только налево",
+      "correct": true
+     }
+    ],
+    "topic": "svetofor-ishoralari"
+   },
+   {
+    "uz": "Harakat tezligi 40 km/soatdan oshmaydigan transport vositasiga qatnov qismining o‘ng qatoridan chiqishga qachon ruxsat etiladi?",
+    "kr": "Ҳаракат тезлиги 40 км/соатдан ошмайдиган транспорт воситасига қатнов қисмининг ўнг тасмасидан чиқишга қачон рухсат этилади?",
+    "ru": "Когда транспортному средству, скорость которого не превышает 40 км/ч, разрешается выезд с правой полосы?",
+    "answers": [
+     {
+      "uz": "Aylanib o‘tishda",
+      "kr": "Айланиб ўтишда",
+      "correct": false
+     },
+     {
+      "uz": "Chapga burilish yoki qayrilib olish uchun qayta tizilishda",
+      "kr": "Чапга бурилиш ёки қайрилиб олиш учун қайта тизилишда",
+      "correct": false
+     },
+     {
+      "uz": "Barcha sanab o‘tilgan hollarda",
+      "kr": "Барча санаб ўтилган ҳолларда",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "При объезде",
+      "correct": false
+     },
+     {
+      "ru": "При перестроении для поворота налево или разворота",
+      "correct": false
+     },
+     {
+      "ru": "Во всех перечисленных случаях",
+      "correct": true
+     }
+    ],
+    "topic": "qatnov-qismida-joylashuv"
+   },
+   {
+    "uz": "Ushbu holatda siz qanday yo‘l tutishingiz kerak?",
+    "kr": "Ушбу ҳолатда сиз қандай йўл тутишингиз керак?",
+    "ru": "Как вы должны поступить в данной ситуации?",
+    "answers": [
+     {
+      "uz": "Ovozli ishora berib, tezlikni oshiring",
+      "kr": "Товушли ишора бериб, тезликни оширинг",
+      "correct": false
+     },
+     {
+      "uz": "Zarur bo‘lganda darhol toʻxtash imkoniyatini beradigan darajada tezlikni kamaytiring",
+      "kr": "Зарур бўлганда дарҳол тўхташ имкониятини берадиган даражада тезликни камайтиринг",
+      "correct": true
+     },
+     {
+      "uz": "Chapga burilib, to‘siqni aylanib o‘ting",
+      "kr": "Чапга бурилиб, тўсиқни айланиб ўтинг",
+      "correct": false
+     },
+     {
+      "uz": "To‘xtovsiz harakatni davom ettiring",
+      "kr": "Тўхтовсиз ҳаракатни давом эттиринг",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Подать звуковой сигнал и увеличить скорость",
+      "correct": false
+     },
+     {
+      "ru": "Снизить скорость до уровня, обеспечивающего возможность немедленной остановки при необходимости",
+      "correct": true
+     },
+     {
+      "ru": "Повернуть налево и объехать препятствие",
+      "correct": false
+     },
+     {
+      "ru": "Продолжить движение без остановки",
+      "correct": false
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   },
+   {
+    "uz": "Ko‘k avtomobil chorrahadan nechanchi bo‘lib kesib o‘tadi?",
+    "kr": "Кўк автомобил чорраҳадан нечанчи бўлиб кесиб ўтади?",
+    "ru": "Каким по счёту синий автомобиль проедет перекрёсток?",
+    "answers": [
+     {
+      "uz": "Birinchi",
+      "kr": "Биринчи",
+      "correct": false
+     },
+     {
+      "uz": "Ikkinchi",
+      "kr": "Иккинчи",
+      "correct": true
+     },
+     {
+      "uz": "Uchinchi",
+      "kr": "Учинчи",
+      "correct": false
+     },
+     {
+      "uz": "Oxirgi",
+      "kr": "Охирги",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Первым",
+      "correct": false
+     },
+     {
+      "ru": "Вторым",
+      "correct": true
+     },
+     {
+      "ru": "Третьим",
+      "correct": false
+     },
+     {
+      "ru": "Последним",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Qizil avtomobil qaysi yo‘nalishga harakatlanishga ruxsat etiladi?",
+    "kr": "Қизил автомобил қайси йўналишга ҳаракатланишга рухсат этилади?",
+    "ru": "В каком направлении разрешено движение красному автомобилю?",
+    "answers": [
+     {
+      "uz": "Harakatlanish taqiqlanadi",
+      "kr": "Ҳаракатланиш тақиқланади",
+      "correct": false
+     },
+     {
+      "uz": "To‘g‘riga, chapga va orqaga qayrilishga",
+      "kr": "Тўғрига, чапга ва орқага қайрилишга",
+      "correct": false
+     },
+     {
+      "uz": "To‘g‘riga va chapga",
+      "kr": "Тўғрига ва чапга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat to‘g‘riga",
+      "kr": "Фақат тўғрига",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Движение запрещено",
+      "correct": false
+     },
+     {
+      "ru": "Прямо, налево и разворот",
+      "correct": false
+     },
+     {
+      "ru": "Прямо и налево",
+      "correct": false
+     },
+     {
+      "ru": "Только прямо",
+      "correct": true
+     }
+    ],
+    "topic": "svetofor-ishoralari"
+   },
+   {
+    "uz": "Ushbu ko‘rsatilgan yo‘l nechta qatnov qismiga ega?",
+    "kr": "Ушбу кўрсатилган йўл нечта қатнов қисмига эга?",
+    "ru": "Сколько проезжих частей имеет данная дорога?",
+    "answers": [
+     {
+      "uz": "Bitta",
+      "kr": "Битта",
+      "correct": false
+     },
+     {
+      "uz": "Ikkita",
+      "kr": "Иккита",
+      "correct": true
+     },
+     {
+      "uz": "Sakkizta",
+      "kr": "Саккизта",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Одну",
+      "correct": false
+     },
+     {
+      "ru": "Две",
+      "correct": true
+     },
+     {
+      "ru": "Восемь",
+      "correct": false
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   }
+  ]
+ },
+ {
+  "bilet": 63,
+  "questions": [
+   {
+    "uz": "O‘zbekiston Respublikasi «Yo‘l harakati to‘g‘risida»gi Qonunining asosiy maqsadi nimadan iborat?",
+    "kr": "Ўзбекистон Республикаси «Йўл ҳаракати тўғрисида»ги Қонунининг асосий мақсади нимадан иборат?",
+    "ru": "В чём заключается основная цель Закона Республики Узбекистан «О дорожном движении»?",
+    "answers": [
+     {
+      "uz": "Yo‘l harakati sohasidagi munosabatlarni tartibga solishdan iborat",
+      "kr": "Йўл ҳаракати соҳасидаги муносабатларни тартибга солишдан иборат",
+      "correct": true
+     },
+     {
+      "uz": "Avtotransport vositasi oynalarining tusini o‘zgartirishga (qoraytirishga) ruxsatnoma berishdan iborat",
+      "kr": "Автотранспорт воситаси ойналарининг тусини ўзгартиришга (қорайтиришга) рухсатнома беришдан иборат",
+      "correct": false
+     },
+     {
+      "uz": "Transport vositalarini texnik ko‘rikdan o‘tkazishdan iborat",
+      "kr": "Транспорт воситаларини техник кўрикдан ўтказишдан иборат",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "В регулировании отношений в сфере дорожного движения",
+      "correct": true
+     },
+     {
+      "ru": "В выдаче разрешения на изменение светопропускания (тонирование) стёкол автотранспортного средства",
+      "correct": false
+     },
+     {
+      "ru": "В проведении технического осмотра транспортных средств",
+      "correct": false
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   },
+   {
+    "uz": "Ko‘rsatilgan joyda qizil avtomobilga to‘xtashga ruxsat etiladimi?",
+    "kr": "Кўрсатилган жойда қизил автомобилга тўхташга рухсат этиладими?",
+    "ru": "Разрешена ли остановка красному автомобилю в указанном месте?",
+    "answers": [
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Запрещена",
+      "correct": false
+     },
+     {
+      "ru": "Разрешена",
+      "correct": true
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Qaysi rasmda haydovchi belgi talabini buzmay to‘xtadi?",
+    "kr": "Қайси расмда ҳайдовчи белги талабини бузмай тўхтади?",
+    "ru": "На каком рисунке водитель остановился, не нарушив требования дорожного знака?",
+    "answers": [
+     {
+      "uz": "Ikkala rasmda",
+      "kr": "Иккала расмда",
+      "correct": true
+     },
+     {
+      "uz": "Faqat 2-rasmda",
+      "kr": "Фақат 2-расмда",
+      "correct": false
+     },
+     {
+      "uz": "Faqat 1-rasmda",
+      "kr": "Фақат 1-расмда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На обоих рисунках",
+      "correct": true
+     },
+     {
+      "ru": "Только на рисунке 2",
+      "correct": false
+     },
+     {
+      "ru": "Только на рисунке 1",
+      "correct": false
+     }
+    ],
+    "topic": "imtiyoz-belgilari"
+   },
+   {
+    "uz": "Ushbu transport vositasiga sidirg‘a chiziqni bosib o‘tib, yo‘l yoqasida to‘xtashga ruxsat beriladimi?",
+    "kr": "Ушбу транспорт воситасига сидирға чизиқни босиб ўтиб, йўл ёқасида тўхташга рухсат бериладими?",
+    "ru": "Разрешается ли данному транспортному средству пересекать сплошную линию для остановки на обочине?",
+    "answers": [
+     {
+      "uz": "Faqat aholi punktlarida ruxsat beriladi",
+      "kr": "Фақат аҳоли пунктларида рухсат берилади",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     },
+     {
+      "uz": "Faqat majburiy to‘xtash holatida ruxsat beriladi",
+      "kr": "Фақат мажбурий тўхташ ҳолатида рухсат берилади",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается только в населенных пунктах",
+      "correct": false
+     },
+     {
+      "ru": "Разрешается",
+      "correct": true
+     },
+     {
+      "ru": "Разрешается только при вынужденной остановке",
+      "correct": false
+     },
+     {
+      "ru": "Запрещается",
+      "correct": false
+     }
+    ],
+    "topic": "yol-chiziqlari"
+   },
+   {
+    "uz": "Qaysi rasmdagi piyoda qatnov qismini qoidani buzgan holda kesib o‘tadi?",
+    "kr": "Қайси расмдаги пиёда қатнов қисмини қоидани бузган ҳолда кесиб ўтади?",
+    "ru": "На каком рисунке пешеход пересекает проезжую часть с нарушением правил?",
+    "answers": [
+     {
+      "uz": "Uchinchi rasmda",
+      "kr": "Учинчи расмда",
+      "correct": true
+     },
+     {
+      "uz": "Ikkinchi rasmda",
+      "kr": "Иккинчи расмда",
+      "correct": false
+     },
+     {
+      "uz": "Ikkinchi va uchinchi rasmlarda",
+      "kr": "Иккинчи ва учинчи расмларда",
+      "correct": false
+     },
+     {
+      "uz": "Uchinchi va to‘rtinchi rasmlarda",
+      "kr": "Учинчи ва тўртинчи расмларда",
+      "correct": false
+     },
+     {
+      "uz": "Ikkinchi, uchinchi va to‘rtinchi rasmlarda",
+      "kr": "Иккинчи, учинчи ва тўртинчи расмларда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На третьем рисунке",
+      "correct": true
+     },
+     {
+      "ru": "На втором рисунке",
+      "correct": false
+     },
+     {
+      "ru": "На втором и третьем рисунках",
+      "correct": false
+     },
+     {
+      "ru": "На третьем и четвёртом рисунках",
+      "correct": false
+     },
+     {
+      "ru": "На втором, третьем и четвёртом рисунках",
+      "correct": false
+     }
+    ],
+    "topic": "piyodalarning-umumiy-vazifalari"
+   },
+   {
+    "uz": "Qizil avtomobil haydovchisi qoidani buzib harakatlanmoqdami?",
+    "kr": "Қизил автомобил ҳайдовчиси қоидани бузиб ҳаракатланмоқдами?",
+    "ru": "Нарушает ли правила водитель красного автомобиля?",
+    "answers": [
+     {
+      "uz": "Buzmadi",
+      "kr": "Бузмади",
+      "correct": false
+     },
+     {
+      "uz": "Buzdi",
+      "kr": "Бузди",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Не нарушает",
+      "correct": false
+     },
+     {
+      "ru": "Нарушает",
+      "correct": true
+     }
+    ],
+    "topic": "qatnov-qismida-joylashuv"
+   },
+   {
+    "uz": "Qaysi transport vositasining haydovchisi yo‘naltirgich bo‘yicha burilayotib qoidani buzadi?",
+    "kr": "Қайси транспорт воситасининг ҳайдовчиси йўналтиргич бўйича бурилаётиб қоидани бузади?",
+    "ru": "Водитель какого транспортного средства нарушает правила, выполняя поворот по направляющей линии?",
+    "answers": [
+     {
+      "uz": "Sariq avtomobil haydovchisi",
+      "kr": "Сариқ автомобил ҳайдовчиси",
+      "correct": false
+     },
+     {
+      "uz": "Ko‘k avtomobil haydovchisi",
+      "kr": "Кўк автомобил ҳайдовчиси",
+      "correct": true
+     },
+     {
+      "uz": "Har ikki haydovchi buzadi",
+      "kr": "Ҳар икки ҳайдовчи бузади",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki haydovchi buzmaydi",
+      "kr": "Ҳар икки ҳайдовчи бузмайди",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Водитель жёлтого автомобиля",
+      "correct": false
+     },
+     {
+      "ru": "Водитель синего автомобиля",
+      "correct": true
+     },
+     {
+      "ru": "Оба водителя нарушают правила",
+      "correct": false
+     },
+     {
+      "ru": "Оба водителя не нарушают правила",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Qizil avtomobil chorrahani kesib o‘tadi:",
+    "kr": "Қизил автомобил чорраҳани кесиб ўтади:",
+    "ru": "Красный автомобиль проедет перекрёсток:",
+    "answers": [
+     {
+      "uz": "Birinchi bo‘lib",
+      "kr": "Биринчи бўлиб",
+      "correct": false
+     },
+     {
+      "uz": "Uchinchi bo‘lib",
+      "kr": "Учинчи бўлиб",
+      "correct": false
+     },
+     {
+      "uz": "Ikkinchi bo‘lib",
+      "kr": "Иккинчи бўлиб",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Первым",
+      "correct": false
+     },
+     {
+      "ru": "Третьим",
+      "correct": false
+     },
+     {
+      "ru": "Вторым",
+      "correct": true
+     }
+    ],
+    "topic": "svetofor-ishoralari"
+   },
+   {
+    "uz": "Qaysi transport vositasi qayta tizilishda imtiyozga ega?",
+    "kr": "Қайси транспорт воситаси қайта тизилишда имтиёзга эга?",
+    "ru": "Какое транспортное средство имеет преимущество при перестроении?",
+    "answers": [
+     {
+      "uz": "Har ikki avtomobilga harakat taqiqlangan",
+      "kr": "Ҳар икки автомобилга ҳаракат тақиқланган",
+      "correct": false
+     },
+     {
+      "uz": "Oq",
+      "kr": "Оқ",
+      "correct": false
+     },
+     {
+      "uz": "Qizil",
+      "kr": "Қизил",
+      "correct": true
+     },
+     {
+      "uz": "O'zaro kelishgan holda harakat qiladilar",
+      "kr": "Ўзаро келишган ҳолда ҳаракат қиладилар",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Движение обоим автомобилям запрещено",
+      "correct": false
+     },
+     {
+      "ru": "Белый",
+      "correct": false
+     },
+     {
+      "ru": "Красный",
+      "correct": true
+     },
+     {
+      "ru": "Действуют по взаимной договорённости",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Bu joyda to‘xtashga ruxsat etilganmi?",
+    "kr": "Бу жойда тўхташга рухсат этилганми?",
+    "ru": "Разрешена ли остановка в данном месте?",
+    "answers": [
+     {
+      "uz": "Taqiqlangan",
+      "kr": "Тақиқланган",
+      "correct": true
+     },
+     {
+      "uz": "Ruxsat etilgan",
+      "kr": "Рухсат этилган",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Запрещена",
+      "correct": true
+     },
+     {
+      "ru": "Разрешена",
+      "correct": false
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Qaysi rasmdagi avtomobil haydovchisi qoidani buzmay buriladi?",
+    "kr": "Қайси расмдаги автомобил ҳайдовчиси қоидани бузмай бурилади?",
+    "ru": "На каком рисунке водитель автомобиля выполняет поворот без нарушения правил?",
+    "answers": [
+     {
+      "uz": "2-rasmda",
+      "kr": "2-расмда",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki haydovchi buzadi",
+      "kr": "Ҳар икки ҳайдовчи бузади",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki haydovchi buzmaydi",
+      "kr": "Ҳар икки ҳайдовчи бузмайди",
+      "correct": false
+     },
+     {
+      "uz": "1-rasmda",
+      "kr": "1-расмда",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На рисунке 2",
+      "correct": false
+     },
+     {
+      "ru": "Оба водителя нарушают правила",
+      "correct": false
+     },
+     {
+      "ru": "Оба водителя не нарушают правила",
+      "correct": false
+     },
+     {
+      "ru": "На рисунке 1",
+      "correct": true
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Haydovchiga ko'prikda turgan yo'lovchini chiqarish uchun orqaga harakatlanishga ruxsat etiladimi?",
+    "kr": "Ҳайдовчига кўприкда турган йўловчини чиқариш учун орқага ҳаракатланишга рухсат этиладими?",
+    "ru": "Разрешено ли водителю движение задним ходом для посадки пассажира, стоящего на мосту?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi.",
+      "kr": "Рухсат этилади.",
+      "correct": false
+     },
+     {
+      "uz": "Agar boshqa yo'l harakati qatnashchilariga xalaqit bermasa, ruxsat etiladi.",
+      "kr": "Агар бошқа йўл ҳаракати қатнашчиларига халақит бермаса, рухсат этилади.",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi.",
+      "kr": "Тақиқланади.",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешено.",
+      "correct": false
+     },
+     {
+      "ru": "Разрешено, если при этом не будут созданы помехи другим участникам движения.",
+      "correct": false
+     },
+     {
+      "ru": "Запрещено.",
+      "correct": true
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Qaysi transport vositasiga ko‘rsatilgan yo‘nalishlarda qayrilib olishga ruxsat etilgan?",
+    "kr": "Қайси транспорт воситасига кўрсатилган йўналишларда қайрилиб олишга рухсат этилган?",
+    "ru": "Какому транспортному средству разрешён разворот в указанных направлениях?",
+    "answers": [
+     {
+      "uz": "Oq avtomobilga",
+      "kr": "Оқ автомобилга",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisiga taqiqlangan",
+      "kr": "Ҳар иккаласига тақиқланган",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisiga ruxsat etilgan",
+      "kr": "Ҳар иккаласига рухсат этилган",
+      "correct": false
+     },
+     {
+      "uz": "Qizil avtomobilga",
+      "kr": "Қизил автомобилга",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Белому автомобилю",
+      "correct": false
+     },
+     {
+      "ru": "Обоим запрещено",
+      "correct": false
+     },
+     {
+      "ru": "Обоим разрешено",
+      "correct": false
+     },
+     {
+      "ru": "Красному автомобилю",
+      "correct": true
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Qaysi belgi velosipedchilar va individual harakatlanish vositalari uchun tasmani bildiradi?",
+    "kr": "Қайси белги велосипедчилар ва индивидуал ҳаракатланиш воситалари учун тасмани билдиради?",
+    "ru": "Какой знак обозначает полосу для велосипедистов и средств индивидуальной мобильности?",
+    "answers": [
+     {
+      "uz": "A",
+      "kr": "A",
+      "correct": false
+     },
+     {
+      "uz": "B",
+      "kr": "B",
+      "correct": true
+     },
+     {
+      "uz": "C",
+      "kr": "C",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "A",
+      "correct": false
+     },
+     {
+      "ru": "B",
+      "correct": true
+     },
+     {
+      "ru": "C",
+      "correct": false
+     }
+    ],
+    "topic": "axborot-korsatkich-belgilari"
+   },
+   {
+    "uz": "Svetoforlarda qanday rangli ishoralar qo‘llaniladi?",
+    "kr": "Светофорларда қандай рангли ишоралар қўлланилади?",
+    "ru": "Какие цвета используются в светофоре?",
+    "answers": [
+     {
+      "uz": "Yashil, sariq, qizil va oq",
+      "kr": "Яшил, сариқ, қизил ва оқ",
+      "correct": true
+     },
+     {
+      "uz": "Yashil, sariq, qizil va qora",
+      "kr": "Яшил, сариқ, қизил ва қора",
+      "correct": false
+     },
+     {
+      "uz": "Yashil, sariq, qizil",
+      "kr": "Яшил, сариқ, қизил",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Зелёный, жёлтый, красный и белый",
+      "correct": true
+     },
+     {
+      "ru": "Зелёный, жёлтый, красный и чёрный",
+      "correct": false
+     },
+     {
+      "ru": "Зелёный, жёлтый, красный",
+      "correct": false
+     }
+    ],
+    "topic": "svetofor-ishoralari"
+   },
+   {
+    "uz": "Yo'lning ushbu qismida yo'lovchini chiqarish uchun haydovchining orqaga harakatlanishiga ruxsat etiladimi?",
+    "kr": "Йўлнинг ушбу қисмида йўловчини чиқариш учун ҳайдовчининг орқага ҳаракатланишига рухсат этиладими?",
+    "ru": "Разрешено ли водителю движение задним ходом для посадки пассажира на этом участке дороги?",
+    "answers": [
+     {
+      "uz": "Agar haydovchi yo'nalishsiz yengil taksi boshqarayotgan bo'lsa, ruxsat etiladi.",
+      "kr": "Агар ҳайдовчи йўналишсиз енгил такси бошқараётган бўлса, рухсат этилади.",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi.",
+      "kr": "Тақиқланади.",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi.",
+      "kr": "Рухсат этилади.",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Запрещено.",
+      "correct": false
+     },
+     {
+      "ru": "Разрешено.",
+      "correct": true
+     },
+     {
+      "ru": "Разрешено, если водитель управляет легковым немаршрутным такси.",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Ushbu taniqlik belgilaridan qaysi biri haydovchining xohishiga ko‘ra o‘rnatiladi?",
+    "kr": "Ушбу таниқлик белгиларидан қайси бири ҳайдовчининг хоҳишига кўра ўрнатилади?",
+    "ru": "Какой из указанных опознавательных знаков устанавливается по желанию водителя?",
+    "answers": [
+     {
+      "uz": "Faqat 3",
+      "kr": "Фақат 3",
+      "correct": false
+     },
+     {
+      "uz": "Faqat 2",
+      "kr": "Фақат 2",
+      "correct": false
+     },
+     {
+      "uz": "2 va 3",
+      "kr": "2 ва 3",
+      "correct": false
+     },
+     {
+      "uz": "Barchasi",
+      "kr": "Барчаси",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только 3",
+      "correct": false
+     },
+     {
+      "ru": "Только 2",
+      "correct": false
+     },
+     {
+      "ru": "2 и 3",
+      "correct": false
+     },
+     {
+      "ru": "Все",
+      "correct": true
+     }
+    ],
+    "topic": "taniqlik-belgilari"
+   },
+   {
+    "uz": "Ko‘rsatilgan vaziyatda ko‘k avtomobilni qaysi tomonidan aylanib o‘tish kerak?",
+    "kr": "Кўрсатилган вазиятда кўк автомобилни қайси томонидан айланиб ўтиш керак?",
+    "ru": "С какой стороны следует объехать синий автомобиль в данной ситуации?",
+    "answers": [
+     {
+      "uz": "Har ikki tomonidan ruxsat etiladi",
+      "kr": "Ҳар икки томонидан рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "O‘ng tomonidan",
+      "kr": "Ўнг томонидан",
+      "correct": true
+     },
+     {
+      "uz": "Chap tomonidan",
+      "kr": "Чап томонидан",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki tomonidan taqiqlanadi",
+      "kr": "Ҳар икки томонидан тақиқланади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается с обеих сторон",
+      "correct": false
+     },
+     {
+      "ru": "С правой стороны",
+      "correct": true
+     },
+     {
+      "ru": "С левой стороны",
+      "correct": false
+     },
+     {
+      "ru": "С обеих сторон запрещается",
+      "correct": false
+     }
+    ],
+    "topic": "qatnov-qismida-joylashuv"
+   },
+   {
+    "uz": "Qattiq ulagichda shatakka olishda transport vositalari orasidagi masofa qancha bo‘lganda harakatlanishi mumkin?",
+    "kr": "Қаттиқ улагичда шатакка олишда транспорт воситалари орасидаги масофа қанча бўлганда ҳаракатланиши мумкин?",
+    "ru": "При буксировке на жёсткой сцепке при каком расстоянии между транспортными средствами разрешается движение?",
+    "answers": [
+     {
+      "uz": "3 m",
+      "kr": "3 м",
+      "correct": true
+     },
+     {
+      "uz": "5 m",
+      "kr": "5 м",
+      "correct": false
+     },
+     {
+      "uz": "6 m",
+      "kr": "6 м",
+      "correct": false
+     },
+     {
+      "uz": "7 m",
+      "kr": "7 м",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "3 м",
+      "correct": true
+     },
+     {
+      "ru": "5 м",
+      "correct": false
+     },
+     {
+      "ru": "6 м",
+      "correct": false
+     },
+     {
+      "ru": "7 м",
+      "correct": false
+     }
+    ],
+    "topic": "shatakka-olish"
+   },
+   {
+    "uz": "Qayrilib olish taqiqlangan?",
+    "kr": "Қайрилиб олиш тақиқланган?",
+    "ru": "Где запрещён разворот?",
+    "answers": [
+     {
+      "uz": "Faqat 2-yo‘nalish bo‘yicha",
+      "kr": "Фақат 2-йўналиш бўйича",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki yo‘nalish bo‘yicha",
+      "kr": "Ҳар икки йўналиш бўйича",
+      "correct": true
+     },
+     {
+      "uz": "Faqat 1-yo‘nalish bo‘yicha",
+      "kr": "Фақат 1-йўналиш бўйича",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только по направлению 2",
+      "correct": false
+     },
+     {
+      "ru": "По обоим направлениям",
+      "correct": true
+     },
+     {
+      "ru": "Только по направлению 1",
+      "correct": false
+     }
+    ],
+    "topic": "taqiqlovchi-belgilar"
+   }
+  ]
+ },
+ {
+  "bilet": 64,
+  "questions": [
+   {
+    "uz": "Rasmda ko‘rsatilgan vaziyatda avtomobil haydovchisi harakatni davom ettirishi mumkinmi?",
+    "kr": "Расмда кўрсатилган вазиятда автомобиль ҳайдовчиси ҳаракатни давом эттириши мумкинми?",
+    "ru": "Может ли водитель автомобиля продолжить движение в ситуации, показанной на рисунке?",
+    "answers": [
+     {
+      "uz": "Ha",
+      "kr": "Ҳа",
+      "correct": true
+     },
+     {
+      "uz": "Yo‘q",
+      "kr": "Йўқ",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Да",
+      "correct": true
+     },
+     {
+      "ru": "Нет",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Qaysi transport vositasi oxirgi bo‘lib harakatlanadi?",
+    "kr": "Қайси транспорт воситаси охирги бўлиб ҳаракатланади?",
+    "ru": "Какое транспортное средство проедет последним?",
+    "answers": [
+     {
+      "uz": "Yengil avtomobil",
+      "kr": "Енгил автомобиль",
+      "correct": true
+     },
+     {
+      "uz": "Avtobus",
+      "kr": "Автобус",
+      "correct": false
+     },
+     {
+      "uz": "Yuk avtomobili",
+      "kr": "Юк автомобили",
+      "correct": false
+     },
+     {
+      "uz": "Barchasi bir vaqtda harakatlanadi",
+      "kr": "Барчаси бир вақтда ҳаракатланади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Легковой автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Автобус",
+      "correct": false
+     },
+     {
+      "ru": "Грузовой автомобиль",
+      "correct": false
+     },
+     {
+      "ru": "Все одновременно",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Ushbu vaziyatda qaysi avtomobil to‘xtash qoidasini buzdi?",
+    "kr": "Ушбу вазиятда қайси автомобиль тўхташ қоидасини бузди?",
+    "ru": "В данной ситуации какой автомобиль нарушил правила остановки?",
+    "answers": [
+     {
+      "uz": "Hech biri buzmadi",
+      "kr": "Ҳеч бири бузмади",
+      "correct": false
+     },
+     {
+      "uz": "Qizil avtomobil",
+      "kr": "Қизил автомобиль",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisi buzdi",
+      "kr": "Ҳар иккиси бузди",
+      "correct": false
+     },
+     {
+      "uz": "Oq avtomobil",
+      "kr": "Оқ автомобиль",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Ни один не нарушил",
+      "correct": false
+     },
+     {
+      "ru": "Красный автомобиль",
+      "correct": false
+     },
+     {
+      "ru": "Оба нарушили",
+      "correct": false
+     },
+     {
+      "ru": "Белый автомобиль",
+      "correct": true
+     }
+    ],
+    "topic": "toxtash-va-toxtab-turish"
+   },
+   {
+    "uz": "Quvib o‘tishga ruxsat etiladimi?",
+    "kr": "Қувиб ўтишга рухсат этиладими?",
+    "ru": "Разрешён ли обгон?",
+    "answers": [
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Запрещён",
+      "correct": false
+     },
+     {
+      "ru": "Разрешён",
+      "correct": true
+     }
+    ],
+    "topic": "quvib-otish"
+   },
+   {
+    "uz": "Ko‘rsatilgan holatda avtomobil haydovchisiga orqaga harakatlanishga ruxsat etiladimi?",
+    "kr": "Кўрсатилган ҳолатда автомобиль ҳайдовчисига орқага ҳаракатланишга рухсат этиладими?",
+    "ru": "Разрешается ли водителю автомобиля в показанной ситуации двигаться задним ходом?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "Piyodaga xalaqit bermasa ruxsat etiladi",
+      "kr": "Пиёдага халақит бермаса, рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается",
+      "correct": false
+     },
+     {
+      "ru": "Разрешается, если это не создаёт помех пешеходу",
+      "correct": false
+     },
+     {
+      "ru": "Запрещается",
+      "correct": true
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Qora avtomobil chorrahani nechanchi bo‘lib kesib o‘tadi?",
+    "kr": "Қора автомобил чорраҳани нечанчи бўлиб кесиб ўтади?",
+    "ru": "Каким по счёту чёрный автомобиль проедет перекрёсток?",
+    "answers": [
+     {
+      "uz": "Uchinchi",
+      "kr": "Учинчи",
+      "correct": false
+     },
+     {
+      "uz": "Ikkinchi",
+      "kr": "Иккинчи",
+      "correct": true
+     },
+     {
+      "uz": "Birinchi",
+      "kr": "Биринчи",
+      "correct": false
+     },
+     {
+      "uz": "Oxirgi",
+      "kr": "Охирги",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Третьим",
+      "correct": false
+     },
+     {
+      "ru": "Вторым",
+      "correct": true
+     },
+     {
+      "ru": "Первым",
+      "correct": false
+     },
+     {
+      "ru": "Последним",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Qora avtomobil qaysi transport vositasiga yo‘l berishi kerak?",
+    "kr": "Қора автомобиль қайси транспорт воситасига йўл бериши керак?",
+    "ru": "Какому транспортному средству должен уступить дорогу чёрный автомобиль?",
+    "answers": [
+     {
+      "uz": "Har ikki avtomobilga",
+      "kr": "Ҳар икки автомобилга",
+      "correct": true
+     },
+     {
+      "uz": "Faqat oq avtomobilga",
+      "kr": "Фақат оқ автомобилга",
+      "correct": false
+     },
+     {
+      "uz": "Faqat ko‘k avtomobilga",
+      "kr": "Фақат кўк автомобилга",
+      "correct": false
+     },
+     {
+      "uz": "Hech qaysi biriga",
+      "kr": "Ҳеч қайси бирига",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Обоим автомобилям",
+      "correct": true
+     },
+     {
+      "ru": "Только белому автомобилю",
+      "correct": false
+     },
+     {
+      "ru": "Только синему автомобилю",
+      "correct": false
+     },
+     {
+      "ru": "Ни одному",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Ko‘k-qizil chiroq mayoqchasi va maxsus tovushli ishorasi yoqilgan maxsus transport vositasi, sidirg‘a oq chiziq bilan ajratilgan, belgilangan yo‘nalishli transport vositalari uchun ajratilgan tasma bo‘yicha harakatlanishga ruxsat beriladimi?",
+    "kr": "Кўк-қизил чироқли маёқчаси ва махсус товушли ишораси ёқилган махсус транспорт воситаси, сидирға оқ чизиқ билан ажратилган, белгиланган йўналишли транспорт воситалари учун ажратилган тасма бўйича ҳаракатланишига рухсат бериладими?",
+    "ru": "Разрешается ли специальному транспортному средству с включёнными проблесковым маячком синего и красного цвета и специальным звуковым сигналом двигаться по полосе, предназначенной для движения маршрутных транспортных средств и отделённой сплошной белой линией разметки?",
+    "answers": [
+     {
+      "uz": "Faqat belgilangan yo‘nalishli transport vositalari yo‘q bo‘lganda ruxsat etiladi",
+      "kr": "Фақат белгиланган йўналишли транспорт воситалари йўқ бўлганда рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается только при отсутствии маршрутных транспортных средств",
+      "correct": false
+     },
+     {
+      "ru": "Разрешается",
+      "correct": true
+     },
+     {
+      "ru": "Запрещается",
+      "correct": false
+     }
+    ],
+    "topic": "maxsus-transport-imtiyozlari"
+   },
+   {
+    "uz": "Qaysi rasmda quvib o‘tish taqiqlanadi?",
+    "kr": "Қайси расмда қувиб ўтиш тақиқланади?",
+    "ru": "На каком рисунке запрещён обгон?",
+    "answers": [
+     {
+      "uz": "1, 2 va 3",
+      "kr": "1, 2 ва 3",
+      "correct": false
+     },
+     {
+      "uz": "1 va 3",
+      "kr": "1 ва 3",
+      "correct": false
+     },
+     {
+      "uz": "2 va 3",
+      "kr": "2 ва 3",
+      "correct": true
+     },
+     {
+      "uz": "Faqat 2",
+      "kr": "Фақат 2",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На рисунках 1, 2 и 3",
+      "correct": false
+     },
+     {
+      "ru": "На рисунках 1 и 3",
+      "correct": false
+     },
+     {
+      "ru": "На рисунках 2 и 3",
+      "correct": true
+     },
+     {
+      "ru": "Только на рисунке 2",
+      "correct": false
+     }
+    ],
+    "topic": "quvib-otish"
+   },
+   {
+    "uz": "Yengil avtomobilning tom qismiga oʻrnatilgan yukxonasidagi ushbu yuk transport vositasining gabaritlaridan oldi va orqasiga necha metrgacha chiqib turishiga ruxsat etiladi?",
+    "kr": "Енгил автомобилнинг том қисмига ўрнатилган юкхонасидаги ушбу юк транспорт воситасининг габаритларидан олди ва орқасига неча метргача чиқиб туришига рухсат этилади?",
+    "ru": "На сколько метров допускается выступание данного груза, установленного в багажнике на крыше легкового автомобиля, за габариты транспортного средства спереди и сзади?",
+    "answers": [
+     {
+      "uz": "1 m",
+      "kr": "1 м",
+      "correct": false
+     },
+     {
+      "uz": "2,55 m",
+      "kr": "2,55 м",
+      "correct": false
+     },
+     {
+      "uz": "2 m",
+      "kr": "2 м",
+      "correct": false
+     },
+     {
+      "uz": "0,5 m",
+      "kr": "0,5 м",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "1 м",
+      "correct": false
+     },
+     {
+      "ru": "2,55 м",
+      "correct": false
+     },
+     {
+      "ru": "2 м",
+      "correct": false
+     },
+     {
+      "ru": "0,5 м",
+      "correct": true
+     }
+    ],
+    "topic": "yuk-tashish"
+   },
+   {
+    "uz": "Ko‘rsatilgan holatda qaysi tomondan o‘zib ketishga ruxsat etiladi?",
+    "kr": "Кўрсатилган ҳолатда қайси томондан ўзиб кетишга рухсат этилади?",
+    "ru": "В показанной ситуации с какой стороны разрешается опережение?",
+    "answers": [
+     {
+      "uz": "Chap tomondan",
+      "kr": "Чап томондан",
+      "correct": false
+     },
+     {
+      "uz": "O‘ng tomondan",
+      "kr": "Ўнг томондан",
+      "correct": false
+     },
+     {
+      "uz": "Istalgan tomondan",
+      "kr": "Исталган томондан",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "С левой стороны",
+      "correct": false
+     },
+     {
+      "ru": "С правой стороны",
+      "correct": false
+     },
+     {
+      "ru": "С любой стороны",
+      "correct": true
+     }
+    ],
+    "topic": "quvib-otish"
+   },
+   {
+    "uz": "Qaysi transport vositasi yo‘l berishi kerak?",
+    "kr": "Қайси транспорт воситаси йўл бериши керак?",
+    "ru": "Какое транспортное средство должно уступить дорогу?",
+    "answers": [
+     {
+      "uz": "Yashil avtomobil",
+      "kr": "Яшил автомобиль",
+      "correct": true
+     },
+     {
+      "uz": "Qizil avtomobil",
+      "kr": "Қизил автомобиль",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Зелёный автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Красный автомобиль",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Qizil avtomobil qaysi rasmda yoʼl berishi kerak?",
+    "kr": "Қизил автомобиль қайси расмда йўл бериши керак?",
+    "ru": "На каком рисунке красный автомобиль должен уступить дорогу?",
+    "answers": [
+     {
+      "uz": "1-rasmda",
+      "kr": "1-расмда",
+      "correct": false
+     },
+     {
+      "uz": "2-rasmda",
+      "kr": "2-расмда",
+      "correct": true
+     },
+     {
+      "uz": "Ikkala rasmda",
+      "kr": "Иккала расмда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На рисунке 1",
+      "correct": false
+     },
+     {
+      "ru": "На рисунке 2",
+      "correct": true
+     },
+     {
+      "ru": "На обоих рисунках",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Quyidagi qaysi ta’rif N2 toifasiga tegishli?",
+    "kr": "Қуйидаги қайси таъриф N2 тоифасига тегишли?",
+    "ru": "Какое из следующих определений относится к категории N2?",
+    "answers": [
+     {
+      "uz": "Yuk tashish uchun moʻljallangan, eng katta vazni 3,5 t dan oshmaydigan avtotransport vositalari.",
+      "kr": "Юк ташиш учун мўлжалланган, энг катта вазни 3,5 т дан ошмайдиган автотранспорт воситалари.",
+      "correct": false
+     },
+     {
+      "uz": "Yuk tashish uchun moʻljallangan, eng katta vazni 12 t dan ortiq boʻlgan avtotransport vositalari.",
+      "kr": "Юк ташиш учун мўлжалланган, энг катта вазни 12 т дан ортиқ бўлган автотранспорт воситалари.",
+      "correct": false
+     },
+     {
+      "uz": "Yuk tashish uchun moʻljallangan, eng katta vazni 3,5 t dan ortiq, lekin 12 t dan oshmaydigan avtotransport vositalari.",
+      "kr": "Юк ташиш учун мўлжалланган, энг катта вазни 3,5 т дан ортиқ, лекин 12 т дан ошмайдиган автотранспорт воситалари.",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Автотранспортные средства, предназначенные для перевозки грузов, максимальная масса которых не превышает 3,5 т.",
+      "correct": false
+     },
+     {
+      "ru": "Автотранспортные средства, предназначенные для перевозки грузов, максимальная масса которых превышает 12 т.",
+      "correct": false
+     },
+     {
+      "ru": "Автотранспортные средства, предназначенные для перевозки грузов, максимальная масса которых превышает 3,5 т, но не превышает 12 т.",
+      "correct": true
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   },
+   {
+    "uz": "To‘liq vazni 3,5 tonnadan ortiq bo‘lgan yuk avtomobilining qaysi yo‘nalishlarda harakatlanishiga ruxsat etiladi?",
+    "kr": "Тўлиқ вазни 3,5 тоннадан ортиқ бўлган юк автомобилининг қайси йўналишларда ҳаракатланишига рухсат этилади?",
+    "ru": "В каких направлениях разрешается движение грузового автомобиля с разрешённой максимальной массой более 3,5 тонны?",
+    "answers": [
+     {
+      "uz": "Barcha yo‘nalishlarga",
+      "kr": "Барча йўналишларга",
+      "correct": false
+     },
+     {
+      "uz": "To‘g‘riga va qayrilib olishga",
+      "kr": "Тўғрига ва қайрилиб олишга",
+      "correct": true
+     },
+     {
+      "uz": "Faqat to‘g‘riga",
+      "kr": "Фақат тўғрига",
+      "correct": false
+     },
+     {
+      "uz": "Chapga va o‘ngga",
+      "kr": "Чапга ва ўнгга",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Во всех направлениях",
+      "correct": false
+     },
+     {
+      "ru": "Прямо и на разворот",
+      "correct": true
+     },
+     {
+      "ru": "Только прямо",
+      "correct": false
+     },
+     {
+      "ru": "Налево и направо",
+      "correct": false
+     }
+    ],
+    "topic": "taqiqlovchi-belgilar"
+   },
+   {
+    "uz": "Qatnov qismlari kesishmasi - bu ...",
+    "kr": "Қатнов қисмлари кесишмаси — бу ...",
+    "ru": "Пересечение проезжих частей — это ...",
+    "answers": [
+     {
+      "uz": "Yoʻlning yonma-yon joylashgan qatnov qismlarini ajratuvchi, transport vositalari harakatlanishi yoki toʻxtashi uchun moʻljallanmagan, yoʻl sathidan koʻtarilgan yoki maysazor, ariq, maxsus toʻsiqlar bilan ajratilgan baland qismi.",
+      "kr": "Йўлнинг ёнма-ён жойлашган қатнов қисмларини ажратувчи, транспорт воситалари ҳаракатланиши ёки тўхташи учун мўлжалланмаган, йўл сатҳидан кўтарилган ёки майсазор, ариқ, махсус тўсиқлар билан ажратилган баланд қисми.",
+      "correct": false
+     },
+     {
+      "uz": "Yoʻllarning qatnov qismlari oʻzaro kesishib oʻtadigan va tasavvur qilinadigan chiziqlar bilan aniqlangan hudud.",
+      "kr": "Йўлларнинг қатнов қисмлари ўзаро кесишиб ўтадиган ва тасаввур қилинадиган чизиқлар билан аниқланган ҳудуд.",
+      "correct": true
+     },
+     {
+      "uz": "Yoʻllarning oʻzaro bir sathda kesishadigan, tutashadigan va ayriladigan joyi.",
+      "kr": "Йўлларнинг ўзаро бир сатҳда кесишадиган, туташадиган ва айриладиган жойи.",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Приподнятый участок дороги, разделяющий смежные проезжие части и не предназначенный для движения или остановки транспортных средств, расположенный выше уровня дороги или отделенный газонами, арыками, специальными ограждениями.",
+      "correct": false
+     },
+     {
+      "ru": "Зона, в которой проезжие части дорог пересекаются и границы которой определяются воображаемыми линиями.",
+      "correct": true
+     },
+     {
+      "ru": "Место пересечения, примыкания и разветвления дорог на одном уровне.",
+      "correct": false
+     }
+    ],
+    "topic": "umumiy-qoidalar"
+   },
+   {
+    "uz": "Qaysi transport vositasi yo‘l berishi kerak?",
+    "kr": "Қайси транспорт воситаси йўл бериши керак?",
+    "ru": "Какое транспортное средство должно уступить дорогу?",
+    "answers": [
+     {
+      "uz": "Yashil avtomobil",
+      "kr": "Яшил автомобиль",
+      "correct": true
+     },
+     {
+      "uz": "Oq avtomobil",
+      "kr": "Оқ автомобиль",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Зелёный автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Белый автомобиль",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   },
+   {
+    "uz": "Qaysi rasmdagi avtomobil haydovchisiga to‘g‘riga harakatlanishga ruxsat etilgan?",
+    "kr": "Қайси расмдаги автомобиль ҳайдовчисига тўғрига ҳаракатланишга рухсат этилган?",
+    "ru": "Водителю автомобиля на каком рисунке разрешено движение прямо?",
+    "answers": [
+     {
+      "uz": "1-rasmdagi avtomobil haydovchisiga",
+      "kr": "1-расмдаги автомобиль ҳайдовчисига",
+      "correct": true
+     },
+     {
+      "uz": "2-rasmdagi avtomobil haydovchisiga",
+      "kr": "2-расмдаги автомобиль ҳайдовчисига",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki rasmdagi avtomobil haydovchisiga ruxsat etilgan",
+      "kr": "Ҳар икки расмдаги автомобиль ҳайдовчисига рухсат этилган",
+      "correct": false
+     },
+     {
+      "uz": "Har ikki rasmdagi avtomobil haydovchiga taqiqlangan",
+      "kr": "Ҳар икки расмдаги автомобиль ҳайдовчисига тақиқланган",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Водителю автомобиля на рисунке 1",
+      "correct": true
+     },
+     {
+      "ru": "Водителю автомобиля на рисунке 2",
+      "correct": false
+     },
+     {
+      "ru": "Водителям автомобилей на обоих рисунках разрешено",
+      "correct": false
+     },
+     {
+      "ru": "Водителям автомобилей на обоих рисунках запрещено",
+      "correct": false
+     }
+    ],
+    "topic": "svetofor-ishoralari"
+   },
+   {
+    "uz": "To‘liq vazni 3,5 tonnadan ortiq bo‘lgan yuk avtomobiliga qaysi yo‘nalishlarda harakatlanish taqiqlanadi?",
+    "kr": "Тўлиқ вазни 3,5 тоннадан ортиқ бўлган юк автомобилига қайси йўналишларда ҳаракатланиш тақиқланади?",
+    "ru": "В каких направлениях запрещается движение грузового автомобиля с разрешённой максимальной массой более 3,5 тонны?",
+    "answers": [
+     {
+      "uz": "Faqat to‘g‘riga",
+      "kr": "Фақат тўғрига",
+      "correct": false
+     },
+     {
+      "uz": "Chapga va o‘ngga",
+      "kr": "Чапга ва ўнгга",
+      "correct": true
+     },
+     {
+      "uz": "Barcha yo‘nalishlarga",
+      "kr": "Барча йўналишларга",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Только прямо",
+      "correct": false
+     },
+     {
+      "ru": "Налево и направо",
+      "correct": true
+     },
+     {
+      "ru": "Во всех направлениях",
+      "correct": false
+     }
+    ],
+    "topic": "taqiqlovchi-belgilar"
+   },
+   {
+    "uz": "Tirbandlik sababli to‘xtab turgan qaysi avtomobil qoidani buzmayapti?",
+    "kr": "Тирбандлик сабабли тўхтаб турган қайси автомобиль қоидани бузмаяпти?",
+    "ru": "Какой автомобиль, остановившийся из-за затора, не нарушает правило?",
+    "answers": [
+     {
+      "uz": "Sariq avtomobil",
+      "kr": "Сариқ автомобиль",
+      "correct": true
+     },
+     {
+      "uz": "Qizil avtomobil",
+      "kr": "Қизил автомобиль",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisi buzyapti",
+      "kr": "Ҳар иккиси бузяпти",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisi buzmayapti",
+      "kr": "Ҳар иккиси бузмаяпти",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Жёлтый автомобиль",
+      "correct": true
+     },
+     {
+      "ru": "Красный автомобиль",
+      "correct": false
+     },
+     {
+      "ru": "Оба нарушают",
+      "correct": false
+     },
+     {
+      "ru": "Оба не нарушают",
+      "correct": false
+     }
+    ],
+    "topic": "teng-ahamiyatli-bolmagan-chorrahalar"
+   }
+  ]
+ },
+ {
+  "bilet": 65,
+  "questions": [
+   {
+    "uz": "Quyidagi belgilardan qaysilari axborot-ko‘rsatkich belgilari hisoblanadi?",
+    "kr": "Қуйидаги белгилардан қайсилари ахборот-кўрсаткич белгилари ҳисобланади?",
+    "ru": "Какие из следующих знаков являются информационно-указательными?",
+    "answers": [
+     {
+      "uz": "2 va 3",
+          "kr": "2 ва 3",
+      "correct": false
+     },
+     {
+      "uz": "3 va 4",
+          "kr": "3 ва 4",
+      "correct": false
+     },
+     {
+      "uz": "1 va 4",
+          "kr": "1 ва 4",
+      "correct": true
+     },
+     {
+      "uz": "1 va 2",
+          "kr": "1 ва 2",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "2 и 3",
+      "correct": false
+     },
+     {
+      "ru": "3 и 4",
+      "correct": false
+     },
+     {
+      "ru": "1 и 4",
+      "correct": true
+     },
+     {
+      "ru": "1 и 2",
+      "correct": false
+     }
+    ],
+    "topic": "axborot-korsatkich-belgilari"
+   },
+   {
+    "uz": "Qaysi rasmda qayrilib olishga ruxsat etiladi?",
+    "kr": "Қайси расмда қайрилиб олишга рухсат этилади?",
+    "ru": "На каком рисунке разрешён разворот?",
+    "answers": [
+     {
+      "uz": "Birinchi rasmda",
+      "kr": "Биринчи расмда",
+      "correct": true
+     },
+     {
+      "uz": "Har ikkisida ruxsat etiladi",
+      "kr": "Ҳар иккисида рухсат этилади",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisida taqiqlanadi",
+      "kr": "Ҳар иккисида тақиқланади",
+      "correct": false
+     },
+     {
+      "uz": "Ikkinchi rasmda",
+      "kr": "Иккинчи расмда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На первом рисунке",
+      "correct": true
+     },
+     {
+      "ru": "На обоих разрешён",
+      "correct": false
+     },
+     {
+      "ru": "На обоих запрещён",
+      "correct": false
+     },
+     {
+      "ru": "На втором рисунке",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Qayrilib olishga ruxsat etiladimi?",
+    "kr": "Қайрилиб олишга рухсат этиладими?",
+    "ru": "Разрешается ли разворот?",
+    "answers": [
+     {
+      "uz": "Ruxsat etiladi",
+      "kr": "Рухсат этилади",
+      "correct": true
+     },
+     {
+      "uz": "Taqiqlanadi",
+      "kr": "Тақиқланади",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Разрешается",
+      "correct": true
+     },
+     {
+      "ru": "Запрещается",
+      "correct": false
+     }
+    ],
+    "topic": "harakatlanishni-boshlash-manyovr"
+   },
+   {
+    "uz": "Milliy haydovchilik guvohnomasini almashtirish uchun murojaat qilish qaysi tartibda amalga oshiriladi?",
+    "kr": "Миллий ҳайдовчилик гувоҳномасини алмаштириш учун мурожаат қилиш қайси тартибда амалга оширилади?",
+    "ru": "В каком порядке осуществляется обращение для замены национального водительского удостоверения?",
+    "answers": [
+     {
+      "uz": "my.gov.uz portali yoki Davlat xizmatlari markazlari (DXM) orqali",
+      "kr": "my.gov.uz портали ёки Давлат хизматлари марказлари (ДХМ) орқали",
+      "correct": true
+     },
+     {
+      "uz": "Faqat YPX bo‘linmalariga shaxsan borib, qayta nazariy imtihon topshirish orqali",
+      "kr": "Фақат ЙПХ бўлинмаларига шахсан бориб, қайта назарий имтиҳон топшириш орқали",
+      "correct": false
+     },
+     {
+      "uz": "Muddati o‘tgach, yangisi olinmaguncha boshqarish huquqi saqlanib qolgan holda ixtiyoriy muddatda",
+      "kr": "Муддати ўтгач, янгиси олинмагунча бошқариш ҳуқуқи сақланиб қолган ҳолда ихтиёрий муддатда",
+      "correct": false
+     },
+     {
+      "uz": "Faqat sug‘urta kompaniyasi orqali onlayn tarzda",
+      "kr": "Фақат суғурта компанияси орқали онлайн тарзда",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "Через портал my.gov.uz или Центры государственных услуг (ЦГУ)",
+      "correct": true
+     },
+     {
+      "ru": "Только при личном обращении в подразделения ДПС с повторной сдачей теоретического экзамена",
+      "correct": false
+     },
+     {
+      "ru": "В любой срок после истечения срока действия, с сохранением права управления до получения нового удостоверения",
+      "correct": false
+     },
+     {
+      "ru": "Только онлайн через страховую компанию",
+      "correct": false
+     }
+    ],
+    "topic": "haydovchilarning-umumiy-vazifalari"
+   },
+   {
+    "uz": "Milliy haydovchilik guvohnomasini olish uchun nazariy va amaliy imtihonlarni muvaffaqiyatli topshirganlik to‘g‘risidagi maxsus sertifikatning amal qilish muddati qancha?",
+    "kr": "Миллий ҳайдовчилик гувоҳномасини олиш учун назарий ва амалий имтиҳонларни муваффақиятли топширганлик тўғрисида махсус сертификатнинг амал қилиш муддати қанча?",
+    "ru": "Каков срок действия специального сертификата об успешной сдаче теоретического и практического экзаменов для получения национального водительского удостоверения?",
+    "answers": [
+     {
+      "uz": "1 yil",
+      "kr": "1 йил",
+      "correct": true
+     },
+     {
+      "uz": "2 yil",
+      "kr": "2 йил",
+      "correct": false
+     },
+     {
+      "uz": "3 yil",
+      "kr": "3 йил",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "1 год",
+      "correct": true
+     },
+     {
+      "ru": "2 год",
+      "correct": false
+     },
+     {
+      "ru": "3 год",
+      "correct": false
+     }
+    ],
+    "topic": "haydovchilarning-umumiy-vazifalari"
+   },
+   {
+    "uz": "Ko‘k va qizil rangli yalt-yalt etuvchi mayoqchalar va maxsus tovushli ishora yoqilgan transport vositasini quvib o‘tish qaysi rasmda to‘g‘ri ko‘rsatilgan?",
+    "kr": "Кўк ва қизил рангли ялт-ялт этувчи маёқчалар ва махсус товушли ишора ёқилган транспорт воситасини қувиб ўтиш қайси расмда тўғри кўрсатилган?",
+    "ru": "На каком рисунке правильно показан обгон транспортного средства с включёнными сине-красными проблесковыми маячками и специальным звуковым сигналом?",
+    "answers": [
+     {
+      "uz": "Birinchi rasmda",
+      "kr": "Биринчи расмда",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisida noto‘g‘ri ko‘rsatilgan",
+      "kr": "Ҳар иккисида нотўғри кўрсатилган",
+      "correct": true
+     },
+     {
+      "uz": "Ikkinchi rasmda",
+      "kr": "Иккинчи расмда",
+      "correct": false
+     },
+     {
+      "uz": "Har ikkisida to‘g‘ri ko‘rsatilgan",
+      "kr": "Ҳар иккисида тўғри кўрсатилган",
+      "correct": false
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "На первом рисунке",
+      "correct": false
+     },
+     {
+      "ru": "На обоих показано неправильно",
+      "correct": true
+     },
+     {
+      "ru": "На втором рисунке",
+      "correct": false
+     },
+     {
+      "ru": "На обоих показано правильно",
+      "correct": false
+     }
+    ],
+    "topic": "maxsus-transport-imtiyozlari"
+   },
+   {
+    "uz": "Milliy haydovchilik guvohnomasi qancha muddatga (necha yilga) beriladi?",
+    "kr": "Миллий ҳайдовчилик гувоҳномаси қанча муддатга (неча йилга) берилади?",
+    "ru": "На какой срок (на сколько лет) выдаётся национальное водительское удостоверение?",
+    "answers": [
+     {
+      "uz": "15 yilga",
+      "kr": "15 йилга",
+      "correct": false
+     },
+     {
+      "uz": "5 yilga",
+      "kr": "5 йилга",
+      "correct": false
+     },
+     {
+      "uz": "20 yilga",
+      "kr": "20 йилга",
+      "correct": false
+     },
+     {
+      "uz": "10 yilga",
+      "kr": "10 йилга",
+      "correct": true
+     }
+    ],
+    "answers_ru": [
+     {
+      "ru": "на 15 лет",
+      "correct": false
+     },
+     {
+      "ru": "на 5 лет",
+      "correct": false
+     },
+     {
+      "ru": "на 20 лет",
+      "correct": false
+     },
+     {
+      "ru": "на 10 лет",
+      "correct": true
+     }
+    ],
+    "topic": "haydovchilarning-umumiy-vazifalari"
+   }
+  ]
  }
 ]

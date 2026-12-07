@@ -421,9 +421,7 @@ def question_audio_delete(request, pk, language):
 @school_admin_required
 @require_POST
 def question_archive(request, pk):
-    question = get_object_or_404(Question, pk=pk)
-    question.is_archived = True
-    question.save(update_fields=["is_archived"])
+    _set_archived(pk, True)
     messages.success(request, "Savol arxivlandi.")
     return redirect("questions:list")
 
@@ -431,8 +429,21 @@ def question_archive(request, pk):
 @school_admin_required
 @require_POST
 def question_restore(request, pk):
-    question = get_object_or_404(Question, pk=pk)
-    question.is_archived = False
-    question.save(update_fields=["is_archived"])
+    _set_archived(pk, False)
     messages.success(request, "Savol arxivdan qaytarildi.")
     return redirect("questions:list")
+
+
+def _set_archived(pk, archived):
+    with transaction.atomic():
+        question = get_object_or_404(Question, pk=pk)
+        category = TestCategory.objects.select_for_update().get(pk=question.kategoriya_id)
+        previous = Question.objects.filter(kategoriya=category, use_in_bilet=True, is_archived=False).count()
+        if question.is_archived == archived:
+            return
+        question.is_archived = archived
+        question.save(update_fields=["is_archived"])
+        current = Question.objects.filter(kategoriya=category, use_in_bilet=True, is_archived=False).count()
+        if category.question_count == previous and current:
+            category.question_count = current
+            category.save(update_fields=["question_count"])

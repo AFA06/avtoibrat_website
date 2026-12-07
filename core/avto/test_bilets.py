@@ -16,13 +16,13 @@ MEDIA = tempfile.mkdtemp()
 
 
 class BiletDataTests(TestCase):
-    """The shipped data file itself: 60 bilets, 20 questions, one correct answer per language."""
+    """The shipped data file: 65 bilets, each with one correct answer per language."""
 
     def test_every_bilet_is_complete(self):
         bilets = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        self.assertEqual([b["bilet"] for b in bilets], list(range(1, 61)))
+        self.assertEqual([b["bilet"] for b in bilets], list(range(1, 66)))
         for bilet in bilets:
-            self.assertEqual(len(bilet["questions"]), 20)
+            self.assertEqual(len(bilet["questions"]), 7 if bilet["bilet"] == 65 else 20)
             for item in bilet["questions"]:
                 self.assertTrue(all(item[lang].strip() for lang in ("uz", "kr", "ru")))
                 self.assertEqual(sum(a["correct"] for a in item["answers"]), 1)
@@ -45,12 +45,14 @@ class ImportBiletsTests(TestCase):
     def setUpTestData(cls):
         call_command("import_bilets", stdout=StringIO())
 
-    def test_creates_sixty_bilets_of_twenty_questions(self):
-        self.assertEqual(TestCategory.objects.count(), 60)
-        self.assertEqual(Question.objects.count(), 1200)
+    def test_creates_all_bilets_with_their_question_counts(self):
+        self.assertEqual(TestCategory.objects.count(), 65)
+        self.assertEqual(Question.objects.count(), 1287)
         first = TestCategory.objects.get(nomi="Bilet 1")
         self.assertEqual((first.tartib, first.question_count, first.question_set.count()), (1, 20, 20))
         self.assertTrue(first.show_in_shablon and first.show_in_real)
+        last = TestCategory.objects.get(nomi="Bilet 65")
+        self.assertEqual((last.tartib, last.question_count, last.question_set.count()), (65, 7, 7))
 
     def test_every_language_sees_its_own_answers_with_one_correct(self):
         for question in Question.objects.prefetch_related("javoblar"):
@@ -71,7 +73,7 @@ class ImportBiletsTests(TestCase):
         question = Question.objects.first()
         Question.objects.filter(pk=question.pk).update(matn_uzb="Tahrirlangan savol")
         call_command("import_bilets", stdout=StringIO())
-        self.assertEqual(Question.objects.count(), 1200)
+        self.assertEqual(Question.objects.count(), 1287)
         question.refresh_from_db()
         self.assertEqual(question.matn_uzb, "Tahrirlangan savol")
 
@@ -145,6 +147,37 @@ class ExamLanguageTests(TestCase):
         self.assertEqual(ids["ru"], question.correct_answer_for("ru").id)
         self.assertEqual(ids["uz"], question.correct_answer_for("uz").id)
 
+    def test_last_bilet_uses_seven_questions_in_all_three_languages(self):
+        user = User.objects.create_user(username="last-bilet", password="x", unlimited=True, group_language="uz-kr")
+        self.client.force_login(user)
+        category = TestCategory.objects.get(nomi="Bilet 65")
+        response = self.client.post(reverse("start_shablon_test", args=[category.id]))
+        session = TestSession.objects.get(user=user)
+        self.assertEqual(len(session.question_order), 7)
+        page = self.client.get(response.url)
+        self.assertEqual(len(page.context["questions_data"]), 7)
+        self.assertEqual(page.context["default_language"], "uz-kr")
+        for question in page.context["questions_data"]:
+            self.assertEqual(set(question["languages"]), {"uz", "uz-kr", "ru"})
+
+    def test_archiving_and_restoring_last_bilet_question_updates_exam_size(self):
+        admin = User.objects.create_superuser(username="bilet-admin", password="x")
+        self.client.force_login(admin)
+        category = TestCategory.objects.get(nomi="Bilet 65")
+        question = category.question_set.order_by("id").first()
+        self.assertEqual(self.client.post(reverse("questions:archive", args=[question.id])).status_code, 302)
+        category.refresh_from_db()
+        self.assertEqual(category.question_count, 6)
+        student = User.objects.create_user(username="bilet-student", password="x", unlimited=True)
+        self.client.force_login(student)
+        response = self.client.post(reverse("start_shablon_test", args=[category.id]))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(len(TestSession.objects.get(user=student).question_order), 6)
+        self.client.force_login(admin)
+        self.assertEqual(self.client.post(reverse("questions:restore", args=[question.id])).status_code, 302)
+        category.refresh_from_db()
+        self.assertEqual(category.question_count, 7)
+
 
 @override_settings(MEDIA_ROOT=MEDIA)
 class LinkedOptionTests(TestCase):
@@ -184,7 +217,7 @@ class BiletPictureTests(TestCase):
         self.assertTrue(files)
         for path in files:
             bilet, number = map(int, path.stem.split("-"))
-            self.assertTrue(1 <= bilet <= 60 and 1 <= number <= 20, path.name)
+            self.assertTrue(1 <= bilet <= 65 and 1 <= number <= (7 if bilet == 65 else 20), path.name)
             with Image.open(path) as image:
                 self.assertEqual(image.size, (945, 530), path.name)
 

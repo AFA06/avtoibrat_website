@@ -4,7 +4,7 @@
     python manage.py import_bilets --force        # also rewrite the texts of bilets that already exist
     python manage.py import_bilets --purge-demo   # also delete leftover demo categories
 
-Each bilet becomes a test category "Bilet N" with 20 questions in three languages. Uzbek Latin and
+Each bilet becomes a test category "Bilet N" with its own question count in three languages. Uzbek Latin and
 Cyrillic share their answer rows; Russian answers are separate rows, because the Russian text of a
 question often lists different options.
 
@@ -34,7 +34,7 @@ from avto.models import Answer, Question, TestCategory, TestType, Topic, TopicGr
 DATA_FILE = Path(__file__).resolve().parents[2] / "fixtures" / "bilets.json"
 TOPICS_FILE = DATA_FILE.parent / "topics.json"
 IMAGE_DIR = DATA_FILE.parent / "bilet_images"
-QUESTIONS_PER_BILET = 20
+MAX_QUESTIONS_PER_BILET = 20
 DURATION_MINUTES = 25
 # Placeholder questions of the old demo content.
 DEMO_TEXT = re.compile(r"^(Bilet \d+ - |Demo savol \d+|Uzb$)")
@@ -54,7 +54,8 @@ def _answer_rows(item):
 
 def _validate(bilets):
     for bilet in bilets:
-        if len(bilet["questions"]) != QUESTIONS_PER_BILET:
+        count = len(bilet["questions"])
+        if count < 1 or count > MAX_QUESTIONS_PER_BILET:
             raise CommandError(f"Bilet {bilet['bilet']}: {len(bilet['questions'])} questions")
         for number, item in enumerate(bilet["questions"], start=1):
             where = f"Bilet {bilet['bilet']}, question {number}"
@@ -105,10 +106,10 @@ def _assign_topics(category, bilet, topics, force):
     return assigned
 
 
-def _attach_images(category, number, force):
+def _attach_images(category, number, expected_count, force):
     """Give question N of the bilet its picture "<bilet>-<N>.webp". Returns how many were attached."""
     questions = list(category.question_set.order_by("id"))
-    if len(questions) != QUESTIONS_PER_BILET:
+    if len(questions) != expected_count:
         return 0
     attached = 0
     for position, question in enumerate(questions, start=1):
@@ -139,7 +140,7 @@ class Command(BaseCommand):
         bilets = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         _validate(bilets)
         test_type = TestType.objects.order_by("id").first() or TestType.objects.create(
-            nomi="Bilet", vaqt_daqiqa=DURATION_MINUTES, savollar_soni=QUESTIONS_PER_BILET
+            nomi="Bilet", vaqt_daqiqa=DURATION_MINUTES, savollar_soni=MAX_QUESTIONS_PER_BILET
         )
         names = {f"Bilet {b['bilet']}" for b in bilets}
         topics = _sync_topics(options["force"])
@@ -153,16 +154,20 @@ class Command(BaseCommand):
         created = rewritten = skipped = pictures = sorted_into_topics = 0
         for bilet in bilets:
             name = f"Bilet {bilet['bilet']}"
+            count = len(bilet["questions"])
             category, _ = TestCategory.objects.get_or_create(
                 nomi=name,
                 defaults={
                     "tartib": bilet["bilet"], "show_in_shablon": True, "show_in_real": True,
-                    "question_count": QUESTIONS_PER_BILET, "duration_minutes": DURATION_MINUTES,
+                    "question_count": count, "duration_minutes": DURATION_MINUTES,
                 },
             )
             if category.question_set.exists() and _is_demo(category):
                 category.question_set.all().delete()
             existing = list(category.question_set.order_by("id"))
+            if not existing and category.question_count != count:
+                category.question_count = count
+                category.save(update_fields=["question_count"])
             if existing and not options["force"]:
                 skipped += 1
             elif existing and len(existing) != len(bilet["questions"]):
@@ -172,7 +177,7 @@ class Command(BaseCommand):
                 self._write_questions(category, test_type, bilet, existing)
                 rewritten += bool(existing)
                 created += not existing
-            pictures += _attach_images(category, bilet["bilet"], options["force"])
+            pictures += _attach_images(category, bilet["bilet"], count, options["force"])
             sorted_into_topics += _assign_topics(category, bilet, topics, options["force"])
 
         self.stdout.write(
