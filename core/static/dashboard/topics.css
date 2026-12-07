@@ -91,16 +91,16 @@
 /* Topic rows: two columns; the 1px gaps draw the table lines. */
 .tp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--tp-line); }
 .tp-card {
-  display: grid; grid-template-columns: 36px minmax(0, 1fr) 150px 18px; align-items: center; gap: 14px;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px 18px; align-items: center; gap: 14px;
   width: 100%; min-height: 68px; padding: 12px 18px; border: 0; background: var(--tp-surface);
   color: var(--tp-ink); text-align: left; cursor: pointer; transition: background .15s;
 }
-.tp-card:where(:not(:has(.tp-card__progress))) { grid-template-columns: 36px minmax(0, 1fr) 18px; }
+.tp-card:where(:not(:has(.tp-card__progress))) { grid-template-columns: 44px minmax(0, 1fr) 18px; }
 .tp-card:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no empty cell after an odd count */
 .tp-card:hover { background: var(--tp-soft); }
 .tp-card:focus-visible { outline: 2px solid var(--tp-brand); outline-offset: -2px; }
-.tp-card__num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--tp-soft); color: var(--tp-muted); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.tp-card.is-done .tp-card__num { background: var(--tp-brand); color: #fff; font-size: 17px; }
+.tp-card__num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--tp-brand-soft); color: var(--tp-brand); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tp-card.is-done .tp-card__num { background: var(--tp-brand); color: #fff; font-size: 20px; }
 .tp-card__body { min-width: 0; }
 .tp-card__name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; }
 .tp-card__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; color: var(--tp-muted); font-size: 12.5px; }
@@ -124,7 +124,7 @@
   .tp-search { flex-basis: auto; }
   .tp-group__head { flex-wrap: wrap; }
   .tp-group__progress { flex-basis: 100%; }
-  .tp-card { grid-template-columns: 34px minmax(0, 1fr) 18px; padding: 12px 14px; }
+  .tp-card { grid-template-columns: 44px minmax(0, 1fr) 18px; padding: 12px 14px; }
   .tp-card__progress { grid-column: 2; grid-row: 2; }
   .tp-card__go { grid-column: 3; grid-row: 1 / 3; }
 }
