@@ -34,6 +34,7 @@
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 4px 22px rgba(255, 120, 40, calc(.25 + var(--xc-heat) * .35)));
   font-variant-numeric: tabular-nums;
+  padding: 0 .16em 0 .08em; /* room for the italic slant, or background-clip cuts off its right edge */
 }
 .xc-days--word { font-size: clamp(44px, 5.4vw, 64px); }
 .xc-unit { margin-top: 6px; font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #ffc59e; }
