@@ -4941,3 +4941,57 @@ msgstr "%(a)s/%(n)s та савол ечилган · %(p)s%% хато"
 
 msgid "Mavzular bo‘yicha xatolar hozircha yo‘q."
 msgstr "Мавзулар бўйича хатолар ҳозирча йўқ."
+
+msgid "yechishga sarflandi"
+msgstr "ечишга сарфланди"
+
+msgid "Har kuni test yechishga sarflangan vaqt (daqiqa)"
+msgstr "Ҳар куни тест ечишга сарфланган вақт (дақиқа)"
+
+msgid "Yechish vaqti"
+msgstr "Ечиш вақти"
+
+msgid "1 daqiqadan kam"
+msgstr "1 дақиқадан кам"
+
+msgid "Har kuni test yechishga sarflangan vaqt"
+msgstr "Ҳар куни тест ечишга сарфланган вақт"
+
+msgid "30 daq"
+msgstr "30 дақ"
+
+msgid "1 soat"
+msgstr "1 соат"
+
+msgid "2 soat"
+msgstr "2 соат"
+
+msgid "3 soat"
+msgstr "3 соат"
+
+msgid "4 soat"
+msgstr "4 соат"
+
+msgid "Kunlik o‘rtacha"
+msgstr "Кунлик ўртача"
+
+msgid "Yechilgan testlar"
+msgstr "Ечилган тестлар"
+
+msgid "<1 daq"
+msgstr "<1 дақ"
+
+#, python-format
+msgid "%(m)s daq"
+msgstr "%(m)s дақ"
+
+#, python-format
+msgid "%(h)s soat"
+msgstr "%(h)s соат"
+
+#, python-format
+msgid "%(h)s s %(m)s daq"
+msgstr "%(h)s с %(m)s дақ"
+
+msgid "0"
+msgstr "0"

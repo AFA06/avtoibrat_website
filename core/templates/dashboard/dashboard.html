@@ -156,21 +156,52 @@
       <h2>{% trans "Oxirgi 7 kunlik faollik" %}</h2>
     </header>
     {% if week_has_data %}
-    <div class="ds-week-totals">
-      <span><b>{{ week_totals.tests }}</b> {% trans "test" %}</span>
-      <span><b>{{ week_totals.correct }}</b> {% trans "To‘g‘ri" %}</span>
-      <span><b>{{ week_totals.wrong }}</b> {% trans "Xato" %}</span>
-    </div>
-    <div class="ds-week" aria-label="{% trans 'Kunlik toʻgʻri va xato javoblar' %}">
-      {% for d in week_days %}
-      <div class="ds-week__day{% if d.is_today %} is-today{% endif %}">
-        <div class="ds-week__date"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></div>
-        <p class="ds-week__tests"><strong>{{ d.tests }}</strong> {% trans "test" %}</p>
-        <div class="ds-week__count"><span><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}</span><b>{{ d.correct }}</b></div>
-        <div class="ds-week__count"><span><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</span><b>{{ d.wrong }}</b></div>
+    <div class="ds-act-kpis">
+      <div class="ds-act-kpi">
+        <span class="ds-act-kpi__icon"><i class="ti ti-clock"></i></span>
+        <div><small>{% trans "Yechish vaqti" %}</small><b>{{ week_solving }}</b></div>
       </div>
-      {% endfor %}
+      <div class="ds-act-kpi">
+        <span class="ds-act-kpi__icon"><i class="ti ti-calendar-stats"></i></span>
+        <div><small>{% trans "Kunlik o‘rtacha" %}</small><b>{{ week_daily }}</b></div>
+      </div>
+      <div class="ds-act-kpi">
+        <span class="ds-act-kpi__icon"><i class="ti ti-file-check"></i></span>
+        <div><small>{% trans "Yechilgan testlar" %}</small><b>{{ week_totals.tests }}</b></div>
+      </div>
+      <div class="ds-act-kpi">
+        <span class="ds-act-kpi__icon"><i class="ti ti-target"></i></span>
+        <div><small>{% trans "Aniqlik" %}</small><b>{{ week_accuracy }}%</b>
+          <em><span class="is-ok">{{ week_totals.correct }}</span> {% trans "to‘g‘ri" %} · <span class="is-bad">{{ week_totals.wrong }}</span> {% trans "xato" %}</em></div>
+      </div>
     </div>
+    <figure class="ds-chart">
+      <figcaption class="ds-chart__cap">{% trans "Har kuni test yechishga sarflangan vaqt" %}</figcaption>
+      <div class="ds-chart__body">
+        <div class="ds-chart__grid" aria-hidden="true">
+          {% for t in week_ticks %}<span style="bottom:{{ t.bottom }}%"><em>{{ t.label }}</em></span>{% endfor %}
+        </div>
+        <div class="ds-chart__plot" role="list">
+          {% for d in week_days %}
+          <div class="ds-chart__col{% if d.is_today %} is-today{% endif %}" role="listitem" tabindex="0"
+               aria-label="{{ d.label }} {{ d.date|date:'d.m' }}: {{ d.duration }}, {{ d.tests }} {% trans 'test' %}, {{ d.correct }} {% trans 'To‘g‘ri' %}, {{ d.wrong }} {% trans 'Xato' %}">
+            <div class="ds-chart__track">
+              {% if d.solved %}
+              <span class="ds-chart__bar" style="height:{{ d.height }}%"><em>{{ d.short }}</em></span>
+              {% endif %}
+              <div class="ds-chart__tip" role="tooltip">
+                <b>{{ d.label }}, {{ d.date|date:"d.m" }}</b>
+                <span><i class="ti ti-clock"></i>{{ d.duration }}</span>
+                <span><i class="ti ti-file-check"></i>{{ d.tests }} {% trans "test" %}</span>
+                <span><i class="ds-dot ds-dot--ok"></i>{{ d.correct }} {% trans "to‘g‘ri" %} <i class="ds-dot ds-dot--bad"></i>{{ d.wrong }} {% trans "xato" %}</span>
+              </div>
+            </div>
+            <div class="ds-chart__day"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </figure>
     {% else %}
     <div class="ds-empty">
       <i class="ti ti-chart-bar"></i>

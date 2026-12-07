@@ -4685,3 +4685,57 @@ msgstr ""
 
 msgid "Mavzular bo‘yicha xatolar hozircha yo‘q."
 msgstr ""
+
+msgid "yechishga sarflandi"
+msgstr ""
+
+msgid "Har kuni test yechishga sarflangan vaqt (daqiqa)"
+msgstr ""
+
+msgid "Yechish vaqti"
+msgstr ""
+
+msgid "1 daqiqadan kam"
+msgstr ""
+
+msgid "Har kuni test yechishga sarflangan vaqt"
+msgstr ""
+
+msgid "30 daq"
+msgstr ""
+
+msgid "1 soat"
+msgstr ""
+
+msgid "2 soat"
+msgstr ""
+
+msgid "3 soat"
+msgstr ""
+
+msgid "4 soat"
+msgstr ""
+
+msgid "Kunlik o‘rtacha"
+msgstr ""
+
+msgid "Yechilgan testlar"
+msgstr ""
+
+msgid "<1 daq"
+msgstr ""
+
+#, python-format
+msgid "%(m)s daq"
+msgstr ""
+
+#, python-format
+msgid "%(h)s soat"
+msgstr ""
+
+#, python-format
+msgid "%(h)s s %(m)s daq"
+msgstr ""
+
+msgid "0"
+msgstr ""

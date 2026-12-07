@@ -403,9 +403,73 @@ def dashboard(request):
         "journey": journey.build(user),
         "news": unseen_carousel_posts(user),
         "countdown": exam_countdown.build(user),
-        **_student_stats(user),
+        **_with_solving(_student_stats(user), _week_solving(user)),
         "weak_topics": _weak_topics(user),
     })
+
+
+def _with_solving(stats, solving):
+    """Puts each day's solving time, and its bar height on the 0 … 4 hour scale, into the week of the stats."""
+    for day in stats["week_days"]:
+        seconds = solving["week_seconds"].get(day["date"], 0)
+        day["solved"] = seconds > 0
+        day["short"] = _short_duration(seconds)
+        day["duration"] = _format_duration(seconds) if seconds >= 60 else _("1 daqiqadan kam")
+        day["height"] = f"{max(1.5, min(seconds, WEEK_CHART_MAX) * 100 / WEEK_CHART_MAX):.2f}"
+    stats["week_has_data"] = stats["week_has_data"] or solving["week_solving_seconds"] > 0
+    totals = stats["week_totals"]
+    answered = totals["correct"] + totals["wrong"]
+    stats["week_accuracy"] = round(totals["correct"] * 100 / answered) if answered else 0
+    return {**stats, **solving}
+
+
+def _short_duration(seconds):
+    """45 daq · 1 s 20 daq · <1 daq — short enough to stand over a bar."""
+    minutes = int(seconds // 60)
+    if minutes < 1:
+        return _("<1 daq")
+    hours, minutes = divmod(minutes, 60)
+    if not hours:
+        return _("%(m)s daq") % {"m": minutes}
+    if not minutes:
+        return _("%(h)s soat") % {"h": hours}
+    return _("%(h)s s %(m)s daq") % {"h": hours, "m": minutes}
+
+
+WEEK_CHART_MAX = 4 * 3600  # the week chart's scale: 0 … 4 hours a day; a longer day fills the bar
+# Tick positions are strings: the template would print 12,50 in Uzbek, which CSS rejects.
+WEEK_CHART_TICKS = ((0, "0"), (30, "30 daq"), (60, "1 soat"), (120, "2 soat"), (180, "3 soat"), (240, "4 soat"))
+SOLVING_GAP_CAP = 180  # a longer pause between two answers counts as 3 minutes: the student had stepped away
+
+
+def _week_solving(user):
+    """Minutes the student really spent solving on each of the last 7 days: the time from the start of a test
+    (or the previous answer) to each answer, a pause capped at SOLVING_GAP_CAP. A test that was only opened,
+    or left open, adds nothing."""
+    today = timezone.localdate()
+    first = today - timezone.timedelta(days=6)
+    seconds = {first + timezone.timedelta(days=i): 0 for i in range(7)}
+    since = timezone.make_aware(timezone.datetime.combine(first, timezone.datetime.min.time()))
+    rows = (UserAnswer.objects
+            .filter(session__user=user, answered_at__gte=since, selected_answer__isnull=False)
+            .order_by("session_id", "answered_at")
+            .values_list("session_id", "answered_at", "session__started_at"))
+    previous = {}
+    for session_id, at, started in rows:
+        before = previous.get(session_id) or started or at
+        gap = max(0.0, (at - before).total_seconds())
+        day = timezone.localtime(at).date()
+        if day in seconds:
+            seconds[day] += min(gap, SOLVING_GAP_CAP)
+        previous[session_id] = at
+    total = sum(seconds.values())
+    return {
+        "week_seconds": seconds,
+        "week_solving": _format_duration(total) if total >= 60 or not total else _("1 daqiqadan kam"),
+        "week_daily": _short_duration(total / 7),
+        "week_solving_seconds": total,
+        "week_ticks": [{"label": _(label), "bottom": f"{m * 6000 / WEEK_CHART_MAX:.2f}"} for m, label in WEEK_CHART_TICKS],
+    }
 
 
 def _weak_topics(user):

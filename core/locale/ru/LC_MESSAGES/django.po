@@ -4931,3 +4931,57 @@ msgstr "Решено вопросов: %(a)s/%(n)s · %(p)s%% ошибок"
 
 msgid "Mavzular bo‘yicha xatolar hozircha yo‘q."
 msgstr "Ошибок по темам пока нет."
+
+msgid "yechishga sarflandi"
+msgstr "потрачено на решение"
+
+msgid "Har kuni test yechishga sarflangan vaqt (daqiqa)"
+msgstr "Время, потраченное на решение тестов по дням (минуты)"
+
+msgid "Yechish vaqti"
+msgstr "Время решения"
+
+msgid "1 daqiqadan kam"
+msgstr "меньше 1 минуты"
+
+msgid "Har kuni test yechishga sarflangan vaqt"
+msgstr "Время, потраченное на решение тестов по дням"
+
+msgid "30 daq"
+msgstr "30 мин"
+
+msgid "1 soat"
+msgstr "1 час"
+
+msgid "2 soat"
+msgstr "2 часа"
+
+msgid "3 soat"
+msgstr "3 часа"
+
+msgid "4 soat"
+msgstr "4 часа"
+
+msgid "Kunlik o‘rtacha"
+msgstr "В среднем за день"
+
+msgid "Yechilgan testlar"
+msgstr "Решено тестов"
+
+msgid "<1 daq"
+msgstr "<1 мин"
+
+#, python-format
+msgid "%(m)s daq"
+msgstr "%(m)s мин"
+
+#, python-format
+msgid "%(h)s soat"
+msgstr "%(h)s ч"
+
+#, python-format
+msgid "%(h)s s %(m)s daq"
+msgstr "%(h)s ч %(m)s мин"
+
+msgid "0"
+msgstr "0"
