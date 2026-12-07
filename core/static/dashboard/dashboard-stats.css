@@ -182,7 +182,6 @@
   .ds-kpis, .ds-grid { grid-template-columns: minmax(0, 1fr); } .ds-panel--wide { grid-column: auto; }
   .ds-hero { padding: 20px; }
 }
-@media (max-width: 1250px) { @media (max-width: 680px) { 
 /* Imtihonga yo‘l: one-line summary of the season journey, links to the full map. */
 .ds-journey {
   display: flex; align-items: center; gap: 18px; margin-bottom: 18px; padding: 16px 20px; border-radius: var(--ai-radius);
