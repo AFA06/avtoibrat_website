@@ -404,7 +404,17 @@ def dashboard(request):
         "news": unseen_carousel_posts(user),
         "countdown": exam_countdown.build(user),
         **_student_stats(user),
+        "weak_topics": _weak_topics(user),
     })
+
+
+def _weak_topics(user, limit=6):
+    """The topics (of Mavzulashtirilgan testlar) where the student's latest answers are wrong most often,
+    counting every test they solved: bilets, raqamli, marathon, topic tests …"""
+    topics = [t for g in topic_tests.page_groups(user) for t in g["topics"] if t["mistakes"]]
+    for t in topics:
+        t["error_rate"] = round(t["mistakes"] * 100 / t["attempted"])
+    return sorted(topics, key=lambda t: (-t["mistakes"], -t["error_rate"], t["number"]))[:limit]
 
 
 def _format_duration(seconds):

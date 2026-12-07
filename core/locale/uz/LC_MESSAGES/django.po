@@ -4675,3 +4675,13 @@ msgstr ""
 #: templates/team.html:58
 msgid "Birinchi darsga yoziling"
 msgstr ""
+
+msgid "Ko‘proq xato qilingan mavzular"
+msgstr ""
+
+#, python-format
+msgid "%(a)s/%(n)s ta savol yechilgan · %(p)s%% xato"
+msgstr ""
+
+msgid "Mavzular bo‘yicha xatolar hozircha yo‘q."
+msgstr ""

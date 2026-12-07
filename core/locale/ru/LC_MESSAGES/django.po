@@ -4921,3 +4921,13 @@ msgstr "Основатель школы, инструктор по вожден�
 #: templates/team.html:58
 msgid "Birinchi darsga yoziling"
 msgstr "Запишитесь на первое занятие"
+
+msgid "Ko‘proq xato qilingan mavzular"
+msgstr "Темы с наибольшим числом ошибок"
+
+#, python-format
+msgid "%(a)s/%(n)s ta savol yechilgan · %(p)s%% xato"
+msgstr "Решено вопросов: %(a)s/%(n)s · %(p)s%% ошибок"
+
+msgid "Mavzular bo‘yicha xatolar hozircha yo‘q."
+msgstr "Ошибок по темам пока нет."

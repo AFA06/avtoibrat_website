@@ -98,6 +98,22 @@
 .tp-card:where(:not(:has(.tp-card__progress))) { grid-template-columns: 44px minmax(0, 1fr) 18px; }
 .tp-card:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no empty cell after an odd count */
 .tp-card:hover { background: var(--tp-soft); }
+/* A topic pointed at from the dashboard: a light runs around its border, corner to corner. */
+@property --tp-spot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes tp-spot-run { to { --tp-spot: 360deg; } }
+@keyframes tp-spot-glow { 0%, 100% { background: var(--tp-surface); } 30%, 70% { background: var(--tp-soft); } }
+.tp-card.is-spotlight { position: relative; z-index: 1; animation: tp-spot-glow 4.2s ease-in-out; }
+.tp-card.is-spotlight::after {
+  content: ""; position: absolute; inset: 0; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--tp-spot), transparent 0 62%, var(--tp-brand) 82%, #fff 90%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: tp-spot-run 1.4s linear 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-card.is-spotlight { animation: none; background: var(--tp-soft); }
+  .tp-card.is-spotlight::after { animation: none; background: var(--tp-brand); }
+}
 .tp-card:focus-visible { outline: 2px solid var(--tp-brand); outline-offset: -2px; }
 .tp-card__num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--tp-brand-soft); color: var(--tp-brand); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .tp-card.is-done .tp-card__num { background: var(--tp-brand); color: #fff; font-size: 20px; }

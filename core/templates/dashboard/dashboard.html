@@ -146,6 +146,29 @@
   </section>
 
   <section class="ds-panel ds-panel--wide">
+    <header class="ds-panel__head"><h2>{% trans "Ko‘proq xato qilingan mavzular" %}</h2></header>
+    {% if weak_topics %}
+    <ul class="ds-list ds-topics">
+      {% for t in weak_topics %}
+      <li>
+        <a class="ds-topic" href="{% url 'mavzulashtirilgan' %}?focus={{ t.id }}">
+          <span class="ds-topic__num">{{ t.number }}</span>
+          <span class="ds-topic__main">
+            <span class="ds-weak__top"><strong>{{ t.name }}</strong><span>{% blocktrans with n=t.mistakes %}{{ n }} ta xato{% endblocktrans %}</span></span>
+            <span class="ds-meter"><span style="width:{{ t.error_rate }}%"></span></span>
+            <small>{% blocktrans with a=t.attempted n=t.total p=t.error_rate %}{{ a }}/{{ n }} ta savol yechilgan · {{ p }}% xato{% endblocktrans %}</small>
+          </span>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="ds-empty"><i class="ti ti-mood-smile"></i><p>{% trans "Mavzular bo‘yicha xatolar hozircha yo‘q." %}</p></div>
+    {% endif %}
+  </section>
+
+  <section class="ds-panel ds-panel--wide">
     <header class="ds-panel__head">
       <h2>{% trans "Oxirgi 7 kunlik faollik" %}</h2>
     </header>

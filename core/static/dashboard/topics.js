@@ -187,6 +187,21 @@
     });
   });
 
+  // From the dashboard («Ko‘proq xato qilingan mavzular»): ?focus=<topic id> scrolls to that topic and
+  // traces its border for a few seconds. It only points the topic out; the start sheet stays closed.
+  const focusId = new URLSearchParams(window.location.search).get("focus");
+  const focused = focusId && cards.find((card) => card.dataset.topicId === focusId);
+  if (focusId) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("focus");
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  }
+  if (focused) {
+    focused.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    focused.classList.add("is-spotlight");
+    setTimeout(() => focused.classList.remove("is-spotlight"), reduceMotion ? 3000 : 4200);
+  }
+
   // Coming back with the browser's Back button restores the page from cache with the sheet still open.
   window.addEventListener("pageshow", (event) => {
     if (event.persisted && sheet.open) {

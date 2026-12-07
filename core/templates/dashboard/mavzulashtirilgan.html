@@ -76,7 +76,7 @@
       {% for topic in group.topics %}
       <button type="button" class="tp-card{% if topic.percent == 100 %} is-done{% endif %}{% if topic.assigned %} is-task is-task-{{ topic.assigned.state }}{% endif %}"{% if topic.assigned %} data-task="{{ topic.assigned.state }}"{% endif %}
               data-name="{{ topic.name }}" data-total="{{ topic.total }}" data-learned="{{ topic.learned }}" data-mistakes="{{ topic.mistakes }}"
-              data-url="{% url 'start_mavzu_test' topic.id %}">
+              data-url="{% url 'start_mavzu_test' topic.id %}" data-topic-id="{{ topic.id }}">
         <span class="tp-card__num">{% if topic.percent == 100 %}<i class="ti ti-check" aria-hidden="true"></i>{% else %}{{ topic.number }}{% endif %}</span>
         <span class="tp-card__body">
           <span class="tp-card__name">{{ topic.name }}</span>

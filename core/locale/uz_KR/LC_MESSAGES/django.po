@@ -4931,3 +4931,13 @@ msgstr "Мактаб асосчиси, ҳайдовчилик инструкто
 #: templates/team.html:58
 msgid "Birinchi darsga yoziling"
 msgstr "Биринчи дарсга ёзилинг"
+
+msgid "Ko‘proq xato qilingan mavzular"
+msgstr "Кўпроқ хато қилинган мавзулар"
+
+#, python-format
+msgid "%(a)s/%(n)s ta savol yechilgan · %(p)s%% xato"
+msgstr "%(a)s/%(n)s та савол ечилган · %(p)s%% хато"
+
+msgid "Mavzular bo‘yicha xatolar hozircha yo‘q."
+msgstr "Мавзулар бўйича хатолар ҳозирча йўқ."
