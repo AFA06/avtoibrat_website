@@ -42823,7 +42823,7 @@
     "topic": "svetofor-ishoralari"
    },
    {
-    "uz": "2 Ushbu vaziyatda qaysi yo‘nalishda harakatlanishingiz mumkin?",
+    "uz": "Ushbu vaziyatda qaysi yo‘nalishda harakatlanishingiz mumkin?",
     "kr": "Ушбу вазиятда қайси йўналишда ҳаракатланишингиз мумкин?",
     "ru": "В каком из направлений Вам разрешено движение в изображенной ситуации?",
     "answers": [
@@ -43613,7 +43613,7 @@
   "questions": [
    {
     "uz": "Ko‘k rangli yalt-yalt etuvchi mayoqchalari va maxsus tovushli ishorasi yoqilgan maxsus transport vositasi chorrahani nechanchi bo‘lib kesib o‘tadi?",
-    "kr": "1 Кўк рангли ялт-ялт этувчи маёқчалари ва махсус товушли ишораси ёқилган махсус транспорт воситаси чорраҳани нечанчи бўлиб кесиб ўтади?",
+    "kr": "Кўк рангли ялт-ялт этувчи маёқчалари ва махсус товушли ишораси ёқилган махсус транспорт воситаси чорраҳани нечанчи бўлиб кесиб ўтади?",
     "ru": "Специальное транспортное средство с включенными синими проблесковыми маячками и специальным звуковым сигналом, проедет перекресток:",
     "answers": [
      {
@@ -45791,7 +45791,7 @@
    {
     "uz": "Qaysi avtomobil haydovchisi yo‘l berishi kerak?",
     "kr": "Қайси автомобиль ҳайдовчиси йўл бериши керак?",
-    "ru": "13 Какой водитель автомобиля должен уступить дорогу?",
+    "ru": "Какой водитель автомобиля должен уступить дорогу?",
     "answers": [
      {
       "uz": "Qizil avtomobil",
@@ -46431,8 +46431,8 @@
     "topic": "axborot-korsatkich-belgilari"
    },
    {
-    "uz": "9 Yondosh hududlardan yo‘lga chiqish joylarida yoki yo‘lning dala, o‘rmon yo‘llari va boshqa doimiy harakatlanish, o‘tib ketish uchun mo‘ljallanmagan yo‘llar bilan kesishgan (tutashgan) joylarida, ularning oldida tegishli belgilar o‘rnatilmagan bo‘lsa, bu belgilarning ta’siri yo‘qoladimi?",
-    "kr": "9 Ёндош ҳудудлардан йўлга чиқиш жойларида ёки йўлнинг дала, ўрмон йўллари ва бошқа доимий ҳаракатланиш, ўтиб кетиш учун мўлжалланмаган йўллар билан кесишган (туташган) жойларида, уларнинг олдида тегишли белгиллар ўрнатилмаган бўлса, бу белгилларнинг таъсири йўқоладими?",
+    "uz": "Yondosh hududlardan yo‘lga chiqish joylarida yoki yo‘lning dala, o‘rmon yo‘llari va boshqa doimiy harakatlanish, o‘tib ketish uchun mo‘ljallanmagan yo‘llar bilan kesishgan (tutashgan) joylarida, ularning oldida tegishli belgilar o‘rnatilmagan bo‘lsa, bu belgilarning ta’siri yo‘qoladimi?",
+    "kr": "Ёндош ҳудудлардан йўлга чиқиш жойларида ёки йўлнинг дала, ўрмон йўллари ва бошқа доимий ҳаракатланиш, ўтиб кетиш учун мўлжалланмаган йўллар билан кесишган (туташган) жойларида, уларнинг олдида тегишли белгиллар ўрнатилмаган бўлса, бу белгилларнинг таъсири йўқоладими?",
     "ru": "На выезда с прилегающих территорий или в местах пересечения (примыкания) дороги с полевыми, лесными и другими дорогами, не предназначенными для постоянного движения и проезда, если перед ними не установлены соответствующие знаки, утрачивается ли действие этих знаков?",
     "answers": [
      {
