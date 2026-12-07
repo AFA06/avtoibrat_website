@@ -4995,3 +4995,18 @@ msgstr "%(h)s с %(m)s дақ"
 
 msgid "0"
 msgstr "0"
+
+msgid "Javoblar"
+msgstr "Жавоблар"
+
+msgid "Hafta davomidagi to‘g‘ri va xato javoblar"
+msgstr "Ҳафта давомидаги тўғри ва хато жавоблар"
+
+msgid "aniqlik"
+msgstr "аниқлик"
+
+msgid "Kunlik javoblar"
+msgstr "Кунлик жавоблар"
+
+msgid "Har kuni berilgan to‘g‘ri va xato javoblar soni"
+msgstr "Ҳар куни берилган тўғри ва хато жавоблар сони"

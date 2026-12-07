@@ -4739,3 +4739,18 @@ msgstr ""
 
 msgid "0"
 msgstr ""
+
+msgid "Javoblar"
+msgstr ""
+
+msgid "Hafta davomidagi to‘g‘ri va xato javoblar"
+msgstr ""
+
+msgid "aniqlik"
+msgstr ""
+
+msgid "Kunlik javoblar"
+msgstr ""
+
+msgid "Har kuni berilgan to‘g‘ri va xato javoblar soni"
+msgstr ""

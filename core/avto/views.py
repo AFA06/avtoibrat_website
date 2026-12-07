@@ -409,17 +409,47 @@ def dashboard(request):
 
 
 def _with_solving(stats, solving):
-    """Puts each day's solving time, and its bar height on the 0 … 4 hour scale, into the week of the stats."""
-    for day in stats["week_days"]:
+    """The week charts: solving time per day (line, 0 … 4 hours), correct / wrong answers per day (stacked bars)
+    and of the whole week (donut). Positions are strings with a dot: the template would print 12,5 in Uzbek."""
+    days = stats["week_days"]
+    peak_answers = max([d["correct"] + d["wrong"] for d in days] + [1])
+    points = []
+    for i, day in enumerate(days):
         seconds = solving["week_seconds"].get(day["date"], 0)
+        level = min(seconds, WEEK_CHART_MAX) / WEEK_CHART_MAX
         day["solved"] = seconds > 0
         day["short"] = _short_duration(seconds)
         day["duration"] = _format_duration(seconds) if seconds >= 60 else _("1 daqiqadan kam")
-        day["height"] = f"{max(1.5, min(seconds, WEEK_CHART_MAX) * 100 / WEEK_CHART_MAX):.2f}"
+        day["x"] = f"{(i + 0.5) * 100 / len(days):.3f}"
+        day["y"] = f"{level * 100:.3f}"
+        day["ok_h"] = f"{day['correct'] * 100 / peak_answers:.2f}"
+        day["bad_h"] = f"{day['wrong'] * 100 / peak_answers:.2f}"
+        points.append(((i + 0.5) * 100, 200 - level * 200))
+    # A smooth line through the days (each curve's handles sit half-way between two days, so it never overshoots).
+    line = f"M{points[0][0]:.1f} {points[0][1]:.1f}"
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        mid = (x0 + x1) / 2
+        line += f" C{mid:.1f} {y0:.1f} {mid:.1f} {y1:.1f} {x1:.1f} {y1:.1f}"
+    stats["week_line"] = line
+    stats["week_area"] = f"{line} L{points[-1][0]:.1f} 200 L{points[0][0]:.1f} 200 Z"
+    stats["week_viewbox"] = f"0 0 {len(days) * 100} 200"
     stats["week_has_data"] = stats["week_has_data"] or solving["week_solving_seconds"] > 0
+
     totals = stats["week_totals"]
     answered = totals["correct"] + totals["wrong"]
     stats["week_accuracy"] = round(totals["correct"] * 100 / answered) if answered else 0
+    circumference = 2 * 3.14159 * 54
+    gap = 4 if totals["correct"] and totals["wrong"] else 0
+    ok_len = circumference * totals["correct"] / answered - gap if answered else 0
+    bad_len = circumference * totals["wrong"] / answered - gap if answered else 0
+    stats["week_donut"] = {
+        "c": f"{circumference:.2f}",
+        "ok": f"{max(ok_len, 0):.2f}",
+        "bad": f"{max(bad_len, 0):.2f}",
+        "bad_offset": f"{-(max(ok_len, 0) + gap):.2f}",
+        "answered": answered,
+    }
+    stats["week_peak_answers"] = peak_answers
     return {**stats, **solving}
 
 

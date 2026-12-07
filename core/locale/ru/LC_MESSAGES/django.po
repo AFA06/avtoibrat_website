@@ -4985,3 +4985,18 @@ msgstr "%(h)s ч %(m)s мин"
 
 msgid "0"
 msgstr "0"
+
+msgid "Javoblar"
+msgstr "Ответы"
+
+msgid "Hafta davomidagi to‘g‘ri va xato javoblar"
+msgstr "Верные и неверные ответы за неделю"
+
+msgid "aniqlik"
+msgstr "точность"
+
+msgid "Kunlik javoblar"
+msgstr "Ответы по дням"
+
+msgid "Har kuni berilgan to‘g‘ri va xato javoblar soni"
+msgstr "Число верных и неверных ответов за каждый день"
