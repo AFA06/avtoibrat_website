@@ -181,20 +181,20 @@ JAZZMIN_SETTINGS = {
     "site_brand": "",
 
     # Logo to use for your site, must be present in static files, used for brand on top left
-    "site_logo": "assets/images/logo-white.png",
+    "site_logo": "brand/logo-white.png",
 
     # Logo to use for your site, must be present in static files, used for login form logo (defaults to site_logo)
-    "login_logo": "assets/images/logo.png",
+    "login_logo": "brand/logo.png",
 
 
     # Logo to use for login form in dark themes (defaults to login_logo)
     "login_logo_dark": None,
 
     # CSS classes that are applied to the logo above
-    "site_logo_classes": "img-circle",
+    "site_logo_classes": "",
 
     # Relative path to a favicon for your site, will default to site_logo if absent (ideally 32x32 px)
-    "site_icon": "assets/images/favicon.png",
+    "site_icon": "brand/favicon.png",
 
     # Welcome text on the login screen
     "welcome_sign": "Hush kelibsiz AvtoIbrat.uz Super Dashboard Panelga",

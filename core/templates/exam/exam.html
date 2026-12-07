@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <title>{% trans "AvtoIbrat - Imtihon" %}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="shortcut icon" href="{% static 'assets_dashboard/images/favicon.png' %}">
+<link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
 <link rel="stylesheet" href="{% static 'assets_dashboard/css/icons.min.css' %}">
 <link rel="stylesheet" href="{% static 'exam/exam.css' %}">
 <link rel="stylesheet" href="{% static 'exam/driving-animation.css' %}">
@@ -17,13 +17,13 @@
 <body class="{% if practice %}exam--practice{% else %}exam--real{% if not answered_data %} exam--intro{% endif %}{% endif %}">
 
 <nav class="exam-panel-nav" aria-label="{% trans 'Menyu' %}">
-  <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}"><img class="exam-logo exam-logo--dark" src="{% static 'assets/images/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'assets/images/logo.png' %}" alt="AvtoIbrat"></a>
+  <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}"><img class="exam-logo exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat"></a>
   {% include "dashboard/_sidebar_nav.html" %}
 </nav>
 
 <header class="exam-header">
   <div class="exam-header__brand">
-    <img class="exam-logo exam-logo--dark" src="{% static 'assets/images/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'assets/images/logo.png' %}" alt="AvtoIbrat">
+    <img class="exam-logo exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat">
   </div>
   <div class="exam-header__actions">
     <div class="exam-counter" id="examCounter">{% trans "Savol" %} 1 / 1</div>
@@ -189,7 +189,7 @@
     explanationTitle: "{% trans 'Ustoz tushuntirishi' %}",
     defaultLanguage: "{{ default_language }}",
     explanationUrl: "{% url 'question_explanation' 0 %}",
-    logoUrl: "{% static 'assets/images/logo-white.png' %}",
+    logoUrl: "{% static 'brand/logo-white.png' %}",
     practice: {{ practice|yesno:"true,false" }},
     passingCorrect: {{ passing_correct|default:0|unlocalize }},
     pauseUrl: {% if session.can_pause %}"{% url 'pause_test' session.id %}"{% else %}null{% endif %},

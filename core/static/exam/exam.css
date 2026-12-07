@@ -1208,7 +1208,7 @@ img {
 [data-theme="light"] .exam--practice .exam-navcell { box-shadow: none; }
 [data-theme="light"] .exam--practice .exam-timer.exam-timer--danger,
 [data-theme="light"] .exam--practice .exam-iconbtn--danger i { color: #c0392b; }
-[data-theme="light"] .exam--practice .exam-noimage { --exam-logo: url("../assets/images/logo.png") !important; }
+[data-theme="light"] .exam--practice .exam-noimage { --exam-logo: url("../brand/logo.png") !important; }
 [data-theme="light"] .exam--practice .exam-navcell--current:not(.exam-navcell--correct):not(.exam-navcell--wrong) { color: var(--exam-accent); }
 
 /* ---------- Pause (marathon) ---------- */
