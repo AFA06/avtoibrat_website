@@ -12,6 +12,9 @@ of the range rather than at an edge. Questions are grouped by what they measure 
 tread, age …); inside each group they are dealt hardest-first in a snake order (1-2-2-1 …), so both parts get
 half of every group and the same mix of hard and easy questions. A final swap pass evens the average
 difficulty. The split only depends on the questions themselves, so a part stays the same between visits.
+
+The parts actually shown are the fixed lists of avtotest-begzod.uz (numeric_reference.py); the automatic
+split is only used when the bank has none of those questions.
 """
 from __future__ import annotations
 
@@ -219,8 +222,37 @@ def load_candidates() -> list[Candidate]:
     ]
 
 
+def _text_key(text: str) -> str:
+    text = (text or "").lower().replace("’", "‘").replace("'", "‘").replace("ʻ", "‘").replace("`", "‘")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def reference_parts(candidates: list[Candidate]) -> dict[int, list[NumericQuestion]]:
+    """The fixed parts of avtotest-begzod.uz (see numeric_reference), in their order; a text that is not in the
+    bank is skipped, and a text that occurs more than once means its oldest question."""
+    from .numeric_reference import PART_1, PART_2
+
+    by_text = {}
+    for c in sorted(candidates, key=lambda c: c.id):
+        by_text.setdefault(_text_key(c.text), c)
+    parts = {}
+    for number, texts in ((1, PART_1), (2, PART_2)):
+        parts[number] = []
+        for text in texts:
+            c = by_text.get(_text_key(text))
+            if c is None:
+                continue
+            q = classify(c)
+            parts[number].append(NumericQuestion(c.id, q.theme if q else "other", q.difficulty if q else 1.0))
+    return parts
+
+
 def build_parts() -> dict[int, list[NumericQuestion]]:
-    return split(select(load_candidates()))
+    candidates = load_candidates()
+    parts = reference_parts(candidates)
+    if any(parts.values()):
+        return parts
+    return split(select(candidates))  # a bank without those questions (tests): the automatic split
 
 
 def part_ids(number: int) -> list[int]:
