@@ -5020,3 +5020,12 @@ msgstr ""
 "Парол кўп марта нотўғри киритилди. Хавфсизлик учун ҳисоб вақтинча блокланди: "
 "%(hours)s соатдан кейин қайта уриниб кўринг ёки администраторга мурожаат "
 "қилинг."
+
+#: templates/dashboard/login.html
+msgid ""
+"Sahifa eskirib qolgan edi (boshqa oynada kirish yoki chiqish bo‘lgan). "
+"Iltimos, qaytadan kiriting."
+msgstr ""
+"Саҳифа эскириб қолган эди (бошқа ойнада кириш ёки чиқиш бўлган). "
+"Илтимос, қайтадан киритинг."
+

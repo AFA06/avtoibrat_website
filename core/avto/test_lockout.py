@@ -237,3 +237,27 @@ class AdminAlertTests(LockoutTestCase):
             self.assertEqual(self.client.get(reverse("security:index")).status_code, 302)
             self.client.post(reverse("security:unlock", args=[alert.pk]))
             self.assertGreater(lockout.locked_for("ali"), 0)
+
+
+class StaleFormTests(LockoutTestCase):
+    """A form opened before signing in or out in another tab carries an old token."""
+
+    def setUp(self):
+        super().setUp()
+        from django.test import Client
+        self.client = Client(enforce_csrf_checks=True)
+
+    def test_stale_login_form_goes_back_to_login_with_a_message(self):
+        self.client.get(reverse("login"))
+        response = self.client.post(reverse("login"), {
+            "role": "student", "username": PHONE, "password": "right-pass", legal.TERMS_FIELD: "1",
+            "csrfmiddlewaretoken": "x" * 64,
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("error=expired", response.url)
+        self.assertIn("role=student", response.url)
+        self.assertFalse(self.client.session.get("_auth_user_id"))  # nothing from the refused form is used
+        self.assertContains(self.client.get(response.url), "Sahifa eskirib qolgan edi")
+
+    def test_other_forms_are_still_refused(self):
+        self.assertEqual(self.client.post(reverse("contact"), {}).status_code, 403)

@@ -75,6 +75,11 @@
                         {% endwith %}
                     </div>
                 {% endif %}
+                {% if request.GET.error == "expired" %}
+                    <div class="login-alert login-alert--warning" role="alert">
+                        {% trans "Sahifa eskirib qolgan edi (boshqa oynada kirish yoki chiqish bo‘lgan). Iltimos, qaytadan kiriting." %}
+                    </div>
+                {% endif %}
                 {% if request.GET.error == "terms" %}
                     <div class="login-alert login-alert--warning" role="alert">
                         {% trans "Kirish uchun foydalanish shartlarini qabul qiling." %}

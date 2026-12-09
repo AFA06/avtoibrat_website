@@ -5010,3 +5010,12 @@ msgstr ""
 "Пароль введён неверно слишком много раз. В целях безопасности аккаунт "
 "временно заблокирован: попробуйте снова через %(hours)s ч. или обратитесь к "
 "администратору."
+
+#: templates/dashboard/login.html
+msgid ""
+"Sahifa eskirib qolgan edi (boshqa oynada kirish yoki chiqish bo‘lgan). "
+"Iltimos, qaytadan kiriting."
+msgstr ""
+"Страница устарела (в другой вкладке был выполнен вход или выход). "
+"Пожалуйста, войдите ещё раз."
+

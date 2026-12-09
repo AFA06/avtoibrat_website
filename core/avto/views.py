@@ -3,6 +3,7 @@ import json
 import mimetypes
 import os
 import re
+import logging
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -243,6 +244,27 @@ def _login_redirect(request, role, **params):
     if role == "staff" and (target := _staff_login_next(request)):
         params["next"] = target
     return redirect(f"{reverse('login')}?{urlencode(params)}")
+
+
+log = logging.getLogger("avto")
+
+
+def csrf_failure(request, reason=""):
+    """A form sent with an out-of-date security token (CSRF_FAILURE_VIEW).
+
+    On the login page this is usually harmless: the page was left open in one tab while someone signed
+    in or out in another tab (signing in renews the token). That form goes back to the login page with
+    a plain «the page was out of date, enter again»; nothing from the refused request is used. Every
+    other form keeps Django's refusal (403).
+    """
+    from django.views.csrf import csrf_failure as django_csrf_failure
+
+    log.info("CSRF refused %s: %s", request.path, reason)
+    if request.method == "POST" and request.path == reverse("login"):
+        role = request.POST.get("role")
+        params = {"error": "expired", "role": role if role in LOGIN_ROLES else "student"}
+        return redirect(f"{reverse('login')}?{urlencode(params)}")
+    return django_csrf_failure(request, reason=reason)
 
 
 @never_cache

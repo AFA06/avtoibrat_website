@@ -284,3 +284,6 @@ JAZZMIN_SETTINGS = {
 
 # The test opens in a full-screen frame of our own page (static/dashboard/examlaunch.js); other sites still cannot frame us.
 X_FRAME_OPTIONS = "SAMEORIGIN"
+
+# Out-of-date form tokens go back to the form with a plain message instead of a bare 403 page.
+CSRF_FAILURE_VIEW = "avto.views.csrf_failure"
