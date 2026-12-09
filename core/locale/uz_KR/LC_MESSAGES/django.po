@@ -5062,3 +5062,7 @@ msgstr "Алоқа ва манзил — Автоибрат автомактаб
 #: templates (SEO)
 msgid "Avtoibrat avtomaktabi bilan bog‘laning: telefon, Telegram, manzil va ish vaqti. Kursga yozilish uchun xabar qoldiring."
 msgstr "Автоибрат автомактаби билан боғланинг: телефон, Telegram, манзил ва иш вақти. Курсга ёзилиш учун хабар қолдиринг."
+
+#: templates/site/atlas/hero.html
+msgid "Avtomaktab Toshkent · prava olish"
+msgstr "Автомактаб Тошкент · права олиш"

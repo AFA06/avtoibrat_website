@@ -13,15 +13,15 @@
 .pass-layout{min-height:clamp(565px,82svh,900px);display:flex;flex-direction:column;justify-content:center;position:relative;padding-block:52px 100px}
 .locator,.chapter,.pass-base,.atlas .eyebrow{font:600 .8rem/1.5 Atlas,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .locator,.chapter{display:flex;align-items:center;gap:12px}.locator i,.chapter:before{content:"";width:26px;height:3px;background:#00b4a2}
-.pass h1{font:800 clamp(72px,8vw,139px)/.97 Atlas,sans-serif;letter-spacing:-.07em;margin:24px 0}
-.pass h1 span{display:block;overflow:hidden;padding:.02em .08em .08em 0}.pass h1 b,.pass h1 em{display:inline-block}
-.pass h1 em,.atlas h2 em{font:italic 1.06em/.98 Georgia,serif;letter-spacing:-.055em}
+.pass .pass-slogan{font:800 clamp(72px,8vw,139px)/.97 Atlas,sans-serif;letter-spacing:-.07em;margin:24px 0}
+.pass .pass-slogan span{display:block;overflow:hidden;padding:.02em .08em .08em 0}.pass .pass-slogan b,.pass .pass-slogan em{display:inline-block}
+.pass .pass-slogan em,.atlas h2 em{font:italic 1.06em/.98 Georgia,serif;letter-spacing:-.055em}
 .pass-actions p{font-size:18px;line-height:1.5;max-width:30ch;margin-bottom:24px}
 .atlas .btn{border-radius:3px}.atlas .primary,.atlas .btn--mark{background:#00b4a2;color:#08151b!important;font-weight:800;box-shadow:none}.quiet{margin-left:22px;text-underline-offset:6px}
 .pass-base{position:absolute;bottom:24px;left:clamp(20px,5vw,86px);right:clamp(20px,5vw,86px);border-top:1px solid #ffffff67;padding-top:17px;display:flex;align-items:center;justify-content:space-between;color:#ffffff}.pass-base a{text-decoration:none}.pass-base i{font:normal 20px Arial;margin-right:10px}.pass-base b{color:#00b4a2;margin-inline:6px}
 .atlas .foot:before{color:#e6eef3;content:"Avtoibrat.";letter-spacing:-.09em}.atlas .foot{background:#09161c}
 @media(max-width:960px){.atlas .top__nav{background:#09161c}.atlas .top__nav .btn{color:#08151b}}
-@media(max-width:650px){.atlas .top__inner{height:62px}.atlas-word{font-size:21px}.brand-path{width:23px;height:22px}.atlas .top__brand{gap:5px}.pass-layout{min-height:710px;justify-content:flex-start;padding-block:42px 96px}.pass-photo{inset:auto 0 0;height:61%;width:100%;object-position:center 70%}.pass-shade{background:linear-gradient(#09161c 0 38%,#071325e0 43%,transparent 65%,#050f1e85)}.pass h1{font-size:clamp(65px,16vw,96px);margin:16px 0}.pass-actions p{font-size:16px}.pass-base{font-size:10px}.locator{font-size:12px}.atlas .lang button{min-height:36px}}
+@media(max-width:650px){.atlas .top__inner{height:62px}.atlas-word{font-size:21px}.brand-path{width:23px;height:22px}.atlas .top__brand{gap:5px}.pass-layout{min-height:710px;justify-content:flex-start;padding-block:42px 96px}.pass-photo{inset:auto 0 0;height:61%;width:100%;object-position:center 70%}.pass-shade{background:linear-gradient(#09161c 0 38%,#071325e0 43%,transparent 65%,#050f1e85)}.pass .pass-slogan{font-size:clamp(65px,16vw,96px);margin:16px 0}.pass-actions p{font-size:16px}.pass-base{font-size:10px}.locator{font-size:12px}.atlas .lang button{min-height:36px}}
 .spread,.sign-school,.quiz-band,.progress-band,.map-story{padding-block:clamp(65px,7.6vw,128px)}
 .chapter{color:inherit;margin-bottom:32px!important;letter-spacing:.13em}.atlas h2{font-size:clamp(38px,4.5vw,76px);line-height:1.05;font-weight:650;letter-spacing:-.055em;text-wrap:balance}
 .lead-spread,.lesson-pair,.journey-layout,.practice{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,7vw,120px);align-items:center}
@@ -37,7 +37,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .atlas{--paper:#0d1f28;--ink:#f0f5f8;--ink-2:#cad2d6;--ink-3:#bec7cb;--surface:#132d3a;--rule:#4a575e}}
 .atlas .progress-band .link{color:#0c1d25!important}.enrollment .chapter{color:#0f242e}
 @media(max-width:800px){.map-sticky{position:static}.lead-spread,.lesson-pair,.journey-layout,.practice{grid-template-columns:1fr;gap:26px}.stage-list li{padding:20px 0}.route-images{height:155px}.chapter{margin-bottom:18px!important}.sign-grid details{padding:15px}.sign-grid img{max-width:100%}.atlas .top__tools>.btn{padding:0 12px}.practice img{max-height:350px;object-fit:cover}.lesson-film{margin-top:30px}.quiz-band h2+p{max-width:42ch}}
-@media(max-width:550px){.sign-grid{grid-template-columns:1fr}.sign-grid summary{grid-template-columns:64px 34px 1fr auto;align-items:center;gap:10px}.sign-grid img,.sign-grid span{grid-column:auto}.sign-grid img{width:58px;height:58px;margin:0}.sign-grid details{padding:12px}.pass-base{letter-spacing:.04em}.atlas .top__tools>.btn{padding:0}.atlas .lang button,.atlas .icon-btn{min-height:42px}.quiz-prompt img{width:66px;height:66px}.quiz h3{font-size:20px}.atlas .foot:before{margin-inline:20px}.atlas .pass h1{font-size:clamp(58px,15.7vw,85px)}}
+@media(max-width:550px){.sign-grid{grid-template-columns:1fr}.sign-grid summary{grid-template-columns:64px 34px 1fr auto;align-items:center;gap:10px}.sign-grid img,.sign-grid span{grid-column:auto}.sign-grid img{width:58px;height:58px;margin:0}.sign-grid details{padding:12px}.pass-base{letter-spacing:.04em}.atlas .top__tools>.btn{padding:0}.atlas .lang button,.atlas .icon-btn{min-height:42px}.quiz-prompt img{width:66px;height:66px}.quiz h3{font-size:20px}.atlas .foot:before{margin-inline:20px}.atlas .pass .pass-slogan{font-size:clamp(58px,15.7vw,85px)}}
 @media(prefers-reduced-motion:reduce){.atlas *, .atlas *:before,.atlas *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:551px) and (max-width:800px){
   .practice{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:28px}

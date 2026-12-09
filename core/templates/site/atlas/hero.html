@@ -4,8 +4,8 @@
   <div class="drive-view" data-car="{% static 'site/drive/gentra.glb' %}" aria-hidden="true"></div>
   <div class="pass-shade"></div>
   <div class="wrap pass-layout">
-    <div class="locator"><i></i>{% trans "Toshkentdagi haydovchilik maktabi" %}</div>
-    <h1 id="pass-title"><span><b>{% trans "Ochiq" %}</b></span><span><em>{% trans "yo‘llarga." %}</em></span></h1>
+    <h1 class="locator" id="pass-title"><i></i>{% trans "Avtomaktab Toshkent · prava olish" %}</h1>
+    <p class="pass-slogan"><span><b>{% trans "Ochiq" %}</b></span><span><em>{% trans "yo‘llarga." %}</em></span></p>
     <div class="pass-actions"><p>{{ school.l_headline|default:_("Ishonchli haydovchi bo‘lishni biz bilan boshlang") }}</p>
     <a class="btn primary" href="#apply">{% trans "Kursga yozilish" %}</a> <a class="quiet" href="#courses">{% trans "Kurslar" %}</a></div>
     <div class="pass-base"><a href="#about"><i aria-hidden="true">↓</i> {% trans "Maktab bilan tanishing" %}</a><span>TOSHKENT <b> / </b> UZ</span></div>

@@ -43,7 +43,7 @@
     const intro = gsap.timeline({defaults:{ease:'power3.out'}});
     intro.from('.top__inner',{y:-8,duration:.38})
       .from('.pass-photo',{scale:1.055,duration:1.25},0)
-      .from('.pass h1 b,.pass h1 em',{yPercent:110,stagger:.09,duration:.72},.06)
+      .from('.pass .pass-slogan b,.pass .pass-slogan em',{yPercent:110,stagger:.09,duration:.72},.06)
       .from('.pass-actions',{y:10,opacity:.55,duration:.5},.32)
       .from('.pass-base',{clipPath:'inset(0 85% 0 0)',duration:.75},.24);
     gsap.from('.lesson-film img',{scale:1.075,scrollTrigger:{trigger:'.lesson-film',start:'top bottom',end:'bottom center',scrub:true}});

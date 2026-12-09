@@ -5052,3 +5052,7 @@ msgstr "Контакты и адрес — автошкола Автоибрат
 #: templates (SEO)
 msgid "Avtoibrat avtomaktabi bilan bog‘laning: telefon, Telegram, manzil va ish vaqti. Kursga yozilish uchun xabar qoldiring."
 msgstr "Свяжитесь с автошколой Автоибрат: телефон, Telegram, адрес и часы работы. Оставьте заявку на курс."
+
+#: templates/site/atlas/hero.html
+msgid "Avtomaktab Toshkent · prava olish"
+msgstr "Автошкола Ташкент · права"

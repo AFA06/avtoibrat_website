@@ -21,7 +21,7 @@
 .driving .pass-layout[hidden]{display:none}
 @media(max-width:700px){
  .drive-links{top:12px;right:5%}.drive-links a{font-size:12px;padding:8px;min-height:36px}
- .driving .pass-layout{padding-top:70px}.driving .pass h1{font-size:clamp(42px,11vw,70px);margin:9px 0}
+ .driving .pass-layout{padding-top:70px}.driving .pass .pass-slogan{font-size:clamp(42px,11vw,70px);margin:9px 0}
  .driving .pass-actions p{margin-bottom:10px;max-width:30ch;font-size:15px}
  .driving .pass-actions .btn,.driving .pass-actions .quiet{min-height:40px}
  .scene-copy{top:74px;transform:none;width:88%}.scene-copy h2{font-size:36px;margin-bottom:12px}
@@ -41,7 +41,7 @@
 @media(max-width:700px){.yard-pedals kbd{display:none}.yard-bar{flex-wrap:wrap}.yard-bar button{font-size:13px}}
 @media(min-width:701px) and (max-width:900px) and (orientation:portrait){
   .pass.driving .pass-layout {justify-content:flex-start; padding-top:80px}
-  .pass.driving h1 {font-size:clamp(54px,8vw,70px);margin:12px 0}
+  .pass.driving .pass-slogan {font-size:clamp(54px,8vw,70px);margin:12px 0}
   .pass.driving .pass-shade {background:linear-gradient(180deg,#091930d9,#09193070 35%,transparent 54%,transparent 76%,#091930a3)}
   .pass.driving .scene-copy {top:82px;transform:none;width:80%}
 }
