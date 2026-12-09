@@ -1,0 +1,72 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <header class="sd-head">
+    <div><h1>Xavfsizlik</h1><p>Parolni {{ rules.attempts }} marta noto‘g‘ri kiritgani uchun bloklangan hisoblar. Har bir bloklash shu yerga yoziladi.</p></div>
+  </header>
+
+  <section class="sd-stats sd-stats--4">
+    <div class="sd-stat"><i class="fas fa-lock sd-ico sd-ico--blue"></i><div><span>Hozir bloklangan</span><b>{{ active_count }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-bell sd-ico sd-ico--green"></i><div><span>Yangi xabarlar</span><b>{{ unseen_ids|length }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-list sd-ico sd-ico--blue"></i><div><span>Jami bloklashlar</span><b>{{ alerts|length }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-key sd-ico sd-ico--green"></i><div><span>Qoida</span><b>{{ rules.attempts }} xato</b><small class="sd-muted">{{ rules.steps|join:" → " }}</small></div></div>
+  </section>
+
+  <section class="sd-panel sd-card">
+    {% if alerts %}
+    <table class="sd-table">
+      <thead>
+        <tr><th>Hisob</th><th>Qachon</th><th>IP manzil</th><th>Blok</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for a in alerts %}
+        <tr>
+          <td>
+            <span class="sd-person">
+              <span class="sd-avatar"><i class="fas fa-user"></i></span>
+              <span>
+                <b>{% if a.user %}{{ a.user.get_full_name|default:a.username }}{% else %}{{ a.username }}{% endif %}</b>
+                {% if a.pk in unseen_ids %} <span class="sd-status is-red">Yangi</span>{% endif %}
+                <small>
+                  {% if a.user.is_superuser %}Administrator{% elif a.user.is_staff %}O‘qituvchi{% elif a.user %}Talaba{% else %}O‘chirilgan hisob{% endif %}
+                  {% if a.user.phone %} · +998 {{ a.user.phone }}{% endif %}
+                </small>
+              </span>
+            </span>
+          </td>
+          <td>{{ a.created_at|date:"d.m.Y H:i" }}<small class="sd-muted d-block">{{ a.attempts }} marta noto‘g‘ri parol{% if a.level > 1 %} · {{ a.level }}-marta bloklandi{% endif %}</small></td>
+          <td class="sd-mono">{{ a.ip_address|default:"—" }}</td>
+          <td>
+            {% if a.active %}<span class="sd-status is-red">Bloklangan</span><small class="sd-muted d-block">{{ a.locked_until|date:"d.m.Y H:i" }} gacha</small>
+            {% elif a.unlocked_at %}<span class="sd-status is-green">Blokdan chiqarilgan</span><small class="sd-muted d-block">{{ a.unlocked_at|date:"d.m.Y H:i" }}{% if a.unlocked_by %} · {{ a.unlocked_by }}{% endif %}</small>
+            {% else %}<span class="sd-status">Tugagan</span><small class="sd-muted d-block">{{ a.locked_until|date:"d.m.Y H:i" }}</small>{% endif %}
+          </td>
+          <td class="sd-row-actions">
+            {% if a.active %}
+            <form method="post" action="{% url 'security:unlock' a.pk %}">
+              {% csrf_token %}<button type="submit" class="sd-btn sd-btn--ghost"><i class="fas fa-unlock"></i> Blokdan chiqarish</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="sd-muted">Hozircha hech kim bloklanmagan.</p>
+    {% endif %}
+  </section>
+
+  <section class="sd-panel sd-card">
+    <h2>Qanday ishlaydi?</h2>
+    <p class="sd-muted">Bir soat ichida parol {{ rules.attempts }} marta noto‘g‘ri kiritilsa, hisob bloklanadi: birinchi marta 15 daqiqaga, keyingisida 1 soatga, so‘ng 24 soatga.
+      Blok paytida to‘g‘ri parol ham qabul qilinmaydi, shuning uchun parolni topib bo‘lmaydi. Hisob o‘zi tanish bo‘lsa (talaba parolini unutgan), «Blokdan chiqarish»ni bosing.
+      Notanish IP manzil ko‘p marta takrorlansa — bu begona odam parolni topishga urinayotgani belgisi: talabaning parolini yangilang.
+      Bundan tashqari bir manzildan juda ko‘p urinish bo‘lsa, server uni avtomatik 1 soatga to‘liq to‘sib qo‘yadi.</p>
+  </section>
+</div></div>
+{% endblock %}

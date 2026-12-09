@@ -5010,3 +5010,13 @@ msgstr "Кунлик жавоблар"
 
 msgid "Har kuni berilgan to‘g‘ri va xato javoblar soni"
 msgstr "Ҳар куни берилган тўғри ва хато жавоблар сони"
+
+#: templates/dashboard/login.html
+msgid ""
+"Parol ko‘p marta noto‘g‘ri kiritildi. Xavfsizlik uchun hisob vaqtincha "
+"bloklandi: %(hours)s soatdan keyin qayta urinib ko‘ring yoki administratorga "
+"murojaat qiling."
+msgstr ""
+"Парол кўп марта нотўғри киритилди. Хавфсизлик учун ҳисоб вақтинча блокланди: "
+"%(hours)s соатдан кейин қайта уриниб кўринг ёки администраторга мурожаат "
+"қилинг."

@@ -1153,6 +1153,29 @@ class LoginLock(models.Model):
         return self.username
 
 
+class LoginBlockAlert(models.Model):
+    """One lock caused by wrong passwords, shown to the admin («Xavfsizlik»). Kept after the lock ends."""
+    username = models.CharField(max_length=150, db_index=True)
+    user = models.ForeignKey("User", null=True, blank=True, on_delete=models.SET_NULL, related_name="block_alerts")
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    attempts = models.PositiveSmallIntegerField(default=3)
+    level = models.PositiveSmallIntegerField(default=1, help_text="1 = first lock in a row, 2 = second …")
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    locked_until = models.DateTimeField()
+    seen = models.BooleanField(default=False, db_index=True)
+    unlocked_at = models.DateTimeField(null=True, blank=True)
+    unlocked_by = models.ForeignKey(
+        "User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Bloklash haqida xabar"
+        verbose_name_plural = "Bloklash haqida xabarlar"
+
+    def __str__(self):
+        return f"{self.username} {self.created_at:%Y-%m-%d %H:%M}"
+
+
 class StatisticsReset(models.Model):
     """Written when a student clears their statistics, so the teacher can see that history was wiped."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="statistics_resets")

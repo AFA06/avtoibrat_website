@@ -5000,3 +5000,13 @@ msgstr "Ответы по дням"
 
 msgid "Har kuni berilgan to‘g‘ri va xato javoblar soni"
 msgstr "Число верных и неверных ответов за каждый день"
+
+#: templates/dashboard/login.html
+msgid ""
+"Parol ko‘p marta noto‘g‘ri kiritildi. Xavfsizlik uchun hisob vaqtincha "
+"bloklandi: %(hours)s soatdan keyin qayta urinib ko‘ring yoki administratorga "
+"murojaat qiling."
+msgstr ""
+"Пароль введён неверно слишком много раз. В целях безопасности аккаунт "
+"временно заблокирован: попробуйте снова через %(hours)s ч. или обратитесь к "
+"администратору."

@@ -65,7 +65,14 @@
                 {% endif %}
                 {% if request.GET.error == "locked" %}
                     <div class="login-alert login-alert--danger" role="alert">
-                        {% blocktrans with minutes=request.GET.minutes|default:"5" %}Parol ko‘p marta noto‘g‘ri kiritildi. Xavfsizlik uchun hisob vaqtincha bloklandi: {{ minutes }} daqiqadan keyin qayta urinib ko‘ring.{% endblocktrans %}
+                        {% with wait=request.GET.minutes|default:"15"|add:0 %}
+                        {% if wait > 60 %}
+                            {% widthratio wait 60 1 as hours %}
+                            {% blocktrans %}Parol ko‘p marta noto‘g‘ri kiritildi. Xavfsizlik uchun hisob vaqtincha bloklandi: {{ hours }} soatdan keyin qayta urinib ko‘ring yoki administratorga murojaat qiling.{% endblocktrans %}
+                        {% else %}
+                            {% blocktrans with minutes=wait %}Parol ko‘p marta noto‘g‘ri kiritildi. Xavfsizlik uchun hisob vaqtincha bloklandi: {{ minutes }} daqiqadan keyin qayta urinib ko‘ring.{% endblocktrans %}
+                        {% endif %}
+                        {% endwith %}
                     </div>
                 {% endif %}
                 {% if request.GET.error == "terms" %}

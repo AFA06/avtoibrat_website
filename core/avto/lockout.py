@@ -1,8 +1,12 @@
-"""Locks an account after repeated wrong passwords.
+"""Locks an account after repeated wrong passwords and tells the admin.
 
-4 wrong passwords within an hour lock the account for 5 minutes; failing again after a lock makes the
-next lock longer (15 minutes, then 1 hour at most). A correct password clears the count, and a day
-without failures forgets earlier locks.
+3 wrong passwords within an hour lock the account for 15 minutes; failing again after a lock makes the
+next lock longer (1 hour, then 24 hours at most). A correct password clears the count, and a quiet
+day after the last lock ended forgets earlier locks. Every lock is written to `LoginBlockAlert`, which the admin sees
+in the panel («Xavfsizlik», red badge) with the address it came from, and can lift early.
+
+Locks never last forever on purpose: anyone who knows a student's phone number could otherwise
+shut that student out for good by typing wrong passwords.
 
 Locks are per account, never per IP: students share school computers behind one address, and an IP
 lock would shut out a whole classroom. While an account is locked even the right password is refused,
@@ -18,9 +22,9 @@ from django.db import transaction
 from django.dispatch import receiver
 from django.utils import timezone
 
-MAX_FAILURES = 4
+MAX_FAILURES = 3
 FAILURE_WINDOW = timedelta(hours=1)  # failures older than this no longer count
-LOCK_STEPS = (timedelta(minutes=5), timedelta(minutes=15), timedelta(hours=1))
+LOCK_STEPS = (timedelta(minutes=15), timedelta(hours=1), timedelta(hours=24))
 FORGET_AFTER = timedelta(days=1)  # a quiet day resets the lock level
 
 
@@ -42,9 +46,18 @@ def minutes_left(username):
     return math.ceil(locked_for(username) / 60)
 
 
-def record_failure(username):
-    """Count one wrong password; lock the account when the limit is reached."""
-    from .models import LoginLock
+def client_ip(request):
+    """The visitor's address. nginx puts it in X-Real-IP (always overwriting what the browser sent);
+    without nginx in front (tests, local runs) it is REMOTE_ADDR."""
+    if request is None:
+        return None
+    ip = (request.META.get("HTTP_X_REAL_IP") or request.META.get("REMOTE_ADDR") or "").strip()
+    return ip or None
+
+
+def record_failure(username, ip=None):
+    """Count one wrong password; lock the account (and alert the admin) when the limit is reached."""
+    from .models import LoginBlockAlert, LoginLock
 
     from django.contrib.auth import get_user_model
 
@@ -57,23 +70,49 @@ def record_failure(username):
         lock, _ = LoginLock.objects.select_for_update().get_or_create(username=key)
         if lock.locked_until and lock.locked_until > now:
             return  # attempts during a lock are refused anyway; they don't stretch it
-        if lock.last_failure and now - lock.last_failure > FORGET_AFTER:
+        # The quiet day counts from the end of the last lock, not from the last guess: otherwise a
+        # 24-hour lock would itself be the «quiet day» and the next round would start at 15 minutes again.
+        quiet_since = max(filter(None, [lock.last_failure, lock.locked_until]), default=None)
+        if quiet_since and now - quiet_since > FORGET_AFTER:
             lock.level = 0
         if not lock.last_failure or now - lock.last_failure > FAILURE_WINDOW:
             lock.failures = 0
         lock.failures += 1
         lock.last_failure = now
-        if lock.failures >= MAX_FAILURES:
+        locked_now = lock.failures >= MAX_FAILURES
+        if locked_now:
             lock.locked_until = now + LOCK_STEPS[min(lock.level, len(LOCK_STEPS) - 1)]
             lock.level += 1
             lock.failures = 0
         lock.save()
+        if locked_now:
+            account = get_user_model().objects.filter(username__iexact=key).first()
+            LoginBlockAlert.objects.create(
+                username=key, user=account, ip_address=ip, attempts=MAX_FAILURES,
+                level=lock.level, locked_until=lock.locked_until,
+            )
 
 
 def clear(username):
     from .models import LoginLock
 
     LoginLock.objects.filter(username=_key(username)).delete()
+
+
+def unlock(username, by=None):
+    """The admin lifts a lock early: the account may sign in again right away."""
+    from .models import LoginBlockAlert
+
+    clear(username)
+    LoginBlockAlert.objects.filter(
+        username=_key(username), unlocked_at__isnull=True, locked_until__gt=timezone.now(),
+    ).update(unlocked_at=timezone.now(), unlocked_by=by, seen=True)
+
+
+def unseen_alerts():
+    from .models import LoginBlockAlert
+
+    return LoginBlockAlert.objects.filter(seen=False).count()
 
 
 class LockoutBackend(ModelBackend):
@@ -110,4 +149,4 @@ class LockoutBackend(ModelBackend):
 def _count_failure(sender, credentials, request=None, **kwargs):
     if getattr(request, "inactive_account", False):
         return
-    record_failure(credentials.get("username"))
+    record_failure(credentials.get("username"), ip=client_ip(request))

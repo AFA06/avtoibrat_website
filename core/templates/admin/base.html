@@ -107,6 +107,11 @@
           </a>
         </li>
         <li class="nav-item">
+          <a href="{% url 'security:index' %}" class="nav-link {% if '/admin/security/' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-shield-alt"></i><p>Xavfsizlik{% if security_unseen %} <span class="badge badge-danger right" title="Yangi bloklashlar">{{ security_unseen }}</span>{% endif %}</p>
+          </a>
+        </li>
+        <li class="nav-item">
           <a href="{% url 'backup:index' %}" class="nav-link {% if '/admin/backup/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-database"></i><p>Zaxira nusxa</p>
           </a>

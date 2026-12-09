@@ -8,4 +8,10 @@ def staff_permissions(request):
     user = getattr(request, "user", None)
     if not (user and user.is_authenticated and user.is_staff):
         return {}
-    return {"can": SimpleLazyObject(lambda: permissions_for(user))}
+    context = {"can": SimpleLazyObject(lambda: permissions_for(user))}
+    if user.is_superuser:
+        from .lockout import unseen_alerts
+
+        # Red badge on «Xavfsizlik»: accounts locked after wrong passwords that the admin has not looked at.
+        context["security_unseen"] = SimpleLazyObject(unseen_alerts)
+    return context

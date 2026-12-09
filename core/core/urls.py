@@ -39,6 +39,7 @@ urlpatterns = [
     path('admin/monitoring/', include('avto.monitoring_urls')),
     path('admin/teachers/', include('avto.teacher_urls')),
     path('admin/backup/', include('avto.backup_urls')),
+    path('admin/security/', include('avto.security_urls')),
     path('admin/express/', include('avto.express_urls')),
     path('admin/assignments/', include('avto.assignment_urls')),
     path('admin/news/', include('avto.news_admin_urls')),

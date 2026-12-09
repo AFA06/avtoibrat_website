@@ -284,7 +284,7 @@ def _register_device(request, user, device_id):
     UserDevice.objects.create(
         user=user, device_id=device_id,
         user_agent=request.META.get("HTTP_USER_AGENT", "")[:500],
-        ip_address=request.META.get("REMOTE_ADDR") or "0.0.0.0",
+        ip_address=lockout.client_ip(request) or "0.0.0.0",
     )
     return True
 

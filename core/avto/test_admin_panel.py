@@ -27,8 +27,8 @@ class AdminPanelTests(TestCase):
             "admin:index", "students:list", "groups:list", "express:list", "assignments:list",
             "questions:list", "lectures:list", "signs:list", "monitoring:overview", "teachers:list", "admin_leaderboard",
         )
-        # The owner also posts news (Yangiliklar), edits the public site (Sayt kontenti) and downloads backups (Zaxira nusxa).
-        expected = [reverse(name) for name in sections] + [reverse("news_admin:list"), reverse("exam_dates:list"), reverse("website:overview"), reverse("backup:index")]
+        # The owner also posts news (Yangiliklar), edits the public site (Sayt kontenti), sees locked logins (Xavfsizlik) and downloads backups (Zaxira nusxa).
+        expected = [reverse(name) for name in sections] + [reverse("news_admin:list"), reverse("exam_dates:list"), reverse("website:overview"), reverse("security:index"), reverse("backup:index")]
         for url in expected[:-2]:
             with self.subTest(url=url):
                 response = self.client.get(url)
