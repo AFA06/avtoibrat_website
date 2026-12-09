@@ -166,8 +166,8 @@
         <div><small>{% trans "Kunlik o‘rtacha" %}</small><b>{{ week_daily }}</b></div>
       </div>
       <div class="ds-act-kpi">
-        <span class="ds-act-kpi__icon"><i class="ti ti-file-check"></i></span>
-        <div><small>{% trans "Yechilgan testlar" %}</small><b>{{ week_totals.tests }}</b></div>
+        <span class="ds-act-kpi__icon"><i class="ti ti-list-check"></i></span>
+        <div><small>{% trans "Yechilgan savollar" %}</small><b>{{ week_totals.questions }}</b></div>
       </div>
       <div class="ds-act-kpi">
         <span class="ds-act-kpi__icon"><i class="ti ti-target"></i></span>
@@ -175,98 +175,57 @@
           <em><span class="is-ok">{{ week_totals.correct }}</span> {% trans "to‘g‘ri" %} · <span class="is-bad">{{ week_totals.wrong }}</span> {% trans "xato" %}</em></div>
       </div>
     </div>
-    <div class="ds-viz">
-      <figure class="ds-card ds-card--time">
-        <figcaption class="ds-card__head">
-          <span><b>{% trans "Yechish vaqti" %}</b><small>{% trans "Har kuni test yechishga sarflangan vaqt" %}</small></span>
-          <em>{{ week_solving }}</em>
-        </figcaption>
-        <div class="ds-line">
-          <div class="ds-line__grid" aria-hidden="true">
-            {% for t in week_ticks %}<span style="bottom:{{ t.bottom }}%"><em>{{ t.label }}</em></span>{% endfor %}
-          </div>
-          <div class="ds-line__plot">
-            <svg class="ds-line__svg" viewBox="{{ week_viewbox }}" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="dsLineFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="var(--ai-brand, #0f9d6e)" stop-opacity=".38"/>
-                  <stop offset="1" stop-color="var(--ai-brand, #0f9d6e)" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path class="ds-line__area" d="{{ week_area }}" fill="url(#dsLineFill)"/>
-              <path class="ds-line__path" d="{{ week_line }}" vector-effect="non-scaling-stroke"/>
-            </svg>
-            {% for d in week_days %}
-            <div class="ds-line__col{% if d.is_today %} is-today{% endif %}" style="left:{{ d.x }}%" tabindex="0"
-                 aria-label="{{ d.label }} {{ d.date|date:'d.m' }}: {{ d.duration }}, {{ d.tests }} {% trans 'test' %}">
-              <span class="ds-line__guide"></span>
-              <span class="ds-line__dot{% if not d.solved %} is-zero{% endif %}" style="bottom:{{ d.y }}%"></span>
-              {% if d.solved %}<span class="ds-line__val" style="bottom:{{ d.y }}%">{{ d.short }}</span>{% endif %}
-              <div class="ds-tip" role="tooltip">
-                <b>{{ d.label }}, {{ d.date|date:"d.m" }}</b>
-                <span><i class="ti ti-clock"></i>{{ d.duration }}</span>
-                <span><i class="ti ti-file-check"></i>{{ d.tests }} {% trans "test" %}</span>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-          <div class="ds-days" aria-hidden="true">
-            {% for d in week_days %}<span class="{% if d.is_today %}is-today{% endif %}"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></span>{% endfor %}
-          </div>
-        </div>
-      </figure>
-
-      <figure class="ds-card ds-card--donut">
-        <figcaption class="ds-card__head">
-          <span><b>{% trans "Javoblar" %}</b><small>{% trans "Hafta davomidagi to‘g‘ri va xato javoblar" %}</small></span>
-        </figcaption>
-        <div class="ds-ring">
-          <svg viewBox="0 0 140 140" aria-hidden="true">
-            <circle class="ds-ring__track" cx="70" cy="70" r="54"/>
-            {% if week_donut.answered %}
-            <circle class="ds-ring__ok" cx="70" cy="70" r="54" stroke-dasharray="{{ week_donut.ok }} {{ week_donut.c }}"/>
-            <circle class="ds-ring__bad" cx="70" cy="70" r="54" stroke-dasharray="{{ week_donut.bad }} {{ week_donut.c }}" stroke-dashoffset="{{ week_donut.bad_offset }}"/>
-            {% endif %}
-          </svg>
-          <div class="ds-ring__center"><b>{{ week_accuracy }}%</b><small>{% trans "aniqlik" %}</small></div>
-        </div>
-        <ul class="ds-legend">
-          <li><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}<b>{{ week_totals.correct }}</b></li>
-          <li><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}<b>{{ week_totals.wrong }}</b></li>
+    <figure class="ds-card ds-card--week">
+      <figcaption class="ds-card__head">
+        <span><b>{% trans "Kunlik natijalar" %}</b><small>{% trans "Har kuni yechilgan savollar, xatolar va sarflangan vaqt" %}</small></span>
+        <ul class="ds-legend ds-legend--inline">
+          <li><i class="ds-dot ds-dot--all"></i>{% trans "Yechilgan savollar" %}</li>
+          <li><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</li>
         </ul>
-      </figure>
-
-      <figure class="ds-card ds-card--bars">
-        <figcaption class="ds-card__head">
-          <span><b>{% trans "Kunlik javoblar" %}</b><small>{% trans "Har kuni berilgan to‘g‘ri va xato javoblar soni" %}</small></span>
-          <ul class="ds-legend ds-legend--inline">
-            <li><i class="ds-dot ds-dot--ok"></i>{% trans "To‘g‘ri" %}</li>
-            <li><i class="ds-dot ds-dot--bad"></i>{% trans "Xato" %}</li>
-          </ul>
-        </figcaption>
-        <div class="ds-bars">
+      </figcaption>
+      <div class="ds-line">
+        <div class="ds-line__grid" aria-hidden="true">
+          {% for t in week_ticks %}<span style="bottom:{{ t.bottom }}%"><em>{{ t.label }}</em></span>{% endfor %}
+        </div>
+        <div class="ds-line__plot">
+          <svg class="ds-line__svg" viewBox="{{ week_viewbox }}" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dsLineFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--ai-brand, #0f9d6e)" stop-opacity=".30"/>
+                <stop offset="1" stop-color="var(--ai-brand, #0f9d6e)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="ds-line__area" d="{{ week_area }}" fill="url(#dsLineFill)"/>
+            <path class="ds-line__path" d="{{ week_line }}" vector-effect="non-scaling-stroke"/>
+            <path class="ds-line__path ds-line__path--bad" d="{{ week_wrong_line }}" vector-effect="non-scaling-stroke"/>
+          </svg>
           {% for d in week_days %}
-          <div class="ds-bars__col{% if d.is_today %} is-today{% endif %}" tabindex="0"
-               aria-label="{{ d.label }} {{ d.date|date:'d.m' }}: {{ d.correct }} {% trans 'To‘g‘ri' %}, {{ d.wrong }} {% trans 'Xato' %}">
-            <div class="ds-bars__track">
-              {% if d.correct or d.wrong %}
-              <span class="ds-bars__stack">
-                {% if d.wrong %}<span class="ds-bars__bad" style="height:{{ d.bad_h }}%"></span>{% endif %}
-                {% if d.correct %}<span class="ds-bars__ok" style="height:{{ d.ok_h }}%"></span>{% endif %}
-              </span>
-              {% endif %}
-              <div class="ds-tip" role="tooltip">
-                <b>{{ d.label }}, {{ d.date|date:"d.m" }}</b>
-                <span><i class="ds-dot ds-dot--ok"></i>{{ d.correct }} {% trans "to‘g‘ri" %}</span>
-                <span><i class="ds-dot ds-dot--bad"></i>{{ d.wrong }} {% trans "xato" %}</span>
-              </div>
+          <div class="ds-line__col{% if d.is_today %} is-today{% endif %}" style="left:{{ d.x }}%" tabindex="0"
+               aria-label="{{ d.label }} {{ d.date|date:'d.m' }}: {{ d.answered }} {% trans 'savol' %}, {{ d.wrong }} {% trans 'xato' %}, {{ d.duration }}">
+            <span class="ds-line__guide"></span>
+            <span class="ds-line__dot{% if not d.solved %} is-zero{% endif %}" style="bottom:{{ d.y }}%"></span>
+            {% if d.wrong %}<span class="ds-line__dot ds-line__dot--bad" style="bottom:{{ d.wrong_y }}%"></span>{% endif %}
+            {% if d.solved %}<span class="ds-line__val" style="bottom:{{ d.y }}%">{{ d.answered }}</span>{% endif %}
+            <div class="ds-tip" role="tooltip">
+              <b>{{ d.label }}, {{ d.date|date:"d.m" }}</b>
+              <span><i class="ds-dot ds-dot--all"></i>{{ d.answered }} {% trans "savol yechildi" %}</span>
+              <span><i class="ds-dot ds-dot--ok"></i>{{ d.correct }} {% trans "to‘g‘ri" %}</span>
+              <span><i class="ds-dot ds-dot--bad"></i>{{ d.wrong }} {% trans "xato" %}</span>
+              <span><i class="ti ti-clock"></i>{{ d.duration }}</span>
             </div>
-            <span class="ds-bars__day"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small></span>
           </div>
           {% endfor %}
         </div>
-      </figure>
-    </div>
+        <div class="ds-days" aria-hidden="true">
+          {% for d in week_days %}<span class="{% if d.is_today %}is-today{% endif %}"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small><i class="ds-days__time"><span class="ti ti-clock"></span>{{ d.short }}</i></span>{% endfor %}
+        </div>
+      </div>
+      <table class="ds-sr-table">
+        <caption>{% trans "Kunlik natijalar" %}</caption>
+        <tr><th>{% trans "Kun" %}</th><th>{% trans "Yechilgan savollar" %}</th><th>{% trans "To‘g‘ri" %}</th><th>{% trans "Xato" %}</th><th>{% trans "Vaqt" %}</th></tr>
+        {% for d in week_days %}<tr><td>{{ d.label }} {{ d.date|date:"d.m" }}</td><td>{{ d.answered }}</td><td>{{ d.correct }}</td><td>{{ d.wrong }}</td><td>{{ d.duration }}</td></tr>{% endfor %}
+      </table>
+    </figure>
     {% else %}
     <div class="ds-empty">
       <i class="ti ti-chart-bar"></i>

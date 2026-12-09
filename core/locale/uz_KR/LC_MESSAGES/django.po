@@ -5088,3 +5088,18 @@ msgstr "Паролда ҳам ҳарф, ҳам рақам бўлиши кера�
 
 msgid "Kamida 8 ta belgi: harflar va raqamlar. Masalan: ismingiz va raqam — ibrat2025."
 msgstr "Камида 8 та белги: ҳарфлар ва рақамлар. Масалан: исмингиз ва рақам — ibrat2025."
+
+msgid "Kunlik natijalar"
+msgstr "Кунлик натижалар"
+
+msgid "Har kuni yechilgan savollar, xatolar va sarflangan vaqt"
+msgstr "Ҳар куни ечилган саволлар, хатолар ва сарфланган вақт"
+
+msgid "savol yechildi"
+msgstr "савол ечилди"
+
+msgid "savol"
+msgstr "савол"
+
+msgid "Kun"
+msgstr "Кун"

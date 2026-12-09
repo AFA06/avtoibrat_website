@@ -5078,3 +5078,18 @@ msgstr "В пароле должны быть и буквы, и цифры."
 
 msgid "Kamida 8 ta belgi: harflar va raqamlar. Masalan: ismingiz va raqam — ibrat2025."
 msgstr "Минимум 8 символов: буквы и цифры. Например, ваше имя и число — ibrat2025."
+
+msgid "Kunlik natijalar"
+msgstr "Результаты по дням"
+
+msgid "Har kuni yechilgan savollar, xatolar va sarflangan vaqt"
+msgstr "Сколько вопросов решено, ошибок и времени за каждый день"
+
+msgid "savol yechildi"
+msgstr "вопросов решено"
+
+msgid "savol"
+msgstr "вопросов"
+
+msgid "Kun"
+msgstr "День"

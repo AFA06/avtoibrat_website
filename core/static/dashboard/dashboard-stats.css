@@ -255,3 +255,21 @@
 }
 
 .ds-panel { min-width: 0; }
+
+/* one week chart: questions answered (brand line) and wrong answers (red line), time under each day */
+.ds-card--week { margin-top: 2px; }
+.ds-dot--all { background: var(--ai-brand, #0f9d6e); }
+.ds-line__path--bad { stroke: #ef5a5f; stroke-width: 2; }
+.ds-line__dot--bad { width: 8px; height: 8px; margin: 0 0 -4px -4px; background: #ef5a5f; }
+.ds-days__time { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; color: var(--ai-ink-2); font-size: 10.5px; font-style: normal; font-variant-numeric: tabular-nums; }
+.ds-days__time .ti { font-size: 12px; color: var(--ai-ink-3); }
+.ds-days .is-today .ds-days__time { color: var(--ai-ink); }
+.ds-sr-table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  .ds-card--week .ds-card__head { flex-wrap: wrap; }
+  .ds-card--week .ds-legend--inline { gap: 10px; }
+  .ds-days b { font-size: 9.5px; letter-spacing: 0; }
+  .ds-days small { font-size: 9px; }
+  .ds-days__time { font-size: 9px; white-space: nowrap; }
+  .ds-days__time .ti { display: none; }
+}

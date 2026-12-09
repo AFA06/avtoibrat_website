@@ -431,48 +431,57 @@ def dashboard(request):
 
 
 def _with_solving(stats, solving):
-    """The week charts: solving time per day (line, 0 … 4 hours), correct / wrong answers per day (stacked bars)
-    and of the whole week (donut). Positions are strings with a dot: the template would print 12,5 in Uzbek."""
+    """The week chart: one line of questions answered and one of wrong answers per day, on a single count scale
+    that fits the busiest day; the time spent each day stands under its date and in the tooltip.
+    Positions are strings with a dot: the template would print 12,5 in Uzbek."""
     days = stats["week_days"]
-    peak_answers = max([d["correct"] + d["wrong"] for d in days] + [1])
-    points = []
+    peak = max([d["correct"] + d["wrong"] for d in days] + [0])
+    top, step = _nice_scale(peak)
+    answered_points, wrong_points = [], []
     for i, day in enumerate(days):
         seconds = solving["week_seconds"].get(day["date"], 0)
-        level = min(seconds, WEEK_CHART_MAX) / WEEK_CHART_MAX
-        day["solved"] = seconds > 0
-        day["short"] = _short_duration(seconds)
-        day["duration"] = _format_duration(seconds) if seconds >= 60 else _("1 daqiqadan kam")
+        day["answered"] = day["correct"] + day["wrong"]
+        day["solved"] = day["answered"] > 0
+        day["seconds"] = seconds
+        day["short"] = _short_duration(seconds) if seconds else "—"
+        day["duration"] = (_format_duration(seconds) if seconds >= 60 else _("1 daqiqadan kam")) if seconds else "—"
         day["x"] = f"{(i + 0.5) * 100 / len(days):.3f}"
-        day["y"] = f"{level * 100:.3f}"
-        day["ok_h"] = f"{day['correct'] * 100 / peak_answers:.2f}"
-        day["bad_h"] = f"{day['wrong'] * 100 / peak_answers:.2f}"
-        points.append(((i + 0.5) * 100, 200 - level * 200))
-    # A smooth line through the days (each curve's handles sit half-way between two days, so it never overshoots).
+        day["y"] = f"{day['answered'] * 100 / top:.3f}"
+        day["wrong_y"] = f"{day['wrong'] * 100 / top:.3f}"
+        day["accuracy"] = round(day["correct"] * 100 / day["answered"]) if day["answered"] else 0
+        x = (i + 0.5) * 100
+        answered_points.append((x, 200 - day["answered"] * 200 / top))
+        wrong_points.append((x, 200 - day["wrong"] * 200 / top))
+    line = _smooth_line(answered_points)
+    stats["week_line"] = line
+    stats["week_area"] = f"{line} L{answered_points[-1][0]:.1f} 200 L{answered_points[0][0]:.1f} 200 Z"
+    stats["week_wrong_line"] = _smooth_line(wrong_points)
+    stats["week_viewbox"] = f"0 0 {len(days) * 100} 200"
+    stats["week_ticks"] = [{"label": str(v), "bottom": f"{v * 100 / top:.2f}"} for v in range(0, top + 1, step)]
+    stats["week_has_data"] = stats["week_has_data"] or solving["week_solving_seconds"] > 0
+
+    totals = stats["week_totals"]
+    stats["week_accuracy"] = round(totals["correct"] * 100 / totals["questions"]) if totals["questions"] else 0
+    return {**stats, **solving}
+
+
+def _nice_scale(peak):
+    """The chart's top and tick step: 4 even steps of 1, 2, 5, 10, 20, 25, 50 … that reach the busiest day."""
+    for step in (1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000):
+        if step * 4 >= peak:
+            return step * 4, step
+    step = -(-peak // 4)
+    return step * 4, step
+
+
+def _smooth_line(points):
+    """A smooth line through the days: each curve's handles sit half-way between two days, so it never
+    overshoots (it never dips below 0 or rises above the busier of two neighbouring days)."""
     line = f"M{points[0][0]:.1f} {points[0][1]:.1f}"
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
         mid = (x0 + x1) / 2
         line += f" C{mid:.1f} {y0:.1f} {mid:.1f} {y1:.1f} {x1:.1f} {y1:.1f}"
-    stats["week_line"] = line
-    stats["week_area"] = f"{line} L{points[-1][0]:.1f} 200 L{points[0][0]:.1f} 200 Z"
-    stats["week_viewbox"] = f"0 0 {len(days) * 100} 200"
-    stats["week_has_data"] = stats["week_has_data"] or solving["week_solving_seconds"] > 0
-
-    totals = stats["week_totals"]
-    answered = totals["correct"] + totals["wrong"]
-    stats["week_accuracy"] = round(totals["correct"] * 100 / answered) if answered else 0
-    circumference = 2 * 3.14159 * 54
-    gap = 4 if totals["correct"] and totals["wrong"] else 0
-    ok_len = circumference * totals["correct"] / answered - gap if answered else 0
-    bad_len = circumference * totals["wrong"] / answered - gap if answered else 0
-    stats["week_donut"] = {
-        "c": f"{circumference:.2f}",
-        "ok": f"{max(ok_len, 0):.2f}",
-        "bad": f"{max(bad_len, 0):.2f}",
-        "bad_offset": f"{-(max(ok_len, 0) + gap):.2f}",
-        "answered": answered,
-    }
-    stats["week_peak_answers"] = peak_answers
-    return {**stats, **solving}
+    return line
 
 
 def _short_duration(seconds):
@@ -488,9 +497,6 @@ def _short_duration(seconds):
     return _("%(h)s s %(m)s daq") % {"h": hours, "m": minutes}
 
 
-WEEK_CHART_MAX = 4 * 3600  # the week chart's scale: 0 … 4 hours a day; a longer day fills the bar
-# Tick positions are strings: the template would print 12,50 in Uzbek, which CSS rejects.
-WEEK_CHART_TICKS = ((0, "0"), (30, "30 daq"), (60, "1 soat"), (120, "2 soat"), (180, "3 soat"), (240, "4 soat"))
 SOLVING_GAP_CAP = 180  # a longer pause between two answers counts as 3 minutes: the student had stepped away
 
 
@@ -520,7 +526,6 @@ def _week_solving(user):
         "week_solving": _format_duration(total) if total >= 60 or not total else _("1 daqiqadan kam"),
         "week_daily": _short_duration(total / 7),
         "week_solving_seconds": total,
-        "week_ticks": [{"label": _(label), "bottom": f"{m * 6000 / WEEK_CHART_MAX:.2f}"} for m, label in WEEK_CHART_TICKS],
     }
 
 
@@ -559,22 +564,28 @@ def _student_stats(user):
     )
 
     week = {today - timezone.timedelta(days=i): {"correct": 0, "wrong": 0, "tests": 0} for i in range(6, -1, -1)}
-    finished_at = {s.id: s.finished_at for s in sessions}
     per_session = {s.id: {"correct": 0, "wrong": 0} for s in sessions}
     for a in answers:
         bucket = per_session[a["session_id"]]
-        result = None
         if a["is_correct"]:
             bucket["correct"] += 1
-            result = "correct"
         elif a["selected_answer_id"]:
             bucket["wrong"] += 1
-            result = "wrong"
-        if result:
-            # Older answers have no timestamp; use their test's finish date for those only.
-            day = timezone.localtime(a["answered_at"] or finished_at[a["session_id"]]).date()
-            if day in week:
-                week[day][result] += 1
+
+    # The week counts every question the student answered on each day, also in a test that is still open
+    # (or was left unfinished): what they did that day, not only what they handed in.
+    since = timezone.make_aware(timezone.datetime.combine(min(week), timezone.datetime.min.time()))
+    week_answers = (
+        UserAnswer.objects
+        .filter(session__user=user, selected_answer__isnull=False)
+        .filter(Q(answered_at__gte=since) | Q(answered_at__isnull=True, session__finished_at__gte=since))
+        .values_list("is_correct", "answered_at", "session__finished_at")
+    )
+    for is_correct, answered_at, session_finished in week_answers:
+        # Older answers have no timestamp; use their test's finish date for those only.
+        day = timezone.localtime(answered_at or session_finished).date()
+        if day in week:
+            week[day]["correct" if is_correct else "wrong"] += 1
 
     total_correct = sum(v["correct"] for v in per_session.values())
     total_wrong = sum(v["wrong"] for v in per_session.values())
@@ -631,6 +642,7 @@ def _student_stats(user):
         for d, v in week.items()
     ]
     week_totals = {key: sum(day[key] for day in week.values()) for key in ("tests", "correct", "wrong")}
+    week_totals["questions"] = week_totals["correct"] + week_totals["wrong"]
 
     circumference = 2 * 3.14159 * 52
     accuracy = round(total_correct * 100 / answered) if answered else 0
