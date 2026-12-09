@@ -5066,3 +5066,19 @@ msgstr "Автоибрат автомактаби билан боғланинг:
 #: templates/site/atlas/hero.html
 msgid "Avtomaktab Toshkent · prava olish"
 msgstr "Автомактаб Тошкент · права олиш"
+
+#: templates (SEO)
+msgid "Avtoibrat — avtomaktab Toshkent: prava kursi va avtotest"
+msgstr "Автоибрат — автомактаб Тошкент: права курси ва автотест"
+
+#: templates (SEO)
+msgid "Avtoibrat — Toshkentdagi avtomaktab: prava olish uchun nazariy va amaliy darslar, onlayn imtihon testlari va yo‘l belgilari."
+msgstr "Автоибрат — Тошкентдаги автомактаб: права олиш учун назарий ва амалий дарслар, онлайн имтиҳон тестлари ва йўл белгилари."
+
+#: templates (SEO)
+msgid "Yo‘l belgisi 2.4"
+msgstr "Йўл белгиси 2.4"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabi — o‘quv avtomobili"
+msgstr "Автоибрат автомактаби — ўқув автомобили"

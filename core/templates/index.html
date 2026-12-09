@@ -1,10 +1,10 @@
 {% extends "site/base.html" %}
 {% load i18n static avto_extras seo_tags %}
 
-{% block title %}{% trans "Avtoibrat — avtomaktab Toshkentda: prava olish kurslari va onlayn avtotest" %}{% endblock %}
-{% block description %}{% blocktrans with name=school.instructor_name %}Avtoibrat avtomaktabi, Toshkent: haydovchilik guvohnomasi (prava) uchun nazariy va amaliy darslar, instruktor {{ name }}. O‘quvchilar uchun onlayn imtihon testlari, yo‘l belgilari va real imtihon mashqi.{% endblocktrans %}{% endblock %}
-{% block og_title %}{% trans "Avtoibrat — avtomaktab Toshkentda: prava olish kurslari va onlayn avtotest" %}{% endblock %}
-{% block og_description %}{% blocktrans with name=school.instructor_name %}Avtoibrat avtomaktabi, Toshkent: haydovchilik guvohnomasi (prava) uchun nazariy va amaliy darslar, instruktor {{ name }}. O‘quvchilar uchun onlayn imtihon testlari, yo‘l belgilari va real imtihon mashqi.{% endblocktrans %}{% endblock %}
+{% block title %}{% trans "Avtoibrat — avtomaktab Toshkent: prava kursi va avtotest" %}{% endblock %}
+{% block description %}{% trans "Avtoibrat — Toshkentdagi avtomaktab: prava olish uchun nazariy va amaliy darslar, onlayn imtihon testlari va yo‘l belgilari." %}{% endblock %}
+{% block og_title %}{% trans "Avtoibrat — avtomaktab Toshkent: prava kursi va avtotest" %}{% endblock %}
+{% block og_description %}{% trans "Avtoibrat — Toshkentdagi avtomaktab: prava olish uchun nazariy va amaliy darslar, onlayn imtihon testlari va yo‘l belgilari." %}{% endblock %}
 {% block seo %}{% seo_head "home" %}{% endblock %}
 {% block body_class %}studio{% endblock %}
 {% block styles %}<link href="{% static 'site/studio/studio.css' %}" rel="stylesheet">

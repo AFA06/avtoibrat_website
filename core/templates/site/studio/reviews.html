@@ -11,7 +11,7 @@
       <div class="s-voices__frame">
       {% for review in testimonials %}
       <figure class="s-voice" id="voice-{{ forloop.counter }}"{% if not forloop.first %} data-rest{% endif %}>
-        <div class="s-voice__photo">{% if review.image %}<img src="{{ review.image.url }}" alt="" width="480" height="600" loading="lazy">{% else %}<span class="s-voice__initial" aria-hidden="true">{{ review.full_name|slice:":1" }}</span>{% endif %}</div>
+        <div class="s-voice__photo">{% if review.image %}<img src="{{ review.image.url }}" alt="{{ review.full_name }}" width="480" height="600" loading="lazy">{% else %}<span class="s-voice__initial" aria-hidden="true">{{ review.full_name|slice:":1" }}</span>{% endif %}</div>
         <div class="s-voice__body">
           <p class="s-voice__meta">{% if review.category %}{% blocktrans with c=review.category %}{{ c }} toifa{% endblocktrans %} · {% endif %}{{ review.created_at|date:"F Y" }}</p>
           {% if review.title %}<h3>{{ review.title }}</h3>{% endif %}

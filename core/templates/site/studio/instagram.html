@@ -17,7 +17,7 @@
       {% for post in instagram_posts %}
       <li data-reveal="mask">
         <a class="s-reel" href="{{ post.url }}" target="_blank" rel="noopener">
-          <img src="{% static post.image %}" alt="" width="360" height="640" loading="lazy">
+          <img src="{% static post.image %}" alt="{{ post.title }}" width="360" height="640" loading="lazy">
           {% if post.is_video %}<span class="s-reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>{% endif %}
           <span class="s-reel__cap">{{ post.title }}</span>
         </a>

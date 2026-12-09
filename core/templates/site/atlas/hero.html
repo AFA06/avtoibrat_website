@@ -1,6 +1,6 @@
 {% load i18n static %}
 <section class="pass driving" aria-labelledby="pass-title">
-  {% if school.hero_background %}<img class="pass-photo" src="{{ school.hero_background.url }}" width="2000" height="1333" alt="" fetchpriority="high">{% else %}<picture><source media="(max-width: 650px)" srcset="{% static 'site/drive/poster-mobile.webp' %}"><img class="pass-photo" src="{% static 'site/drive/poster-desktop.webp' %}" width="1920" height="1008" alt="" fetchpriority="high"></picture>{% endif %}
+  {% if school.hero_background %}<img class="pass-photo" src="{{ school.hero_background.url }}" width="2000" height="1333" alt="{% trans 'Avtoibrat avtomaktabi — o‘quv avtomobili' %}" fetchpriority="high">{% else %}<picture><source media="(max-width: 650px)" srcset="{% static 'site/drive/poster-mobile.webp' %}"><img class="pass-photo" src="{% static 'site/drive/poster-desktop.webp' %}" width="1920" height="1008" alt="{% trans 'Avtoibrat avtomaktabi — o‘quv avtomobili' %}" fetchpriority="high"></picture>{% endif %}
   <div class="drive-view" data-car="{% static 'site/drive/gentra.glb' %}" aria-hidden="true"></div>
   <div class="pass-shade"></div>
   <div class="wrap pass-layout">

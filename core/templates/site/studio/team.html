@@ -20,7 +20,7 @@
       {% for member in team %}
       <li class="s-person" data-role="{{ member.role }}" data-reveal>
         <div class="s-person__photo{% if not member.image %} s-person__photo--empty{% endif %}">
-          {% if member.image %}<img src="{{ member.image.url }}" alt="" width="480" height="600" loading="lazy">
+          {% if member.image %}<img src="{{ member.image.url }}" alt="{{ member.full_name }}" width="480" height="600" loading="lazy">
           {% else %}<span class="s-person__initials" aria-hidden="true">{{ member.full_name|slice:":1" }}</span><span class="s-person__soon">{% trans "Surat tez orada" %}</span>{% endif %}
         </div>
         <div class="s-person__text">

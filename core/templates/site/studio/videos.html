@@ -11,7 +11,7 @@
     <div class="s-cinema{% if videos|length == 1 %} s-cinema--single{% endif %}">
       <div class="s-player" data-player data-reveal="mask">
         <button type="button" class="s-player__poster" data-video="{{ first.youtube_id }}" aria-label="{% trans 'Videoni ijro etish' %}: {{ first.l_title }}">
-          <img src="https://i.ytimg.com/vi/{{ first.youtube_id }}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ first.youtube_id }}/hqdefault.jpg'" alt="" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+          <img src="https://i.ytimg.com/vi/{{ first.youtube_id }}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ first.youtube_id }}/hqdefault.jpg'" alt="{{ first.l_title }}" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
           <span class="s-player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
         </button>
         <p class="s-player__title"><span class="s-player__now">{% trans "Hozir" %}</span> <span data-player-title>{{ first.l_title }}</span></p>
@@ -19,7 +19,7 @@
       {% if videos|length > 1 %}
       <ol class="s-playlist" aria-label="{% trans 'Boshqa videolar' %}">
         {% for video in videos %}<li><button type="button" data-video="{{ video.youtube_id }}" data-title="{{ video.l_title }}"{% if forloop.first %} aria-current="true"{% endif %}>
-          <span class="s-playlist__thumb"><img src="https://i.ytimg.com/vi/{{ video.youtube_id }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"></span>
+          <span class="s-playlist__thumb"><img src="https://i.ytimg.com/vi/{{ video.youtube_id }}/mqdefault.jpg" alt="{{ video.l_title }}" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"></span>
           <span class="s-playlist__text"><small>{{ forloop.counter }}-{% trans "dars" %}</small>{{ video.l_title }}</span>
         </button></li>{% endfor %}
       </ol>

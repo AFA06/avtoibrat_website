@@ -5056,3 +5056,19 @@ msgstr "Свяжитесь с автошколой Автоибрат: теле�
 #: templates/site/atlas/hero.html
 msgid "Avtomaktab Toshkent · prava olish"
 msgstr "Автошкола Ташкент · права"
+
+#: templates (SEO)
+msgid "Avtoibrat — avtomaktab Toshkent: prava kursi va avtotest"
+msgstr "Автоибрат — автошкола в Ташкенте: права и тесты ПДД"
+
+#: templates (SEO)
+msgid "Avtoibrat — Toshkentdagi avtomaktab: prava olish uchun nazariy va amaliy darslar, onlayn imtihon testlari va yo‘l belgilari."
+msgstr "Автоибрат — автошкола в Ташкенте: теория и вождение для получения прав, онлайн-тесты к экзамену и дорожные знаки."
+
+#: templates (SEO)
+msgid "Yo‘l belgisi 2.4"
+msgstr "Дорожный знак 2.4"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabi — o‘quv avtomobili"
+msgstr "Автошкола Автоибрат — учебный автомобиль"

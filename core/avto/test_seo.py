@@ -61,7 +61,7 @@ class SeoTests(TestCase):
                 self.assertIn("https://t.me/avtoibratuz", school["sameAs"])
 
     def test_titles_carry_search_words_in_each_language(self):
-        self.assertContains(self.client.get("/uz/"), "avtomaktab Toshkentda")
+        self.assertContains(self.client.get("/uz/"), "avtomaktab Toshkent: prava kursi")
         self.assertContains(self.client.get("/ru/"), "автошкола в Ташкенте")
 
     def test_faq_page_has_faq_data_and_text_cannot_break_out_of_the_script(self):
@@ -78,3 +78,12 @@ class SeoTests(TestCase):
 
     def test_missing_page_is_not_indexed(self):
         self.assertContains(self.client.get("/uz/no-such-page/"), '<meta name="robots" content="noindex">', status_code=404)
+
+    def test_home_title_and_description_fit_search_limits(self):
+        for lang in ("uz", "uz-kr", "ru"):
+            html = self.client.get(f"/{lang}/").content.decode()
+            title = re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()
+            description = re.search(r'<meta name="description" content="(.*?)">', html, re.S).group(1)
+            self.assertLessEqual(len(title), 60, title)
+            self.assertLessEqual(len(description), 160, description)
+            self.assertGreater(len(description), 50)
