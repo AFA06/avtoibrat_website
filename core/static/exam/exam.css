@@ -1311,3 +1311,45 @@ img {
 }
 
 /* The current question is marked by its fill and ring only: no lift, zoom, underline or animation. */
+
+/* ---------- Phones: practice tests fit one screen ----------
+   Header in two short rows (no logo, no keyboard hints, no full-screen button: phones have no keys and
+   iPhone has no full screen), a shorter question, the picture capped, slimmer options: question,
+   picture, all answers and the question numbers are seen without scrolling. The real exam is untouched. */
+@media (max-width: 640px) {
+  .exam--practice .exam-header { padding: 8px 10px; gap: 0; }
+  .exam--practice .exam-header__brand,
+  .exam--practice .exam-keyhint,
+  .exam--practice #fullscreenBtn,
+  .exam--practice .exam-iconbtn__label { display: none; }
+  .exam--practice .exam-header__actions {
+    display: flex; flex-wrap: wrap; align-items: center; width: 100%; gap: 6px;
+  }
+  .exam--practice .exam-header__actions > * { flex: 0 0 auto; }
+  .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: auto; font-size: 14px; white-space: nowrap; }
+  .exam--practice .exam-timer { order: 2; }
+  .exam--practice .exam-savebtn { order: 3; }
+  .exam--practice .exam-pausebtn { order: 4; }
+  .exam--practice #finishBtn { order: 5; }
+  .exam--practice .exam-lang { order: 6; }
+  .exam--practice .exam-theme-toggle { order: 7; }
+  .exam--practice .exam-autoadvance { order: 8; margin-left: auto; padding: 0 8px; height: 34px; gap: 6px; font-size: 11.5px; }
+  .exam--practice .exam-autoadvance__label { max-width: 112px; line-height: 1.15; }
+  .exam--practice .exam-iconbtn,
+  .exam--practice .exam-timer,
+  .exam--practice .exam-theme-toggle { height: 34px; min-width: 34px; padding: 0 9px; font-size: 15px; }
+  .exam--practice .exam-theme-toggle { width: 34px; padding: 0; }
+  .exam--practice .exam-lang { height: 34px; }
+  .exam--practice .exam-lang__btn { min-width: 34px; padding: 0 8px; font-size: 13px; }
+
+  .exam--practice .exam-question-bar { padding: 10px 12px; font-size: calc(16px * var(--exam-text-scale)); line-height: 1.4; }
+  .exam--practice .exam-main { gap: 8px; padding: 8px 10px 10px; }
+  .exam--practice .exam-main__image img { max-height: 27vh; width: auto; max-width: 100%; object-fit: contain; }
+  .exam--practice .exam-main__image .exam-zoomable { justify-content: center; }
+  .exam--practice .exam-textsize { gap: 6px; }
+  .exam--practice .exam-textsize__btn { min-width: 40px; height: 30px; padding: 0 10px; font-size: 14px; border-radius: 8px; }
+  .exam--practice .exam-textsize__value { font-size: 12px; }
+  .exam--practice .exam-main__options { gap: 7px; }
+  .exam--practice .exam-option { gap: 10px; padding: 9px 12px; font-size: calc(15px * var(--exam-text-scale)); line-height: 1.3; }
+  .exam--practice .exam-option__key { font-size: calc(12px * var(--exam-text-scale)); padding: 0.35em 0.6em; min-width: 2.4em; }
+}

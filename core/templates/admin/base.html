@@ -1,6 +1,8 @@
 {% extends "admin/base.html" %}
 {% load i18n %}
 
+{% block extrahead %}{{ block.super }}{% include "_webapp_head.html" %}{% endblock %}
+
 {% comment %}
   The school panel has an explicit navigation list. Supporting branch/topic forms
   do not add sidebar sections. sidebar-no-expand disables expand-on-hover.
