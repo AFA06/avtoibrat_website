@@ -1,0 +1,22 @@
+# systemd unit for the AvtoIbrat site: /etc/systemd/system/avtoibrat.service
+[Unit]
+Description=AvtoIbrat (gunicorn)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=avtoibrat
+Group=avtoibrat
+WorkingDirectory=/srv/avtoibrat/current/core
+EnvironmentFile=/srv/avtoibrat/.env
+RuntimeDirectory=avtoibrat
+ExecStart=/srv/avtoibrat/venv/bin/gunicorn core.wsgi:application --config gunicorn.conf.py --workers 3 --bind unix:/run/avtoibrat/gunicorn.sock
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
