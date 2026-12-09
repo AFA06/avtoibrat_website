@@ -71,6 +71,19 @@ class PublicPagesSitemap(Sitemap):
     def get_domain(self, site=None):
         return site_url().split("://", 1)[1]
 
+    def get_urls(self, *args, **kwargs):
+        """Django writes the site's own language codes (uz-kr) as hreflang and points x-default at «/» (a
+        redirect). Search engines want ISO codes (uz-Cyrl) and a real page, the same as the <head> tags."""
+        urls = super().get_urls(*args, **kwargs)
+        for url in urls:
+            uz_page = next((a["location"] for a in url.get("alternates", []) if a["lang_code"] == "uz"), None)
+            for alternate in url.get("alternates", []):
+                if alternate["lang_code"] == "x-default" and uz_page:
+                    alternate["location"] = uz_page
+                else:
+                    alternate["lang_code"] = HREFLANG.get(alternate["lang_code"], alternate["lang_code"])
+        return urls
+
 
 SITEMAPS = {"pages": PublicPagesSitemap}
 

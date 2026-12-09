@@ -34,7 +34,9 @@ class SeoTests(TestCase):
         xml = self.client.get("/sitemap.xml").content.decode()
         for url in ("https://avtoibrat.uz/uz/", "https://avtoibrat.uz/ru/faq/", "https://avtoibrat.uz/uz-kr/contact/"):
             self.assertIn(f"<loc>{url}</loc>", xml)
-        self.assertIn('hreflang="x-default"', xml)
+        self.assertIn('hreflang="uz-Cyrl" href="https://avtoibrat.uz/uz-kr/faq/"', xml)
+        self.assertIn('hreflang="x-default" href="https://avtoibrat.uz/uz/faq/"', xml)
+        self.assertNotIn('hreflang="uz-kr"', xml)
         self.assertNotIn("dashboard", xml)
         self.assertNotIn("login", xml)
 
