@@ -1,8 +1,11 @@
 {% extends "site/base.html" %}
-{% load i18n %}
+{% load i18n seo_tags %}
 
-{% block title %}{% trans "Aloqa" %} — AvtoIbrat{% endblock %}
-
+{% block title %}{% trans "Aloqa va manzil — Avtoibrat avtomaktabi, Toshkent" %}{% endblock %}
+{% block description %}{% trans "Avtoibrat avtomaktabi bilan bog‘laning: telefon, Telegram, manzil va ish vaqti. Kursga yozilish uchun xabar qoldiring." %}{% endblock %}
+{% block og_title %}{% trans "Aloqa va manzil — Avtoibrat avtomaktabi, Toshkent" %}{% endblock %}
+{% block og_description %}{% trans "Avtoibrat avtomaktabi bilan bog‘laning: telefon, Telegram, manzil va ish vaqti. Kursga yozilish uchun xabar qoldiring." %}{% endblock %}
+{% block seo %}{% seo_head "contact" %}{% endblock %}
 {% block content %}
 <section class="asphalt asphalt--lane page-head">
     <div class="wrap">

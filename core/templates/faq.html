@@ -1,8 +1,11 @@
 {% extends "site/base.html" %}
-{% load i18n %}
+{% load i18n seo_tags %}
 
-{% block title %}{% trans "Savollar" %} — AvtoIbrat{% endblock %}
-
+{% block title %}{% trans "Savollar va javoblar — Avtoibrat avtomaktabi" %}{% endblock %}
+{% block description %}{% trans "Avtoibrat avtomaktabi haqida ko‘p so‘raladigan savollar: o‘qishni boshlash, to‘lov, amaliy darslar va onlayn imtihon platformasi." %}{% endblock %}
+{% block og_title %}{% trans "Savollar va javoblar — Avtoibrat avtomaktabi" %}{% endblock %}
+{% block og_description %}{% trans "Avtoibrat avtomaktabi haqida ko‘p so‘raladigan savollar: o‘qishni boshlash, to‘lov, amaliy darslar va onlayn imtihon platformasi." %}{% endblock %}
+{% block seo %}{% seo_head "faq" %}{% endblock %}
 {% block content %}
 <section class="asphalt asphalt--lane page-head">
     <div class="wrap">

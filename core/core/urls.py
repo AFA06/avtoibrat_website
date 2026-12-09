@@ -16,6 +16,10 @@ Including another URLconf
 """
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.sitemaps.views import sitemap as sitemap_view
+from django.views.decorators.cache import cache_page
+
+from avto import seo
 from django.contrib import admin
 from django.urls import path, include, re_path
 
@@ -40,6 +44,9 @@ urlpatterns = [
     path('admin/teachers/', include('avto.teacher_urls')),
     path('admin/backup/', include('avto.backup_urls')),
     path('admin/security/', include('avto.security_urls')),
+    path('robots.txt', seo.robots_txt, name='robots_txt'),
+    path('llms.txt', seo.llms_txt, name='llms_txt'),
+    path('sitemap.xml', cache_page(60 * 60)(sitemap_view), {'sitemaps': seo.SITEMAPS}, name='sitemap'),
     path('admin/express/', include('avto.express_urls')),
     path('admin/assignments/', include('avto.assignment_urls')),
     path('admin/news/', include('avto.news_admin_urls')),

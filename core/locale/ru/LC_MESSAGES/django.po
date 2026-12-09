@@ -5019,3 +5019,36 @@ msgstr ""
 "Страница устарела (в другой вкладке был выполнен вход или выход). "
 "Пожалуйста, войдите ещё раз."
 
+
+#: templates (SEO)
+msgid "Avtoibrat — avtomaktab Toshkentda: prava olish kurslari va onlayn avtotest"
+msgstr "Автоибрат — автошкола в Ташкенте: курсы на права и онлайн-тесты ПДД"
+
+#: templates (SEO)
+#, python-format
+msgid "Avtoibrat avtomaktabi, Toshkent: haydovchilik guvohnomasi (prava) uchun nazariy va amaliy darslar, instruktor %(name)s. O‘quvchilar uchun onlayn imtihon testlari, yo‘l belgilari va real imtihon mashqi."
+msgstr "Автошкола Автоибрат, Ташкент: теория и практика вождения для получения водительских прав, инструктор %(name)s. Онлайн-тесты к экзамену, дорожные знаки и пробный экзамен для учеников."
+
+#: templates (SEO)
+msgid "Instruktorlar — Avtoibrat avtomaktabi, Toshkent"
+msgstr "Инструкторы — автошкола Автоибрат, Ташкент"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabining instruktorlari: nazariya va amaliy haydash darslarini kim o‘tadi."
+msgstr "Инструкторы автошколы Автоибрат: кто ведёт теорию и практические занятия по вождению."
+
+#: templates (SEO)
+msgid "Savollar va javoblar — Avtoibrat avtomaktabi"
+msgstr "Вопросы и ответы — автошкола Автоибрат"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabi haqida ko‘p so‘raladigan savollar: o‘qishni boshlash, to‘lov, amaliy darslar va onlayn imtihon platformasi."
+msgstr "Частые вопросы об автошколе Автоибрат: начало обучения, оплата, практические занятия и онлайн-платформа для экзамена."
+
+#: templates (SEO)
+msgid "Aloqa va manzil — Avtoibrat avtomaktabi, Toshkent"
+msgstr "Контакты и адрес — автошкола Автоибрат, Ташкент"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabi bilan bog‘laning: telefon, Telegram, manzil va ish vaqti. Kursga yozilish uchun xabar qoldiring."
+msgstr "Свяжитесь с автошколой Автоибрат: телефон, Telegram, адрес и часы работы. Оставьте заявку на курс."

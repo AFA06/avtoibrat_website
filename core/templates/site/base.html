@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}AvtoIbrat{% endblock %}</title>
     <meta name="description" content="{% block description %}{% trans 'AvtoIbrat — Toshkentdagi haydovchilik maktabi va o‘quvchilar uchun onlayn imtihon platformasi.' %}{% endblock %}">
+    {% block robots %}{% endblock %}
+    <meta property="og:title" content="{% block og_title %}AvtoIbrat{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% trans 'AvtoIbrat — Toshkentdagi haydovchilik maktabi va o‘quvchilar uchun onlayn imtihon platformasi.' %}{% endblock %}">
+    {% block seo %}{% endblock %}
     <meta name="theme-color" content="#eef0ef" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#07161d" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">

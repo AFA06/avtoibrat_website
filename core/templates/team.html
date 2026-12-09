@@ -1,8 +1,11 @@
 {% extends "site/base.html" %}
-{% load i18n static avto_extras %}
+{% load i18n static avto_extras seo_tags %}
 
-{% block title %}{% trans "Instruktorlar" %} — AvtoIbrat{% endblock %}
-
+{% block title %}{% trans "Instruktorlar — Avtoibrat avtomaktabi, Toshkent" %}{% endblock %}
+{% block description %}{% trans "Avtoibrat avtomaktabining instruktorlari: nazariya va amaliy haydash darslarini kim o‘tadi." %}{% endblock %}
+{% block og_title %}{% trans "Instruktorlar — Avtoibrat avtomaktabi, Toshkent" %}{% endblock %}
+{% block og_description %}{% trans "Avtoibrat avtomaktabining instruktorlari: nazariya va amaliy haydash darslarini kim o‘tadi." %}{% endblock %}
+{% block seo %}{% seo_head "team" %}{% endblock %}
 {% block content %}
 <section class="asphalt asphalt--lane page-head">
     <div class="wrap">

@@ -5029,3 +5029,36 @@ msgstr ""
 "Саҳифа эскириб қолган эди (бошқа ойнада кириш ёки чиқиш бўлган). "
 "Илтимос, қайтадан киритинг."
 
+
+#: templates (SEO)
+msgid "Avtoibrat — avtomaktab Toshkentda: prava olish kurslari va onlayn avtotest"
+msgstr "Автоибрат — Тошкентдаги автомактаб: права олиш курслари ва онлайн автотест"
+
+#: templates (SEO)
+#, python-format
+msgid "Avtoibrat avtomaktabi, Toshkent: haydovchilik guvohnomasi (prava) uchun nazariy va amaliy darslar, instruktor %(name)s. O‘quvchilar uchun onlayn imtihon testlari, yo‘l belgilari va real imtihon mashqi."
+msgstr "Автоибрат автомактаби, Тошкент: ҳайдовчилик гувоҳномаси (права) учун назарий ва амалий дарслар, инструктор %(name)s. Ўқувчилар учун онлайн имтиҳон тестлари, йўл белгилари ва реал имтиҳон машқи."
+
+#: templates (SEO)
+msgid "Instruktorlar — Avtoibrat avtomaktabi, Toshkent"
+msgstr "Инструкторлар — Автоибрат автомактаби, Тошкент"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabining instruktorlari: nazariya va amaliy haydash darslarini kim o‘tadi."
+msgstr "Автоибрат автомактабининг инструкторлари: назария ва амалий ҳайдаш дарсларини ким ўтади."
+
+#: templates (SEO)
+msgid "Savollar va javoblar — Avtoibrat avtomaktabi"
+msgstr "Саволлар ва жавоблар — Автоибрат автомактаби"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabi haqida ko‘p so‘raladigan savollar: o‘qishni boshlash, to‘lov, amaliy darslar va onlayn imtihon platformasi."
+msgstr "Автоибрат автомактаби ҳақида кўп сўраладиган саволлар: ўқишни бошлаш, тўлов, амалий дарслар ва онлайн имтиҳон платформаси."
+
+#: templates (SEO)
+msgid "Aloqa va manzil — Avtoibrat avtomaktabi, Toshkent"
+msgstr "Алоқа ва манзил — Автоибрат автомактаби, Тошкент"
+
+#: templates (SEO)
+msgid "Avtoibrat avtomaktabi bilan bog‘laning: telefon, Telegram, manzil va ish vaqti. Kursga yozilish uchun xabar qoldiring."
+msgstr "Автоибрат автомактаби билан боғланинг: телефон, Telegram, манзил ва иш вақти. Курсга ёзилиш учун хабар қолдиринг."
