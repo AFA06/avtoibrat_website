@@ -134,7 +134,11 @@
   }
 
   function renderCounter() {
-    els.counter.textContent = `${strings.questionCounter} ${currentIndex + 1} / ${questions.length}`;
+    // The word sits in its own span so phones can show just «1 / 20»; it reads the same everywhere else.
+    const word = document.createElement("span");
+    word.className = "exam-counter__word";
+    word.textContent = `${strings.questionCounter} `;
+    els.counter.replaceChildren(word, `${currentIndex + 1} / ${questions.length}`);
   }
 
   function renderSaveButton() {
@@ -840,6 +844,23 @@
 
     buttons.forEach((button) => button.addEventListener("click", () => choose(button.dataset.lang)));
     paint();
+
+    // Phones (practice tests): the languages fold into a dropdown that shows only the chosen one.
+    // The first tap opens it; tapping a language there chooses it and closes it; a tap elsewhere closes it.
+    const folded = window.matchMedia("(max-width: 640px)");
+    const close = () => { els.lang.classList.remove("is-open"); els.lang.setAttribute("aria-expanded", "false"); };
+    els.lang.addEventListener("click", (event) => {
+      if (!config.practice || !folded.matches) return;
+      if (!els.lang.classList.contains("is-open")) {
+        event.stopPropagation();
+        event.preventDefault();
+        els.lang.classList.add("is-open");
+        els.lang.setAttribute("aria-expanded", "true");
+        return;
+      }
+      setTimeout(close, 0);
+    }, true);
+    document.addEventListener("click", (event) => { if (!els.lang.contains(event.target)) close(); });
   }
 
   setupLanguage();

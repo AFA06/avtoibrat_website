@@ -1312,35 +1312,64 @@ img {
 
 /* The current question is marked by its fill and ring only: no lift, zoom, underline or animation. */
 
+.exam-autoadvance__short { display: none; }
+
 /* ---------- Phones: practice tests fit one screen ----------
    Header in two short rows (no logo, no keyboard hints, no full-screen button: phones have no keys and
    iPhone has no full screen), a shorter question, the picture capped, slimmer options: question,
    picture, all answers and the question numbers are seen without scrolling. The real exam is untouched. */
 @media (max-width: 640px) {
-  .exam--practice .exam-header { padding: 8px 10px; gap: 0; }
+  .exam--practice .exam-header {
+    position: sticky; top: 0; z-index: 40; padding: 8px 10px; gap: 0;
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
   .exam--practice .exam-header__brand,
   .exam--practice .exam-keyhint,
   .exam--practice #fullscreenBtn,
-  .exam--practice .exam-iconbtn__label { display: none; }
-  .exam--practice .exam-header__actions {
-    display: flex; flex-wrap: wrap; align-items: center; width: 100%; gap: 6px;
-  }
+  .exam--practice .exam-iconbtn__label,
+  .exam--practice .exam-counter__word,
+  .exam--practice .exam-timer i,
+  .exam--practice .exam-autoadvance__label { display: none; }
+  /* One row: number · language · theme · auto · timer · save · exit (always at the right end). */
+  .exam--practice .exam-header__actions { display: flex; flex-wrap: nowrap; align-items: center; width: 100%; gap: 5px; }
   .exam--practice .exam-header__actions > * { flex: 0 0 auto; }
-  .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: auto; font-size: 14px; white-space: nowrap; }
-  .exam--practice .exam-timer { order: 2; }
-  .exam--practice .exam-savebtn { order: 3; }
-  .exam--practice .exam-pausebtn { order: 4; }
-  .exam--practice #finishBtn { order: 5; }
-  .exam--practice .exam-lang { order: 6; }
-  .exam--practice .exam-theme-toggle { order: 7; }
-  .exam--practice .exam-autoadvance { order: 8; margin-left: auto; padding: 0 8px; height: 34px; gap: 6px; font-size: 11.5px; }
-  .exam--practice .exam-autoadvance__label { max-width: 112px; line-height: 1.15; }
+  .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: auto; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--exam-text); }
+  .exam--practice .exam-lang { order: 2; }
+  .exam--practice .exam-theme-toggle { order: 3; }
+  .exam--practice .exam-autoadvance { order: 4; padding: 0 7px; height: 34px; gap: 5px; font-size: 11.5px; }
+  .exam--practice .exam-autoadvance__short { display: inline; }
+  .exam--practice .exam-autoadvance__switch { width: 32px; height: 19px; }
+  .exam--practice .exam-timer { order: 5; padding: 0 7px; gap: 0; font-size: 14px; }
+  .exam--practice .exam-savebtn { order: 6; }
+  .exam--practice .exam-pausebtn { order: 7; }
+  .exam--practice #finishBtn { order: 99; }
   .exam--practice .exam-iconbtn,
   .exam--practice .exam-timer,
-  .exam--practice .exam-theme-toggle { height: 34px; min-width: 34px; padding: 0 9px; font-size: 15px; }
+  .exam--practice .exam-theme-toggle { height: 34px; min-width: 34px; padding: 0 8px; font-size: 15px; justify-content: center; }
   .exam--practice .exam-theme-toggle { width: 34px; padding: 0; }
-  .exam--practice .exam-lang { height: 34px; }
-  .exam--practice .exam-lang__btn { min-width: 34px; padding: 0 8px; font-size: 13px; }
+
+  /* Language dropdown: only the chosen language shows; the others open below it. */
+  .exam--practice .exam-lang {
+    display: flex; flex-direction: column; height: 34px; padding: 0; overflow: hidden; cursor: pointer;
+  }
+  .exam--practice .exam-lang__thumb { display: none; }
+  .exam--practice .exam-lang__btn {
+    flex: 0 0 34px; display: flex; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; width: 52px; height: 34px; padding: 0 6px; font-size: 13px; color: var(--exam-text);
+  }
+  .exam--practice .exam-lang__btn[aria-pressed="true"] { order: -1; color: var(--exam-text); }
+  .exam--practice .exam-lang__btn[aria-pressed="true"]::after {
+    content: ""; width: 0; height: 0; margin-left: 2px;
+    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor;
+  }
+  .exam--practice .exam-lang.is-open { overflow: visible; z-index: 50; }
+  .exam--practice .exam-lang.is-open .exam-lang__btn:not([aria-pressed="true"]) {
+    margin-left: -1px; width: 54px; background: var(--exam-panel-alt);
+    border: 1px solid var(--exam-border); border-top: 0; box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
+  }
+  .exam--practice .exam-lang.is-open .exam-lang__btn:last-child:not([aria-pressed="true"]),
+  .exam--practice .exam-lang.is-open .exam-lang__btn:nth-last-child(2):not([aria-pressed="true"]):has(+ [aria-pressed="true"]) { border-radius: 0 0 8px 8px; }
+  .exam--practice .exam-lang.is-open .exam-lang__btn[aria-pressed="true"]::after { transform: rotate(180deg); }
 
   .exam--practice .exam-question-bar { padding: 10px 12px; font-size: calc(16px * var(--exam-text-scale)); line-height: 1.4; }
   .exam--practice .exam-main { gap: 8px; padding: 8px 10px 10px; }

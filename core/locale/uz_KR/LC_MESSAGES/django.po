@@ -5103,3 +5103,6 @@ msgstr "савол"
 
 msgid "Kun"
 msgstr "Кун"
+
+msgid "Avto"
+msgstr "Авто"
