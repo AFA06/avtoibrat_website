@@ -1,0 +1,13 @@
+# fail2ban jails: /etc/fail2ban/jail.d/avtoibrat.local
+# Ban an address for 1 hour when it keeps hitting the login rate limit (nginx "limiting requests").
+[nginx-limit-req]
+enabled  = true
+backend  = auto
+port     = http,https
+logpath  = /var/log/nginx/error.log
+findtime = 10m
+maxretry = 10
+bantime  = 1h
+
+[sshd]
+bantime  = 1h
