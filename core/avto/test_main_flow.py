@@ -30,7 +30,7 @@ class MainFlowTests(TestCase):
 
         self.client.force_login(teacher)
         changed = self.client.post(reverse("change_temporary_password"), {
-            "new_password1": "new-teacher-test-password", "new_password2": "new-teacher-test-password",
+            "new_password1": "new-teacher-test-password7", "new_password2": "new-teacher-test-password7",
         })
         self.assertRedirects(changed, reverse("admin:index"), fetch_redirect_response=False)
         created = self.client.post(reverse("students:create"), {
@@ -49,7 +49,7 @@ class MainFlowTests(TestCase):
         })
         self.assertRedirects(login, reverse("change_temporary_password"), fetch_redirect_response=False)
         changed = self.client.post(reverse("change_temporary_password"), {
-            "new_password1": "new-student-test-password", "new_password2": "new-student-test-password",
+            "new_password1": "new-student-test-password7", "new_password2": "new-student-test-password7",
         })
         self.assertRedirects(changed, reverse("dashboard"), fetch_redirect_response=False)
         self.assertEqual(self.client.get(reverse("dashboard")).status_code, 200)

@@ -12,9 +12,17 @@ PHONE_DIGITS = 9
 MIN_PASSWORD_LENGTH = 6
 
 
-def generate_password():
-    """Generate an unpredictable temporary password."""
-    return secrets.token_urlsafe(15)
+TEMP_PASSWORD_LETTERS = "abcdefghjkmnpqrstuvwxyz"  # no i, l, o: easy to read off a screen
+TEMP_PASSWORD_DIGITS = "23456789"
+
+
+def generate_password(length=10):
+    """An unpredictable temporary password of small letters and numbers (always both)."""
+    alphabet = TEMP_PASSWORD_LETTERS + TEMP_PASSWORD_DIGITS
+    while True:
+        password = "".join(secrets.choice(alphabet) for _ in range(length))
+        if any(c.isalpha() for c in password) and any(c.isdigit() for c in password):
+            return password
 
 
 def group_label(group):

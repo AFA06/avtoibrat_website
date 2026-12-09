@@ -5082,3 +5082,9 @@ msgstr "Йўл белгиси 2.4"
 #: templates (SEO)
 msgid "Avtoibrat avtomaktabi — o‘quv avtomobili"
 msgstr "Автоибрат автомактаби — ўқув автомобили"
+
+msgid "Parolda ham harf, ham raqam bo‘lishi kerak."
+msgstr "Паролда ҳам ҳарф, ҳам рақам бўлиши керак."
+
+msgid "Kamida 8 ta belgi: harflar va raqamlar. Masalan: ismingiz va raqam — ibrat2025."
+msgstr "Камида 8 та белги: ҳарфлар ва рақамлар. Масалан: исмингиз ва рақам — ibrat2025."

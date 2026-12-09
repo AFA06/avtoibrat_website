@@ -14,10 +14,52 @@ FORM = {
 
 
 class PasswordGeneratorTests(TestCase):
-    def test_generated_passwords_use_random_tokens(self):
-        passwords = {generate_password() for _ in range(5)}
-        self.assertEqual(len(passwords), 5)
-        self.assertTrue(all(len(password) >= 20 for password in passwords))
+    def test_generated_passwords_are_random_letters_and_numbers(self):
+        passwords = {generate_password() for _ in range(50)}
+        self.assertEqual(len(passwords), 50)
+        for password in passwords:
+            self.assertEqual(len(password), 10)
+            self.assertTrue(password.isalnum() and password.islower() or password.isdigit() is False)
+            self.assertTrue(any(c.isalpha() for c in password) and any(c.isdigit() for c in password))
+
+
+class StudentPasswordRuleTests(TestCase):
+    """Students pick their own password: letters + numbers, 8+, no capital or symbol rule, name allowed."""
+
+    def setUp(self):
+        self.student = User.objects.create_user(
+            username="998901112233", password="Temp1234", first_name="Ibrat", last_name="Karimov", unlimited=True,
+            must_change_password=True,
+        )
+        self.client.force_login(self.student)
+        self.url = reverse("change_temporary_password")
+
+    def post(self, password):
+        return self.client.post(self.url, {"new_password1": password, "new_password2": password})
+
+    def test_name_with_numbers_is_accepted(self):
+        response = self.post("ibrat2025")
+        self.assertEqual(response.status_code, 302)
+        self.student.refresh_from_db()
+        self.assertFalse(self.student.must_change_password)
+        self.assertTrue(self.student.check_password("ibrat2025"))
+
+    def test_letters_only_is_refused(self):
+        response = self.post("ibratkarimov")
+        self.assertContains(response, "harf, ham raqam")
+        self.student.refresh_from_db()
+        self.assertTrue(self.student.must_change_password)
+
+    def test_numbers_only_is_refused(self):
+        self.assertContains(self.post("90123456"), "harf, ham raqam")
+
+    def test_too_short_is_refused(self):
+        self.assertEqual(self.post("ibr12").status_code, 200)
+        self.student.refresh_from_db()
+        self.assertTrue(self.student.must_change_password)
+
+    def test_the_rule_is_shown_on_the_page(self):
+        self.assertContains(self.client.get(self.url), "ibrat2025")
 
 
 class StudentSectionTests(TestCase):
@@ -47,7 +89,7 @@ class StudentSectionTests(TestCase):
         change = reverse("change_temporary_password")
         self.assertRedirects(self.client.post(reverse("login"), credentials), change, fetch_redirect_response=False)
         self.assertRedirects(self.client.get(reverse("dashboard")), change, fetch_redirect_response=False)
-        permanent = "my-new-permanent-password"
+        permanent = "my-new-permanent-password7"
         response = self.client.post(change, {"new_password1": permanent, "new_password2": permanent})
         self.assertRedirects(response, reverse("dashboard"), fetch_redirect_response=False)
         student.refresh_from_db()

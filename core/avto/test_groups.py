@@ -287,7 +287,7 @@ class TeacherPagesTests(LeaderboardFixture):
         change_url = reverse("change_temporary_password")
         self.assertRedirects(response, change_url, fetch_redirect_response=False)
         self.assertRedirects(self.client.get(target), change_url, fetch_redirect_response=False)
-        password = "my-new-teacher-password"
+        password = "my-new-teacher-password7"
         response = self.client.post(change_url, {"new_password1": password, "new_password2": password})
         self.assertRedirects(response, target)
 
