@@ -391,6 +391,50 @@
     renderQuestion();
   }
 
+  function setupSwipeNavigation() {
+    const main = document.querySelector(".exam-main");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let swipe = null;
+
+    document.addEventListener("touchstart", (event) => {
+      swipe = null;
+      if (event.touches.length !== 1 || !event.target.closest(".exam-main, .exam-question-bar") ||
+          event.target.closest(".exam-textsize, .exam-voice, input, select, textarea, video, audio")) return;
+      const { identifier, clientX, clientY } = event.touches[0];
+      swipe = { identifier, clientX, clientY, index: currentIndex };
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (event) => {
+      if (!swipe) return;
+      const { clientX, clientY } = event.touches[0];
+      const vertical = Math.abs(clientY - swipe.clientY);
+      if (event.touches.length !== 1 || (vertical > 12 && vertical >= Math.abs(clientX - swipe.clientX))) swipe = null;
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", () => { swipe = null; }, { passive: true });
+    document.addEventListener("touchend", (event) => {
+      if (!swipe) return;
+      const start = swipe;
+      swipe = null;
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === start.identifier);
+      if (!touch) return;
+      const horizontal = touch.clientX - start.clientX;
+      const vertical = Math.abs(touch.clientY - start.clientY);
+      if (Math.abs(horizontal) < 48 || Math.abs(horizontal) < vertical * 1.5) return;
+
+      // A swipe starting on an answer or the picture must not also activate it.
+      if (event.cancelable) event.preventDefault();
+      if (paused || submitting || leaving || anyModalOpen() || lightboxEl?.classList.contains("is-open") ||
+          start.index !== currentIndex) return;
+      goToIndex(currentIndex + (horizontal < 0 ? 1 : -1));
+      if (currentIndex === start.index) return;
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      if (!reducedMotion.matches) {
+        main.animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+      }
+    }, { passive: false });
+  }
+
   function selectOption(question, answer) {
     if (submitting) return;
     if (practice) {
@@ -822,6 +866,11 @@
       const index = buttons.findIndex((b) => b.dataset.lang === language);
       els.lang.style.setProperty("--lang-index", String(Math.max(index, 0)));
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === language)));
+      const finishLabel = buttons[index]?.dataset.finishLabel;
+      if (finishLabel) {
+        els.finishBtn.querySelector(".exam-iconbtn__label").textContent = finishLabel;
+        els.finishBtn.title = `${finishLabel} (ESC)`;
+      }
     };
 
     let swapTimer = null;
@@ -866,6 +915,7 @@
   setupLanguage();
   setupTextSize();
   setupAutoAdvance();
+  setupSwipeNavigation();
   guardBackButton();
   setupFullscreenStart();
   renderQuestion();

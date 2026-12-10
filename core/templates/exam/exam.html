@@ -42,7 +42,7 @@
     <div class="exam-lang" id="examLang" role="group" aria-label="{% trans 'Savol tili' %}">
       <span class="exam-lang__thumb" aria-hidden="true"></span>
       {% for code in content_languages %}
-      <button type="button" class="exam-lang__btn" data-lang="{{ code }}" aria-pressed="false">{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
+      <button type="button" class="exam-lang__btn" data-lang="{{ code }}" data-finish-label="{% language code %}{% trans 'Yakunlash' %}{% endlanguage %}" aria-pressed="false">{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
       {% endfor %}
     </div>
     {% if practice %}
