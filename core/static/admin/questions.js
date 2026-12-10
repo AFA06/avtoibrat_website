@@ -48,6 +48,23 @@
   }
 
   // --- List: changing only a question's picture uploads it straight away ---
+  const imageDialog = document.getElementById("question-image-dialog");
+  if (typeof imageDialog?.showModal === "function") {
+    const preview = imageDialog.querySelector("img");
+    document.querySelectorAll("[data-question-image]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        preview.src = link.href;
+        imageDialog.showModal();
+      });
+    });
+    imageDialog.addEventListener("click", (event) => {
+      if (event.target === imageDialog || event.target === preview) imageDialog.close();
+    });
+    imageDialog.addEventListener("close", () => preview.removeAttribute("src"));
+  }
+
   document.querySelectorAll("[data-quick-picture]").forEach((input) => {
     input.addEventListener("change", () => {
       if (!input.files.length) return;

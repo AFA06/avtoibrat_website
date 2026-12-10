@@ -11,7 +11,6 @@
 .qs-text { display: flex; align-items: center; gap: 12px; color: inherit !important; text-decoration: none !important; min-width: 260px; }
 .qs-text:hover span:last-child { color: var(--sd-brand); }
 .qs-thumb { flex: none; width: 64px; height: 36px; border-radius: 6px; object-fit: cover; border: 1px solid var(--sd-line); background: var(--sd-soft); }
-.qs-thumb--none { display: grid; place-items: center; color: var(--sd-muted); font-size: 14px; }
 .qs-main { background: var(--sd-green-bg); color: var(--sd-green); border-color: transparent; font-weight: 600; }
 .qs-table .sd-tag { margin: 0 4px 4px 0; }
 
@@ -85,12 +84,30 @@
 .qs-answers.has-problem { outline: 2px solid var(--sd-red); outline-offset: 4px; border-radius: 12px; }
 
 /* Quick picture change in the list */
-.qs-pic { margin: 0; flex: none; }
-.qs-pic label { position: relative; display: block; margin: 0; cursor: pointer; }
+.qs-picture { display: flex; align-items: center; gap: 4px; flex: none; }
+.qs-picture__zoom { display: block; cursor: zoom-in; }
+.qs-picture__zoom img { display: block; }
+.qs-pic { margin: 0; }
+.qs-picture__upload {
+  display: grid; place-items: center; width: 32px; height: 36px; margin: 0;
+  position: relative; cursor: pointer; color: var(--sd-muted); border: 1px solid var(--sd-line); border-radius: 6px;
+}
+.qs-picture__upload:hover { color: var(--sd-brand); background: var(--sd-soft); }
+.qs-picture__upload:focus-within { outline: 2px solid var(--sd-brand); }
 .qs-pic input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.qs-pic__hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; background: rgba(15, 23, 42, .72); color: #fff; font-size: 10.5px; font-weight: 600; opacity: 0; transition: opacity .15s; }
-.qs-pic label:hover .qs-pic__hint, .qs-pic label:focus-within .qs-pic__hint { opacity: 1; }
 .qs-pic.is-busy { opacity: .5; pointer-events: none; }
+.qs-image-dialog {
+  width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - 24px);
+  padding: 0; border: 0; border-radius: 12px; background: #101820;
+}
+.qs-image-dialog::backdrop { background: rgba(8, 15, 24, .85); }
+.qs-image-dialog img {
+  display: block; width: min(945px, calc(100vw - 24px)); max-height: 86vh; object-fit: contain; cursor: zoom-out;
+}
+.qs-image-dialog__close {
+  position: absolute; top: 8px; right: 8px; display: grid; place-items: center;
+  width: 40px; height: 40px; border: 0; border-radius: 8px; color: #fff; background: #15232e; cursor: pointer;
+}
 .qs-text > a { color: inherit !important; text-decoration: none !important; }
 .qs-text > a:hover { color: var(--sd-brand) !important; }
 

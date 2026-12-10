@@ -57,17 +57,23 @@
           <td class="qs-place"><b>{{ q.kategoriya.nomi }}</b><small>{% if q.number %}{{ q.number }}-savol{% else %}Bilet testida yo‘q{% endif %}{% if q.topic_number %} · Mavzuda {{ q.topic_number }}{% endif %}</small></td>
           <td>
             <div class="qs-text">
-              {% if can.questions_edit %}
-              <form class="qs-pic" method="post" action="{% url 'questions:picture' q.pk %}" enctype="multipart/form-data">
-                {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <label title="Rasmni almashtirish">
-                  {% if q.rasm %}<img class="qs-thumb" src="{{ q.rasm.url }}" alt="" loading="lazy">{% else %}<span class="qs-thumb qs-thumb--none"><i class="fas fa-image"></i></span>{% endif %}
-                  <span class="qs-pic__hint"><i class="fas fa-camera"></i>{% if q.rasm %}Almashtirish{% else %}Rasm qo‘shish{% endif %}</span>
-                  <input type="file" name="rasm" accept="image/*" data-quick-picture>
-                </label>
-              </form>
-              {% elif q.rasm %}
-              <img class="qs-thumb" src="{{ q.rasm.url }}" alt="" loading="lazy">
+              {% if q.rasm or can.questions_edit %}
+              <div class="qs-picture">
+                {% if q.rasm %}
+                <a class="qs-picture__zoom" href="{{ q.rasm.url }}" data-question-image aria-label="Savol rasmini kattalashtirish" title="Rasmni kattalashtirish">
+                  <img class="qs-thumb" src="{{ q.rasm.url }}" alt="" loading="lazy">
+                </a>
+                {% endif %}
+                {% if can.questions_edit %}
+                <form class="qs-pic" method="post" action="{% url 'questions:picture' q.pk %}" enctype="multipart/form-data">
+                  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <label class="qs-picture__upload" title="{% if q.rasm %}Rasmni almashtirish{% else %}Rasm qo‘shish{% endif %}">
+                    <i class="fas fa-camera" aria-hidden="true"></i>
+                    <input type="file" name="rasm" accept="image/*" data-quick-picture aria-label="{% if q.rasm %}Rasmni almashtirish{% else %}Rasm qo‘shish{% endif %}">
+                  </label>
+                </form>
+                {% endif %}
+              </div>
               {% endif %}
               {% if can.questions_edit %}<a href="{% url 'questions:edit' q.pk %}">{% endif %}
               <span>{{ q.shown_text|highlight:query }}{% if q.is_archived %} <small class="sd-tag">Arxiv</small>{% endif %}{% if q.audio_uzb or q.audio_rus %} <i class="fas fa-volume-up qs-voice-ico" title="Ovozli tushuntirish bor"></i>{% endif %}</span>
@@ -120,6 +126,12 @@
     </footer>
     {% endif %}
   </section>
+  <dialog class="qs-image-dialog" id="question-image-dialog" aria-label="Kattalashtirilgan savol rasmi">
+    <form method="dialog">
+      <button type="submit" class="qs-image-dialog__close" aria-label="Yopish" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </form>
+    <img alt="Savol rasmi">
+  </dialog>
 </div></div>
 {% endblock %}
 {% block extrajs %}{{ block.super }}<script src="{% static 'admin/questions.js' %}"></script>{% endblock %}
