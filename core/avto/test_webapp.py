@@ -1,6 +1,7 @@
 """«Add to Home Screen» opens AvtoIbrat as a full-screen app over the whole site."""
 import json
 
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import translation
@@ -9,6 +10,24 @@ from .models import User
 
 
 class WebAppTests(TestCase):
+    def test_entry_points_default_to_uzbek_latin_with_a_russian_browser(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "ru"
+        headers = {"HTTP_ACCEPT_LANGUAGE": "ru"}
+        root = self.client.get("/", **headers)
+        self.assertRedirects(root, "/uz/", fetch_redirect_response=False)
+
+        student = User.objects.create_user(username="locale-student", unlimited=True, group_language="ru")
+        self.client.force_login(student)
+        app = self.client.get("/dashboard/?source=app", follow=True, **headers)
+        self.assertEqual(app["Content-Language"], "uz")
+        self.assertEqual(app.request["PATH_INFO"], "/uz/dashboard/")
+        self.assertEqual(self.client.get("/ru/dashboard/", **headers)["Content-Language"], "ru")
+        self.assertEqual(self.client.get("/uz-kr/dashboard/", **headers)["Content-Language"], "uz-kr")
+
+        owner = User.objects.create_superuser(username="locale-owner", password="x")
+        self.client.force_login(owner)
+        self.assertEqual(self.client.get(reverse("admin:index"), **headers)["Content-Language"], "uz")
+
     def test_manifest_covers_the_whole_site_full_screen(self):
         response = self.client.get("/manifest.webmanifest")
         self.assertEqual(response["Content-Type"], "application/manifest+json")

@@ -220,11 +220,13 @@
           {% for d in week_days %}<span class="{% if d.is_today %}is-today{% endif %}"><b>{{ d.label }}</b><small>{{ d.date|date:"d.m" }}</small><i class="ds-days__time"><span class="ti ti-clock"></span>{{ d.short }}</i></span>{% endfor %}
         </div>
       </div>
-      <table class="ds-sr-table">
-        <caption>{% trans "Kunlik natijalar" %}</caption>
-        <tr><th>{% trans "Kun" %}</th><th>{% trans "Yechilgan savollar" %}</th><th>{% trans "To‘g‘ri" %}</th><th>{% trans "Xato" %}</th><th>{% trans "Vaqt" %}</th></tr>
-        {% for d in week_days %}<tr><td>{{ d.label }} {{ d.date|date:"d.m" }}</td><td>{{ d.answered }}</td><td>{{ d.correct }}</td><td>{{ d.wrong }}</td><td>{{ d.duration }}</td></tr>{% endfor %}
-      </table>
+      <div class="ds-sr-table">
+        <table>
+          <caption>{% trans "Kunlik natijalar" %}</caption>
+          <tr><th>{% trans "Kun" %}</th><th>{% trans "Yechilgan savollar" %}</th><th>{% trans "To‘g‘ri" %}</th><th>{% trans "Xato" %}</th><th>{% trans "Vaqt" %}</th></tr>
+          {% for d in week_days %}<tr><td>{{ d.label }} {{ d.date|date:"d.m" }}</td><td>{{ d.answered }}</td><td>{{ d.correct }}</td><td>{{ d.wrong }}</td><td>{{ d.duration }}</td></tr>{% endfor %}
+        </table>
+      </div>
     </figure>
     {% else %}
     <div class="ds-empty">

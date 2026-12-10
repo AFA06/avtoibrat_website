@@ -1,7 +1,19 @@
 # avto/middleware.py
+from django.conf import settings
+from django.middleware.locale import LocaleMiddleware
 from django.shortcuts import redirect
 from django.contrib.auth import logout
 from django.urls import reverse
+from django.utils import translation
+
+
+class SiteLocaleMiddleware(LocaleMiddleware):
+    """Use the language in the URL, with Uzbek Latin for unprefixed entry points."""
+
+    def process_request(self, request):
+        language = translation.get_language_from_path(request.path_info)
+        translation.activate(language or settings.LANGUAGE_CODE)
+        request.LANGUAGE_CODE = translation.get_language()
 
 
 class AccountExpirationMiddleware:

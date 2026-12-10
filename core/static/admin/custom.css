@@ -50,6 +50,21 @@
 .sidebar-mini.sidebar-collapse .main-sidebar.sidebar-no-expand:hover .nav-sidebar > .nav-item .nav-link p,
 .sidebar-mini.sidebar-collapse .main-sidebar.sidebar-no-expand:hover .nav-header { display: none; }
 
+.admin-sidebar-label {
+  position: fixed;
+  z-index: 1040;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #15232e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
 /* Dashboard stat cards open their proof list in place (templates/admin/index.html) */
 .dp-stats { position: relative; }
 .sd .dp-card { position: relative; width: 100%; font: inherit; text-align: left; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }

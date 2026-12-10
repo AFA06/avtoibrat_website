@@ -55,7 +55,7 @@ class AdminLogoutTests(TestCase):
                 self.assertContains(self.client.get(reverse("admin:index")), f'action="{url}"')
                 dashboard_url = f"/{lang}/dashboard/?source=app"
                 response = self.client.post(url, follow=True)
-                self.assertEqual(response.redirect_chain, [(f"/{lang}/login/?role=staff", 302)])
+                self.assertEqual(response.redirect_chain, [("/uz/login/?role=staff", 302)])
                 self.assertEqual(response.status_code, 200)
                 self.assertNotIn("_auth_user_id", self.client.session)
                 self.assertEqual(self.client.get(reverse("admin:index")).status_code, 302)

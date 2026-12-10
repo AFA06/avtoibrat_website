@@ -1,7 +1,9 @@
 {% extends "admin/base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
-{% block extrahead %}{{ block.super }}{% include "_webapp_head.html" %}{% endblock %}
+{% block extrahead %}{{ block.super }}{% include "_webapp_head.html" %}
+<script src="{% static 'admin/sidebar-labels.js' %}" defer></script>
+{% endblock %}
 
 {% comment %}
   The school panel has an explicit navigation list. Supporting branch/topic forms
