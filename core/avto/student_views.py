@@ -44,9 +44,11 @@ def _page(request, title, **context):
     return {**admin.site.each_context(request), "title": title, **context}
 
 
-def _temporary_credentials(request, identifier, password, back_url):
+def _temporary_credentials(request, identifier, password, back_url, *, require_change=False):
+    title = "Vaqtinchalik parol" if require_change else "Kirish paroli"
     response = render(request, "admin/temporary_credentials.html", _page(
-        request, "Vaqtinchalik parol", identifier=identifier, temporary_password=password, back_url=back_url,
+        request, title, identifier=identifier, temporary_password=password, back_url=back_url,
+        require_change=require_change,
     ))
     add_never_cache_headers(response)
     return response
@@ -172,7 +174,7 @@ def student_reset_password(request, pk):
     student = _editable_student(request, pk)
     password = generate_password()
     student.set_password(password)
-    student.must_change_password = True
+    student.must_change_password = False
     student.save(update_fields=["password", "must_change_password"])
     lockout.clear(student.username)
     return _temporary_credentials(request, student.phone_display, password, "students:list")

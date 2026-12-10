@@ -33,7 +33,7 @@ class AccountExpirationMiddleware:
 
                 return redirect("/")
 
-            if user.must_change_password:
+            if user.requires_password_change:
                 password_path = reverse("change_temporary_password")
                 if request.path not in (password_path, reverse("logout"), reverse("admin:logout")):
                     return redirect(password_path)

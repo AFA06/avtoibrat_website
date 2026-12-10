@@ -34,7 +34,7 @@ def group_label(group):
 
 class StudentForm(forms.ModelForm):
     phone = forms.CharField(label="Telefon raqami", max_length=12)
-    password = forms.CharField(label="Vaqtinchalik parol", min_length=MIN_PASSWORD_LENGTH, max_length=64, required=False)
+    password = forms.CharField(label="Kirish paroli", min_length=MIN_PASSWORD_LENGTH, max_length=64, required=False)
     account_expires_at = forms.DateField(
         label="Kirish muddati (gacha)",
         required=False,
@@ -99,7 +99,7 @@ class StudentForm(forms.ModelForm):
         self.temporary_password = self.cleaned_data["password"] or (generate_password() if student._state.adding else "")
         if self.temporary_password:
             student.set_password(self.temporary_password)
-            student.must_change_password = True
+            student.must_change_password = False
 
         expires = self.cleaned_data["account_expires_at"]
         student.unlimited = expires is None

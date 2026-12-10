@@ -697,6 +697,10 @@ class User(AbstractUser):
             return self.phone
         return f"{digits[:2]}-{digits[2:5]}-{digits[5:7]}-{digits[7:]}"
 
+    @property
+    def requires_password_change(self):
+        return self.is_staff and self.must_change_password
+
     def sync_active_status(self):
         active = self.has_active_account()
         if self.is_active != active:

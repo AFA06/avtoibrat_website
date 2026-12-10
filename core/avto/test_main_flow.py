@@ -47,11 +47,7 @@ class MainFlowTests(TestCase):
             "role": "student", "username": "99-999-99-99", "password": "student-test-password",
             "accept_terms": "1",
         })
-        self.assertRedirects(login, reverse("change_temporary_password"), fetch_redirect_response=False)
-        changed = self.client.post(reverse("change_temporary_password"), {
-            "new_password1": "new-student-test-password7", "new_password2": "new-student-test-password7",
-        })
-        self.assertRedirects(changed, reverse("dashboard"), fetch_redirect_response=False)
+        self.assertRedirects(login, reverse("dashboard"), fetch_redirect_response=False)
         self.assertEqual(self.client.get(reverse("dashboard")).status_code, 200)
 
         self.assertContains(self.client.get(reverse("shablon_test")), "Bilet 1")

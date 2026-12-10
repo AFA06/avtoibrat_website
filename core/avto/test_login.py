@@ -28,12 +28,13 @@ class StudentLoginTests(TestCase):
             f"/{language}/login/", {"role": "student", "username": phone, "password": password, "accept_terms": "1"}, follow=True,
         )
 
-    def test_student_created_in_admin_is_prompted_to_change_password_in_every_language(self):
-        self.create_student()
+    def test_student_with_legacy_flag_logs_in_directly_in_every_language(self):
+        student = self.create_student()
+        User.objects.filter(pk=student.pk).update(must_change_password=True)
         for language in ("uz", "ru", "uz-kr"):
             self.client.logout()
             response = self.login(language)
-            self.assertEqual(response.redirect_chain[-1][0], f"/{language}/change-temporary-password/")
+            self.assertEqual(response.redirect_chain[-1][0], f"/{language}/dashboard/")
             self.assertEqual(response.status_code, 200, language)
 
     def test_wrong_password_is_rejected(self):

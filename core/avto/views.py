@@ -357,7 +357,7 @@ def login_view(request):
         auth_login(request, user)
         legal.record_acceptance(user)
         destination = (_staff_login_next(request) or "admin:index") if role == "staff" else "dashboard"
-        if user.must_change_password:
+        if user.requires_password_change:
             request.session["post_password_change"] = destination
             destination = "change_temporary_password"
         response = redirect(destination)
@@ -375,7 +375,7 @@ def login_view(request):
 def change_temporary_password(request):
     user = request.user
     default_destination = "admin:index" if user.is_staff else "dashboard"
-    if not user.must_change_password:
+    if not user.requires_password_change:
         return redirect(default_destination)
 
     form = SetPasswordForm(user, request.POST if request.method == "POST" else None)
@@ -385,7 +385,7 @@ def change_temporary_password(request):
             form.add_error("new_password1", _("Vaqtinchalik paroldan boshqa parol tanlang."))
         else:
             form.save(commit=False)
-            updated = User.objects.filter(pk=user.pk, password=old_hash, must_change_password=True).update(
+            updated = User.objects.filter(pk=user.pk, is_staff=True, password=old_hash, must_change_password=True).update(
                 password=user.password, must_change_password=False,
             )
             if not updated:

@@ -140,7 +140,7 @@ def teacher_form(request, pk=None):
         saved = form.save_all(form.save(commit=False), changed_by=request.user)
         if form.temporary_password:
             lockout.clear(saved.username)
-            return _temporary_credentials(request, saved.username, form.temporary_password, "teachers:list")
+            return _temporary_credentials(request, saved.username, form.temporary_password, "teachers:list", require_change=True)
         messages.success(request, f"{saved.get_full_name()} saqlandi.")
         return redirect("teachers:list")
     chosen = set(form["permissions"].value() or [])

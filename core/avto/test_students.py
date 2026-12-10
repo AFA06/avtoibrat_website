@@ -23,12 +23,12 @@ class PasswordGeneratorTests(TestCase):
             self.assertTrue(any(c.isalpha() for c in password) and any(c.isdigit() for c in password))
 
 
-class StudentPasswordRuleTests(TestCase):
-    """Students pick their own password: letters + numbers, 8+, no capital or symbol rule, name allowed."""
+class StaffPasswordRuleTests(TestCase):
+    """Staff replace their temporary password: letters + numbers, 8+, no capital or symbol rule, name allowed."""
 
     def setUp(self):
         self.student = User.objects.create_user(
-            username="998901112233", password="Temp1234", first_name="Ibrat", last_name="Karimov", unlimited=True,
+            username="998901112233", password="Temp1234", first_name="Ibrat", last_name="Karimov", unlimited=True, is_staff=True,
             must_change_password=True,
         )
         self.client.force_login(self.student)
@@ -76,25 +76,22 @@ class StudentSectionTests(TestCase):
         self.client.logout()
         self.assertEqual(self.client.get(reverse("students:list")).status_code, 302)
 
-    def test_temporary_password_must_be_replaced_before_access(self):
+    def test_student_keeps_the_admin_assigned_password(self):
         issued = self.create()
         self.assertContains(issued, "Abdu2006")
         self.assertIn("no-store", issued.headers["Cache-Control"])
         student = User.objects.get(phone="999999999")
         self.assertEqual(student.username, "999999999")
-        self.assertTrue(student.unlimited and not student.is_staff and student.must_change_password)
+        self.assertTrue(student.unlimited and not student.is_staff and not student.must_change_password)
         self.assertTrue(student.check_password("Abdu2006"))
         self.assertNotContains(self.client.get(reverse("students:list")), "Abdu2006")
         credentials = {"role": "student", "username": "99-999-99-99", "password": "Abdu2006", "accept_terms": "1"}
+        self.assertRedirects(self.client.post(reverse("login"), credentials), reverse("dashboard"), fetch_redirect_response=False)
         change = reverse("change_temporary_password")
-        self.assertRedirects(self.client.post(reverse("login"), credentials), change, fetch_redirect_response=False)
-        self.assertRedirects(self.client.get(reverse("dashboard")), change, fetch_redirect_response=False)
-        permanent = "my-new-permanent-password7"
-        response = self.client.post(change, {"new_password1": permanent, "new_password2": permanent})
+        response = self.client.post(change, {"new_password1": "my-new-password7", "new_password2": "my-new-password7"})
         self.assertRedirects(response, reverse("dashboard"), fetch_redirect_response=False)
         student.refresh_from_db()
-        self.assertFalse(student.must_change_password or student.check_password("Abdu2006"))
-        self.assertTrue(student.check_password(permanent))
+        self.assertTrue(student.check_password("Abdu2006"))
         self.assertEqual(self.client.get(reverse("dashboard")).status_code, 200)
 
     def test_phone_must_be_nine_digits_and_unique(self):
@@ -123,7 +120,8 @@ class StudentSectionTests(TestCase):
         password = response.context["temporary_password"]
         student.refresh_from_db()
         self.assertFalse(student.check_password("Abdu2006"))
-        self.assertTrue(student.must_change_password and student.check_password(password))
+        self.assertFalse(student.must_change_password)
+        self.assertTrue(student.check_password(password))
         self.assertNotContains(self.client.get(reverse("students:list")), password)
 
     def test_search_by_name_and_phone(self):
