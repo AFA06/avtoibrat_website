@@ -868,10 +868,15 @@
       const index = buttons.findIndex((b) => b.dataset.lang === language);
       els.lang.style.setProperty("--lang-index", String(Math.max(index, 0)));
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === language)));
-      const finishLabel = buttons[index]?.dataset.finishLabel;
-      if (finishLabel) {
+      const labels = buttons[index]?.dataset;
+      if (labels?.finishLabel) {
+        const { finishLabel, finishTitle, finishHint, finishCancel } = labels;
         els.finishBtn.querySelector(".exam-iconbtn__label").textContent = finishLabel;
         els.finishBtn.title = `${finishLabel} (ESC)`;
+        els.finishConfirmBtn.textContent = finishLabel;
+        if (finishTitle) document.getElementById("finishModalTitle").textContent = finishTitle;
+        if (finishHint) document.getElementById("finishModalHint").textContent = finishHint;
+        if (finishCancel) els.finishCancelBtn.textContent = finishCancel;
       }
     };
 

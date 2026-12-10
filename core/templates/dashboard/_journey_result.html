@@ -1,8 +1,8 @@
-{% load i18n %}
+{% load i18n avto_extras %}
 {% comment %}A bilet's result, shown by the season road above the road itself (journey.js fetches this fragment).{% endcomment %}
 <div class="rw-sheet__head">
   <div>
-    <p class="rw-sheet__kicker">{{ session.title }}</p>
+    <p class="rw-sheet__kicker">{{ session.title|ticket }}</p>
     <h3>{% if journey_stage.stars %}{% trans "Bosqich o‘tildi" %}{% else %}{% trans "Bosqich o‘tilmadi" %}{% endif %}</h3>
   </div>
   <span class="rw-sheet__stars" aria-hidden="true">{% for i in "123" %}<i class="{% if forloop.counter <= journey_stage.stars %}is-on{% endif %}">★</i>{% endfor %}</span>

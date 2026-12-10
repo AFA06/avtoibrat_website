@@ -84,12 +84,18 @@ class RealExamTests(TestCase):
         session.refresh_from_db()
         self.assertEqual(session.content_language, "ru")
         response = self.client.get(reverse("test_result", args=[session.id]))
+        self.assertEqual(response["Content-Language"], "ru")
+        self.assertContains(response, '<html lang="ru">')
+        self.assertContains(response, "Ваш результат теста")
         question = Question.objects.get(pk=session.question_order[0])
         row = response.context["mistakes"][0]
         self.assertEqual((row["text"], row["chosen"], row["correct"]), (question.matn_rus, "Нет", "Да"))
 
     def test_practice_review_uses_the_language_selected_at_finish(self):
-        self.client.get(reverse("start_shablon_test", args=[self.bilet.pk]))
+        started = self.client.get(reverse("start_shablon_test", args=[self.bilet.pk]))
+        exam = self.client.get(started.url)
+        self.assertContains(exam, 'data-finish-title="Вы хотите завершить тест?"')
+        self.assertContains(exam, 'data-finish-cancel="Отмена"')
         session = TestSession.objects.get(user=self.user, test_kind="shablon")
         question = Question.objects.get(pk=session.question_order[0])
         self.answer_wrong(session, question.pk, "uz")
@@ -98,7 +104,10 @@ class RealExamTests(TestCase):
         for url in (reverse("test_result", args=[session.pk]), reverse("result"),
                     reverse("journey_result", args=[session.pk])):
             with self.subTest(url=url):
-                row = self.client.get(url).context["mistakes"][0]
+                response = self.client.get(url)
+                self.assertEqual(response["Content-Language"], "uz-kr")
+                self.assertContains(response, "Билет 1")
+                row = response.context["mistakes"][0]
                 self.assertEqual((row["text"], row["chosen"], row["correct"]), (question.matn_uz_kr, "Йўқ", "Ҳа"))
 
     def test_twenty_question_exam_ends_at_the_third_mistake(self):

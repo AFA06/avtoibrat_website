@@ -1,5 +1,5 @@
 {% load i18n %}
-{% load static %}
+{% load static avto_extras %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
@@ -27,7 +27,7 @@
       <a href="{% url 'dashboard' %}" class="result-btn result-btn--primary">{% trans "Bosh sahifa" %}</a>
     {% else %}
       <div class="result-heading">
-        <p class="result-category">{{ session.title }}</p>
+        <p class="result-category">{{ session.title|ticket }}</p>
         <h1 class="result-title">{% trans "Test natijangiz" %}</h1>
         <div class="result-time" aria-label="{{ duration_display }}"><i class="ti ti-clock" aria-hidden="true"></i><strong>{{ duration_display }}</strong></div>
       </div>

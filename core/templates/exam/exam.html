@@ -42,7 +42,13 @@
     <div class="exam-lang" id="examLang" role="group" aria-label="{% trans 'Savol tili' %}">
       <span class="exam-lang__thumb" aria-hidden="true"></span>
       {% for code in content_languages %}
-      <button type="button" class="exam-lang__btn" data-lang="{{ code }}" data-finish-label="{% language code %}{% trans 'Yakunlash' %}{% endlanguage %}" aria-pressed="false">{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
+      <button type="button" class="exam-lang__btn" data-lang="{{ code }}" aria-pressed="false"
+        {% language code %}
+        data-finish-label="{% trans 'Yakunlash' %}"
+        data-finish-title="{% trans 'Testni yakunlaysizmi?' %}"
+        data-finish-hint="{% trans 'Yakunlagandan soʻng savollarga qayta javob berib boʻlmaydi.' %}"
+        data-finish-cancel="{% trans 'Bekor qilish' %}"
+        {% endlanguage %}>{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
       {% endfor %}
     </div>
     {% if practice %}
@@ -142,9 +148,9 @@
 {% endif %}
 
 <div class="exam-modal" id="finishModal">
-  <div class="exam-modal__card">
-    <h3>{% trans "Testni yakunlaysizmi?" %}</h3>
-    <p class="exam-modal__hint">{% trans "Yakunlagandan soʻng savollarga qayta javob berib boʻlmaydi." %}</p>
+  <div class="exam-modal__card" role="dialog" aria-modal="true" aria-labelledby="finishModalTitle" aria-describedby="finishModalHint">
+    <h3 id="finishModalTitle">{% trans "Testni yakunlaysizmi?" %}</h3>
+    <p class="exam-modal__hint" id="finishModalHint">{% trans "Yakunlagandan soʻng savollarga qayta javob berib boʻlmaydi." %}</p>
     <div class="exam-modal__actions">
       <button type="button" class="exam-btn exam-btn--ghost" id="finishCancelBtn">{% trans "Bekor qilish" %}</button>
       <button type="button" class="exam-btn exam-btn--primary" id="finishConfirmBtn">{% trans "Yakunlash" %}</button>

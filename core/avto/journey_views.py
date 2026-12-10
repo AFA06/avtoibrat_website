@@ -2,7 +2,7 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
-from django.utils.translation import gettext as _
+from django.utils.translation import get_language, gettext as _, override
 
 from . import journey, real_exam
 from .models import TestSession
@@ -66,7 +66,10 @@ def journey_result(request, session_id):
     session = get_object_or_404(
         TestSession, id=session_id, user=request.user, test_kind="shablon", source="shablon", finished_at__isnull=False,
     )
-    context = _result_context(session)
-    context["review_open"] = False  # the road sheet keeps its compact, collapsible list
-    context["restart_url"] += "?from=journey"
-    return render(request, "dashboard/_journey_result.html", context)
+    with override(session.content_language or get_language()):
+        context = _result_context(session)
+        context["review_open"] = False  # the road sheet keeps its compact, collapsible list
+        context["restart_url"] += "?from=journey"
+        response = render(request, "dashboard/_journey_result.html", context)
+        response["Content-Language"] = get_language()
+        return response

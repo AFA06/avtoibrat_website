@@ -10,7 +10,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import get_language, gettext_lazy as _, override
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login, logout, update_session_auth_hash
@@ -1432,7 +1432,14 @@ def test_result(request, session_id):
     if session.finished_at and request.session.get(journey.RUN_KEY) == session.id:
         del request.session[journey.RUN_KEY]
         return redirect(f"{reverse('journey')}?result={session.id}")
-    return render(request, "dashboard/result.html", _result_context(session))
+    return _render_result(request, session)
+
+
+def _render_result(request, session):
+    with override(session.content_language or get_language()):
+        response = render(request, "dashboard/result.html", _result_context(session))
+        response["Content-Language"] = get_language()
+        return response
 
 
 @login_required
@@ -1447,7 +1454,7 @@ def result(request):
     if not session:
         return render(request, "dashboard/result.html", {"has_session": False})
 
-    return render(request, "dashboard/result.html", _result_context(session))
+    return _render_result(request, session)
 
 
 
