@@ -3,6 +3,7 @@ from datetime import timedelta
 from io import StringIO
 from unittest import mock
 
+from django.conf import settings
 from django.core.management import call_command
 
 from django.test import TestCase
@@ -39,6 +40,28 @@ class StudentLoginTests(TestCase):
         self.create_student()
         response = self.login("ru", password="nope")
         self.assertIn("error=invalid", response.redirect_chain[-1][0])
+
+
+class AdminLogoutTests(TestCase):
+    def test_admin_logout_opens_staff_login_and_ends_the_shared_session(self):
+        owner = User.objects.create_superuser(username="owner", password="x")
+        for lang in ("uz", "uz-kr", "ru"):
+            with self.subTest(lang=lang):
+                self.client.force_login(owner)
+                self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+                url = reverse("admin:logout")
+                self.assertEqual(self.client.get(url).status_code, 405)
+                self.assertContains(self.client.get(reverse("admin:index")), f'action="{url}"')
+                dashboard_url = f"/{lang}/dashboard/?source=app"
+                response = self.client.post(url, follow=True)
+                self.assertEqual(response.redirect_chain, [(f"/{lang}/login/?role=staff", 302)])
+                self.assertEqual(response.status_code, 200)
+                self.assertNotIn("_auth_user_id", self.client.session)
+                self.assertEqual(self.client.get(reverse("admin:index")).status_code, 302)
+                dashboard = self.client.get(dashboard_url)
+                self.assertEqual(dashboard.status_code, 302)
+                self.assertIn(f"/{lang}/login/", dashboard["Location"])
+                self.assertIn("no-store", dashboard["Cache-Control"])
 
 
 class ExpiryValidationTests(TestCase):

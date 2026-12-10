@@ -275,6 +275,13 @@ def admin_login(request):
     return _login_redirect(request, "staff")
 
 
+@never_cache
+@require_POST
+def admin_logout(request):
+    logout(request)
+    return _login_redirect(request, "staff")
+
+
 def _username_for_phone(phone):
     """Return the username owning this phone number, or None if there is not exactly one."""
     target = normalize_phone(phone)
@@ -410,6 +417,7 @@ def profile(request):
     student = User.objects.select_related("group__branch", "group__teacher").get(pk=request.user.pk)
     return render(request, "dashboard/profile.html", {"student": student})
 
+@never_cache
 @login_required
 def dashboard(request):
     user = request.user
@@ -419,6 +427,9 @@ def dashboard(request):
         logout(request)
         request.session.flush()
         return redirect("/login/?expired=1")
+
+    if user.is_staff:
+        return redirect("admin:index")
 
     return render(request, "dashboard/dashboard.html", {
         "user": user,
