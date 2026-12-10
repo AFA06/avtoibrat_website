@@ -29,6 +29,18 @@ SECTIONS = (
         ("tasks_view", "Vazifalarni ko‘rish", "Berilgan vazifalar va kim bajargani."),
         ("tasks_manage", "Vazifa berish, tahrirlash, o‘chirish", ""),
     )),
+    ("questions", "Savollar", "fa-question-circle", (
+        ("questions_view", "Savollarni ko‘rish", "Umumiy savollar bazasini ko‘radi va qidiradi."),
+        ("questions_add", "Savol qo‘shish", "Savol, javoblar, rasm, audio va testlardagi joylashuvini belgilaydi."),
+        ("questions_edit", "Savolni tahrirlash", "Mavjud savolning javoblari, media fayllari va testlardagi joylashuvini o‘zgartiradi."),
+        ("questions_archive", "Savolni arxivlash va tiklash", "Savolni testlardan olib tashlaydi yoki qaytaradi."),
+    )),
+    ("topics", "Mavzulashtirilgan testlar", "fa-list-alt", (
+        ("topics_view", "Mavzu va bo‘limlarni ko‘rish", ""),
+        ("topics_add", "Mavzu va bo‘lim qo‘shish", ""),
+        ("topics_edit", "Mavzu va bo‘limlarni tahrirlash", "Nomlar, tartib va mavzuning faolligini o‘zgartiradi."),
+        ("topics_delete", "Mavzu va bo‘limlarni o‘chirish", "Bo‘lim o‘chirilsa, uning mavzulari ham o‘chiriladi."),
+    )),
     ("express", "Express", "fa-bolt", (
         ("express_manage", "Express talabalarini boshqarish", "Express kursiga qo‘shish va chiqarish."),
     )),
@@ -56,6 +68,8 @@ REQUIRES = {
     "students_access": "students_view", "students_archive": "students_view",
     "groups_manage": "groups_view", "groups_members": "groups_view",
     "tasks_manage": "tasks_view",
+    "questions_add": "questions_view", "questions_edit": "questions_view", "questions_archive": "questions_view",
+    "topics_add": "topics_view", "topics_edit": "topics_view", "topics_delete": "topics_view",
 }
 
 PRESETS = {

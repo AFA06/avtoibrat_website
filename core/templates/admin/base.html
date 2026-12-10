@@ -51,10 +51,24 @@
           </a>
         </li>
         {% endif %}
-        {% if request.user.is_superuser %}
+        {% if can.questions_view %}
         <li class="nav-item">
           <a href="{% url 'questions:list' %}" class="nav-link {% if '/admin/questions/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-question-circle"></i><p>Savollar</p>
+          </a>
+        </li>
+        {% endif %}
+        {% if can.topics_view %}
+        <li class="nav-item">
+          {% url 'admin:avto_topic_changelist' as topic_list %}
+          <a href="{{ topic_list }}" class="nav-link {% if '/admin/avto/topic/' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-list-alt"></i><p>Mavzulashtirilgan testlar</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          {% url 'admin:avto_topicgroup_changelist' as topic_group_list %}
+          <a href="{{ topic_group_list }}" class="nav-link {% if '/admin/avto/topicgroup/' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-folder-open"></i><p>Mavzular bo‘limlari</p>
           </a>
         </li>
         {% endif %}

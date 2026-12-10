@@ -3,7 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from . import teacher_access
-from .models import Branch, StudyGroup, TeacherAccess, User
+from .models import Branch, StudyGroup, TeacherAccess, Topic, TopicGroup, User
 
 
 class TeacherAccessFixture(TestCase):
@@ -40,6 +40,39 @@ class PermissionRulesTests(TeacherAccessFixture):
 
 
 class EnforcementTests(TeacherAccessFixture):
+    def test_topic_permissions_apply_to_topics_and_groups(self):
+        group = TopicGroup.objects.create(slug="roads", nomi_uzb="Yo‘l")
+        topic = Topic.objects.create(group=group, slug="turns", nomi_uzb="Burilish")
+        payload = {"slug": "turns", "nomi_uzb": "Burilishlar", "group": group.pk, "tartib": 1, "aktiv": "on"}
+        change = reverse("admin:avto_topic_change", args=[topic.pk])
+        delete = reverse("admin:avto_topic_delete", args=[topic.pk])
+        create = reverse("admin:avto_topic_add")
+        group_change = reverse("admin:avto_topicgroup_change", args=[group.pk])
+        topic_list = reverse("admin:avto_topic_changelist")
+        group_list = reverse("admin:avto_topicgroup_changelist")
+
+        self.grant("questions_edit")
+        for url in (topic_list, group_list, change, group_change):
+            self.assertEqual(self.client.get(url).status_code, 403)
+
+        self.grant("topics_view")
+        for url in (topic_list, group_list, change, group_change):
+            self.assertEqual(self.client.get(url).status_code, 200)
+        for url in (create, change, group_change, delete):
+            self.assertEqual(self.client.post(url, payload).status_code, 403)
+
+        self.grant("topics_add", "topics_edit")
+        self.assertEqual(self.client.post(create, {**payload, "slug": "parking"}).status_code, 302)
+        self.assertTrue(Topic.objects.filter(slug="parking", group=group).exists())
+        self.assertEqual(self.client.post(change, payload).status_code, 302)
+        topic.refresh_from_db()
+        self.assertEqual(topic.nomi_uzb, "Burilishlar")
+        self.assertEqual(self.client.post(delete, {"post": "yes"}).status_code, 403)
+
+        self.grant("topics_delete")
+        self.assertEqual(self.client.post(delete, {"post": "yes"}).status_code, 302)
+        self.assertFalse(Topic.objects.filter(pk=topic.pk).exists())
+
     def test_view_only_teacher_cannot_add_edit_or_block(self):
         self.grant("students_view")
         self.assertEqual(self.client.get(reverse("students:list")).status_code, 200)
@@ -117,6 +150,20 @@ class TeacherFormTests(TeacherAccessFixture):
         self.assertIsNone(self.mine.teacher)
         access = TeacherAccess.objects.get(user=self.teacher)
         self.assertEqual((access.scope, access.permissions), ("all", ["monitoring_view"]))
+
+    def test_owner_can_grant_and_revoke_question_and_topic_access(self):
+        self.client.force_login(self.owner)
+        url = reverse("teachers:edit", args=[self.teacher.pk])
+        self.assertContains(self.client.get(url), 'value="questions_edit"')
+        self.assertContains(self.client.get(url), 'value="topics_edit"')
+        for chosen, effective in (
+            (["questions_add", "questions_edit", "topics_edit"],
+             ["questions_view", "questions_add", "questions_edit", "topics_view", "topics_edit"]),
+            ([], []),
+        ):
+            self.assertRedirects(self.client.post(url, self.payload(
+                username="t1", password="", permissions=chosen)), reverse("teachers:list"))
+            self.assertEqual(TeacherAccess.objects.get(user=self.teacher).permissions, effective)
 
     def test_duplicate_login_is_refused(self):
         self.client.force_login(self.owner)

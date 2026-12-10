@@ -1,4 +1,4 @@
-"""Admin panel: «Savollar» — teachers search, add, edit and delete exam questions (/admin/questions/).
+"""Admin panel: «Savollar» — search, add, edit and archive exam questions (/admin/questions/).
 
 Questions and answers are shown exactly as stored: the order never changes here (only students'
 exam pages shuffle the options).
@@ -20,7 +20,8 @@ from django.views.decorators.http import require_POST
 from PIL import Image
 
 from .models import Answer, Question, TestCategory, TestType, Topic, TopicGroup, SimilarGroup
-from .admin_access import school_admin_required
+from .admin_access import content_permission_required
+from .teacher_access import can
 from .student_views import _page
 from .views import serve_audio
 from .question_placement import ordered, ordered_topic, place, assign_sets
@@ -56,7 +57,7 @@ def _with_numbers(questions):
     return questions
 
 
-@school_admin_required
+@content_permission_required("questions_view")
 def question_list(request):
     query = request.GET.get("q", "").strip()
     bilet_id = request.GET.get("bilet", "")
@@ -301,8 +302,17 @@ def _save_answers(question, uz_rows, ru_rows):
     question.javoblar.exclude(pk__in=kept).delete()
 
 
-@school_admin_required
-def question_form(request, pk=None):
+@content_permission_required("questions_add")
+def question_create(request):
+    return _question_form(request)
+
+
+@content_permission_required("questions_edit")
+def question_edit(request, pk):
+    return _question_form(request, pk)
+
+
+def _question_form(request, pk=None):
     question = get_object_or_404(Question.objects.prefetch_related("javoblar"), pk=pk) if pk else None
     old_category = question.kategoriya_id if question else None
     initial = {}
@@ -348,7 +358,7 @@ def question_form(request, pk=None):
                     if limit == previous and current:
                         TestCategory.objects.filter(pk=bilet_id).update(question_count=current)
             messages.success(request, "Savol saqlandi.")
-            if request.POST.get("add_another"):
+            if request.POST.get("add_another") and can(request.user, "questions_add"):
                 return redirect(f"{reverse('questions:create')}?kategoriya={saved.kategoriya_id}&mavzu={saved.mavzu_id}")
             return redirect("questions:list")
     elif question:
@@ -375,7 +385,7 @@ class PictureForm(forms.ModelForm):
         fields = ("rasm",)
 
 
-@school_admin_required
+@content_permission_required("questions_edit")
 @require_POST
 def question_picture(request, pk):
     """Change (or remove) only the picture; the texts, answers and topics stay untouched."""
@@ -396,7 +406,7 @@ def question_picture(request, pk):
     return redirect(target)
 
 
-@school_admin_required
+@content_permission_required("questions_edit")
 def question_audio(request, pk, language):
     """Lets a teacher listen to the stored explanation while editing (students use a gated view)."""
     question = get_object_or_404(Question, pk=pk)
@@ -407,7 +417,7 @@ def question_audio(request, pk, language):
         return serve_audio(request, handle)
 
 
-@school_admin_required
+@content_permission_required("questions_edit")
 @require_POST
 def question_audio_delete(request, pk, language):
     """Delete the stored explanation at once (file and field), so a new one can be recorded."""
@@ -418,7 +428,7 @@ def question_audio_delete(request, pk, language):
     return JsonResponse({"ok": True})
 
 
-@school_admin_required
+@content_permission_required("questions_archive")
 @require_POST
 def question_archive(request, pk):
     _set_archived(pk, True)
@@ -426,7 +436,7 @@ def question_archive(request, pk):
     return redirect("questions:list")
 
 
-@school_admin_required
+@content_permission_required("questions_archive")
 @require_POST
 def question_restore(request, pk):
     _set_archived(pk, False)

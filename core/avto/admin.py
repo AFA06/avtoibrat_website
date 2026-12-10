@@ -5,6 +5,7 @@ from django.db.models import Count
 from django.utils.translation import gettext_lazy as _
 
 from .models import Branch, Topic, TopicGroup, TeamMember, Testimonial, GraduateAchievement
+from .teacher_access import can
 
 
 @admin.register(TeamMember)
@@ -34,21 +35,38 @@ class GraduateAchievementAdmin(admin.ModelAdmin):
 admin.site.unregister(Group)
 
 
-class TopicInline(admin.TabularInline):
+class TopicPermissions:
+    def has_module_permission(self, request):
+        return can(request.user, "topics_view")
+
+    def has_view_permission(self, request, obj=None):
+        return can(request.user, "topics_view")
+
+    def has_add_permission(self, request, obj=None):
+        return can(request.user, "topics_add")
+
+    def has_change_permission(self, request, obj=None):
+        return can(request.user, "topics_edit")
+
+    def has_delete_permission(self, request, obj=None):
+        return can(request.user, "topics_delete")
+
+
+class TopicInline(TopicPermissions, admin.TabularInline):
     model = Topic
     fields = ("tartib", "nomi_uzb", "nomi_uz_kr", "nomi_rus", "slug", "aktiv")
     extra = 0
 
 
 @admin.register(TopicGroup)
-class TopicGroupAdmin(admin.ModelAdmin):
+class TopicGroupAdmin(TopicPermissions, admin.ModelAdmin):
     list_display = ("nomi_uzb", "tartib", "icon")
     list_editable = ("tartib",)
     inlines = [TopicInline]
 
 
 @admin.register(Topic)
-class TopicAdmin(admin.ModelAdmin):
+class TopicAdmin(TopicPermissions, admin.ModelAdmin):
     list_display = ("nomi_uzb", "group", "tartib", "aktiv", "question_count")
     list_editable = ("tartib", "aktiv")
     list_filter = ("group",)

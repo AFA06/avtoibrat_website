@@ -6,7 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 
 from .models import Assignment, StudyGroup, User
-from .teacher_access import sees_all
+from .teacher_access import can, sees_all
 
 
 def school_admin_required(view):
@@ -18,6 +18,20 @@ def school_admin_required(view):
         return view(request, *args, **kwargs)
 
     return checked
+
+
+def content_permission_required(code):
+    def decorator(view):
+        @staff_member_required
+        @wraps(view)
+        def checked(request, *args, **kwargs):
+            if not can(request.user, code):
+                raise PermissionDenied
+            return view(request, *args, **kwargs)
+
+        return checked
+
+    return decorator
 
 
 def groups_for(staff):

@@ -1,8 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from . import marathon, topic_tests
-from .models import Answer, Question, SavedQuestion, TestCategory, TestSession, TestType, Topic, TopicGroup, User, UserAnswer
+from . import marathon, teacher_access, topic_tests
+from .models import Answer, Question, SavedQuestion, TeacherAccess, TestCategory, TestSession, TestType, Topic, TopicGroup, User, UserAnswer
 
 
 class QuestionAdminTests(TestCase):
@@ -40,6 +40,45 @@ class QuestionAdminTests(TestCase):
     def test_students_cannot_open_it(self):
         self.client.force_login(self.student)
         self.assertEqual(self.client.get(reverse("questions:list")).status_code, 302)
+
+    def test_teacher_question_permissions_control_forms_and_mutations(self):
+        teacher = User.objects.create_user(username="staff-editor", is_staff=True, unlimited=True)
+        access = TeacherAccess.objects.create(user=teacher, permissions=["questions_view"])
+        self.client.force_login(teacher)
+        pk = self.question.pk
+        listing = reverse("questions:list")
+        create = reverse("questions:create")
+        edit = reverse("questions:edit", args=[pk])
+        archive = reverse("questions:archive", args=[pk])
+        restore = reverse("questions:restore", args=[pk])
+
+        response = self.client.get(listing)
+        self.assertContains(response, "Birinchi savol")
+        for url in (create, edit, reverse("questions:picture", args=[pk])):
+            self.assertNotContains(response, f'"{url}"')
+        for url in (create, edit, archive, restore, reverse("questions:picture", args=[pk]),
+                    reverse("questions:audio_delete", args=[pk, "uz"])):
+            self.assertEqual(self.client.post(url, self.posted()).status_code, 403, url)
+        self.assertEqual(self.client.get(reverse("questions:audio", args=[pk, "uz"])).status_code, 403)
+
+        access.permissions = teacher_access.normalize(["questions_add", "questions_edit"])
+        access.save(update_fields=["permissions"])
+        self.assertRedirects(self.client.post(create, self.posted()), listing)
+        response = self.client.get(edit)
+        self.assertNotContains(response, reverse("admin:avto_topic_add"))
+        self.assertNotContains(response, archive)
+        self.assertRedirects(self.client.post(edit, self.posted(matn_uzb="Tahrirlangan savol")), listing)
+        self.question.refresh_from_db()
+        self.assertEqual(self.question.matn_uzb, "Tahrirlangan savol")
+        self.assertEqual(self.client.post(archive).status_code, 403)
+
+        access.permissions = teacher_access.normalize(["questions_archive"])
+        access.save(update_fields=["permissions"])
+        self.assertContains(self.client.get(listing), archive)
+        self.assertRedirects(self.client.post(archive), listing)
+        self.question.refresh_from_db()
+        self.assertTrue(self.question.is_archived)
+        self.assertRedirects(self.client.post(restore), listing)
 
     def test_search_by_text_bilet_topic_and_number(self):
         second = Question.objects.create(

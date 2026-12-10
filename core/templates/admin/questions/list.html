@@ -9,9 +9,9 @@
   <header class="sd-head">
     <div>
       <h1><i class="fas fa-question-circle"></i> Savollar</h1>
-      <p>Barcha imtihon savollari. Qidiring, mavzu yoki bilet bo‘yicha saralang, tahrirlang yoki yangisini qo‘shing.</p>
+      <p>Barcha imtihon savollarini qidiring va mavzu yoki bilet bo‘yicha saralang.</p>
     </div>
-    <a class="sd-btn sd-btn--primary" href="{% url 'questions:create' %}{% if bilet_id %}?kategoriya={{ bilet_id }}{% endif %}"><i class="fas fa-plus"></i> Yangi savol</a>
+    {% if can.questions_add %}<a class="sd-btn sd-btn--primary" href="{% url 'questions:create' %}{% if bilet_id %}?kategoriya={{ bilet_id }}{% endif %}"><i class="fas fa-plus"></i> Yangi savol</a>{% endif %}
   </header>
 
   <section class="sd-stats sd-stats--3">
@@ -56,6 +56,7 @@
           <td class="qs-place"><b>{{ q.kategoriya.nomi }}</b><small>{% if q.number %}{{ q.number }}-savol{% else %}Bilet testida yo‘q{% endif %}{% if q.topic_number %} · Mavzuda {{ q.topic_number }}{% endif %}</small></td>
           <td>
             <div class="qs-text">
+              {% if can.questions_edit %}
               <form class="qs-pic" method="post" action="{% url 'questions:picture' q.pk %}" enctype="multipart/form-data">
                 {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
                 <label title="Rasmni almashtirish">
@@ -64,7 +65,12 @@
                   <input type="file" name="rasm" accept="image/*" data-quick-picture>
                 </label>
               </form>
-              <a href="{% url 'questions:edit' q.pk %}"><span>{{ q.shown_text|highlight:query }}{% if q.is_archived %} <small class="sd-tag">Arxiv</small>{% endif %}{% if q.audio_uzb or q.audio_rus %} <i class="fas fa-volume-up qs-voice-ico" title="Ovozli tushuntirish bor"></i>{% endif %}</span></a>
+              {% elif q.rasm %}
+              <img class="qs-thumb" src="{{ q.rasm.url }}" alt="" loading="lazy">
+              {% endif %}
+              {% if can.questions_edit %}<a href="{% url 'questions:edit' q.pk %}">{% endif %}
+              <span>{{ q.shown_text|highlight:query }}{% if q.is_archived %} <small class="sd-tag">Arxiv</small>{% endif %}{% if q.audio_uzb or q.audio_rus %} <i class="fas fa-volume-up qs-voice-ico" title="Ovozli tushuntirish bor"></i>{% endif %}</span>
+              {% if can.questions_edit %}</a>{% endif %}
             </div>
             {% if q.matching_answers %}
             <ul class="qs-hits">
@@ -78,7 +84,21 @@
             {% if not q.mavzu and not q.extra_topics.all %}<span class="sd-status is-red">Mavzusiz</span>{% endif %}
           </td>
           <td class="sd-mono qs-uses">{{ q.javoblar.all|length }}<div class="sd-help">{% if q.use_in_bilet %}Bilet · {% endif %}{% if q.use_in_topics %}Mavzu · {% endif %}{% if q.use_in_mixed %}Aralash · {% endif %}{% for group in q.similar_groups.all %}{% if group.aktiv %}{{ group.name }} · {% endif %}{% endfor %}</div></td>
-          <td class="qs-actions"><div class="sd-row-actions">{% if q.topic_number %}<a class="sd-btn sd-btn--ghost" href="{% url 'questions:create' %}?kategoriya={{ q.kategoriya_id }}&mavzu={{ topic_id }}&order_scope=topic&position={{ q.topic_number|add:'1' }}">Shundan keyin qo‘shish (mavzu)</a>{% elif q.number %}<a class="sd-btn sd-btn--ghost" href="{% url 'questions:create' %}?kategoriya={{ q.kategoriya_id }}&position={{ q.number|add:'1' }}">Shundan keyin qo‘shish (bilet)</a>{% endif %}<a class="sd-btn sd-btn--ghost" href="{% url 'questions:edit' q.pk %}">Tahrirlash</a></div></td>
+          <td class="qs-actions"><div class="sd-row-actions">
+            {% if can.questions_add %}
+              {% if q.topic_number %}<a class="sd-btn sd-btn--ghost" href="{% url 'questions:create' %}?kategoriya={{ q.kategoriya_id }}&mavzu={{ topic_id }}&order_scope=topic&position={{ q.topic_number|add:'1' }}">Shundan keyin qo‘shish (mavzu)</a>
+              {% elif q.number %}<a class="sd-btn sd-btn--ghost" href="{% url 'questions:create' %}?kategoriya={{ q.kategoriya_id }}&position={{ q.number|add:'1' }}">Shundan keyin qo‘shish (bilet)</a>{% endif %}
+            {% endif %}
+            {% if can.questions_edit %}
+              <a class="sd-btn sd-btn--ghost" href="{% url 'questions:edit' q.pk %}">Tahrirlash</a>
+            {% elif can.questions_archive %}
+              {% if q.is_archived %}{% url 'questions:restore' q.pk as archive_url %}{% else %}{% url 'questions:archive' q.pk as archive_url %}{% endif %}
+              <form method="post" action="{{ archive_url }}"{% if not q.is_archived %} data-confirm="Bu savol arxivlansinmi? Javoblar tarixi saqlanadi."{% endif %}>
+                {% csrf_token %}
+                <button class="sd-btn sd-btn--ghost" type="submit">{% if q.is_archived %}Arxivdan qaytarish{% else %}Arxivlash{% endif %}</button>
+              </form>
+            {% endif %}
+          </div></td>
         </tr>
       {% empty %}
         <tr><td colspan="5" class="sd-empty">

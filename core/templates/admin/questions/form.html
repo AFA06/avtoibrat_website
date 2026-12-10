@@ -32,7 +32,7 @@
           <label for="{{ form.mavzu.id_for_label }}">{{ form.mavzu.label }} (mavzulashtirilgan testlar uchun)</label>
           {{ form.mavzu }}
           {% for e in form.mavzu.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
-          <p class="sd-help">{{ form.mavzu.help_text }} <a href="{% url 'admin:avto_topic_add' %}" target="_blank" rel="noopener">Yangi mavzu yaratish</a></p>
+          <p class="sd-help">{{ form.mavzu.help_text }}{% if can.topics_add %} <a href="{% url 'admin:avto_topic_add' %}" target="_blank" rel="noopener">Yangi mavzu yaratish</a>{% endif %}</p>
         </div>
       </div>
       <div class="sd-field qs-extra">
@@ -134,17 +134,17 @@
 
     <div class="sd-submit">
       <button type="submit" class="sd-btn sd-btn--primary"><i class="fas fa-check"></i> Saqlash</button>
-      <button type="submit" name="add_another" value="1" class="sd-btn sd-btn--ghost"><i class="fas fa-plus"></i> Saqlash va yana qo‘shish</button>
+      {% if can.questions_add %}<button type="submit" name="add_another" value="1" class="sd-btn sd-btn--ghost"><i class="fas fa-plus"></i> Saqlash va yana qo‘shish</button>{% endif %}
       <a class="sd-btn sd-btn--ghost" href="{% url 'questions:list' %}">Bekor qilish</a>
     </div>
   </form>
 
-  {% if question.is_archived %}
+  {% if can.questions_archive and question.is_archived %}
   <form method="post" action="{% url 'questions:restore' question.pk %}" class="as-danger">
     {% csrf_token %}
     <button class="sd-btn sd-btn--ghost"><i class="fas fa-undo"></i> Arxivdan qaytarish</button>
   </form>
-  {% elif question %}
+  {% elif can.questions_archive and question %}
   <form method="post" action="{% url 'questions:archive' question.pk %}" class="as-danger" data-confirm="Bu savol arxivlansinmi? Javoblar tarixi saqlanadi.">
     {% csrf_token %}
     <button class="sd-btn sd-btn--ghost"><i class="fas fa-archive"></i> Savolni arxivlash</button>
