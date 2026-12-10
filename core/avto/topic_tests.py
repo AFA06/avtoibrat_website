@@ -11,14 +11,11 @@ from django.utils import timezone
 from .marathon import MINUTES_PER_QUESTION
 from .models import Question, TestSession, TopicGroup, UserAnswer
 from .question_placement import ordered_topic
+from .question_placement import topic_question_pool as question_pool
 
 SOURCE = "mavzu"
 QUICK_SIZE = 20
 MODES = ("quick", "all", "mistakes")
-
-
-def question_pool(topic):
-    return Question.objects.filter(Q(mavzu=topic) | Q(extra_topics=topic), kategoriya__aktiv=True, is_archived=False, use_in_topics=True).distinct()
 
 
 def latest_results(user):

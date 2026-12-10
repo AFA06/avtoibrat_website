@@ -22,6 +22,9 @@
       </div>
 
       <div class="sd-grid">
+        <div class="sd-field">{% include "admin/questions/_topic_language.html" with topic_labels=form.topic_labels %}</div>
+      </div>
+      <div class="sd-grid">
         <div class="sd-field {% if form.kategoriya.errors %}has-error{% endif %}">
           <label for="{{ form.kategoriya.id_for_label }}">{{ form.kategoriya.label }} <em>*</em></label>
           {{ form.kategoriya }}
@@ -44,7 +47,7 @@
           <button type="button" class="qs-extra-only" data-topic-only aria-pressed="false">Faqat tanlanganlar</button>
         </div>
         <div class="qs-checks" data-topic-list>
-          {% for box in form.extra_topics %}<label class="qs-check">{{ box.tag }}<span>{{ box.choice_label }}</span></label>{% endfor %}
+          {% for box in form.extra_topics %}<label class="qs-check">{{ box.tag }}<span><span data-topic-name="{{ box.data.value }}">{{ box.choice_label }}</span></span></label>{% endfor %}
         </div>
         <p class="qs-extra-empty" data-topic-empty hidden>Bunday mavzu topilmadi.</p>
       </div>
@@ -52,6 +55,7 @@
         {% include "admin/students/_field.html" with f=form.order_scope %}
         {% include "admin/students/_field.html" with f=form.position %}
       </div>
+      <p class="sd-help">Mavzudagi joylashuv o‘zbek lotin, kirill va rus tillaridagi yangi to‘liq testlar uchun bir xil.</p>
       <h3>O‘xshash / aralash jamlanmalarga qo‘shish</h3>
       <p class="sd-help">Kerakli jamlanmalarni belgilang. Qo‘ldagi tanlov avtomatik qayta guruhlashda yo‘qolmaydi. Eski urinishlar o‘z holida saqlanadi.</p>
       <div class="qs-checks">{% for box in form.collections %}<label class="qs-check">{{ box.tag }}<span>{{ box.choice_label }}</span></label>{% empty %}<p>Hali jamlanma yo‘q. Quyida yangi aralash jamlanma yarating.</p>{% endfor %}</div>

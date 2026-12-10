@@ -20,12 +20,12 @@ class QuestionPlacementTests(TestCase):
         self.questions = [Question.objects.create(kategoriya=self.category, test_turi=self.kind, mavzu=self.topic, matn_uzb=f'Question {i}', matn_uz_kr='x', matn_rus='y') for i in range(1,21)]
         self.client.force_login(self.admin)
 
-    def post(self, **over):
+    def post(self, url=None, **over):
         data = dict(kategoriya=self.category.pk, mavzu=self.topic.pk, matn_uzb='New question', matn_uz_kr='Янги', matn_rus='Новый',
                     placement_controls='1', use_in_bilet='on', use_in_topics='on', use_in_mixed='on', auto_similar='on', order_scope='bilet',
                     uz_id=['',''], uz_uz=['A','B'], uz_kr=['А','Б'], uz_correct='0', ru_id=['',''], ru_ru=['Да','Нет'], ru_correct='1')
         data.update(over)
-        response = self.client.post(reverse('questions:create'), data)
+        response = self.client.post(url or reverse('questions:create'), data)
         return response
 
     def test_insert_between_12_and_13_and_preserve_started_session(self):
@@ -66,6 +66,48 @@ class QuestionPlacementTests(TestCase):
         self.assertEqual(topic_tests.pick_question_ids(self.student,self.topic,'all')[4],new.pk)
         self.assertEqual(list(ordered(Question.objects.filter(kategoriya=self.category)).values_list("pk",flat=True)), [q.pk for q in self.questions]+[new.pk])
         self.assertContains(self.client.get(reverse('questions:list'),{'topic':self.topic.pk}),'Shundan keyin qo‘shish (mavzu)')
+
+    def test_topic_editor_exposes_all_names_and_reorders_a_shared_question(self):
+        self.topic.nomi_uz_kr = "Мавзу"
+        self.topic.nomi_rus = "Тема"
+        self.topic.save(update_fields=["nomi_uz_kr", "nomi_rus"])
+        moved = self.questions[-1]
+        edit = reverse("questions:edit", args=[moved.pk])
+        editor = self.client.get(edit, HTTP_ACCEPT_LANGUAGE="ru")
+        for lang, label in (("uz", "Mavzu"), ("uz-kr", "Мавзу"), ("ru", "Тема")):
+            self.assertEqual(editor.context["form"].topic_labels[self.topic.pk]["topic"][lang], label)
+        self.assertContains(editor, f'data-topic-name="{self.topic.pk}"')
+        self.assertContains(editor, "data-topic-language")
+
+        old = topic_tests.start(self.student, self.topic, "all")
+        self.assertEqual(self.post(edit, position=1, order_scope="topic").status_code, 302)
+        expected = [moved.pk] + [q.pk for q in self.questions[:-1]]
+        self.client.force_login(self.student)
+        for lang in ("uz", "uz-kr", "ru"):
+            with self.subTest(lang=lang):
+                response = self.client.get(f"/{lang}/mavzu/start/{self.topic.pk}/?mode=all")
+                self.assertEqual(response.status_code, 302)
+                session = TestSession.objects.filter(user=self.student).latest("pk")
+                self.assertEqual(session.question_order, expected)
+        old.refresh_from_db()
+        self.assertEqual(old.question_order, [q.pk for q in self.questions])
+
+    def test_admin_topic_rank_is_shared_by_all_translated_topic_lists(self):
+        other = Topic.objects.create(group=self.topic.group, slug="priority", nomi_uzb="Imtiyoz", tartib=2)
+        Question.objects.filter(pk=self.questions[-1].pk).update(mavzu=other)
+        change = reverse("admin:avto_topic_change", args=[self.topic.pk])
+        response = self.client.post(change, {
+            "slug": self.topic.slug, "nomi_uzb": self.topic.nomi_uzb, "nomi_uz_kr": "Мавзу",
+            "nomi_rus": "Тема", "group": self.topic.group_id, "tartib": 3, "aktiv": "on",
+        })
+        self.assertEqual(response.status_code, 302)
+        self.client.force_login(self.student)
+        for lang, name in (("uz", "Mavzu"), ("uz-kr", "Мавзу"), ("ru", "Тема")):
+            with self.subTest(lang=lang):
+                response = self.client.get(f"/{lang}/mavzulashtirilgan/")
+                topics = response.context["groups"][0]["topics"]
+                self.assertEqual([topic["id"] for topic in topics], [other.pk, self.topic.pk])
+                self.assertEqual(topics[1]["name"], name)
 
     def test_manual_set_versions_survive_rebuild(self):
         ids=[q.pk for q in self.questions[:2]]

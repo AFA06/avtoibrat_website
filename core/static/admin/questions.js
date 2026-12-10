@@ -94,6 +94,8 @@
   const onlyBtn = document.querySelector("[data-topic-only]");
   const countEl = document.querySelector("[data-topic-count]");
   const emptyEl = document.querySelector("[data-topic-empty]");
+  const topicLanguage = document.querySelector("[data-topic-language]");
+  const topicLabels = JSON.parse(document.getElementById("question-topic-labels")?.textContent || "{}");
   function refreshTopics() {
     if (!topicList) return;
     const needle = filter ? filter.value.trim().toLowerCase() : "";
@@ -102,7 +104,9 @@
     topicList.querySelectorAll(".qs-check").forEach((row) => {
       const input = row.querySelector("input");
       if (input.checked) ticked += 1;
-      const hide = (needle && !row.textContent.toLowerCase().includes(needle)) || (only && !input.checked);
+      const names = Object.values(topicLabels[input.value]?.topic || {});
+      const matches = !needle || names.some((name) => name.toLowerCase().includes(needle));
+      const hide = !matches || (only && !input.checked);
       row.hidden = Boolean(hide);
       if (!hide) shown += 1;
     });
@@ -125,6 +129,31 @@
   // --- The main topic needs no second tick among the extra ones ---
   const main = document.getElementById("id_mavzu");
   const boxes = Array.from(document.querySelectorAll("[data-topic-list] input[type=checkbox]"));
+  if (topicLanguage) {
+    const key = "avtoibrat.admin.topic-language";
+    const updateTopicLabels = () => {
+      const language = topicLanguage.value;
+      document.querySelectorAll("#id_mavzu option, [data-topic-select] option").forEach((option) => {
+        const labels = topicLabels[option.value];
+        if (!labels) return;
+        option.textContent = labels.topic[language];
+        if (option.parentElement.tagName === "OPTGROUP") option.parentElement.label = labels.group[language];
+      });
+      document.querySelectorAll("[data-topic-name]").forEach((node) => {
+        const name = topicLabels[node.dataset.topicName]?.topic[language];
+        if (name) node.textContent = name;
+      });
+    };
+    try {
+      const saved = localStorage.getItem(key);
+      if (Array.from(topicLanguage.options).some((option) => option.value === saved)) topicLanguage.value = saved;
+    } catch (error) { /* The current page still supports switching. */ }
+    topicLanguage.addEventListener("change", () => {
+      try { localStorage.setItem(key, topicLanguage.value); } catch (error) { /* Storage is optional. */ }
+      updateTopicLabels();
+    });
+    updateTopicLabels();
+  }
   function syncMain() {
     boxes.forEach((box) => {
       const same = main && box.value === main.value;

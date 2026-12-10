@@ -60,14 +60,15 @@ class TopicInline(TopicPermissions, admin.TabularInline):
 
 @admin.register(TopicGroup)
 class TopicGroupAdmin(TopicPermissions, admin.ModelAdmin):
-    list_display = ("nomi_uzb", "tartib", "icon")
+    list_display = ("nomi_uzb", "nomi_uz_kr", "nomi_rus", "tartib", "icon")
     list_editable = ("tartib",)
+    search_fields = ("nomi_uzb", "nomi_uz_kr", "nomi_rus")
     inlines = [TopicInline]
 
 
 @admin.register(Topic)
 class TopicAdmin(TopicPermissions, admin.ModelAdmin):
-    list_display = ("nomi_uzb", "group", "tartib", "aktiv", "question_count")
+    list_display = ("nomi_uzb", "nomi_uz_kr", "nomi_rus", "group", "tartib", "aktiv", "question_count")
     list_editable = ("tartib", "aktiv")
     list_filter = ("group",)
     search_fields = ("nomi_uzb", "nomi_uz_kr", "nomi_rus")

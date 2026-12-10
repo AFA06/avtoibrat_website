@@ -9,6 +9,13 @@ def ordered(questions):
     return questions.annotate(_placement_order=Coalesce('placement_order', F('pk'), output_field=BigIntegerField())).order_by('_placement_order', 'pk')
 
 
+def topic_question_pool(topic):
+    return Question.objects.filter(
+        Q(mavzu=topic) | Q(extra_topics=topic),
+        kategoriya__aktiv=True, is_archived=False, use_in_topics=True,
+    ).distinct()
+
+
 def ordered_topic(questions, topic):
     custom = TopicQuestionOrder.objects.filter(topic=topic, question_id=OuterRef('pk')).values('position')[:1]
     last = TopicQuestionOrder.objects.filter(topic=topic).order_by().values('topic').annotate(last=Max('position')).values('last')[:1]
@@ -21,7 +28,7 @@ def place(question, position, scope='bilet'):
     list(TestCategory.objects.select_for_update().order_by('pk').values_list('pk', flat=True))
     if scope == 'topic':
         topic = question.mavzu
-        pool = Question.objects.filter(Q(mavzu=topic) | Q(extra_topics=topic), use_in_topics=True, is_archived=False).exclude(pk=question.pk).distinct()
+        pool = topic_question_pool(topic).exclude(pk=question.pk)
         ids = list(ordered_topic(pool, topic).values_list('pk', flat=True))
         ids.insert(min((position or len(ids)+1)-1, len(ids)), question.pk)
         TopicQuestionOrder.objects.bulk_create([TopicQuestionOrder(topic=topic, question_id=pk, position=n) for n, pk in enumerate(ids, 1)], update_conflicts=True, update_fields=['position'], unique_fields=['topic', 'question'])

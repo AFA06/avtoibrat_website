@@ -24,7 +24,7 @@ from .admin_access import content_permission_required
 from .teacher_access import can
 from .student_views import _page
 from .views import serve_audio
-from .question_placement import ordered, ordered_topic, place, assign_sets
+from .question_placement import ordered, ordered_topic, place, assign_sets, topic_question_pool
 
 PAGE_SIZE = 25
 ANSWER_LIMIT = 8
@@ -39,12 +39,23 @@ def _topics():
     return Topic.objects.filter(aktiv=True).select_related("group").order_by("group__tartib", "tartib", "id")
 
 
-def _topic_choices():
-    """(group name, [(topic id, topic name), …]) for <optgroup> selects."""
+def _topic_choices(topics):
+    """Group by identity so sections with equal names still have separate choices."""
     groups = {}
-    for topic in _topics():
-        groups.setdefault(topic.group.name(), []).append((topic.pk, topic.name()))
-    return list(groups.items())
+    for topic in topics:
+        groups.setdefault(topic.group_id, (topic.group.name("uz"), []))[1].append((topic.pk, topic.name("uz")))
+    return list(groups.values())
+
+
+def _topic_labels(topics):
+    languages = ("uz", "uz-kr", "ru")
+    return {
+        topic.pk: {
+            "topic": {lang: topic.name(lang) for lang in languages},
+            "group": {lang: topic.group.name(lang) for lang in languages},
+        }
+        for topic in topics
+    }
 
 
 def _with_numbers(questions):
@@ -93,14 +104,16 @@ def question_list(request):
     page = Paginator(listing, PAGE_SIZE).get_page(request.GET.get("page"))
     _with_numbers(page.object_list)
     if topic_id.isdigit():
-        ids = list(ordered_topic(Question.objects.filter(Q(mavzu_id=topic_id) | Q(extra_topics=topic_id), use_in_topics=True, is_archived=False).distinct(), topic_id).values_list("pk", flat=True))
+        ids = list(ordered_topic(topic_question_pool(topic_id), topic_id).values_list("pk", flat=True))
         positions = {pk: n for n, pk in enumerate(ids, 1)}
         for item in page.object_list:
             item.topic_number = positions.get(item.pk)
     _search_hits(page.object_list, query)
+    topics = list(_topics())
     return render(request, "admin/questions/list.html", _page(
         request, "Savollar", page=page, query=query, bilet_id=bilet_id, topic_id=topic_id, picture=picture,
-        bilets=_bilets(), topic_choices=_topic_choices(), total=Question.objects.count(),
+        bilets=_bilets(), topic_choices=_topic_choices(topics), topic_labels=_topic_labels(topics),
+        total=Question.objects.count(),
         no_topic=Question.objects.filter(mavzu__isnull=True, extra_topics__isnull=True).distinct().count(),
         filtered=bool(query or bilet_id or topic_id or picture),
     ))
@@ -206,9 +219,12 @@ class QuestionForm(forms.ModelForm):
         self.fields["kategoriya"].empty_label = None
         self.fields["mavzu"].required = False
         self.fields["mavzu"].empty_label = "— mavzuni tanlang —"
-        self.fields["mavzu"].choices = [("", "— mavzuni tanlang —")] + _topic_choices()
-        self.fields["extra_topics"].queryset = _topics()
-        self.fields["extra_topics"].choices = [(pk, name) for _, items in _topic_choices() for pk, name in items]
+        topics = _topics()
+        self.topic_labels = _topic_labels(topics)
+        choices = _topic_choices(topics)
+        self.fields["mavzu"].choices = [("", "— mavzuni tanlang —")] + choices
+        self.fields["extra_topics"].queryset = topics
+        self.fields["extra_topics"].choices = [(pk, name) for _, items in choices for pk, name in items]
         self.fields["rasm"].widget = forms.FileInput(attrs={"accept": "image/*", "data-image-input": ""})
         for name in ("audio_uzb",):
             self.fields[name].widget = forms.FileInput(attrs={"accept": "audio/*", "data-audio-input": ""})
@@ -229,7 +245,7 @@ class QuestionForm(forms.ModelForm):
         if data.get("position") and data.get("kategoriya"):
             pool = Question.objects.exclude(pk=self.instance.pk).filter(is_archived=False)
             if (data.get("order_scope") or "bilet") == "topic" and main:
-                pool = pool.filter(Q(mavzu=main) | Q(extra_topics=main), use_in_topics=True).distinct()
+                pool = topic_question_pool(main).exclude(pk=self.instance.pk)
             else:
                 pool = pool.filter(kategoriya=data["kategoriya"], use_in_bilet=True)
             maximum = pool.count()+1

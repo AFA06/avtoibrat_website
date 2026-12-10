@@ -21,6 +21,7 @@
   </section>
 
   <section class="sd-panel">
+    <div class="sd-toolbar">{% include "admin/questions/_topic_language.html" %}</div>
     <form class="sd-toolbar qs-toolbar" method="get">
       <label class="sd-search">
         <i class="fas fa-search"></i>
@@ -30,7 +31,7 @@
         <option value="">Barcha biletlar</option>
         {% for b in bilets %}<option value="{{ b.pk }}" {% if bilet_id == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.nomi }} ({{ b.total }})</option>{% endfor %}
       </select>
-      <select name="topic" aria-label="Mavzu" onchange="this.form.submit()">
+      <select name="topic" aria-label="Mavzu" data-topic-select onchange="this.form.submit()">
         <option value="">Barcha mavzular</option>
         <option value="none" {% if topic_id == "none" %}selected{% endif %}>Mavzusiz savollar</option>
         {% for group, items in topic_choices %}
@@ -79,8 +80,8 @@
             {% endif %}
           </td>
           <td>
-            {% if q.mavzu %}<span class="sd-tag qs-main">{{ q.mavzu.name }}</span>{% endif %}
-            {% for t in q.extra_topics.all %}<span class="sd-tag">{{ t.name }}</span>{% endfor %}
+            {% if q.mavzu %}<span class="sd-tag qs-main" data-topic-name="{{ q.mavzu_id }}">{{ q.mavzu.nomi_uzb }}</span>{% endif %}
+            {% for t in q.extra_topics.all %}<span class="sd-tag" data-topic-name="{{ t.pk }}">{{ t.nomi_uzb }}</span>{% endfor %}
             {% if not q.mavzu and not q.extra_topics.all %}<span class="sd-status is-red">Mavzusiz</span>{% endif %}
           </td>
           <td class="sd-mono qs-uses">{{ q.javoblar.all|length }}<div class="sd-help">{% if q.use_in_bilet %}Bilet · {% endif %}{% if q.use_in_topics %}Mavzu · {% endif %}{% if q.use_in_mixed %}Aralash · {% endif %}{% for group in q.similar_groups.all %}{% if group.aktiv %}{{ group.name }} · {% endif %}{% endfor %}</div></td>
@@ -121,3 +122,4 @@
   </section>
 </div></div>
 {% endblock %}
+{% block extrajs %}{{ block.super }}<script src="{% static 'admin/questions.js' %}"></script>{% endblock %}
