@@ -147,6 +147,7 @@
     });
 
     backdrop.addEventListener("click", () => setDrawer(false));
+    document.addEventListener("pjax:load", () => setDrawer(false));
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;

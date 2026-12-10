@@ -190,3 +190,7 @@ body.lg {
 .lg-backbar .lg-tabs { margin-left: auto; }
 .lg-panel .lg-up { z-index: 20; }
 @media (max-width: 900px) { .lg-panel .lg-wrap { grid-template-columns: 1fr; } .lg-panel .lg-toc { display: none; } }
+@media (max-width: 640px) {
+  .lg-backbar { flex-wrap: wrap; }
+  .lg-tabs a { min-width: 0; padding-inline: 6px; overflow-wrap: anywhere; }
+}

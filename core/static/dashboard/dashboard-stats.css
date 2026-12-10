@@ -8,8 +8,10 @@
     linear-gradient(135deg, #0f232d 0%, #1b4052 60%, #00776b 100%);
   box-shadow: var(--ai-shadow);
 }
-.ds-hero__who { display: flex; align-items: center; gap: 18px; }
+.ds-hero__who { display: flex; align-items: center; gap: 18px; min-width: 0; max-width: 100%; }
+.ds-hero__who > div { min-width: 0; overflow-wrap: anywhere; }
 .ds-hero__avatar {
+  flex: none;
   display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
   font-size: 34px; background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
 }
@@ -224,6 +226,8 @@
 @media (max-width: 680px) {
   .ds-kpis, .ds-grid { grid-template-columns: minmax(0, 1fr); } .ds-panel--wide { grid-column: auto; }
   .ds-hero { padding: 20px; }
+  .ds-hero__who { gap: 12px; }
+  .ds-hero__cta { max-width: 100%; }
 }
 /* Imtihonga yo‘l: one-line summary of the season journey, links to the full map. */
 .ds-journey {

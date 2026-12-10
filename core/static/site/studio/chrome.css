@@ -96,6 +96,15 @@ body .sx-cabinet i{font-size:19px}
   .sx-head__in{height:62px}
   body .sx-nav{inset:62px 0 auto 0;height:calc(100dvh - 62px)}
 }
+@media (max-width:400px){
+  .sx-head__in{padding-inline:10px;gap:6px;justify-content:space-between}
+  .sx-head .brand-lockup{gap:4px}
+  .sx-head .brand-lockup .brand-mark{width:30px}
+  .sx-head .brand-lockup__word{font-size:17px}
+  .sx-tools{gap:2px}
+  body .sx-cabinet{padding-inline:8px}
+  body .sx-lang summary{padding-inline:5px}
+}
 
 /* ---- footer ---- */
 body .sx-foot{background:var(--s-dark);color:var(--s-on-dark);font-family:var(--s-font)}

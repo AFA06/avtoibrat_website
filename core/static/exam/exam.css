@@ -1229,7 +1229,7 @@ img {
    The page scrolls as a whole (question, picture, options), and the question numbers become
    one row pinned to the bottom of the screen, so the options are never squeezed out of view. */
 @media (max-width: 640px) {
-  .exam--practice { height: auto; min-height: 100dvh; overflow: visible; }
+  .exam--practice { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
   .exam--practice .exam-question-bar { max-height: none; overflow: visible; }
   .exam--practice .exam-main { flex: 0 0 auto; overflow: visible; padding: 14px 12px 12px; }
   .exam--practice .exam-main__options { overflow: visible; padding: 2px; }
@@ -1243,6 +1243,7 @@ img {
   }
   .exam--practice .exam-navgrid,
   .exam--practice.exam--many .exam-navgrid {
+    min-width: 0;
     flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 3px 2px;
     overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
   }
@@ -1314,11 +1315,15 @@ img {
 
 .exam-autoadvance__short { display: none; }
 
-/* ---------- Phones: practice tests fit one screen ----------
-   Header in two short rows (no logo, no keyboard hints, no full-screen button: phones have no keys and
-   iPhone has no full screen), a shorter question, the picture capped, slimmer options: question,
-   picture, all answers and the question numbers are seen without scrolling. The real exam is untouched. */
+/* ---------- Phones: compact controls and scrollable questions ---------- */
 @media (max-width: 640px) {
+  .exam-header { padding: 8px 10px; }
+  .exam-header__actions { min-width: 0; max-width: 100%; }
+  .exam-main { gap: 12px; padding: 12px; }
+  .exam--real .exam-main__image { order: -1; }
+  .exam--real .exam-main__image img { max-height: 32vh; object-fit: contain; }
+  .exam-modal__actions { flex-wrap: wrap; }
+
   .exam--practice .exam-header {
     position: sticky; top: 0; z-index: 40; padding: 8px 10px; gap: 0;
     padding-top: calc(8px + env(safe-area-inset-top));
@@ -1330,8 +1335,7 @@ img {
   .exam--practice .exam-counter__word,
   .exam--practice .exam-timer i,
   .exam--practice .exam-autoadvance__label { display: none; }
-  /* One row: number · language · theme · auto · timer · save · exit (always at the right end). */
-  .exam--practice .exam-header__actions { display: flex; flex-wrap: nowrap; align-items: center; width: 100%; gap: 5px; }
+  .exam--practice .exam-header__actions { flex-wrap: wrap; align-items: center; width: 100%; gap: 5px; }
   .exam--practice .exam-header__actions > * { flex: 0 0 auto; }
   .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: auto; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--exam-text); }
   .exam--practice .exam-lang { order: 2; }
@@ -1339,6 +1343,10 @@ img {
   .exam--practice .exam-autoadvance { order: 4; padding: 0 7px; height: 34px; gap: 5px; font-size: 11.5px; }
   .exam--practice .exam-autoadvance__short { display: inline; }
   .exam--practice .exam-autoadvance__switch { width: 32px; height: 19px; }
+  .exam--practice .exam-autoadvance__thumb { width: 15px; height: 15px; }
+  .exam--practice .exam-autoadvance__switch input:checked + .exam-autoadvance__track .exam-autoadvance__thumb {
+    transform: translateX(13px);
+  }
   .exam--practice .exam-timer { order: 5; padding: 0 7px; gap: 0; font-size: 14px; }
   .exam--practice .exam-savebtn { order: 6; }
   .exam--practice .exam-pausebtn { order: 7; }
@@ -1358,6 +1366,7 @@ img {
     min-width: 0; width: 52px; height: 34px; padding: 0 6px; font-size: 13px; color: var(--exam-text);
   }
   .exam--practice .exam-lang__btn[aria-pressed="true"] { order: -1; color: var(--exam-text); }
+  .exam--practice .exam-lang:not(.is-open) .exam-lang__btn[aria-pressed="false"] { visibility: hidden; }
   .exam--practice .exam-lang__btn[aria-pressed="true"]::after {
     content: ""; width: 0; height: 0; margin-left: 2px;
     border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor;

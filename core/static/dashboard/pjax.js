@@ -146,8 +146,6 @@
       if (window.panelMotion) window.panelMotion.run();
       await runScripts(pageScripts(doc, fresh));
       document.dispatchEvent(new CustomEvent("pjax:load"));
-      document.querySelector(".left-sidebar")?.classList.remove("open");
-      document.querySelector(".sidebar-backdrop")?.classList.remove("is-visible");
     } catch (error) {
       console.warn("pjax fallback:", error);
       location.href = target.href; // fall back to a normal page load
