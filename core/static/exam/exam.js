@@ -474,6 +474,7 @@
         session_id: config.sessionId,
         question_id: question.id,
         answer_id: answer.id,
+        lang: language,
       }),
     })
       .then((res) => {
@@ -549,6 +550,7 @@
 
   function submitFinish() {
     leaving = true;
+    els.finishForm.elements.lang.value = language;
     els.finishForm.submit();
   }
 

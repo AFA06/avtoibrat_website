@@ -15,10 +15,10 @@ class RealExamTests(TestCase):
         test_type = TestType.objects.create(nomi="Umumiy", vaqt_daqiqa=25, savollar_soni=20)
         group = TopicGroup.objects.create(slug="g", nomi_uzb="Bo‘lim")
         self.topics = [Topic.objects.create(group=group, slug=f"t{i}", nomi_uzb=f"Mavzu {i}") for i in range(5)]
-        bilet = TestCategory.objects.create(nomi="Bilet 1")
+        self.bilet = TestCategory.objects.create(nomi="Bilet 1", show_in_shablon=True)
         for i in range(60):
             question = Question.objects.create(
-                test_turi=test_type, kategoriya=bilet, mavzu=self.topics[i % 5],
+                test_turi=test_type, kategoriya=self.bilet, mavzu=self.topics[i % 5],
                 matn_uzb=f"Savol {i}", matn_uz_kr=f"Савол {i}", matn_rus=f"Вопрос {i}",
             )
             Answer.objects.create(question=question, matn_uzb="Ha", matn_uz_kr="Ҳа", matn_rus="Да", togri=True)
@@ -70,11 +70,36 @@ class RealExamTests(TestCase):
         self.assertFalse(real_exam.passed(50, 5, 50))
         self.assertFalse(real_exam.passed(50, 4, 49))
 
-    def answer_wrong(self, session, question_id):
+    def answer_wrong(self, session, question_id, language=""):
         wrong = Answer.objects.get(question_id=question_id, togri=False)
         return self.client.post(reverse("submit_answer"), {
-            "session_id": session.id, "question_id": question_id, "answer_id": wrong.id,
+            "session_id": session.id, "question_id": question_id, "answer_id": wrong.id, "lang": language,
         }).json()
+
+    def test_russian_review_after_automatic_finish_keeps_the_saved_language(self):
+        _, session = self.start(20)
+        for question_id in session.question_order[:3]:
+            self.answer_wrong(session, question_id, "ru")
+        self.client.post(reverse("finish_test", args=[session.id]), {"lang": "uz"})
+        session.refresh_from_db()
+        self.assertEqual(session.content_language, "ru")
+        response = self.client.get(reverse("test_result", args=[session.id]))
+        question = Question.objects.get(pk=session.question_order[0])
+        row = response.context["mistakes"][0]
+        self.assertEqual((row["text"], row["chosen"], row["correct"]), (question.matn_rus, "Нет", "Да"))
+
+    def test_practice_review_uses_the_language_selected_at_finish(self):
+        self.client.get(reverse("start_shablon_test", args=[self.bilet.pk]))
+        session = TestSession.objects.get(user=self.user, test_kind="shablon")
+        question = Question.objects.get(pk=session.question_order[0])
+        self.answer_wrong(session, question.pk, "uz")
+        self.client.post(reverse("finish_test", args=[session.pk]), {"lang": "uz-kr"})
+
+        for url in (reverse("test_result", args=[session.pk]), reverse("result"),
+                    reverse("journey_result", args=[session.pk])):
+            with self.subTest(url=url):
+                row = self.client.get(url).context["mistakes"][0]
+                self.assertEqual((row["text"], row["chosen"], row["correct"]), (question.matn_uz_kr, "Йўқ", "Ҳа"))
 
     def test_twenty_question_exam_ends_at_the_third_mistake(self):
         _, session = self.start(20)

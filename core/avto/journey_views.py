@@ -4,9 +4,9 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 
-from . import journey, real_exam, review
+from . import journey, real_exam
 from .models import TestSession
-from .views import _content_language, _result_context
+from .views import _result_context
 
 
 def _texts():
@@ -67,7 +67,6 @@ def journey_result(request, session_id):
         TestSession, id=session_id, user=request.user, test_kind="shablon", source="shablon", finished_at__isnull=False,
     )
     context = _result_context(session)
-    context["mistakes"] = review.mistakes(session, _content_language(request.user))
     context["review_open"] = False  # the road sheet keeps its compact, collapsible list
     context["restart_url"] += "?from=journey"
     return render(request, "dashboard/_journey_result.html", context)

@@ -167,6 +167,7 @@
 
 <form id="finishForm" method="post" action="{% url 'finish_test' session.id %}" style="display:none">
   {% csrf_token %}
+  <input type="hidden" name="lang" value="{{ default_language }}">
 </form>
 
 {{ questions_data|json_script:"exam-questions-data" }}

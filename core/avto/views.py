@@ -1162,7 +1162,7 @@ def test_page(request, session_id):
         "questions_data": questions_data,
         "answered_data": answered_data,
         "content_languages": CONTENT_LANGUAGES,
-        "default_language": request.user.group_language,
+        "default_language": _content_language(request.user, session.content_language),
     })
 
 
@@ -1227,6 +1227,7 @@ def submit_answer(request):
     if UserAnswer.objects.filter(session=session, question=question).exists():
         return JsonResponse({"error": "already_answered"}, status=409)
 
+    language = request.POST.get("lang")
     try:
         # A double tap or a retried request can race past the check above; the unique
         # (session, question) constraint keeps one answer and the other gets the same reply.
@@ -1238,6 +1239,8 @@ def submit_answer(request):
                 is_correct=answer.togri,
                 answered_at=timezone.now(),
             )
+            if language in CONTENT_LANGUAGES and language != session.content_language:
+                TestSession.objects.filter(pk=session.pk, finished_at__isnull=True).update(content_language=language)
     except IntegrityError:
         return JsonResponse({"error": "already_answered"}, status=409)
 
@@ -1245,8 +1248,7 @@ def submit_answer(request):
     if session.test_kind == "real" and not user_answer.is_correct:
         mistakes = UserAnswer.objects.filter(session=session, is_correct=False).count()
         if mistakes >= real_exam.max_mistakes(len(session.question_order)):
-            session.finished_at = timezone.now()
-            session.save(update_fields=["finished_at"])
+            TestSession.objects.filter(pk=session.pk, finished_at__isnull=True).update(finished_at=timezone.now())
             exam_failed = True
 
     response = {
@@ -1263,11 +1265,15 @@ def submit_answer(request):
 @require_POST
 @transaction.atomic
 def finish_test(request, session_id):
-    session = get_object_or_404(TestSession, id=session_id, user=request.user)
+    session = get_object_or_404(TestSession.objects.select_for_update(), id=session_id, user=request.user)
 
     if not session.finished_at:
         session.finished_at = timezone.now()
-        session.save(update_fields=["finished_at"])
+        language = request.POST.get("lang")
+        if language in CONTENT_LANGUAGES:
+            session.content_language = language
+        session.content_language = _content_language(request.user, session.content_language)
+        session.save(update_fields=["finished_at", "content_language"])
 
     from .assignments import record_completion
     record_completion(session)
@@ -1333,7 +1339,7 @@ def _result_context(session):
         restart_url = list_url
 
     real_result = None
-    mistakes = []
+    review_open = session.test_kind != "real" and session.source in ("shablon", "marafon", "raqamli")
     if session.test_kind == "real" and session.finished_at:
         size = len(session.question_order)
         user = session.user
@@ -1350,10 +1356,9 @@ def _result_context(session):
             "passed_on": session.finished_at,
             "allowed": real_exam.max_mistakes(size) - 1,
         }
-        mistakes = review.mistakes(session, _content_language(user))
-    elif session.finished_at and session.source in ("shablon", "marafon", "raqamli"):
-        # Shablon and Marafon results also list the wrong answers below the score (skipped ones are left out).
-        mistakes = review.mistakes(session, _content_language(session.user))
+    mistakes = []
+    if session.finished_at and (real_result or review_open):
+        mistakes = review.mistakes(session, _content_language(session.user, session.content_language))
 
     journey_stage = None
     is_bilet_run = (session.test_kind == "shablon" and session.source in ("shablon", "ohshash")
@@ -1365,7 +1370,7 @@ def _result_context(session):
     return {
         "real_result": real_result,
         "mistakes": mistakes,
-        "review_open": session.test_kind != "real" and session.source in ("shablon", "marafon", "raqamli"),
+        "review_open": review_open,
         "journey_stage": journey_stage,
         "has_session": True,
         "session": session,

@@ -1008,6 +1008,7 @@ class TestSession(models.Model):
 
     questions = models.ManyToManyField(Question, blank=True)
     question_order = models.JSONField(default=list, blank=True)
+    content_language = models.CharField(max_length=5, blank=True, default="", db_default="")
     duration_minutes = models.PositiveIntegerField(
         "Vaqt (daqiqa)", null=True, blank=True,
         help_text="Bo‘sh bo‘lsa — toifadagi standart vaqt (marafonda savollar soniga qarab belgilanadi).",
