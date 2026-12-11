@@ -196,7 +196,8 @@ class ExamEngineTests(TestCase):
 class LoginTests(TestCase):
     def setUp(self):
         self.student = User.objects.create_user(
-            username="talaba1", password="pass12345", unlimited=True, phone="+998 90 123 45 67"
+            username="talaba1", password="pass12345", unlimited=True, phone="+998 90 123 45 67",
+            device_limit=3,  # each subtest signs in as a new browser
         )
         self.teacher = User.objects.create_user(
             username="ustoz", password="pass12345", unlimited=True, is_staff=True

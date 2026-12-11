@@ -14,4 +14,8 @@ def staff_permissions(request):
 
         # Red badge on «Xavfsizlik»: accounts locked after wrong passwords that the admin has not looked at.
         context["security_unseen"] = SimpleLazyObject(unseen_alerts)
+        from .device_requests import pending_count
+
+        # Badge on «Qurilma so‘rovlari»: teachers' requests waiting for the admin's answer.
+        context["device_requests_pending"] = SimpleLazyObject(pending_count)
     return context

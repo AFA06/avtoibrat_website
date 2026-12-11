@@ -30,7 +30,8 @@ class StudentLoginTests(TestCase):
 
     def test_student_with_legacy_flag_logs_in_directly_in_every_language(self):
         student = self.create_student()
-        User.objects.filter(pk=student.pk).update(must_change_password=True)
+        # Three languages, three fresh browsers.
+        User.objects.filter(pk=student.pk).update(must_change_password=True, device_limit=3)
         for language in ("uz", "ru", "uz-kr"):
             self.client.logout()
             response = self.login(language)

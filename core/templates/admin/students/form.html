@@ -49,7 +49,15 @@
         {% include "admin/students/_field.html" with f=form.group %}
         {% include "admin/students/_field.html" with f=form.group_language %}
         {% include "admin/students/_field.html" with f=form.account_expires_at %}
+        {% if "device_limit" in form.fields %}
         {% include "admin/students/_field.html" with f=form.device_limit %}
+        {% else %}
+        <div class="sd-field">
+          <label>Qurilmalar soni</label>
+          <div class="dr-readonly"><b>{% if student %}{{ student.device_limit }}{% else %}{{ default_devices }}{% endif %} ta</b> <i class="fas fa-lock"></i></div>
+          <p class="sd-help">{% if student %}Ko‘proq kerak bo‘lsa, pastdagi «Qurilmalar» bo‘limidan so‘rov yuboring{% else %}Ko‘proq kerak bo‘lsa, talabani saqlagach uning sahifasidan so‘rov yuboring{% endif %} — administrator tasdiqlaydi.</p>
+        </div>
+        {% endif %}
       </div>
     </section>
 
@@ -68,7 +76,7 @@
     </section>
 
     {% if student %}
-    <section class="sd-panel sd-card">
+    <section class="sd-panel sd-card" id="devices">
       <h2>Qurilmalar <small>{{ devices|length }} / {{ student.device_limit }}</small></h2>
       {% for d in devices %}
       <div class="sd-device">
@@ -83,6 +91,54 @@
       <p class="sd-help">Talaba hali hech qaysi qurilmadan kirmagan.</p>
       {% endfor %}
       <p class="sd-help">Limit to‘lsa, talaba yangi qurilmadan kira olmaydi. Eski qurilmani o‘chirsangiz, joy bo‘shaydi.</p>
+
+      {% if pending_request %}
+      <div class="dr-pending">
+        <i class="fas fa-hourglass-half"></i>
+        <div>
+          <b>So‘rov kutilmoqda: {{ pending_request.current_limit }} → {{ pending_request.requested_limit }} ta qurilma</b>
+          <small>{{ pending_request.requested_by.get_full_name|default:pending_request.requested_by.username }} · {{ pending_request.created_at|date:"d.m.Y H:i" }} · «{{ pending_request.reason }}»</small>
+        </div>
+        {% if request.user.is_superuser %}
+        <a class="sd-btn sd-btn--ghost" href="{% url 'device_requests:list' %}">Ko‘rib chiqish</a>
+        {% elif pending_request.requested_by_id == request.user.pk %}
+        <button type="submit" class="sd-btn sd-btn--ghost" form="cancel-device-request">Bekor qilish</button>
+        {% endif %}
+      </div>
+      {% elif not request.user.is_superuser and student.device_limit < max_devices %}
+      <details class="dr-ask" {% if request_form.errors %}open{% endif %}>
+        <summary><i class="fas fa-plus-circle"></i> Qo‘shimcha qurilma so‘rash</summary>
+        <p class="sd-help">Qurilmalar sonini administrator tasdiqlaydi. Tasdiqlangach, limit avtomatik o‘zgaradi.</p>
+        <div class="dr-ask__row">
+          <div class="sd-field">
+            <label for="id_dr-requested_limit">Jami qurilmalar soni</label>
+            <input type="number" id="id_dr-requested_limit" name="dr-requested_limit" form="device-request"
+                   value="{{ request_form.requested_limit.initial }}" min="{{ student.device_limit|add:1 }}" max="{{ max_devices }}" required>
+            <p class="sd-help">Hozir: {{ student.device_limit }} ta</p>
+          </div>
+          <div class="sd-field dr-ask__reason">
+            <label for="id_dr-reason">Sabab <em>*</em></label>
+            <textarea id="id_dr-reason" name="dr-reason" form="device-request" rows="3" minlength="10" maxlength="500" required
+                      placeholder="Masalan: talaba uyda kompyuterda, darsda planshetda va telefonda ishlaydi."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="sd-btn sd-btn--primary" form="device-request"><i class="fas fa-paper-plane"></i> So‘rov yuborish</button>
+      </details>
+      {% endif %}
+
+      {% if device_requests %}
+      <h3 class="dr-history-title">So‘rovlar tarixi</h3>
+      <ul class="dr-history">
+        {% for r in device_requests %}
+        <li>
+          <span class="sd-status {% if r.status == 'approved' %}is-green{% elif r.status == 'rejected' %}is-red{% elif r.status == 'pending' %}is-amber{% endif %}">{{ r.get_status_display }}</span>
+          <b>{{ r.current_limit }} → {% if r.granted_limit %}{{ r.granted_limit }}{% else %}{{ r.requested_limit }}{% endif %}</b>
+          <span>{{ r.reason }}</span>
+          <small class="sd-muted">{{ r.requested_by.get_full_name|default:r.requested_by.username|default:"—" }} · {{ r.created_at|date:"d.m.Y" }}{% if r.admin_note %} · Javob: {{ r.admin_note }}{% endif %}</small>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
     </section>
     {% endif %}
 
@@ -94,6 +150,13 @@
   {% for d in devices %}
   <form id="remove-device-{{ d.pk }}" method="post" action="{% url 'students:remove_device' student.pk d.pk %}">{% csrf_token %}</form>
   {% endfor %}
+  {% if student %}
+  <form id="device-request" method="post" action="{% url 'device_requests:create' student.pk %}">{% csrf_token %}</form>
+  {% if pending_request %}
+  <form id="cancel-device-request" method="post" action="{% url 'device_requests:cancel' pending_request.pk %}" data-confirm="So‘rov bekor qilinsinmi?">
+    {% csrf_token %}<input type="hidden" name="next" value="student"></form>
+  {% endif %}
+  {% endif %}
 </div></div>
 {% endblock %}
 

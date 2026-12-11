@@ -65,3 +65,33 @@
 .tc-chip.is-part { background: var(--sd-amber-bg); color: var(--sd-amber); }
 .tc-chip.is-off { background: var(--sd-soft); color: var(--sd-muted); text-decoration: line-through; opacity: .7; }
 @media (max-width: 991px) { .tc-sections, .tc-scopes { grid-template-columns: 1fr; } }
+
+/* O‘qituvchilar: statistics columns and the activity page */
+.tc-chips { min-width: 250px; }
+.sd-table .sd-person b { white-space: nowrap; }
+.tc-icon-btn { width: 36px; padding: 0; }
+.tc-added { white-space: nowrap; }
+.tc-added a b { font-size: 17px; color: var(--sd-brand); }
+.tc-delta { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--sd-green-bg); color: var(--sd-green); font-size: 12px; font-weight: 600; }
+.tc-usage { white-space: nowrap; }
+.tc-req { margin-top: 6px; color: var(--sd-amber) !important; font-size: 12.5px; font-weight: 600; }
+.ta-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.ta-bars { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 8px; height: 180px; padding-top: 22px; }
+.ta-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; color: inherit !important; text-decoration: none !important; }
+.ta-bar i { display: block; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--sd-brand); opacity: .85; transition: opacity .15s; }
+.ta-bar:hover i { opacity: 1; }
+.ta-bar.is-zero i { background: var(--sd-line); }
+.ta-bar b { position: absolute; left: 0; right: 0; text-align: center; font-size: 12px; transform: translateY(-18px); }
+.ta-labels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 6px; color: var(--sd-muted); font-size: 11.5px; text-align: center; }
+.ta-list { margin: 0; padding: 0; list-style: none; }
+.ta-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--sd-line); }
+.ta-list li:first-child { border-top: 0; }
+.ta-list .ta-main { flex: 1; min-width: 0; }
+.ta-list .ta-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ta-list small { color: var(--sd-muted); }
+.ta-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sd-line); flex: none; }
+.ta-dot.is-on { background: var(--sd-green); }
+.ta-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ta-card-head h2 { margin: 0 !important; }
+.ta-card-head a { color: var(--sd-brand) !important; font-weight: 600; font-size: 13px; }
+@media (max-width: 991px) { .ta-grid { grid-template-columns: 1fr; } }

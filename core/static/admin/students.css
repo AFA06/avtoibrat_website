@@ -209,3 +209,45 @@ a.sd-stat--link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10
 @media (max-width: 1199px) {
   .sd-panel:has(> .sd-table):not(:has(.sd-menu)) { overflow-x: auto; }
 }
+
+/* Talabalar: filter scope line, «Qo‘shilgan» and «Qurilma» columns */
+.st-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: -8px 0 14px; color: var(--sd-muted); font-weight: 500; }
+.st-scope i { color: var(--sd-brand); }
+.st-scope a { margin-left: 4px; color: var(--sd-brand) !important; font-weight: 600; }
+.st-added { white-space: nowrap; }
+.st-added small { margin-top: 2px; color: var(--sd-text); font-weight: 500; }
+.st-added small i { width: 14px; color: var(--sd-muted); }
+.sd-toolbar select { min-width: 160px; max-width: 260px; }
+
+/* Qurilma so‘rovlari */
+.sd-flash--info, .sd-flash--warning { background: var(--sd-amber-bg); color: var(--sd-amber); }
+.dr-readonly { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px dashed var(--sd-line); border-radius: 10px; background: var(--sd-soft); }
+.dr-readonly i { margin-left: auto; color: var(--sd-muted); }
+.dr-pending { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--sd-amber-bg); color: var(--sd-amber); }
+.dr-pending > i { font-size: 18px; }
+.dr-pending div { flex: 1; min-width: 0; }
+.dr-pending b { display: block; }
+.dr-pending small { display: block; color: var(--sd-text); opacity: .8; overflow-wrap: anywhere; }
+.dr-ask { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--sd-line); border-radius: 12px; }
+.dr-ask summary { cursor: pointer; font-weight: 600; color: var(--sd-brand); list-style: none; }
+.dr-ask summary::-webkit-details-marker { display: none; }
+.dr-ask[open] summary { margin-bottom: 8px; }
+.dr-ask__row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; margin: 12px 0; }
+.dr-ask textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg); color: var(--sd-text); resize: vertical; }
+.dr-ask textarea:focus { border-color: var(--sd-brand); outline: 0; box-shadow: 0 0 0 3px rgba(15,157,115,.15); }
+.dr-history-title { margin: 22px 0 8px; font-size: 14px; font-weight: 700; }
+.dr-history { margin: 0; padding: 0; list-style: none; }
+.dr-history li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--sd-line); }
+.dr-history li span:not(.sd-status) { flex: 1 1 240px; overflow-wrap: anywhere; }
+.dr-history small { flex-basis: 100%; }
+.dr-limits b { font-size: 15px; white-space: nowrap; }
+.dr-reason { max-width: 340px; overflow-wrap: anywhere; }
+.dr-note { margin-top: 6px; color: var(--sd-muted); }
+.dr-decide { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.dr-decide label { margin: 0; }
+.dr-decide input { height: 36px; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg); color: var(--sd-text); padding: 0 10px; }
+.dr-decide input[type=number] { width: 70px; }
+.dr-decide input[type=text] { width: 170px; }
+.dr-decide .sd-btn { height: 36px; }
+.sd-btn--ghost.is-danger { color: var(--sd-red) !important; }
+@media (max-width: 767px) { .dr-ask__row { grid-template-columns: 1fr; } }

@@ -3,7 +3,7 @@ from datetime import timedelta
 
 from django.contrib import admin, messages
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -12,7 +12,9 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
 from .teacher_access import can, sees_all, teacher_can
-from . import lockout
+from . import lockout, teacher_stats
+from .device_requests import DEFAULT_DEVICE_LIMIT, MAX_DEVICE_LIMIT, DeviceLimitRequest
+from .device_request_views import device_request_form
 from .admin_access import groups_for, students_for
 from .models import User, normalize_phone
 from .student_forms import StudentForm, generate_password
@@ -34,10 +36,12 @@ def status_filters(now):
 
 
 SORTS = {
+    "new": ("Eng yangilari", ("-date_joined", "-pk")),
+    "old": ("Eng eskilari", ("date_joined", "pk")),
     "name": ("Ism bo‘yicha (A–Z)", ("first_name", "last_name")),
-    "new": ("Eng yangilari", ("-date_joined",)),
     "group": ("Guruh bo‘yicha", ("group__name", "first_name")),
 }
+DEFAULT_SORT = "new"
 
 
 def _page(request, title, **context):
@@ -67,13 +71,22 @@ def _editable_student(request, pk):
 
 @teacher_can("students_view")
 def student_list(request):
+    """One filter set for everything: search, group, creator and month narrow both the cards and the table;
+    the status tabs then narrow the table only."""
     query = request.GET.get("q", "").strip()
     group_id = request.GET.get("group", "")
     status = request.GET.get("status", "")
     if status == "archived" and not can(request.user, "students_archive"):
         status = ""
+    sees_creators = request.user.is_superuser
+    added_by = request.GET.get("added_by", "") if sees_creators else ""
+    month = teacher_stats.parse_month(request.GET.get("month", ""))
+    sort = request.GET.get("sort", "")
+    sort = sort if sort in SORTS else DEFAULT_SORT
 
-    students = students_for(request.user).select_related("group__branch")
+    scope = students_for(request.user)
+    students = teacher_stats.filter_by_creator(scope, added_by)
+    months = teacher_stats.month_options(students)  # before the month filter: every month stays pickable
     if query:
         digits = normalize_phone(query)
         match = Q(first_name__icontains=query) | Q(last_name__icontains=query)
@@ -82,15 +95,18 @@ def student_list(request):
         students = students.filter(match)
     if group_id.isdigit():
         students = students.filter(group_id=group_id)
+    if month:
+        students = students.filter(teacher_stats.joined_in_month(month))
+
     now = timezone.now()
     filters = status_filters(now)
-    students = students.filter(filters.get(status, Q(archived_at__isnull=True)))
-
-    sort = request.GET.get("sort", "name")
-    page = Paginator(students.order_by(*SORTS.get(sort, SORTS["name"])[1]), PAGE_SIZE).get_page(request.GET.get("page"))
-    everyone = students_for(request.user).select_related("group__branch")
-    total = everyone.count()
-    counts = {name: everyone.filter(q).count() for name, q in filters.items()}
+    counts = {name: students.filter(q).count() for name, q in filters.items()}
+    total = counts["active"] + counts["expired"] + counts["blocked"]
+    rows = (students.filter(filters.get(status, Q(archived_at__isnull=True)))
+            .select_related("group__branch", "group__teacher", "created_by")
+            .annotate(device_count=Count("devices", distinct=True)))
+    page = Paginator(rows.order_by(*SORTS[sort][1]), PAGE_SIZE).get_page(request.GET.get("page"))
+    filtered = bool(query or group_id or added_by or month)
     return render(request, "admin/students/list.html", _page(
         request, "Talabalar",
         page=page,
@@ -102,6 +118,14 @@ def student_list(request):
         groups=groups_for(request.user).select_related("branch"),
         total=total,
         counts=counts,
+        filtered=filtered,
+        sees_creators=sees_creators,
+        creators=teacher_stats.creators(scope) if sees_creators else [],
+        unknown_creator=teacher_stats.UNKNOWN_CREATOR,
+        unknown_count=scope.filter(created_by=None).count() if sees_creators else 0,
+        added_by=added_by,
+        months=months,
+        month=f"{month:%Y-%m}" if month else "",
         extend_choices=EXTEND_CHOICES,
         today=now,
     ))
@@ -109,18 +133,21 @@ def student_list(request):
 
 @teacher_can("students_add")
 def student_create(request):
-    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not sees_all(request.user), initial={"group": request.GET.get("group")})
+    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not sees_all(request.user),
+                       can_set_device_limit=request.user.is_superuser, initial={"group": request.GET.get("group")})
     if request.method == "POST" and form.is_valid():
         student = form.save()
         User.objects.filter(pk=student.pk).update(created_by=request.user)
         return _temporary_credentials(request, student.phone_display, form.temporary_password, "students:list")
-    return render(request, "admin/students/form.html", _page(request, "Yangi talaba", form=form, student=None))
+    return render(request, "admin/students/form.html", _page(
+        request, "Yangi talaba", form=form, student=None, default_devices=DEFAULT_DEVICE_LIMIT))
 
 
 @teacher_can("students_edit")
 def student_edit(request, pk):
     student = _editable_student(request, pk)
-    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not sees_all(request.user), instance=student)
+    form = StudentForm(request.POST or None, groups=groups_for(request.user), require_group=not sees_all(request.user),
+                       can_set_device_limit=request.user.is_superuser, instance=student)
     if request.method == "POST" and form.is_valid():
         student = form.save()
         if form.temporary_password:
@@ -131,6 +158,10 @@ def student_edit(request, pk):
     return render(request, "admin/students/form.html", _page(
         request, student.get_full_name(), form=form, student=student,
         devices=student.devices.order_by("-last_used"),
+        device_requests=student.device_requests.select_related("requested_by", "decided_by")[:10],
+        pending_request=student.device_requests.filter(status=DeviceLimitRequest.PENDING).first(),
+        request_form=device_request_form(student),
+        max_devices=MAX_DEVICE_LIMIT,
     ))
 
 

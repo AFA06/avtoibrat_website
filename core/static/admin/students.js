@@ -6,6 +6,19 @@
       if (!window.confirm(form.dataset.confirm)) event.preventDefault();
     });
   });
+  // One button of a form that needs a confirmation (e.g. «Rad etish» next to «Tasdiqlash»)
+  document.querySelectorAll("button[data-confirm-button]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.confirm(button.dataset.confirmButton)) event.preventDefault();
+    });
+  });
+
+  // Student filters keep the chosen status tab; clicking another tab replaces it rather than adding a second one
+  document.querySelectorAll("[data-status-keep]").forEach((kept) => {
+    kept.form.addEventListener("submit", (event) => {
+      if (event.submitter && event.submitter.name === "status") kept.remove();
+    });
+  });
 
   // Row action menus: one open at a time, closed by outside click or Escape
   const menus = document.querySelectorAll(".sd-dd");

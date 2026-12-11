@@ -24,7 +24,7 @@ class AdminPanelTests(TestCase):
 
     def test_admin_has_only_the_school_sections_on_every_list_page(self):
         sections = (
-            "admin:index", "students:list", "groups:list", "express:list", "assignments:list",
+            "admin:index", "students:list", "device_requests:list", "groups:list", "express:list", "assignments:list",
             "questions:list", "admin:avto_topic_changelist", "admin:avto_topicgroup_changelist",
             "lectures:list", "signs:list", "monitoring:overview", "teachers:list", "admin_leaderboard",
         )
@@ -38,7 +38,8 @@ class AdminPanelTests(TestCase):
 
     def test_teacher_navigation_keeps_only_their_available_sections(self):
         self.client.force_login(self.teacher)
-        sections = ("admin:index", "students:list", "groups:list", "assignments:list", "monitoring:overview", "admin_leaderboard")
+        sections = ("admin:index", "students:list", "device_requests:list", "groups:list", "assignments:list",
+                    "monitoring:overview", "admin_leaderboard")
         expected = [reverse(name) for name in sections]
         for url in expected:
             with self.subTest(url=url):

@@ -37,6 +37,13 @@
           </a>
         </li>
         {% endif %}
+        {% if can.students_edit %}
+        <li class="nav-item">
+          <a href="{% url 'device_requests:list' %}" class="nav-link {% if '/admin/device-requests/' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-mobile-alt"></i><p>Qurilma so‘rovlari{% if device_requests_pending %} <span class="badge badge-warning right" title="Javob kutayotgan so‘rovlar">{{ device_requests_pending }}</span>{% endif %}</p>
+          </a>
+        </li>
+        {% endif %}
         {% if can.groups_view %}
         <li class="nav-item">
           <a href="{% url 'groups:list' %}" class="nav-link {% if '/admin/groups/' in request.path %}active{% endif %}">

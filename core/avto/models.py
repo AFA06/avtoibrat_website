@@ -579,9 +579,9 @@ class User(AbstractUser):
 
     device_limit = models.PositiveSmallIntegerField(
         "Qurilmalar soni",
-        default=3,
+        default=2,
         validators=[MinValueValidator(1), MaxValueValidator(30)],
-        help_text="Talaba nechta qurilmadan (telefon, kompyuter) kira oladi. Odatda 3.",
+        help_text="Talaba nechta qurilmadan (telefon, kompyuter) kira oladi. Odatda 2.",
     )
 
     group_language = models.CharField(
@@ -1347,6 +1347,7 @@ class TopicQuestionOrder(models.Model):
         constraints = [models.UniqueConstraint(fields=('topic', 'question'), name='unique_topic_question_order')]
 from .news_models import News, NotificationRead  # noqa: E402,F401
 from .exam_date_models import ExamDate  # noqa: E402,F401
+from .device_requests import DeviceLimitRequest  # noqa: E402,F401
 
 
 class TeacherAccess(models.Model):

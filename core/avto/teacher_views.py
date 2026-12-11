@@ -1,17 +1,22 @@
 """Admin panel: teachers (staff accounts that can be assigned to groups). Superusers only."""
+from datetime import timedelta
+
 from django import forms
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db import transaction
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from . import teacher_access
+from . import teacher_access, teacher_stats
+from .admin_access import students_for
+from .device_requests import DeviceLimitRequest
 from .models import StudyGroup, TeacherAccess, User, normalize_phone
 from .student_forms import MIN_PASSWORD_LENGTH, PHONE_DIGITS, generate_password
 from . import lockout
-from .student_views import _page, _temporary_credentials
+from .student_views import _page, _temporary_credentials, status_filters
 
 
 def superuser_required(view):
@@ -110,15 +115,27 @@ class TeacherForm(forms.ModelForm):
         return teacher
 
 
+TEACHER_SORTS = {
+    "name": "Ism bo‘yicha",
+    "added": "Ko‘p qo‘shganlar",
+    "usage": "Talabalari faolroq",
+}
+
+
 @superuser_required
 def teacher_list(request):
     query = request.GET.get("q", "").strip()
+    sort = request.GET.get("sort", "name")
     teachers = _teachers().select_related("teacher_access").annotate(group_count=Count("taught_groups"))
     if query:
         teachers = teachers.filter(
             Q(first_name__icontains=query) | Q(last_name__icontains=query) | Q(username__icontains=query)
         )
     teachers = list(teachers.order_by("first_name"))
+    stats = teacher_stats.creator_stats(students_for(request.user))
+    requests = (DeviceLimitRequest.objects.filter(status__in=[DeviceLimitRequest.PENDING, DeviceLimitRequest.APPROVED])
+                .order_by().values_list("requested_by", "status").annotate(n=Count("pk")))
+    request_counts = {(by, status): n for by, status, n in requests}
     for t in teachers:
         access = getattr(t, "teacher_access", None)
         granted = set(access.permissions) if access else set()
@@ -126,9 +143,40 @@ def teacher_list(request):
         t.scope_all = bool(access and access.scope == "all")
         t.sections = [{"title": title, "icon": icon, "on": sum(1 for code, _, _ in perms if code in granted), "of": len(perms)}
                       for _, title, icon, perms in teacher_access.SECTIONS]
+        t.stats = stats.get(t.pk, teacher_stats.EMPTY)
+        t.pending_requests = request_counts.get((t.pk, DeviceLimitRequest.PENDING), 0)
+        t.approved_requests = request_counts.get((t.pk, DeviceLimitRequest.APPROVED), 0)
+    if sort == "added":
+        teachers.sort(key=lambda t: (-t.stats["added"], -t.stats["added_month"]))
+    elif sort == "usage":
+        teachers.sort(key=lambda t: (-t.stats["usage_pct"], -t.stats["using"]))
+    else:
+        sort = "name"
     return render(request, "admin/teachers/list.html", _page(
-        request, "O‘qituvchilar", teachers=teachers, query=query,
-        total=_teachers().count(), perm_total=len(teacher_access.ALL),
+        request, "O‘qituvchilar", teachers=teachers, query=query, sort=sort, sorts=TEACHER_SORTS,
+        total=_teachers().count(), perm_total=len(teacher_access.ALL), active_days=teacher_stats.ACTIVE_DAYS,
+    ))
+
+
+@superuser_required
+def teacher_activity(request, pk):
+    """What one teacher has done: students added (when, how active), device requests and their answers."""
+    teacher = get_object_or_404(_teachers().annotate(group_count=Count("taught_groups")), pk=pk)
+    added = students_for(request.user).filter(created_by=teacher)
+    now = timezone.now()
+    stats = teacher_stats.creator_stats(added, now).get(teacher.pk, teacher_stats.EMPTY)
+    statuses = {name: added.filter(q).count() for name, q in status_filters(now).items()}
+    since = now - timedelta(days=teacher_stats.ACTIVE_DAYS)
+    recent = list(added.select_related("group").order_by("-date_joined", "-pk")
+                  .annotate(device_count=Count("devices", distinct=True),
+                            uses=teacher_stats.using_platform(since))[:15])
+    requests = DeviceLimitRequest.objects.filter(requested_by=teacher).select_related("student", "decided_by")
+    return render(request, "admin/teachers/activity.html", _page(
+        request, teacher.get_full_name() or teacher.username,
+        teacher=teacher, stats=stats, statuses=statuses, recent=recent,
+        months=teacher_stats.monthly_additions(added),
+        requests=requests[:20], request_counts=teacher_stats.request_counts(requests),
+        active_days=teacher_stats.ACTIVE_DAYS,
     ))
 
 

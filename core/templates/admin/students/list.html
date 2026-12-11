@@ -14,6 +14,10 @@
     {% if can.students_add %}<a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}"><i class="fas fa-plus"></i> Yangi talaba</a>{% endif %}
   </header>
 
+  {% if filtered %}
+  <p class="st-scope"><i class="fas fa-filter"></i> Raqamlar tanlangan filtr bo‘yicha{% if month %} · {% for m in months %}{% if m.key == month %}{{ m.label }}{% endif %}{% endfor %}{% endif %}{% if added_by %} · {% if added_by == unknown_creator %}Noma’lum{% else %}{% for c in creators %}{% if c.pk|stringformat:"s" == added_by %}{{ c.name }}{% endif %}{% endfor %}{% endif %}{% endif %}
+    <a href="{% url 'students:list' %}">Filtrni tozalash</a></p>
+  {% endif %}
   <section class="sd-stats sd-stats--4">
     <div class="sd-stat"><i class="fas fa-user-graduate sd-ico sd-ico--blue"></i><div><span>Jami talabalar</span><b>{{ total }}</b></div></div>
     <div class="sd-stat"><i class="fas fa-user-check sd-ico sd-ico--green"></i><div><span>Faol</span><b>{{ counts.active }}</b></div></div>
@@ -23,10 +27,22 @@
 
   <section class="sd-panel">
     <form class="sd-toolbar" method="get">
+      {% if status %}<input type="hidden" name="status" value="{{ status }}" data-status-keep>{% endif %}
       <label class="sd-search">
         <i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Ism, familiya yoki telefon…" autocomplete="off">
       </label>
+      {% if sees_creators %}
+      <select name="added_by" aria-label="Kim qo‘shgan" onchange="this.form.requestSubmit()">
+        <option value="">Barcha xodimlar qo‘shganlari</option>
+        {% for c in creators %}<option value="{{ c.pk }}" {% if added_by == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}{% if c.is_admin %} (admin){% endif %} · {{ c.count }}</option>{% endfor %}
+        {% if unknown_count %}<option value="{{ unknown_creator }}" {% if added_by == unknown_creator %}selected{% endif %}>Noma’lum (eski akkauntlar) · {{ unknown_count }}</option>{% endif %}
+      </select>
+      {% endif %}
+      <select name="month" aria-label="Qo‘shilgan oy" onchange="this.form.requestSubmit()">
+        <option value="">Barcha oylar</option>
+        {% for m in months %}<option value="{{ m.key }}" {% if month == m.key %}selected{% endif %}>{{ m.label }} · {{ m.count }}</option>{% endfor %}
+      </select>
       <select name="group" aria-label="Guruh" onchange="this.form.requestSubmit()">
         <option value="">Barcha guruhlar</option>
         {% for g in groups %}<option value="{{ g.pk }}" {% if group_id == g.pk|stringformat:"s" %}selected{% endif %}>{{ g.name }} · {{ g.category }}</option>{% endfor %}
@@ -45,7 +61,7 @@
 
     <table class="sd-table">
       <thead>
-        <tr><th>Talaba</th><th>Login (telefon)</th><th>Guruh</th><th>Holat</th><th></th></tr>
+        <tr><th>Talaba</th><th>Login (telefon)</th><th>Guruh</th><th>Qo‘shilgan</th><th>Qurilma</th><th>Holat</th><th></th></tr>
       </thead>
       <tbody>
       {% for s in page %}
@@ -57,7 +73,17 @@
             {% if s.archived_at or not can.students_edit %}</span>{% else %}</a>{% endif %}
           </td>
           <td class="sd-mono">{% if s.phone %}+998 {{ s.phone_display }}{% else %}<span class="sd-muted">—</span>{% endif %}</td>
-          <td>{% if s.group %}<b class="sd-group">{{ s.group.name }}</b> <span class="sd-tag">{{ s.group.category }}</span>{% else %}<span class="sd-muted">Biriktirilmagan</span>{% endif %}</td>
+          <td>{% if s.group %}<b class="sd-group">{{ s.group.name }}</b> <span class="sd-tag">{{ s.group.category }}</span>
+              {% if s.group.teacher %}<small class="sd-muted d-block">{{ s.group.teacher.get_full_name|default:s.group.teacher.username }}</small>{% endif %}
+            {% else %}<span class="sd-muted">Biriktirilmagan</span>{% endif %}</td>
+          <td class="st-added">
+            <span title="{{ s.date_joined|date:'d.m.Y H:i' }}">{{ s.date_joined|date:"d.m.Y" }}</span>
+            {% if sees_creators %}
+              {% if s.created_by %}<small class="d-block"><i class="fas {% if s.created_by.is_superuser %}fa-user-shield{% else %}fa-chalkboard-teacher{% endif %}"></i> {{ s.created_by.get_full_name|default:s.created_by.username }}</small>
+              {% else %}<small class="sd-muted d-block">Noma’lum</small>{% endif %}
+            {% endif %}
+          </td>
+          <td class="sd-mono" title="Band / ruxsat etilgan qurilmalar">{{ s.device_count }} / {{ s.device_limit }}</td>
           <td>
             {% if s.archived_at %}<span class="sd-status">Arxivlangan</span>
               {% elif s.access_state == "blocked" %}<span class="sd-status is-red">Bloklangan</span>
@@ -111,9 +137,9 @@
           </td>
         </tr>
       {% empty %}
-        <tr><td colspan="5" class="sd-empty">
+        <tr><td colspan="7" class="sd-empty">
           <i class="fas fa-user-graduate"></i>
-          {% if query or group_id or status %}<p>Qidiruv bo‘yicha hech narsa topilmadi.</p>
+          {% if filtered or status %}<p>Qidiruv bo‘yicha hech narsa topilmadi.</p>
           {% else %}<p>Hali talabalar yo‘q.</p>{% if can.students_add %}<a class="sd-btn sd-btn--primary" href="{% url 'students:create' %}">Birinchi talabani qo‘shing</a>{% endif %}{% endif %}
         </td></tr>
       {% endfor %}
@@ -124,8 +150,8 @@
     <footer class="sd-pager">
       <span>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }}</span>
       <div>
-        {% if page.has_previous %}<a class="sd-btn sd-btn--ghost" href="?page={{ page.previous_page_number }}&q={{ query|urlencode }}&group={{ group_id }}&status={{ status }}&sort={{ sort }}">‹ Oldingi</a>{% endif %}
-        {% if page.has_next %}<a class="sd-btn sd-btn--ghost" href="?page={{ page.next_page_number }}&q={{ query|urlencode }}&group={{ group_id }}&status={{ status }}&sort={{ sort }}">Keyingi ›</a>{% endif %}
+        {% if page.has_previous %}<a class="sd-btn sd-btn--ghost" href="{% querystring page=page.previous_page_number %}">‹ Oldingi</a>{% endif %}
+        {% if page.has_next %}<a class="sd-btn sd-btn--ghost" href="{% querystring page=page.next_page_number %}">Keyingi ›</a>{% endif %}
       </div>
     </footer>
     {% endif %}

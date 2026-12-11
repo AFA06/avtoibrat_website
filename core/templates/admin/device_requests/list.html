@@ -1,0 +1,101 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/teachers.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <header class="sd-head">
+    <div>
+      <h1>Qurilma so‘rovlari</h1>
+      <p>{% if admin %}O‘qituvchilar talabaga qo‘shimcha qurilma so‘raydi. Tasdiqlasangiz, talabaning limiti darhol o‘zgaradi.{% else %}Siz yuborgan so‘rovlar. Yangi so‘rov talaba sahifasidagi «Qurilmalar» bo‘limidan yuboriladi.{% endif %}</p>
+    </div>
+  </header>
+
+  <section class="sd-stats sd-stats--4">
+    <div class="sd-stat"><i class="fas fa-hourglass-half sd-ico sd-ico--amber"></i><div><span>Kutilmoqda</span><b>{{ counts.pending }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-check sd-ico sd-ico--green"></i><div><span>Tasdiqlangan</span><b>{{ counts.approved }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-times sd-ico sd-ico--red"></i><div><span>Rad etilgan</span><b>{{ counts.rejected }}</b></div></div>
+    <div class="sd-stat"><i class="fas fa-ban sd-ico sd-ico--blue"></i><div><span>Bekor qilingan</span><b>{{ counts.cancelled }}</b></div></div>
+  </section>
+
+  <section class="sd-panel">
+    <form class="sd-toolbar" method="get">
+      <div class="sd-tabs" role="tablist">
+        <button name="tab" value="pending" class="{% if tab == 'pending' %}is-on{% endif %}">Kutilmoqda{% if counts.pending %} · {{ counts.pending }}{% endif %}</button>
+        <button name="tab" value="history" class="{% if tab == 'history' %}is-on{% endif %}">Ko‘rib chiqilgan</button>
+        <button name="tab" value="all" class="{% if tab == 'all' %}is-on{% endif %}">Barchasi</button>
+      </div>
+    </form>
+
+    <table class="sd-table">
+      <thead><tr><th>Talaba</th><th>Qurilmalar</th><th>Sabab</th><th>Kim so‘radi</th><th>Holat</th><th></th></tr></thead>
+      <tbody>
+      {% for r in page %}
+        <tr>
+          <td>
+            {% if r.student.archived_at %}<span class="sd-person">{% else %}<a class="sd-person" href="{% url 'students:edit' r.student.pk %}">{% endif %}
+              <span class="sd-avatar">{{ r.student.initial }}</span>
+              <span><b>{{ r.student.get_full_name|default:r.student.username }}</b>
+                <small>{% if r.student.phone %}+998 {{ r.student.phone_display }}{% endif %}{% if r.student.group %} · {{ r.student.group.name }}{% endif %}</small></span>
+            {% if r.student.archived_at %}</span>{% else %}</a>{% endif %}
+          </td>
+          <td class="dr-limits">
+            <b>{{ r.current_limit }} → {{ r.requested_limit }}</b>
+            {% if r.status == "approved" and r.granted_limit != r.requested_limit %}<small class="sd-muted d-block">Berildi: {{ r.granted_limit }}</small>{% endif %}
+            <small class="sd-muted d-block">Hozir: {{ r.device_count }} / {{ r.student.device_limit }} band</small>
+          </td>
+          <td class="dr-reason">{{ r.reason }}{% if r.admin_note %}<small class="d-block dr-note"><i class="fas fa-reply"></i> {{ r.admin_note }}</small>{% endif %}</td>
+          <td>
+            {{ r.requested_by.get_full_name|default:r.requested_by.username|default:"O‘chirilgan xodim" }}
+            <small class="sd-muted d-block">{{ r.created_at|date:"d.m.Y H:i" }}</small>
+          </td>
+          <td>
+            {% if r.status == "pending" %}<span class="sd-status is-amber">Kutilmoqda</span>
+            {% elif r.status == "approved" %}<span class="sd-status is-green">Tasdiqlangan</span>
+            {% elif r.status == "rejected" %}<span class="sd-status is-red">Rad etilgan</span>
+            {% else %}<span class="sd-status">Bekor qilingan</span>{% endif %}
+            {% if r.decided_at %}<small class="sd-muted d-block">{{ r.decided_at|date:"d.m.Y H:i" }}{% if r.decided_by and r.status != "cancelled" %} · {{ r.decided_by.get_full_name|default:r.decided_by.username }}{% endif %}</small>{% endif %}
+          </td>
+          <td class="sd-row-actions">
+            {% if r.status == "pending" %}
+              {% if admin %}
+              <form class="dr-decide" method="post" action="{% url 'device_requests:decide' r.pk %}">
+                {% csrf_token %}
+                <label title="Nechta qurilma berilsin">
+                  <input type="number" name="limit" value="{{ r.requested_limit }}" min="1" max="{{ max_devices }}" aria-label="Beriladigan qurilmalar soni">
+                </label>
+                <input type="text" name="note" maxlength="300" placeholder="Izoh (ixtiyoriy)" aria-label="Izoh">
+                <button class="sd-btn sd-btn--primary" name="decision" value="approve"><i class="fas fa-check"></i> Tasdiqlash</button>
+                <button class="sd-btn sd-btn--ghost is-danger" name="decision" value="reject"
+                        data-confirm-button="So‘rov rad etilsinmi?"><i class="fas fa-times"></i> Rad etish</button>
+              </form>
+              {% else %}
+              <form method="post" action="{% url 'device_requests:cancel' r.pk %}" data-confirm="So‘rov bekor qilinsinmi?">
+                {% csrf_token %}<button class="sd-btn sd-btn--ghost"><i class="fas fa-ban"></i> Bekor qilish</button>
+              </form>
+              {% endif %}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="sd-empty"><i class="fas fa-mobile-alt"></i>
+          <p>{% if tab == "pending" %}Javob kutayotgan so‘rov yo‘q.{% else %}Hali so‘rovlar yo‘q.{% endif %}</p></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    {% if page.paginator.num_pages > 1 %}
+    <footer class="sd-pager">
+      <span>{{ page.start_index }}–{{ page.end_index }} / {{ page.paginator.count }}</span>
+      <div>
+        {% if page.has_previous %}<a class="sd-btn sd-btn--ghost" href="{% querystring page=page.previous_page_number %}">‹ Oldingi</a>{% endif %}
+        {% if page.has_next %}<a class="sd-btn sd-btn--ghost" href="{% querystring page=page.next_page_number %}">Keyingi ›</a>{% endif %}
+      </div>
+    </footer>
+    {% endif %}
+  </section>
+</div></div>
+{% endblock %}
+
+{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script>{% endblock %}

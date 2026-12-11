@@ -18,17 +18,17 @@ class DeviceLimitTests(TestCase):
         }, HTTP_USER_AGENT=ua)
         return client, response
 
-    def test_new_students_get_three_devices(self):
-        self.assertEqual(User.objects.create_user(username="x", password="x").device_limit, 3)
+    def test_new_students_get_two_devices(self):
+        self.assertEqual(User.objects.create_user(username="x", password="x").device_limit, 2)
 
-    def test_fourth_device_is_refused_and_retrying_does_not_sneak_in(self):
-        for _ in range(3):
-            self.assertEqual(self.login()[1].url, reverse("dashboard"))
-        fourth = self.client_class()
+    def test_third_device_is_refused_and_retrying_does_not_sneak_in(self):
         for _ in range(2):
-            _, response = self.login(fourth)
+            self.assertEqual(self.login()[1].url, reverse("dashboard"))
+        third = self.client_class()
+        for _ in range(2):
+            _, response = self.login(third)
             self.assertIn("device_limit=1", response.url)
-        self.assertEqual(self.student.devices.count(), 3)
+        self.assertEqual(self.student.devices.count(), 2)
 
     def test_same_browser_is_one_device_even_when_the_network_changes(self):
         client, _ = self.login()
@@ -58,6 +58,7 @@ class DeviceLimitTests(TestCase):
             self.assertNotIn("device_limit", response.url)
 
     def test_admin_sees_devices_and_removing_one_frees_a_place(self):
+        User.objects.filter(pk=self.student.pk).update(device_limit=3)
         for _ in range(3):
             self.login()
         admin = User.objects.create_user(username="boss", password="x", is_staff=True, is_superuser=True)

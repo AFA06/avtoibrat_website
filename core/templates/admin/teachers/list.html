@@ -14,21 +14,35 @@
     <form class="sd-toolbar" method="get">
       <label class="sd-search"><i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Ism yoki login…" autocomplete="off"></label>
+      <select name="sort" aria-label="Saralash" onchange="this.form.requestSubmit()">
+        {% for key, label in sorts.items %}<option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
       <span class="sd-muted">{{ total }} ta o‘qituvchi</span>
     </form>
     <table class="sd-table">
-      <thead><tr><th>O‘qituvchi</th><th>Login</th><th>Guruhlar</th><th>Ruxsatlar</th><th>Holat</th><th></th></tr></thead>
+      <thead><tr><th>O‘qituvchi</th><th>Qo‘shgan talabalar</th><th title="Oxirgi {{ active_days }} kunda kirgan yoki test boshlagan talabalar ulushi (arxivdagilarsiz)">Foydalanish · {{ active_days }} kun</th><th>Ruxsatlar</th><th>Holat</th><th></th></tr></thead>
       <tbody>
       {% for t in teachers %}
         <tr class="{% if t.is_blocked %}is-blocked{% endif %}">
           <td><a class="sd-person" href="{% url 'teachers:edit' t.pk %}"><span class="sd-avatar">{{ t.initial }}</span>
-            <span><b>{{ t.get_full_name|default:t.username }}</b>{% if t.phone %}<small>+998 {{ t.phone_display }}</small>{% endif %}</span></a></td>
-          <td class="sd-mono">{{ t.username }}</td>
-          <td>{{ t.group_count }}</td>
+            <span><b>{{ t.get_full_name|default:t.username }}</b><small><span class="sd-mono">{{ t.username }}</span> · {{ t.group_count }} ta guruh</small>{% if t.phone %}<small class="d-block">+998 {{ t.phone_display }}</small>{% endif %}</span></a></td>
+          <td class="tc-added">
+            <a href="{% url 'students:list' %}?added_by={{ t.pk }}" title="Shu o‘qituvchi qo‘shgan talabalar"><b>{{ t.stats.added }}</b></a>
+            {% if t.stats.added_month %}<span class="tc-delta">+{{ t.stats.added_month }} shu oy</span>{% endif %}
+            <small class="sd-muted d-block">{{ t.stats.active }} faol{% if t.approved_requests %} · <span title="Tasdiqlangan qurilma so‘rovlari"><i class="fas fa-mobile-alt"></i> {{ t.approved_requests }}</span>{% endif %}</small>
+          </td>
+          <td class="tc-usage">
+            {% if t.stats.current %}
+            <span class="sd-meter" title="{{ t.stats.using }} / {{ t.stats.current }}"><i style="width: {{ t.stats.usage_pct }}%"></i></span><b>{{ t.stats.usage_pct }}%</b>
+            <small class="sd-muted d-block">{{ t.stats.using }} / {{ t.stats.current }} talaba · {{ t.stats.tests }} test</small>
+            {% else %}<span class="sd-muted">—</span>{% endif %}
+          </td>
           <td><div class="tc-chips">{% for sec in t.sections %}<span class="tc-chip {% if not sec.on %}is-off{% elif sec.on < sec.of %}is-part{% endif %}" title="{{ sec.on }} / {{ sec.of }}"><i class="fas {{ sec.icon }}"></i>{{ sec.title }}</span>{% endfor %}</div>
             <small class="sd-muted">{{ t.perm_count }} / {{ perm_total }} ruxsat · {% if t.scope_all %}barcha talabalar{% else %}faqat o‘z guruhlari{% endif %}</small></td>
-          <td>{% if t.is_blocked %}<span class="sd-status is-red">Bloklangan</span>{% else %}<span class="sd-status is-green">Faol</span>{% endif %}</td>
+          <td>{% if t.is_blocked %}<span class="sd-status is-red">Bloklangan</span>{% else %}<span class="sd-status is-green">Faol</span>{% endif %}
+            {% if t.pending_requests %}<a class="d-block tc-req text-nowrap" href="{% url 'device_requests:list' %}"><i class="fas fa-mobile-alt"></i> {{ t.pending_requests }} so‘rov</a>{% endif %}</td>
           <td class="sd-row-actions">
+            <a class="sd-btn sd-btn--ghost tc-icon-btn" href="{% url 'teachers:activity' t.pk %}" title="Faoliyat va statistika" aria-label="Faoliyat va statistika"><i class="fas fa-chart-bar"></i></a>
             <a class="sd-btn sd-btn--ghost" href="{% url 'teachers:edit' t.pk %}">Tahrirlash</a>
             <div class="sd-dd">
               <button type="button" class="sd-kebab" data-menu aria-label="Yana"><i class="fas fa-ellipsis-v"></i></button>
@@ -36,7 +50,7 @@
                 <form method="post" action="{% url 'teachers:toggle' t.pk %}">{% csrf_token %}
                   <button><i class="fas {% if t.is_blocked %}fa-user-check{% else %}fa-user-slash{% endif %}"></i> {% if t.is_blocked %}Faollashtirish{% else %}Bloklash{% endif %}</button></form>
                 <hr>
-                <form method="post" action="{% url 'teachers:delete' t.pk %}" data-confirm="{{ t.get_full_name }} o‘chirilsinmi? Uning guruhlari o‘qituvchisiz qoladi.">{% csrf_token %}
+                <form method="post" action="{% url 'teachers:delete' t.pk %}" data-confirm="{{ t.get_full_name }} o‘chirilsinmi? Uning guruhlari o‘qituvchisiz qoladi, qo‘shgan talabalari esa «Noma’lum» bo‘lib qoladi. Ishdan ketgan o‘qituvchini o‘chirish o‘rniga bloklash tavsiya etiladi.">{% csrf_token %}
                   <button class="is-danger"><i class="fas fa-trash"></i> O‘chirish</button></form>
               </div>
             </div>

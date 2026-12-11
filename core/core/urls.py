@@ -42,6 +42,7 @@ urlpatterns = [
     path('admin/students/', include('avto.student_urls')),
     path('admin/monitoring/', include('avto.monitoring_urls')),
     path('admin/teachers/', include('avto.teacher_urls')),
+    path('admin/device-requests/', include('avto.device_request_urls')),
     path('admin/backup/', include('avto.backup_urls')),
     path('admin/security/', include('avto.security_urls')),
     path('robots.txt', seo.robots_txt, name='robots_txt'),

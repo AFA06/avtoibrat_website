@@ -1,0 +1,80 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/teachers.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <a class="sd-back" href="{% url 'teachers:list' %}"><i class="fas fa-arrow-left"></i> O‘qituvchilar</a>
+  <header class="sd-head">
+    <div>
+      <h1>{{ teacher.get_full_name|default:teacher.username }} {% if teacher.is_blocked %}<span class="sd-tag">Bloklangan</span>{% endif %}</h1>
+      <p>Login: {{ teacher.username }} · {{ teacher.group_count }} ta guruh · panelda {{ teacher.date_joined|date:"d.m.Y" }} dan beri</p>
+    </div>
+    <div class="sd-head__actions">
+      <a class="sd-btn sd-btn--primary" href="{% url 'students:list' %}?added_by={{ teacher.pk }}"><i class="fas fa-user-graduate"></i> Qo‘shgan talabalari</a>
+      <a class="sd-btn sd-btn--ghost" href="{% url 'teachers:edit' teacher.pk %}"><i class="fas fa-pen"></i> Tahrirlash</a>
+    </div>
+  </header>
+
+  <section class="sd-stats sd-stats--4">
+    <div class="sd-stat"><i class="fas fa-user-plus sd-ico sd-ico--blue"></i><div><span>Qo‘shgan talabalar</span><b>{{ stats.added }}</b><small class="sd-muted">shu oy: +{{ stats.added_month }}</small></div></div>
+    <div class="sd-stat"><i class="fas fa-user-check sd-ico sd-ico--green"></i><div><span>Faol akkauntlar</span><b>{{ statuses.active }}</b><small class="sd-muted">{{ statuses.expired }} muddati tugagan · {{ statuses.blocked }} bloklangan · {{ statuses.archived }} arxiv</small></div></div>
+    <div class="sd-stat"><i class="fas fa-chart-line sd-ico sd-ico--violet"></i><div><span>Platformadan foydalanmoqda</span><b>{{ stats.usage_pct }}%</b><small class="sd-muted">{{ stats.using }} / {{ stats.current }} talaba · {{ stats.tests }} test · {{ active_days }} kun</small></div></div>
+    <div class="sd-stat"><i class="fas fa-mobile-alt sd-ico sd-ico--amber"></i><div><span>Qurilma so‘rovlari</span><b>{{ request_counts.approved }} / {{ request_counts.approved|add:request_counts.rejected|add:request_counts.pending }}</b><small class="sd-muted">tasdiqlangan · {{ request_counts.pending }} kutilmoqda · {{ request_counts.rejected }} rad</small></div></div>
+  </section>
+
+  <div class="ta-grid">
+    <div>
+      <section class="sd-panel sd-card">
+        <div class="ta-card-head"><h2>Oylar bo‘yicha qo‘shilgan talabalar</h2><span class="sd-muted">oxirgi 12 oy</span></div>
+        <div class="ta-bars">
+          {% for m in months %}
+          <a class="ta-bar {% if not m.count %}is-zero{% endif %}" href="{% url 'students:list' %}?added_by={{ teacher.pk }}&month={{ m.key }}" title="{{ m.title }}: {{ m.count }} ta">
+            <i style="height: {% if m.count %}{{ m.pct }}{% else %}2{% endif %}%"></i>{% if m.count %}<b>{{ m.count }}</b>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+        <div class="ta-labels">{% for m in months %}<span>{{ m.label }}</span>{% endfor %}</div>
+      </section>
+
+      <section class="sd-panel sd-card">
+        <div class="ta-card-head"><h2>Oxirgi qo‘shilgan talabalar</h2>{% if stats.added %}<a href="{% url 'students:list' %}?added_by={{ teacher.pk }}">Barchasi ({{ stats.added }}) ›</a>{% endif %}</div>
+        <ul class="ta-list">
+          {% for s in recent %}
+          <li>
+            <span class="ta-dot {% if s.uses %}is-on{% endif %}" title="{% if s.uses %}Oxirgi {{ active_days }} kunda faol{% else %}Oxirgi {{ active_days }} kunda kirmagan{% endif %}"></span>
+            <span class="ta-main"><b>{{ s.get_full_name|default:s.username }}</b>
+              <small>{{ s.date_joined|date:"d.m.Y H:i" }}{% if s.group %} · {{ s.group.name }}{% endif %}</small></span>
+            <span class="sd-mono" title="Band / ruxsat etilgan qurilmalar">{{ s.device_count }} / {{ s.device_limit }}</span>
+            {% if s.access_state == "archived" %}<span class="sd-status">Arxiv</span>
+            {% elif s.access_state == "blocked" %}<span class="sd-status is-red">Bloklangan</span>
+            {% elif s.access_state == "expired" %}<span class="sd-status is-amber">Muddati tugagan</span>
+            {% else %}<span class="sd-status is-green">Faol</span>{% endif %}
+          </li>
+          {% empty %}
+          <li class="sd-muted">Bu o‘qituvchi hali talaba qo‘shmagan.</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <section class="sd-panel sd-card">
+      <div class="ta-card-head"><h2>Qurilma so‘rovlari</h2><a href="{% url 'device_requests:list' %}?tab=all">Hammasi ›</a></div>
+      <ul class="ta-list">
+        {% for r in requests %}
+        <li>
+          <span class="ta-main"><b>{{ r.student.get_full_name|default:r.student.username }} · {{ r.current_limit }} → {{ r.requested_limit }}</b>
+            <small>{{ r.created_at|date:"d.m.Y" }} · {{ r.reason|truncatechars:90 }}</small></span>
+          <span class="sd-status {% if r.status == 'approved' %}is-green{% elif r.status == 'rejected' %}is-red{% elif r.status == 'pending' %}is-amber{% endif %}">{{ r.get_status_display }}</span>
+        </li>
+        {% empty %}
+        <li class="sd-muted">So‘rovlar yo‘q.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div></div>
+{% endblock %}
+
+{% block extrajs %}<script src="{% static 'admin/students.js' %}"></script>{% endblock %}
