@@ -26,7 +26,7 @@
     <form class="sd-toolbar" method="get">
       <label class="sd-search"><i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Guruh, o‘qituvchi yoki filial…" autocomplete="off"></label>
-      <select name="category" aria-label="Toifa" onchange="this.form.submit()">
+      <select name="category" aria-label="Toifa" onchange="this.form.requestSubmit()">
         <option value="">Barcha toifalar</option>
         {% for code, label in categories %}<option value="{{ code }}" {% if category == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>

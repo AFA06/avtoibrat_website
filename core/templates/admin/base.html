@@ -3,6 +3,12 @@
 
 {% block extrahead %}{{ block.super }}{% include "_webapp_head.html" %}
 <script src="{% static 'admin/sidebar-labels.js' %}" defer></script>
+{% if request.admin_idle_deadline %}
+<script src="{% static 'admin/session-lock.js' %}" defer
+        data-deadline="{{ request.admin_idle_deadline|slugify }}" data-activity="{% url 'admin_activity' %}"
+        data-logout="{% url 'admin:logout' %}" data-login="{% url 'admin:login' %}"
+        data-csrf="{{ csrf_token }}"{% if is_popup %} data-popup{% endif %}></script>
+{% endif %}
 {% endblock %}
 
 {% comment %}

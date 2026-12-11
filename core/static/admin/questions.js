@@ -70,7 +70,7 @@
       if (!input.files.length) return;
       const pic = input.closest(".qs-pic");
       pic.classList.add("is-busy");
-      pic.submit();
+      pic.requestSubmit();
     });
   });
 

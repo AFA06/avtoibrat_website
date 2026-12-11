@@ -21,10 +21,10 @@
     <form class="sd-toolbar" method="get">
       <label class="sd-search"><i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Talaba ismi…" autocomplete="off"></label>
-      <select name="days" onchange="this.form.submit()" aria-label="Davr">
+      <select name="days" onchange="this.form.requestSubmit()" aria-label="Davr">
         {% for d, label in periods.items %}<option value="{{ d }}" {% if days == d %}selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>
-      <select name="sort" onchange="this.form.submit()" aria-label="Saralash">
+      <select name="sort" onchange="this.form.requestSubmit()" aria-label="Saralash">
         {% for key, label in sorts.items %}<option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>
       <div class="sd-tabs">
@@ -37,8 +37,8 @@
       <thead><tr><th>Talaba</th><th>Oxirgi faollik</th><th>Oxirgi 7 kun</th><th>Testlar</th><th>Aniqlik</th><th>Vaqt</th><th>Faol kunlar</th><th>Holat</th></tr></thead>
       <tbody>
       {% for a in rows %}
-        <tr class="mn-click" data-href="{% url 'monitoring:student' a.student.pk %}{% if days != 30 %}?days={{ days }}{% endif %}">
-          <td><a class="sd-person" href="{% url 'monitoring:student' a.student.pk %}"><span class="sd-avatar">{{ a.student.initial }}</span>
+        <tr class="mn-click">
+          <td><a class="sd-person" href="{% url 'monitoring:student' a.student.pk %}{% if days != 30 %}?days={{ days }}{% endif %}"><span class="sd-avatar">{{ a.student.initial }}</span>
             <span><b>{{ a.student.get_full_name|default:a.student.username }}</b></span></a></td>
           <td>{% if a.last_active %}{{ a.last_active|date:"d.m.Y H:i" }}<small class="sd-muted d-block">{% if a.days_since_active == 0 %}bugun{% else %}{{ a.days_since_active }} kun oldin{% endif %}</small>{% else %}<span class="sd-muted">Hech qachon kirmagan</span>{% endif %}</td>
           <td><span class="mn-strip">{% for day, d in a.week_strip %}<i class="mn-dot mn-dot--{% if d.tests %}solved{% elif d.logins %}login{% else %}none{% endif %}" title="{{ day|date:'d.m' }}: {{ d.tests }} test, {{ d.logins }} kirish"></i>{% endfor %}</span></td>

@@ -13,7 +13,7 @@
     <form class="sd-toolbar" method="get">
       <label class="sd-search"><i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Talaba ismi…" autocomplete="off"></label>
-      <select name="group" aria-label="Guruh" onchange="this.form.submit()">
+      <select name="group" aria-label="Guruh" onchange="this.form.requestSubmit()">
         <option value="">Barcha talabalar</option>
         {% for g in groups %}<option value="{{ g.pk }}" {% if group_id == g.pk|stringformat:"s" %}selected{% endif %}>{{ g.name }} · {{ g.category }}</option>{% endfor %}
       </select>

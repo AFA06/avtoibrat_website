@@ -44,6 +44,31 @@ class StudentLoginTests(TestCase):
 
 
 class AdminLogoutTests(TestCase):
+    def test_admin_activity_extends_idle_deadline_and_expired_session_cannot_revive(self):
+        owner = User.objects.create_superuser(username="idle-owner", password="x")
+        self.client.force_login(owner)
+        self.assertContains(self.client.get(reverse("admin:index")), "session-lock.js")
+
+        def idle_for(seconds):
+            session = self.client.session
+            session["admin_last_activity"] = int(timezone.now().timestamp()) - seconds
+            session.save()
+
+        idle_for(295)
+        activity = reverse("admin_activity")
+        self.assertEqual(self.client.post(activity).status_code, 200)
+        self.assertEqual(self.client.get(reverse("admin:index")).status_code, 200)
+        idle_for(300)
+        self.assertRedirects(self.client.post(activity), reverse("admin:login"), fetch_redirect_response=False)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_reopening_admin_from_a_browser_entry_requires_sign_in(self):
+        owner = User.objects.create_superuser(username="reopen-owner", password="x")
+        self.client.force_login(owner)
+        response = self.client.get(reverse("questions:list"), HTTP_SEC_FETCH_MODE="navigate", HTTP_SEC_FETCH_SITE="none")
+        self.assertRedirects(response, reverse("admin:login"), fetch_redirect_response=False)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
     def test_admin_logout_opens_staff_login_and_ends_the_shared_session(self):
         owner = User.objects.create_superuser(username="owner", password="x")
         for lang in ("uz", "uz-kr", "ru"):

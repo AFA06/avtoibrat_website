@@ -42,6 +42,7 @@ from .public_site import CATEGORIES, CONTACT_TOPICS, handle_consult_form, handle
 from .road_signs import ordered_categories, sorted_signs
 from . import instagram, journey, legal, review, topic_tests
 from .marathon import MINUTES_PER_QUESTION
+from .middleware import ADMIN_ACTIVITY_KEY, ADMIN_IDLE_SECONDS
 from .news_views import unseen_carousel_posts
 
 User = get_user_model()
@@ -282,6 +283,15 @@ def admin_logout(request):
     return _login_redirect(request, "staff")
 
 
+@never_cache
+@require_POST
+def admin_activity(request):
+    if not request.user.is_staff or not request.user.is_active:
+        return JsonResponse({}, status=401)
+    request.session[ADMIN_ACTIVITY_KEY] = int(timezone.now().timestamp())
+    return JsonResponse({"idle_seconds": ADMIN_IDLE_SECONDS})
+
+
 def _username_for_phone(phone):
     """Return the username owning this phone number, or None if there is not exactly one."""
     target = normalize_phone(phone)
@@ -355,6 +365,9 @@ def login_view(request):
             return _login_redirect(request, role, device_limit=1)
 
         auth_login(request, user)
+        if user.is_staff:
+            request.session.pop(ADMIN_ACTIVITY_KEY, None)
+            request.session.set_expiry(0)
         legal.record_acceptance(user)
         destination = (_staff_login_next(request) or "admin:index") if role == "staff" else "dashboard"
         if user.requires_password_change:

@@ -27,11 +27,11 @@
         <i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Savol yoki javob matni, yoki bilet-savol raqami (masalan 10-12)…" autocomplete="off">
       </label>
-      <select name="bilet" aria-label="Bilet" onchange="this.form.submit()">
+      <select name="bilet" aria-label="Bilet" onchange="this.form.requestSubmit()">
         <option value="">Barcha biletlar</option>
         {% for b in bilets %}<option value="{{ b.pk }}" {% if bilet_id == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.nomi }} ({{ b.total }})</option>{% endfor %}
       </select>
-      <select name="topic" aria-label="Mavzu" data-topic-select onchange="this.form.submit()">
+      <select name="topic" aria-label="Mavzu" data-topic-select onchange="this.form.requestSubmit()">
         <option value="">Barcha mavzular</option>
         <option value="none" {% if topic_id == "none" %}selected{% endif %}>Mavzusiz savollar</option>
         {% for group, items in topic_choices %}
@@ -40,7 +40,7 @@
         </optgroup>
         {% endfor %}
       </select>
-      <select name="picture" aria-label="Rasm" onchange="this.form.submit()">
+      <select name="picture" aria-label="Rasm" onchange="this.form.requestSubmit()">
         <option value="">Rasm: hammasi</option>
         <option value="yes" {% if picture == "yes" %}selected{% endif %}>Rasmli</option>
         <option value="no" {% if picture == "no" %}selected{% endif %}>Rasmsiz</option>

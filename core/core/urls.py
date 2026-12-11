@@ -27,7 +27,7 @@ from avto.db_storage import serve as db_serve
 from django.conf.urls.i18n import i18n_patterns
 
 from avto.group_views import leaderboard as admin_leaderboard
-from avto.views import admin_login, admin_logout, set_site_language
+from avto.views import admin_activity, admin_login, admin_logout, set_site_language
 
 
 from avto.lecture_views import lecture_asset
@@ -59,6 +59,7 @@ urlpatterns = [
     path('admin/leaderboard/', admin_leaderboard, name='admin_leaderboard'),
     path('admin/login/', admin_login),
     path('admin/logout/', admin_logout),
+    path('admin/activity/', admin_activity, name='admin_activity'),
     path('admin/', admin.site.urls),
 ]
 

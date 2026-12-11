@@ -27,11 +27,11 @@
         <i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Ism, familiya yoki telefon…" autocomplete="off">
       </label>
-      <select name="group" aria-label="Guruh" onchange="this.form.submit()">
+      <select name="group" aria-label="Guruh" onchange="this.form.requestSubmit()">
         <option value="">Barcha guruhlar</option>
         {% for g in groups %}<option value="{{ g.pk }}" {% if group_id == g.pk|stringformat:"s" %}selected{% endif %}>{{ g.name }} · {{ g.category }}</option>{% endfor %}
       </select>
-      <select name="sort" aria-label="Saralash" onchange="this.form.submit()">
+      <select name="sort" aria-label="Saralash" onchange="this.form.requestSubmit()">
         {% for key, item in sorts.items %}<option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ item.0 }}</option>{% endfor %}
       </select>
       <div class="sd-tabs" role="tablist">
