@@ -41,6 +41,8 @@
   };
 
   const practice = Boolean(config.practice);
+  const phone = window.matchMedia("(max-width: 640px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const FEEDBACK_DELAY_MS = 1200;
   const TEXT_SIZE = {
@@ -48,6 +50,7 @@
     maxLevel: 15,
     stepUp: 0.05,
     stepDown: 0.03,
+    phoneLevel: 4, // 120%: the starting size on phones, until the student picks another
     storageKey: "avtoibrat.exam.textLevel",
   };
   const AUTO_ADVANCE_STORAGE_KEY = "avtoibrat.exam.autoAdvance";
@@ -329,6 +332,7 @@
   // Long sessions (marathon) have hundreds of cells: build them once, then only update classes.
   const MANY_QUESTIONS = 40;
   let navCells = [];
+  let navPlaced = false; // the first placement of the number row jumps, later ones glide
 
   function buildNav() {
     document.body.classList.toggle("exam--many", questions.length > MANY_QUESTIONS);
@@ -377,6 +381,15 @@
     if (!scrollsVertically && !scrollsHorizontally) return;
     const navBox = nav.getBoundingClientRect();
     const cellBox = cell.getBoundingClientRect();
+    if (phone.matches) {
+      // The number row is a carousel: the current number glides to its middle.
+      nav.scrollTo({
+        left: nav.scrollLeft + cellBox.left - navBox.left - (nav.clientWidth - cellBox.width) / 2,
+        behavior: reducedMotion.matches || !navPlaced ? "auto" : "smooth",
+      });
+      navPlaced = true;
+      return;
+    }
     if (scrollsVertically && (cellBox.top < navBox.top || cellBox.bottom > navBox.bottom)) {
       nav.scrollTop += cellBox.top - navBox.top - (nav.clientHeight - cellBox.height) / 2;
     }
@@ -389,50 +402,111 @@
     if (index < 0 || index >= questions.length || index === currentIndex) return;
     currentIndex = index;
     renderQuestion();
+    if (phone.matches && window.scrollY > 0) window.scrollTo(0, 0); // start reading from the question
   }
 
+  // Phones: the number row sticks right under the header, whose height depends on the language and the buttons.
+  function setupStickyNumbers() {
+    const header = document.querySelector(".exam-header");
+    const measure = () => document.documentElement.style.setProperty("--exam-header-height", `${header.offsetHeight}px`);
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(header);
+    else window.addEventListener("resize", measure);
+  }
+
+  // Swipe left / right anywhere on the question (text, picture, answers, the space below) for the next / previous one.
+  // The question follows the finger; a touch that moved never counts as a tap, so no answer is chosen by accident.
   function setupSwipeNavigation() {
-    const main = document.querySelector(".exam-main");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const MOVED = 10; // px after which a touch is a swipe or a scroll, not a tap
+    const DISTANCE = 45; // px that always change the question
+    const FLICK_DISTANCE = 20; // px that are enough for a quick flick
+    const FLICK_SPEED = 0.35; // px per ms
+    const sliding = [els.questionBar, document.querySelector(".exam-main")];
+    const ignored = ".exam-header, .exam-navigator, .exam-panel-nav, .exam-modal, .exam-pause, .exam-lightbox, input";
     let swipe = null;
+    let blockClicksUntil = 0;
+
+    const follow = (offset) => sliding.forEach((el) => {
+      el.style.transform = offset ? `translateX(${offset}px)` : "";
+    });
+    const slideIn = (from, opacity) => {
+      if (reducedMotion.matches) return;
+      sliding.forEach((el) => el.animate?.(
+        [{ transform: `translateX(${from}px)`, opacity }, { transform: "none", opacity: 1 }],
+        { duration: 170, easing: "ease-out" }
+      ));
+    };
+    const cancel = () => {
+      if (swipe?.horizontal) { follow(0); slideIn(swipe.offset, 1); }
+      swipe = null;
+    };
 
     document.addEventListener("touchstart", (event) => {
+      if (event.touches.length > 1) {
+        if (swipe) blockClicksUntil = performance.now() + 500;
+        cancel();
+        return;
+      }
+      blockClicksUntil = 0;
       swipe = null;
-      if (event.touches.length !== 1 || !event.target.closest(".exam-main, .exam-question-bar") ||
-          event.target.closest(".exam-textsize, .exam-voice, input, select, textarea, video, audio")) return;
+      if (paused || leaving || anyModalOpen() || event.target.closest?.(ignored)) return;
       const { identifier, clientX, clientY } = event.touches[0];
-      swipe = { identifier, clientX, clientY, index: currentIndex };
+      swipe = { identifier, x: clientX, y: clientY, time: performance.now(), index: currentIndex,
+                moved: false, horizontal: false, offset: 0 };
     }, { passive: true });
 
     document.addEventListener("touchmove", (event) => {
       if (!swipe) return;
-      const { clientX, clientY } = event.touches[0];
-      const vertical = Math.abs(clientY - swipe.clientY);
-      if (event.touches.length !== 1 || (vertical > 12 && vertical >= Math.abs(clientX - swipe.clientX))) swipe = null;
-    }, { passive: true });
+      const touch = Array.from(event.touches).find((item) => item.identifier === swipe.identifier);
+      if (!touch) return;
+      const dx = touch.clientX - swipe.x;
+      const dy = touch.clientY - swipe.y;
+      if (!swipe.moved) {
+        if (Math.hypot(dx, dy) < MOVED) return;
+        swipe.moved = true;
+        // The first clear direction decides: sideways changes the question, otherwise the page scrolls.
+        swipe.horizontal = Math.abs(dx) > Math.abs(dy) && event.cancelable;
+      }
+      if (!swipe.horizontal) return;
+      if (event.cancelable) event.preventDefault();
+      const target = swipe.index + (dx < 0 ? 1 : -1);
+      const hasTarget = target >= 0 && target < questions.length;
+      swipe.offset = reducedMotion.matches ? 0 : dx * (hasTarget ? 0.6 : 0.15);
+      follow(swipe.offset);
+    }, { passive: false });
 
-    document.addEventListener("touchcancel", () => { swipe = null; }, { passive: true });
+    document.addEventListener("touchcancel", cancel, { passive: true });
     document.addEventListener("touchend", (event) => {
       if (!swipe) return;
-      const start = swipe;
-      swipe = null;
-      const touch = Array.from(event.changedTouches).find((item) => item.identifier === start.identifier);
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === swipe.identifier);
       if (!touch) return;
-      const horizontal = touch.clientX - start.clientX;
-      const vertical = Math.abs(touch.clientY - start.clientY);
-      if (Math.abs(horizontal) < 48 || Math.abs(horizontal) < vertical * 1.5) return;
-
-      // A swipe starting on an answer or the picture must not also activate it.
-      if (event.cancelable) event.preventDefault();
-      if (paused || submitting || leaving || anyModalOpen() || lightboxEl?.classList.contains("is-open") ||
-          start.index !== currentIndex) return;
-      goToIndex(currentIndex + (horizontal < 0 ? 1 : -1));
-      if (currentIndex === start.index) return;
-      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
-      if (!reducedMotion.matches) {
-        main.animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+      if (swipe.moved) {
+        blockClicksUntil = performance.now() + 500;
+        if (event.cancelable) event.preventDefault();
       }
+      if (!swipe.horizontal) { swipe = null; return; }
+
+      const dx = touch.clientX - swipe.x;
+      const speed = Math.abs(dx) / Math.max(performance.now() - swipe.time, 1);
+      const far = Math.abs(dx) >= DISTANCE || (Math.abs(dx) >= FLICK_DISTANCE && speed >= FLICK_SPEED);
+      const target = swipe.index + (dx < 0 ? 1 : -1);
+      if (!far || leaving || paused || anyModalOpen() || swipe.index !== currentIndex ||
+          target < 0 || target >= questions.length) {
+        cancel();
+        return;
+      }
+      swipe = null;
+      follow(0);
+      goToIndex(target);
+      slideIn(dx < 0 ? 60 : -60, 0.3);
     }, { passive: false });
+
+    // The click some browsers still send after a moved touch must not choose an answer or open the picture.
+    document.addEventListener("click", (event) => {
+      if (performance.now() >= blockClicksUntil) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
   }
 
   function selectOption(question, answer) {
@@ -489,8 +563,9 @@
           animation_scenario: data.animation_scenario || null,
         };
         submitting = false;
-        const answeredIndex = currentIndex;
-        renderQuestion();
+        const answeredIndex = questions.indexOf(question);
+        // The student may already have moved on while the answer was being sent: leave their question as it is.
+        if (currentIndex === answeredIndex) renderQuestion(); else renderNav();
         if (practice && data.animation_scenario) return;
         if (data.exam_failed) {
           // Too many mistakes: the server already closed the exam, so show the answer briefly, then the result.
@@ -573,7 +648,7 @@
     window.addEventListener("popstate", () => {
       if (leaving) return;
       trap();
-      closeLightbox();
+      if (lightboxEl?.classList.contains("is-open")) { closeLightbox(); return; } // Back first closes the picture
       if (!anyModalOpen()) openModal(els.finishModal);
     });
     // Second guard (closing the tab, a fast double Back): the browser's own «leave the page?» question.
@@ -765,11 +840,12 @@
   }
 
   function readTextLevel() {
+    const defaultLevel = phone.matches ? TEXT_SIZE.phoneLevel : 0;
     try {
       const stored = parseInt(window.localStorage.getItem(TEXT_SIZE.storageKey), 10);
-      return Number.isNaN(stored) ? 0 : Math.min(Math.max(stored, TEXT_SIZE.minLevel), TEXT_SIZE.maxLevel);
+      return Number.isNaN(stored) ? defaultLevel : Math.min(Math.max(stored, TEXT_SIZE.minLevel), TEXT_SIZE.maxLevel);
     } catch (error) {
-      return 0;
+      return defaultLevel;
     }
   }
 
@@ -832,23 +908,109 @@
   }
 
   let lightboxEl = null;
+  let pictureZoom = null;
+
+  // Touch zoom of the opened picture, the same on every phone: pinch to zoom, drag to move, double tap to zoom in / out.
+  function setupPictureZoom(box, img) {
+    const MAX = 5;
+    const DOUBLE_TAP_SCALE = 2.5;
+    const pointers = new Map();
+    let view = { scale: 1, x: 0, y: 0 };
+    let gesture = null; // where the fingers and the picture were when the number of fingers last changed
+    let moved = false;
+    let lastTap = null;
+
+    const limit = (value, max) => Math.min(Math.max(value, -max), max);
+    const paint = () => {
+      // The picture's edges never come further in than the screen's edges.
+      view.x = limit(view.x, Math.max(0, (img.offsetWidth * view.scale - box.clientWidth) / 2));
+      view.y = limit(view.y, Math.max(0, (img.offsetHeight * view.scale - box.clientHeight) / 2));
+      img.style.transform = view.scale > 1 ? `translate(${view.x}px, ${view.y}px) scale(${view.scale})` : "";
+    };
+    const reset = () => {
+      pointers.clear();
+      gesture = null;
+      lastTap = null;
+      moved = false;
+      view = { scale: 1, x: 0, y: 0 };
+      img.classList.remove("is-moving");
+      img.style.transform = "";
+    };
+    // Change the scale so that the picture's point under `from` ends up under `to` (both measured from the centre).
+    const zoomTo = (start, scale, from, to) => {
+      const ratio = scale / start.scale;
+      view = { scale, x: to.x - (from.x - start.x) * ratio, y: to.y - (from.y - start.y) * ratio };
+      paint();
+    };
+    const fromCentre = (point) => ({ x: point.x - box.clientWidth / 2, y: point.y - box.clientHeight / 2 });
+    const fingers = () => {
+      const [a, b = a] = Array.from(pointers.values());
+      return { middle: fromCentre({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }), spread: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
+    const rebase = () => { gesture = pointers.size ? { ...fingers(), view: { ...view } } : null; };
+
+    box.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" || pointers.size === 2) return;
+      if (!pointers.size) moved = false;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 2) moved = true;
+      rebase();
+    });
+    box.addEventListener("pointermove", (event) => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const { middle, spread } = fingers();
+      if (!moved && Math.hypot(middle.x - gesture.middle.x, middle.y - gesture.middle.y) < 8) return;
+      moved = true;
+      img.classList.add("is-moving");
+      const scale = pointers.size === 2 && gesture.spread
+        ? Math.min(Math.max(gesture.view.scale * spread / gesture.spread, 1), MAX)
+        : gesture.view.scale;
+      zoomTo(gesture.view, scale, gesture.middle, middle);
+    });
+    const release = (event) => {
+      if (!pointers.delete(event.pointerId)) return;
+      rebase();
+      if (pointers.size) return;
+      img.classList.remove("is-moving");
+      if (moved || event.type === "pointercancel" || event.target !== img) { lastTap = null; return; }
+      const tap = { x: event.clientX, y: event.clientY, time: performance.now() };
+      if (lastTap && tap.time - lastTap.time < 320 && Math.hypot(tap.x - lastTap.x, tap.y - lastTap.y) < 40) {
+        lastTap = null;
+        const point = fromCentre(tap);
+        zoomTo(view, view.scale > 1 ? 1 : DOUBLE_TAP_SCALE, point, point);
+      } else {
+        lastTap = tap;
+      }
+    };
+    box.addEventListener("pointerup", release);
+    box.addEventListener("pointercancel", release);
+    // Safari would zoom the whole page on top of this.
+    ["gesturestart", "gesturechange"].forEach((name) => box.addEventListener(name, (event) => event.preventDefault()));
+
+    return { reset, moved: () => moved };
+  }
 
   function ensureLightbox() {
     if (lightboxEl) return lightboxEl;
     lightboxEl = document.createElement("div");
     lightboxEl.className = "exam-lightbox";
-    lightboxEl.innerHTML = '<img class="exam-lightbox__img" alt="">';
+    lightboxEl.innerHTML = '<img class="exam-lightbox__img" alt="">' +
+      '<button type="button" class="exam-lightbox__close" aria-label="×"><i class="fas fa-times" aria-hidden="true"></i></button>';
     // Only a click on the dark backdrop closes it; clicks on the picture do nothing.
     lightboxEl.addEventListener("click", (e) => {
-      if (e.target === lightboxEl) closeLightbox();
+      if (e.target === lightboxEl && !pictureZoom.moved()) closeLightbox();
     });
+    lightboxEl.querySelector(".exam-lightbox__close").addEventListener("click", closeLightbox);
     document.body.appendChild(lightboxEl);
+    pictureZoom = setupPictureZoom(lightboxEl, lightboxEl.querySelector("img"));
     return lightboxEl;
   }
 
   function openLightbox(src) {
     if (anyModalOpen()) return;
     const box = ensureLightbox();
+    pictureZoom.reset();
     box.querySelector("img").src = src;
     box.classList.add("is-open");
   }
@@ -903,10 +1065,9 @@
 
     // Phones (practice tests): the languages fold into a dropdown that shows only the chosen one.
     // The first tap opens it; tapping a language there chooses it and closes it; a tap elsewhere closes it.
-    const folded = window.matchMedia("(max-width: 640px)");
     const close = () => { els.lang.classList.remove("is-open"); els.lang.setAttribute("aria-expanded", "false"); };
     els.lang.addEventListener("click", (event) => {
-      if (!config.practice || !folded.matches) return;
+      if (!config.practice || !phone.matches) return;
       if (!els.lang.classList.contains("is-open")) {
         event.stopPropagation();
         event.preventDefault();
@@ -922,6 +1083,7 @@
   setupLanguage();
   setupTextSize();
   setupAutoAdvance();
+  setupStickyNumbers();
   setupSwipeNavigation();
   guardBackButton();
   setupFullscreenStart();

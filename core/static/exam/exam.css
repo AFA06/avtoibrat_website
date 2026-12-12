@@ -917,6 +917,24 @@ body {
   transform: scale(1);
 }
 
+.exam-lightbox .exam-lightbox__img.is-moving { transition: none; }
+
+.exam-lightbox__close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(10, 14, 26, 0.85);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
 /* Practice tests (everything except the real exam): the zoomed picture is a bit larger,
    stretched past its own pixel size; the real exam keeps its lightbox as it is. */
 .exam--practice .exam-lightbox__img {
@@ -1226,32 +1244,12 @@ img {
 @keyframes exam-pause-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Phones: practice tests ----------
-   The page scrolls as a whole (question, picture, options), and the question numbers become
-   one row pinned to the bottom of the screen, so the options are never squeezed out of view. */
+   The page scrolls as a whole (question, picture, options), so the options are never squeezed out of view. */
 @media (max-width: 640px) {
   .exam--practice { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
   .exam--practice .exam-question-bar { max-height: none; overflow: visible; }
   .exam--practice .exam-main { flex: 0 0 auto; overflow: visible; padding: 14px 12px 12px; }
   .exam--practice .exam-main__options { overflow: visible; padding: 2px; }
-  .exam--practice .exam-navigator,
-  .exam--practice.exam--many .exam-navigator {
-    position: sticky; bottom: 0; z-index: 20;
-    max-height: none; overflow: visible; align-items: center; gap: 8px;
-    margin: auto 0 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    background: var(--exam-bg); border-top: 1px solid var(--exam-border);
-    box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.08);
-  }
-  .exam--practice .exam-navgrid,
-  .exam--practice.exam--many .exam-navgrid {
-    min-width: 0;
-    flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding: 3px 2px;
-    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
-  }
-  .exam--practice .exam-navgrid::-webkit-scrollbar { display: none; }
-  .exam--practice .exam-navcell,
-  .exam--practice.exam--many .exam-navcell { flex: 0 0 auto; width: 38px; height: 38px; font-size: 14px; }
-  .exam--practice .exam-navarrow,
-  .exam--practice.exam--many .exam-navarrow { position: static; flex: 0 0 auto; width: 36px; height: 36px; }
 }
 
 /* ---------- Real exam: where am I — the current question stands out in the navigator ---------- */
@@ -1313,13 +1311,13 @@ img {
 
 /* The current question is marked by its fill and ring only: no lift, zoom, underline or animation. */
 
-.exam-autoadvance__short { display: none; }
-
 /* ---------- Phones: compact controls and scrollable questions ---------- */
+/* Sideways movement belongs to the question swipe (exam.js) everywhere but in the number row. */
 @media (pointer: coarse) {
-  .exam-question-bar,
-  .exam-main { touch-action: pan-y pinch-zoom; }
+  body, body * { touch-action: pan-y pinch-zoom; }
+  .exam-navgrid, .exam-navgrid * { touch-action: pan-x pan-y; }
 }
+.exam-lightbox, .exam-lightbox * { touch-action: none; }
 
 @media (max-width: 640px) {
   .exam-header { padding: 8px 10px; }
@@ -1339,37 +1337,37 @@ img {
   .exam--practice .exam-counter__word,
   .exam--practice .exam-timer i,
   .exam--practice .exam-autoadvance__label { display: none; }
-  .exam--practice .exam-header__actions { flex-wrap: wrap; align-items: center; width: 100%; gap: 5px; }
+  .exam--practice .exam-header__actions { flex-wrap: wrap; align-items: center; width: 100%; gap: 4px; }
   .exam--practice .exam-header__actions > * { flex: 0 0 auto; }
-  .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: auto; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--exam-text); }
+  .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: 2px; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--exam-text); }
   .exam--practice .exam-lang { order: 2; }
   .exam--practice .exam-theme-toggle { order: 3; }
-  .exam--practice .exam-autoadvance { order: 4; padding: 0 7px; height: 34px; gap: 5px; font-size: 11.5px; }
-  .exam--practice .exam-autoadvance__short { display: inline; }
+  .exam--practice .exam-autoadvance { order: 4; padding: 0 4px; height: 36px; gap: 0; }
   .exam--practice .exam-autoadvance__switch { width: 32px; height: 19px; }
   .exam--practice .exam-autoadvance__thumb { width: 15px; height: 15px; }
   .exam--practice .exam-autoadvance__switch input:checked + .exam-autoadvance__track .exam-autoadvance__thumb {
     transform: translateX(13px);
   }
-  .exam--practice .exam-timer { order: 5; padding: 0 7px; gap: 0; font-size: 14px; }
+  .exam--practice .exam-timer { order: 5; gap: 0; }
   .exam--practice .exam-savebtn { order: 6; }
   .exam--practice .exam-pausebtn { order: 7; }
   .exam--practice .exam-iconbtn,
   .exam--practice .exam-timer,
-  .exam--practice .exam-theme-toggle { height: 34px; min-width: 34px; padding: 0 8px; font-size: 15px; justify-content: center; }
-  .exam--practice .exam-theme-toggle { width: 34px; padding: 0; }
+  .exam--practice .exam-theme-toggle { height: 36px; min-width: 34px; padding: 0 8px; font-size: 15px; justify-content: center; }
+  .exam--practice .exam-theme-toggle,
+  .exam--practice .exam-savebtn { width: 34px; padding: 0; }
   .exam--practice #finishBtn {
-    order: 99; margin-inline-start: auto; column-gap: 5px; font-size: 13px; white-space: nowrap;
+    order: 99; margin-inline-start: auto; font-size: 13px; white-space: nowrap;
   }
 
   /* Language dropdown: only the chosen language shows; the others open below it. */
   .exam--practice .exam-lang {
-    display: flex; flex-direction: column; height: 34px; padding: 0; overflow: hidden; cursor: pointer;
+    display: flex; flex-direction: column; height: 36px; padding: 0; overflow: hidden; cursor: pointer;
   }
   .exam--practice .exam-lang__thumb { display: none; }
   .exam--practice .exam-lang__btn {
     flex: 0 0 34px; display: flex; align-items: center; justify-content: center; gap: 3px;
-    min-width: 0; width: 52px; height: 34px; padding: 0 6px; font-size: 13px; color: var(--exam-text);
+    min-width: 0; width: 46px; height: 34px; padding: 0 4px; font-size: 13px; color: var(--exam-text);
   }
   .exam--practice .exam-lang__btn[aria-pressed="true"] { order: -1; color: var(--exam-text); }
   .exam--practice .exam-lang:not(.is-open) .exam-lang__btn[aria-pressed="false"] { visibility: hidden; }
@@ -1379,7 +1377,7 @@ img {
   }
   .exam--practice .exam-lang.is-open { overflow: visible; z-index: 50; }
   .exam--practice .exam-lang.is-open .exam-lang__btn:not([aria-pressed="true"]) {
-    margin-left: -1px; width: 54px; background: var(--exam-panel-alt);
+    margin-left: -1px; width: 48px; background: var(--exam-panel-alt);
     border: 1px solid var(--exam-border); border-top: 0; box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
   }
   .exam--practice .exam-lang.is-open .exam-lang__btn:last-child:not([aria-pressed="true"]),
@@ -1396,4 +1394,51 @@ img {
   .exam--practice .exam-main__options { gap: 7px; }
   .exam--practice .exam-option { gap: 10px; padding: 9px 12px; font-size: calc(15px * var(--exam-text-scale)); line-height: 1.3; }
   .exam--practice .exam-option__key { font-size: calc(12px * var(--exam-text-scale)); padding: 0.35em 0.6em; min-width: 2.4em; }
+}
+
+/* ---------- Phones: numbers on top, larger text, red finish button (practice tests and the real exam) ---------- */
+@media (max-width: 640px) {
+  :root { --exam-text-scale: 1.2; } /* practice tests: exam.js sets the size the student chose */
+  body { overflow-x: clip; }
+  .exam-question-bar { font-weight: 700; }
+  .exam-option__text { font-weight: 600; }
+  .exam--real .exam-question-bar { padding: 12px; font-size: calc(16px * var(--exam-text-scale)); line-height: 1.4; }
+  .exam--real .exam-option { gap: 10px; padding: 11px 12px; font-size: calc(15px * var(--exam-text-scale)); line-height: 1.3; }
+
+  .exam-header { order: -2; }
+  .exam-header #finishBtn { background: #c8321f; border-color: #c8321f; color: #fff; }
+  .exam-header #finishBtn i { display: none; }
+  .exam-header #finishBtn .exam-iconbtn__label { font-weight: 700; }
+
+  /* The number row: a carousel moved by the finger, between the header and the question.
+     The long :is() list also outweighs the marathon and two-row rules above. */
+  body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navigator {
+    order: -1; position: sticky; top: 0; z-index: 20;
+    max-width: none; max-height: none; overflow: visible; align-items: center; gap: 6px;
+    margin: 0; padding: 6px 8px;
+    background: var(--exam-bg); border-bottom: 1px solid var(--exam-border);
+  }
+  body.exam--practice.exam--practice.exam--practice .exam-navigator { top: var(--exam-header-height, 52px); }
+  body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navgrid {
+    display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 8px; min-width: 0; padding: 5px;
+    overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .exam-navgrid::-webkit-scrollbar { display: none; }
+  body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navcell {
+    flex: 0 0 auto; width: 40px; height: 40px; font-size: 15px;
+  }
+  body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navarrow {
+    position: static; flex: 0 0 auto; width: 40px; height: 40px;
+  }
+}
+
+/* Narrow phones (360px): the practice header still fits in one row. */
+@media (max-width: 384px) {
+  .exam--practice .exam-header { padding-inline: 6px; }
+  .exam--practice .exam-header__actions { gap: 3px; }
+  .exam--practice .exam-timer { padding: 0 5px; font-size: 14px; }
+  .exam--practice .exam-theme-toggle,
+  .exam--practice .exam-savebtn { width: 32px; min-width: 32px; }
+  .exam--practice .exam-autoadvance { padding: 0 2px; }
+  .exam--practice #finishBtn { padding: 0 6px; font-size: 12px; }
 }
