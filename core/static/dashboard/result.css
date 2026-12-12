@@ -289,12 +289,42 @@ body {
   .result-time { gap: 4px; }
   .result-time > i { font-size: 19px; }
   .result-time strong { font-size: 15px; }
-  .result-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
+}
 
-  .result-btn--action {
-    flex: 1 1 135px;
-    min-width: 0;
+/* ---------- Phones: boxes in one row, then retake / exit, then the question numbers ----------
+   The buttons stick to the bottom of the screen until their place is reached, so they can be
+   pressed without scrolling on any phone, also under the tall real exam certificate. */
+@media (max-width: 640px) {
+  .result-page { padding: 12px 10px; align-items: flex-start; }
+  .result-card { display: flex; flex-direction: column; padding: 16px 12px; }
+  .result-card__brand img { height: 32px; margin-bottom: 12px; }
+  .result-heading { margin-bottom: 14px; }
+  .result-gauge { margin-bottom: 14px; }
+  .result-grid, .result-card > .rw { order: 1; }
+
+  .result-stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 12px; }
+  .result-stat { padding: 10px 4px; gap: 2px; }
+  .result-stat__label { font-size: 10px; letter-spacing: 0; line-height: 1.2; overflow-wrap: anywhere; }
+
+  .result-actions {
+    position: sticky; z-index: 5;
+    bottom: calc(var(--result-road-height, 0px) + env(safe-area-inset-bottom));
+    flex-wrap: nowrap; gap: 8px; margin-bottom: 14px; padding: 6px 0;
+    background: #151e23;
   }
+  .result-btn--action { flex: 1 1 0; min-width: 0; min-height: 52px; flex-direction: row; gap: 8px; padding: 8px 10px; }
+  .result-btn--action i { font-size: 22px; }
+  .result-btn--action span { font-size: 14px; }
+}
+@media (max-width: 400px) {
+  .result-stats:has(:nth-child(4)) .result-stat { padding-inline: 2px; }
+  .result-stats:has(:nth-child(4)) .result-stat__label { font-size: 9px; }
+  .result-heading .result-title,
+  .result-category { font-size: 14px; }
+}
+@media (max-width: 340px) {
+  .result-heading .result-title,
+  .result-category,
+  .result-time strong { font-size: 12px; }
+  .result-stats:has(:nth-child(4)) .result-stat__label { font-size: 8px; }
 }
