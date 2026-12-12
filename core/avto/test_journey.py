@@ -26,18 +26,18 @@ class JourneyTests(TestCase):
                 Answer.objects.create(question=question, matn_uzb="Yo‘q", togri=False)
             self.bilets.append(bilet)
 
-    def run_bilet(self, bilet, correct, source="shablon"):
+    def run_bilet(self, bilet, correct, on_journey=True):
         questions = list(Question.objects.filter(kategoriya=bilet).order_by("id"))
-        return self._session(bilet, questions, correct, "shablon", source)
+        return self._session(bilet, questions, correct, "shablon", on_journey)
 
     def run_real(self, mistakes):
         questions = list(Question.objects.order_by("id")[:20])
-        return self._session(questions[0].kategoriya, questions, 20 - mistakes, "real", "shablon")
+        return self._session(questions[0].kategoriya, questions, 20 - mistakes, "real")
 
-    def _session(self, category, questions, correct, kind, source):
+    def _session(self, category, questions, correct, kind, on_journey=False):
         now = timezone.now()
         session = TestSession.objects.create(
-            user=self.user, category=category, test_kind=kind, source=source,
+            user=self.user, category=category, test_kind=kind, on_journey=on_journey,
             started_at=now, finished_at=now, question_order=[q.id for q in questions],
         )
         for i, question in enumerate(questions):
@@ -61,14 +61,13 @@ class JourneyTests(TestCase):
         stage = journey.build(self.user)["seasons"][0]["stages"][0]
         self.assertEqual((stage["cleared"], stage["stars"], stage["best"], stage["attempts"]), (True, 2, 75, 3))
 
-    def test_unfinished_short_and_topic_runs_do_not_count(self):
+    def test_unfinished_and_short_runs_do_not_count(self):
         session = self.run_bilet(self.bilets[0], 4)
         session.finished_at = None
         session.save()
         short = self.run_bilet(self.bilets[1], 4)
         short.question_order = short.question_order[:2]
         short.save()
-        self.run_bilet(self.bilets[2], 4, source="mavzu")
         data = journey.build(self.user)
         self.assertEqual(data["stages_cleared"], 0)
 
@@ -81,7 +80,7 @@ class JourneyTests(TestCase):
         self.assertEqual(data["next_stage"]["id"], self.bilets[0].id)
 
         self.run_bilet(self.bilets[0], 4)
-        self.run_bilet(self.bilets[1], 3, source="ohshash")
+        self.run_bilet(self.bilets[1], 3)
         data = journey.build(self.user)
         spring, summer = data["seasons"][:2]
         self.assertTrue(spring["done"] and summer["unlocked"])
@@ -139,8 +138,36 @@ class JourneyTests(TestCase):
         self.assertEqual(self.client.get(reverse("test_result", args=[session.id])).status_code, 200)
 
     def test_run_started_elsewhere_keeps_the_ordinary_result_page(self):
-        session = self.run_bilet(self.bilets[0], 3)
-        self.assertEqual(self.client.get(reverse("test_result", args=[session.id])).status_code, 200)
+        session = self.run_bilet(self.bilets[0], 3, on_journey=False)
+        response = self.client.get(reverse("test_result", args=[session.id]))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "from=journey")
+        self.assertEqual(self.client.get(reverse("journey_result", args=[session.id])).status_code, 404)
+
+    def test_shablon_page_runs_do_not_move_the_car(self):
+        for bilet in self.bilets:
+            self.run_bilet(bilet, 4, on_journey=False)
+        data = journey.build(self.user)
+        self.assertEqual((data["stages_cleared"], data["mastery"], data["readiness"]), (0, 0, 0))
+        self.assertEqual(data["next_stage"]["attempts"], 0)
+
+    def test_road_runs_do_not_show_on_the_shablon_page(self):
+        self.run_bilet(self.bilets[0], 4)
+        self.assertEqual(self.client.get(reverse("shablon_test")).context["status_counts"]["new"], 8)
+        self.run_bilet(self.bilets[0], 4, on_journey=False)
+        self.assertEqual(self.client.get(reverse("shablon_test")).context["status_counts"]["new"], 7)
+
+    def test_only_the_road_link_marks_the_run(self):
+        url = reverse("start_shablon_test", args=[self.bilets[0].id])
+        self.client.get(url)
+        self.assertFalse(TestSession.objects.latest("id").on_journey)
+        self.client.get(url + "?from=journey")
+        session = TestSession.objects.latest("id")
+        self.assertTrue(session.on_journey)
+        self.client.post(reverse("finish_test", args=[session.id]))
+        result = self.client.get(reverse("journey_result", args=[session.id]))
+        self.assertContains(result, url + "?from=journey")
+        self.assertNotContains(result, "?from=journey?from=journey")
 
     def test_fragment_lists_the_wrong_questions_with_the_right_answer(self):
         session = self.run_bilet(self.bilets[0], 3)
@@ -162,7 +189,7 @@ class JourneyTests(TestCase):
 
     def test_real_exam_result_page_lists_the_mistakes(self):
         questions = list(Question.objects.order_by("id")[:4])
-        session = self._session(questions[0].kategoriya, questions, 2, "real", "shablon")
+        session = self._session(questions[0].kategoriya, questions, 2, "real")
         response = self.client.get(reverse("test_result", args=[session.id]))
         self.assertContains(response, "rw-toggle")
         self.assertContains(response, "S0-3")

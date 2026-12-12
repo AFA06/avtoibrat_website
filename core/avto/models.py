@@ -1005,6 +1005,8 @@ class TestSession(models.Model):
         choices=SOURCE_KIND,
         default="shablon"
     )
+    # Started from «Imtihonga yo‘l». Only these runs move the car; Shablon page runs never do, and vice versa.
+    on_journey = models.BooleanField(default=False, db_default=False)
 
     questions = models.ManyToManyField(Question, blank=True)
     question_order = models.JSONField(default=list, blank=True)

@@ -64,12 +64,11 @@ def journey_page(request):
 def journey_result(request, session_id):
     """The result of a finished bilet run, as a fragment the road page shows above itself."""
     session = get_object_or_404(
-        TestSession, id=session_id, user=request.user, test_kind="shablon", source="shablon", finished_at__isnull=False,
+        TestSession, id=session_id, user=request.user, on_journey=True, finished_at__isnull=False,
     )
     with override(session.content_language or get_language()):
         context = _result_context(session)
         context["review_open"] = False  # the road sheet keeps its compact, collapsible list
-        context["restart_url"] += "?from=journey"
         response = render(request, "dashboard/_journey_result.html", context)
         response["Content-Language"] = get_language()
         return response

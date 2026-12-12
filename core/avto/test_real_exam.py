@@ -100,6 +100,7 @@ class RealExamTests(TestCase):
         question = Question.objects.get(pk=session.question_order[0])
         self.answer_wrong(session, question.pk, "uz")
         self.client.post(reverse("finish_test", args=[session.pk]), {"lang": "uz-kr"})
+        TestSession.objects.filter(pk=session.pk).update(on_journey=True)  # the road shows only its own runs
 
         for url in (reverse("test_result", args=[session.pk]), reverse("result"),
                     reverse("journey_result", args=[session.pk])):

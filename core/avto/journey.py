@@ -1,12 +1,12 @@
 """Imtihonga yo‘l: the bilets laid out as a road of four seasons that ends at the real exam.
 
-Everything here is derived from finished test sessions, so the journey can never disagree with
-the student's real results:
+The road is separate from the Shablon page: only bilets started from the road itself
+(TestSession.on_journey) move the car. Everything is derived from those finished sessions:
 
 * Stage   — one bilet. Cleared by a full practice run of it with at most 2 mistakes (the real exam
             rule); stars: 3 = no mistakes, 2 = one, 1 = two. The best run counts.
 * Season  — a quarter of the bilets in order (Bahor, Yoz, Kuz, Qish). A season opens when the one
-            before it is fully cleared; bilets cleared earlier on the Shablon page still count.
+            before it is fully cleared.
 * Final   — every season cleared and two real exams passed in a row. Earns the readiness certificate.
 * Readiness — 75 % bilet mastery (average best score over all bilets, untried = 0) plus 25 % exam
             form (passes among the last three real exams). It reaches 100 only with the certificate.
@@ -47,11 +47,10 @@ def _bilets():
 
 
 def _bilet_runs(user, bilet_ids):
-    """Every finished, full-length practice run of a bilet: (category_id, correct, size, finished_at)."""
+    """Every finished run of a bilet started from the road: (category_id, correct, size, finished_at)."""
     sessions = list(
         TestSession.objects
-        .filter(user=user, test_kind="shablon", source__in=("shablon", "ohshash"), topic__isnull=True, similar_group__isnull=True,
-                category_id__in=bilet_ids, finished_at__isnull=False)
+        .filter(user=user, on_journey=True, category_id__in=bilet_ids, finished_at__isnull=False)
         .values("id", "category_id", "question_order", "finished_at")
     )
     correct = defaultdict(int)

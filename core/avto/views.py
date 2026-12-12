@@ -902,7 +902,7 @@ def _finished_duration_display(session):
 def shablon_test(request):
     categories = list(TestCategory.objects.filter(aktiv=True, show_in_shablon=True))
 
-    latest = _latest_practice_runs(request.user, categories)
+    latest = _latest_practice_runs(request.user, categories, on_journey=False)
 
     from .task_views import assigned_map, assigned_summary
     assigned = assigned_map(request.user, "bilet")
@@ -980,7 +980,7 @@ def clear_topic_statistics(request):
     return redirect("mavzulashtirilgan")
 
 
-def _create_test_session(user, category, test_kind, source="shablon", assignment=None):
+def _create_test_session(user, category, test_kind, source="shablon", assignment=None, on_journey=False):
     """Snapshot the current bilet order, respecting its configured question limit."""
     from .question_placement import ordered
     question_ids = list(ordered(Question.objects.filter(kategoriya=category, is_archived=False, use_in_bilet=True)).values_list("id", flat=True)[:category.question_count])
@@ -994,6 +994,7 @@ def _create_test_session(user, category, test_kind, source="shablon", assignment
         test_kind=test_kind,
         source=source,
         assignment=assignment,
+        on_journey=on_journey,
         started_at=timezone.now(),
     )
 
@@ -1012,6 +1013,15 @@ def start_shablon_test(request, category_id):
         aktiv=True,
         show_in_shablon=True
     )
+    if request.GET.get("from") == "journey":
+        # The road keeps its own runs, so it never resumes a task's attempt; a full run still counts toward
+        # the task when it is finished (assignments.record_completion).
+        session = _create_test_session(request.user, category, "shablon", on_journey=True)
+        if session is None:
+            return redirect("journey")
+        # The result of a bilet started on the season road is shown on the road itself.
+        request.session[journey.RUN_KEY] = session.id
+        return redirect("test_page", session_id=session.id)
     from .task_views import start_assigned
     with transaction.atomic():
         # An assigned bilet counts toward its task wherever the student opens it.
@@ -1020,10 +1030,7 @@ def start_shablon_test(request, category_id):
     if session is None:
         session = _create_test_session(request.user, category, "shablon", "shablon")
     if session is None:
-        return redirect("journey" if request.GET.get("from") == "journey" else "shablon_test")
-    if request.GET.get("from") == "journey":
-        # The result of a bilet started on the season road is shown on the road itself.
-        request.session[journey.RUN_KEY] = session.id
+        return redirect("shablon_test")
     return redirect("test_page", session_id=session.id)
 
 
@@ -1350,6 +1357,10 @@ def _result_context(session):
         list_url = reverse("task_detail", args=[session.assignment_id])
         list_label = _("Vazifaga qaytish")
         restart_url = list_url
+    elif session.on_journey:
+        list_url = reverse("journey")
+        list_label = _("Imtihonga yo‘l")
+        restart_url += "?from=journey"
 
     real_result = None
     review_open = session.test_kind != "real" and session.source in ("shablon", "marafon", "raqamli")
@@ -1374,9 +1385,7 @@ def _result_context(session):
         mistakes = review.mistakes(session, _content_language(session.user, session.content_language))
 
     journey_stage = None
-    is_bilet_run = (session.test_kind == "shablon" and session.source in ("shablon", "ohshash")
-                    and not session.topic_id and not session.similar_group_id)
-    if is_bilet_run and session.finished_at and total >= session.category.question_count:
+    if session.on_journey and session.finished_at and total >= session.category.question_count:
         stars = journey.stars_for(correct, total)
         journey_stage = {"stars": stars, "marks": "★" * stars}
 
@@ -1442,7 +1451,7 @@ def question_explanation(request, question_id):
 @login_required
 def test_result(request, session_id):
     session = get_object_or_404(TestSession, id=session_id, user=request.user)
-    if session.finished_at and request.session.get(journey.RUN_KEY) == session.id:
+    if session.on_journey and session.finished_at and request.session.get(journey.RUN_KEY) == session.id:
         del request.session[journey.RUN_KEY]
         return redirect(f"{reverse('journey')}?result={session.id}")
     return _render_result(request, session)
