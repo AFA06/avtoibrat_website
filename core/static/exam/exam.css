@@ -1399,7 +1399,9 @@ img {
 /* ---------- Phones: numbers on top, larger text, red finish button (practice tests and the real exam) ---------- */
 @media (max-width: 640px) {
   :root { --exam-text-scale: 1.2; } /* practice tests: exam.js sets the size the student chose */
-  body { overflow-x: clip; }
+  html { overscroll-behavior: none; scrollbar-width: none; } /* no scrollbar over the test, no scrolling of the page under it */
+  html::-webkit-scrollbar { display: none; }
+  body { overflow-x: clip; min-height: 100dvh; }
   .exam-question-bar { font-weight: 700; }
   .exam-option__text { font-weight: 600; }
   .exam--real .exam-question-bar { padding: 12px; font-size: calc(16px * var(--exam-text-scale)); line-height: 1.4; }
