@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .assignments import progress, summary
+from .task_views import assigned_map
 from .models import Answer, Assignment, AssignmentCompletion, Branch, Question, StudyGroup, TestCategory, TestSession, TestType, Topic, TopicGroup, User, UserAnswer
 
 
@@ -306,7 +307,7 @@ class SelectedAssignmentTests(AssignmentFixture):
         empty = TestCategory.objects.create(nomi="Empty")
         hidden = TestCategory.objects.create(nomi="Hidden", aktiv=False)
         for changes, field in (({"bilets": []}, "bilets"), ({"bilets": [empty.pk]}, "bilets"),
-                               ({"bilets": [hidden.pk]}, "bilets"), ({"content_type": "topic", "topics": []}, "topics"),
+                               ({"bilets": [hidden.pk]}, "bilets"), ({"content_type": "topic", "bilets": [], "topics": []}, "topics"),
                                ({"content_type": "daily"}, "content_type")):
             with self.subTest(changes=changes):
                 response = self.client.post(reverse("assignments:create"), self.payload(**changes))
@@ -335,6 +336,36 @@ class SelectedAssignmentTests(AssignmentFixture):
         self.client.force_login(self.ali)
         self.assertEqual(self.client.get(reverse("task_detail", args=[task.pk])).status_code, 404)
 
+    def test_group_task_gives_both_bilets_and_topics_whichever_list_was_open(self):
+        # A topic with the id of an assigned bilet: the two must never be mixed up.
+        twin = Topic.objects.filter(pk=self.category.pk).first() or Topic.objects.create(
+            pk=self.category.pk, group=self.topic.group, nomi_uzb="Egizak", slug="egizak")
+        self.other_question.extra_topics.add(twin)
+        for tab in ("bilet", "topic"):
+            self.client.force_login(self.owner)
+            task = self.create_task(audience="group", group=self.group.pk, content_type=tab, title="",
+                                    bilets=[self.category.pk, self.other.pk], topics=[twin.pk])
+            self.assertEqual((task.content_type, task.title), ("mixed", "Biletlar va mavzular · 3 ta test"))
+            self.assertContains(self.client.get(reverse("assignments:detail", args=[task.pk])), "2 ta bilet, 1 ta mavzu")
+            edit = self.client.get(reverse("assignments:edit", args=[task.pk]))
+            self.assertEqual(edit.context["form"]["content_type"].value(), "bilet")
+            self.client.force_login(self.group_mate)
+            page = self.client.get(reverse("task_detail", args=[task.pk]))
+            self.assertEqual([i["key"] for i in page.context["items"]],
+                             [f"bilet:{self.category.pk}", f"bilet:{self.other.pk}", f"topic:{twin.pk}"])
+            self.assertContains(self.client.get(reverse("tasks")), "Bilet 2")
+            self.assertEqual(set(assigned_map(self.group_mate, "bilet")), {self.category.pk, self.other.pk})
+            self.assertEqual(set(assigned_map(self.group_mate, "topic")), {twin.pk})
+            for done, (kind, pk) in enumerate((("bilet", self.category.pk), ("topic", twin.pk), ("bilet", self.other.pk)), 1):
+                self.client.force_login(self.group_mate)
+                self.client.post(reverse("start_task_item", args=[task.pk, pk]), {"kind": kind})
+                session = TestSession.objects.latest("pk")
+                self.assertEqual(session.source, "mavzu" if kind == "topic" else "shablon")
+                self.finish(session)
+                self.assertEqual(progress(task, [self.group_mate])[0].completed, done)
+            self.assertTrue(progress(task, [self.group_mate])[0].done_today)
+            task.delete()
+
     def test_start_is_post_only_and_rejects_unassigned_items_and_students(self):
         task = self.create_task()
         self.client.force_login(self.ali)
@@ -361,7 +392,7 @@ class SelectedAssignmentTests(AssignmentFixture):
                                                matn_uzb=str(i), matn_uz_kr="x", matn_rus="y")
             Answer.objects.create(question=question, matn_uzb="Yes", togri=True)
         self.other_question.extra_topics.add(self.topic)
-        task = self.create_task(content_type="topic", topics=[self.topic.pk])
+        task = self.create_task(content_type="topic", bilets=[], topics=[self.topic.pk])
         self.assertFalse(task.bilets.exists())
         session = self.start(task, self.topic.pk)
         self.assertEqual((session.source, session.topic_id), ("mavzu", self.topic.pk))
@@ -393,7 +424,8 @@ class SelectedAssignmentTests(AssignmentFixture):
     def test_task_progress_survives_statistics_reset(self):
         for kind in ("bilet", "topic"):
             self.client.force_login(self.owner)
-            task = self.create_task(content_type=kind, topics=[self.topic.pk] if kind == "topic" else [])
+            task = self.create_task(content_type=kind, bilets=[self.category.pk] if kind == "bilet" else [],
+                                    topics=[self.topic.pk] if kind == "topic" else [])
             session = self.start(task, self.topic.pk if kind == "topic" else self.category.pk)
             self.finish(session)
             self.assertTrue(progress(task, [self.ali])[0].done_today)

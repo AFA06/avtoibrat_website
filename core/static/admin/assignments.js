@@ -18,10 +18,13 @@
     const hint = document.getElementById("express-all-hint");
     hint.hidden = scope === "selected";
     pane("individual-picker", audience === "individual");
-    pane("bilets-picker", kind === "bilet");
-    pane("topics-picker", kind === "topic");
-    const count = form.querySelectorAll(`input[name="${kind === "topic" ? "topics" : "bilets"}"]:checked`).length;
-    form.querySelector("[data-content-summary]").textContent = count ? `${count} ta ${kind === "topic" ? "mavzu" : "bilet"} tanlandi` : "Testlarni tanlang";
+    // The two lists are tabs of one selection: the hidden one keeps its ticks and is sent too.
+    document.getElementById("bilets-picker").hidden = kind !== "bilet";
+    document.getElementById("topics-picker").hidden = kind !== "topic";
+    const picked = [["bilets", "bilet"], ["topics", "mavzu"]]
+      .map(([name, label]) => [form.querySelectorAll(`input[name="${name}"]:checked`).length, label])
+      .filter(([count]) => count).map(([count, label]) => `${count} ta ${label}`);
+    form.querySelector("[data-content-summary]").textContent = picked.length ? `${picked.join(" va ")} tanlandi` : "Testlarni tanlang";
   };
   form.querySelectorAll("[data-picker]").forEach((picker) => {
     const search = picker.querySelector("[data-picker-search]");

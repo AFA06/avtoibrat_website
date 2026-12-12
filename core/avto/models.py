@@ -1202,7 +1202,8 @@ class Assignment(models.Model):
         ("group", "Bitta guruh"),
         ("individual", "Alohida talabalar"),
     )
-    CONTENT_CHOICES = (("daily", "Avvalgi kunlik reja"), ("bilet", "Biletlar"), ("topic", "Mavzulashtirilgan testlar"))
+    CONTENT_CHOICES = (("daily", "Avvalgi kunlik reja"), ("bilet", "Biletlar"), ("topic", "Mavzulashtirilgan testlar"),
+                       ("mixed", "Biletlar va mavzulashtirilgan testlar"))
     SCOPE_CHOICES = (("all", "Barcha Express talabalari"), ("selected", "Faqat tanlangan talabalar"))
 
     title = models.CharField("Vazifa nomi", max_length=120)
@@ -1306,7 +1307,12 @@ class Assignment(models.Model):
 
     @property
     def is_selection(self):
-        return self.content_type in ("bilet", "topic")
+        return self.content_type in ("bilet", "topic", "mixed")
+
+    @property
+    def content_kinds(self):
+        """The kinds of tests a selected-tests task holds; a mixed task holds both."""
+        return ("bilet", "topic") if self.content_type == "mixed" else (self.content_type,)
 
     @property
     def content_label(self):
@@ -1314,6 +1320,8 @@ class Assignment(models.Model):
             return f"{self.bilets.count()} ta bilet"
         if self.content_type == "topic":
             return f"{self.topics.count()} ta mavzu"
+        if self.content_type == "mixed":
+            return f"{self.bilets.count()} ta bilet, {self.topics.count()} ta mavzu"
         return f"Kuniga {self.tests_per_day} ta test"
 
 

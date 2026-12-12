@@ -27,6 +27,7 @@
     </section>
     <section class="sd-panel sd-card as-step">
       <h2><span class="as-step__number">2</span> Qaysi testlar beriladi?</h2>
+      <p class="sd-help">Bitta vazifaga ham bilet, ham mavzu tanlashingiz mumkin: ikkala ro‘yxatda belgilanganlarning hammasi beriladi.</p>
       <div class="as-content-types">{{ form.content_type }}</div>
       {% for e in form.content_type.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
       <div id="bilets-picker">{% include "admin/assignments/_picker.html" with field=form.bilets search_label="Bilet nomi yoki raqami…" empty_label="Savollari mavjud faol biletlar yo‘q." %}</div>

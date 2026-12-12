@@ -86,7 +86,10 @@ def start_task_item(request, pk, item_id):
     if not assignment.runs_on(timezone.localdate()):
         messages.error(request, "Vazifani boshlash muddati tugagan yoki hali boshlanmagan.")
         return redirect("task_detail", pk=assignment.pk)
-    item = next((item for item in student_items(assignment, request.user) if item["id"] == item_id), None)
+    # A bilet and a topic can share an id, so the button also says which of the two it starts.
+    kind = request.POST.get("kind")
+    item = next((item for item in student_items(assignment, request.user)
+                 if item["id"] == item_id and kind in (None, item["kind"])), None)
     if item is None:
         raise Http404
     if not item["available"]:
@@ -94,7 +97,7 @@ def start_task_item(request, pk, item_id):
         return redirect("task_detail", pk=assignment.pk)
     session = item["ongoing"]
     if session is None:
-        if assignment.content_type == "topic":
+        if item["kind"] == "topic":
             session = topic_tests.start(request.user, assignment.topics.get(pk=item_id), "all", assignment=assignment)
         else:
             from .views import _create_test_session
@@ -117,10 +120,10 @@ def assigned_map(user, content_type):
     today = timezone.localdate()
     found = {}
     for assignment in tasks_for(user, today):
-        if assignment.content_type != content_type or not assignment.students().filter(pk=user.pk).exists():
+        if content_type not in assignment.content_kinds or not assignment.students().filter(pk=user.pk).exists():
             continue
         for item in student_items(assignment, user):
-            if not item["available"]:
+            if item["kind"] != content_type or not item["available"]:
                 continue
             state = "done" if item["completion"] else ("ongoing" if item["ongoing"] else "todo")
             entry = {"state": state, "assignment": assignment, "session": item["ongoing"],

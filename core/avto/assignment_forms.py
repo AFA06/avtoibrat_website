@@ -77,7 +77,7 @@ class AssignmentForm(forms.ModelForm):
         self.fields["content_type"].initial = "bilet"
         if not self.instance.pk:
             self.initial.update(content_type="bilet", audience="express" if staff.is_superuser else "group", recipient_scope="all")
-        elif not self.instance.is_selection:
+        elif self.instance.content_type not in ("bilet", "topic"):  # mixed or an old daily plan: open the first list
             self.initial["content_type"] = "bilet"
         self.fields["group"].queryset = groups_for(staff).select_related("branch")
         self.fields["group"].label_from_instance = lambda group: f"{group.name} · {group.category} · {group.branch.name}"
@@ -134,16 +134,20 @@ class AssignmentForm(forms.ModelForm):
         data["_recipients"] = recipients
         if data.get("deadline_amount") and data.get("deadline_unit") not in ("days", "hours"):
             data["deadline_unit"] = "days"
+        # The content type in the form only switches between the two lists: whatever is ticked in either is given.
         kind = data.get("content_type")
         if kind in ("bilet", "topic"):
-            field = "bilets" if kind == "bilet" else "topics"
-            chosen = data.get(field)
-            if not chosen:
-                self.add_error(field, "Kamida bitta biletni tanlang." if kind == "bilet" else "Kamida bitta mavzuni tanlang.")
-            other = "topics" if field == "bilets" else "bilets"
-            data[other] = self.fields[other].queryset.none()
+            bilets, topics = len(data.get("bilets") or ()), len(data.get("topics") or ())
+            if not bilets and not topics:
+                if kind == "bilet":
+                    self.add_error("bilets", "Kamida bitta biletni tanlang.")
+                else:
+                    self.add_error("topics", "Kamida bitta mavzuni tanlang.")
+            else:
+                data["content_type"] = "mixed" if bilets and topics else "bilet" if bilets else "topic"
             if not data.get("title"):
-                data["title"] = f"{'Biletlar' if kind == 'bilet' else 'Mavzular'} · {len(chosen) if chosen is not None else 0} ta test"
+                name = {"bilet": "Biletlar", "topic": "Mavzular", "mixed": "Biletlar va mavzular"}[data["content_type"]]
+                data["title"] = f"{name} · {bilets + topics} ta test"
         return data
 
     def deadline_from(self, start_date, now=None):

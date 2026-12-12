@@ -120,15 +120,23 @@ class SelectedProgress:
 
 def selection_items(assignment):
     """The exact assigned content, including unavailable items so nothing silently disappears."""
-    from .models import Question
-    if assignment.content_type == "bilet":
-        targets = list(assignment.bilets.all())
-        counts = dict(Question.objects.filter(kategoriya_id__in=[t.pk for t in targets], is_archived=False)
-                      .values_list("kategoriya_id").annotate(n=Count("id")))
-        return [{"id": t.pk, "key": f"bilet:{t.pk}", "label": t.nomi, "count": min(t.question_count, counts.get(t.pk, 0)),
-                 "available": t.aktiv and t.show_in_shablon and bool(counts.get(t.pk)) and t.question_count > 0} for t in targets]
-    if assignment.content_type != "topic":
+    if not assignment.is_selection:
         return []
+    pickers = {"bilet": _bilet_items, "topic": _topic_items}
+    return [{**item, "kind": kind} for kind in assignment.content_kinds for item in pickers[kind](assignment)]
+
+
+def _bilet_items(assignment):
+    from .models import Question
+    targets = list(assignment.bilets.all())
+    counts = dict(Question.objects.filter(kategoriya_id__in=[t.pk for t in targets], is_archived=False)
+                  .values_list("kategoriya_id").annotate(n=Count("id")))
+    return [{"id": t.pk, "key": f"bilet:{t.pk}", "label": t.nomi, "count": min(t.question_count, counts.get(t.pk, 0)),
+             "available": t.aktiv and t.show_in_shablon and bool(counts.get(t.pk)) and t.question_count > 0} for t in targets]
+
+
+def _topic_items(assignment):
+    from .models import Question
     targets = list(assignment.topics.select_related("group"))
     ids = [t.pk for t in targets]
     live = Question.objects.filter(is_archived=False, kategoriya__aktiv=True)
@@ -206,7 +214,7 @@ def record_completion(session):
         return
     from .models import Assignment
     from .task_views import addressed_tasks
-    task_ids = set(addressed_tasks(session.user).filter(content_type=key.split(":")[0]).values_list("pk", flat=True))
+    task_ids = set(addressed_tasks(session.user).filter(content_type__in=(key.split(":")[0], "mixed")).values_list("pk", flat=True))
     if session.assignment_id:
         task_ids.add(session.assignment_id)
     for assignment in Assignment.objects.filter(pk__in=task_ids):
@@ -228,11 +236,9 @@ def sync_completions(assignment, user_ids, items=None):
     counts = {item["key"]: item["count"] for item in items}
     done = set(AssignmentCompletion.objects.filter(assignment=assignment, user_id__in=user_ids)
                .values_list("user_id", "item_key"))
-    ids = [item["id"] for item in items]
-    if assignment.content_type == "bilet":
-        scope = Q(source="shablon", topic__isnull=True, category_id__in=ids)
-    else:
-        scope = Q(source="mavzu", topic_id__in=ids)
+    ids = {kind: [item["id"] for item in items if item["kind"] == kind] for kind in ("bilet", "topic")}
+    scope = (Q(source="shablon", topic__isnull=True, category_id__in=ids["bilet"])
+             | Q(source="mavzu", topic_id__in=ids["topic"]))
     since = assignment.starts_at
     candidates = (TestSession.objects
                   .filter(scope, user_id__in=user_ids, finished_at__isnull=False)
