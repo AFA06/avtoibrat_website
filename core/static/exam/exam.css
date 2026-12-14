@@ -97,6 +97,10 @@ body {
   gap: 14px;
 }
 
+/* The phone's settings sheet (exam-phone.css): on computers its controls stand directly in the header. */
+.exam-settings, .exam-settings__row { display: contents; }
+.exam-settings__label, .exam-phone-only.exam-phone-only { display: none; }
+
 .exam-counter {
   font-size: 15px;
   font-weight: 600;
@@ -350,19 +354,23 @@ body {
   padding: 16px 18px;
   font-size: calc(17px * var(--exam-text-scale));
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.exam-option:hover:not(.exam-option--locked),
-.exam-option:focus-visible:not(.exam-option--locked) {
-  border-color: var(--exam-option-highlight);
-  background: linear-gradient(rgba(242, 199, 92, 0.08), rgba(242, 199, 92, 0.08)), var(--exam-panel);
-}
+/* Computers only: on a phone the hover stays stuck on the pressed answer and looks like a choice that was not saved. */
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+  .exam-option:hover:not(.exam-option--locked),
+  .exam-option:focus-visible:not(.exam-option--locked) {
+    border-color: var(--exam-option-highlight);
+    background: linear-gradient(rgba(242, 199, 92, 0.08), rgba(242, 199, 92, 0.08)), var(--exam-panel);
+  }
 
-.exam-option:hover:not(.exam-option--locked) .exam-option__key,
-.exam-option:focus-visible:not(.exam-option--locked) .exam-option__key {
-  background: rgba(242, 199, 92, 0.16);
-  color: var(--exam-option-highlight);
+  .exam-option:hover:not(.exam-option--locked) .exam-option__key,
+  .exam-option:focus-visible:not(.exam-option--locked) .exam-option__key {
+    background: rgba(242, 199, 92, 0.16);
+    color: var(--exam-option-highlight);
+  }
 }
 
 .exam-option--locked {
@@ -1327,63 +1335,6 @@ img {
   .exam--real .exam-main__image img { max-height: 32vh; object-fit: contain; }
   .exam-modal__actions { flex-wrap: wrap; }
 
-  .exam--practice .exam-header {
-    position: sticky; top: 0; z-index: 40; padding: 8px 10px; gap: 0;
-    padding-top: calc(8px + env(safe-area-inset-top));
-  }
-  .exam--practice .exam-header__brand,
-  .exam--practice .exam-keyhint,
-  .exam--practice #fullscreenBtn,
-  .exam--practice .exam-counter__word,
-  .exam--practice .exam-timer i,
-  .exam--practice .exam-autoadvance__label { display: none; }
-  .exam--practice .exam-header__actions { flex-wrap: wrap; align-items: center; width: 100%; gap: 4px; }
-  .exam--practice .exam-header__actions > * { flex: 0 0 auto; }
-  .exam--practice .exam-counter { order: 1; min-width: 0; margin-right: 2px; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--exam-text); }
-  .exam--practice .exam-lang { order: 2; }
-  .exam--practice .exam-theme-toggle { order: 3; }
-  .exam--practice .exam-autoadvance { order: 4; padding: 0 4px; height: 36px; gap: 0; }
-  .exam--practice .exam-autoadvance__switch { width: 32px; height: 19px; }
-  .exam--practice .exam-autoadvance__thumb { width: 15px; height: 15px; }
-  .exam--practice .exam-autoadvance__switch input:checked + .exam-autoadvance__track .exam-autoadvance__thumb {
-    transform: translateX(13px);
-  }
-  .exam--practice .exam-timer { order: 5; gap: 0; }
-  .exam--practice .exam-savebtn { order: 6; }
-  .exam--practice .exam-pausebtn { order: 7; }
-  .exam--practice .exam-iconbtn,
-  .exam--practice .exam-timer,
-  .exam--practice .exam-theme-toggle { height: 36px; min-width: 34px; padding: 0 8px; font-size: 15px; justify-content: center; }
-  .exam--practice .exam-theme-toggle,
-  .exam--practice .exam-savebtn { width: 34px; padding: 0; }
-  .exam--practice #finishBtn {
-    order: 99; margin-inline-start: auto; font-size: 13px; white-space: nowrap;
-  }
-
-  /* Language dropdown: only the chosen language shows; the others open below it. */
-  .exam--practice .exam-lang {
-    display: flex; flex-direction: column; height: 36px; padding: 0; overflow: hidden; cursor: pointer;
-  }
-  .exam--practice .exam-lang__thumb { display: none; }
-  .exam--practice .exam-lang__btn {
-    flex: 0 0 34px; display: flex; align-items: center; justify-content: center; gap: 3px;
-    min-width: 0; width: 46px; height: 34px; padding: 0 4px; font-size: 13px; color: var(--exam-text);
-  }
-  .exam--practice .exam-lang__btn[aria-pressed="true"] { order: -1; color: var(--exam-text); }
-  .exam--practice .exam-lang:not(.is-open) .exam-lang__btn[aria-pressed="false"] { visibility: hidden; }
-  .exam--practice .exam-lang__btn[aria-pressed="true"]::after {
-    content: ""; width: 0; height: 0; margin-left: 2px;
-    border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor;
-  }
-  .exam--practice .exam-lang.is-open { overflow: visible; z-index: 50; }
-  .exam--practice .exam-lang.is-open .exam-lang__btn:not([aria-pressed="true"]) {
-    margin-left: -1px; width: 48px; background: var(--exam-panel-alt);
-    border: 1px solid var(--exam-border); border-top: 0; box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
-  }
-  .exam--practice .exam-lang.is-open .exam-lang__btn:last-child:not([aria-pressed="true"]),
-  .exam--practice .exam-lang.is-open .exam-lang__btn:nth-last-child(2):not([aria-pressed="true"]):has(+ [aria-pressed="true"]) { border-radius: 0 0 8px 8px; }
-  .exam--practice .exam-lang.is-open .exam-lang__btn[aria-pressed="true"]::after { transform: rotate(180deg); }
-
   .exam--practice .exam-question-bar { padding: 10px 12px; font-size: calc(16px * var(--exam-text-scale)); line-height: 1.4; }
   .exam--practice .exam-main { gap: 8px; padding: 8px 10px 10px; }
   .exam--practice .exam-main__image img { max-height: 27vh; width: auto; max-width: 100%; object-fit: contain; }
@@ -1408,9 +1359,6 @@ img {
   .exam--real .exam-option { gap: 10px; padding: 11px 12px; font-size: calc(15px * var(--exam-text-scale)); line-height: 1.3; }
 
   .exam-header { order: -2; }
-  .exam-header #finishBtn { background: #c8321f; border-color: #c8321f; color: #fff; }
-  .exam-header #finishBtn i { display: none; }
-  .exam-header #finishBtn .exam-iconbtn__label { font-weight: 700; }
 
   /* The number row: a carousel moved by the finger, between the header and the question.
      The long :is() list also outweighs the marathon and two-row rules above. */
@@ -1429,18 +1377,9 @@ img {
   body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navcell {
     flex: 0 0 auto; width: 40px; height: 40px; font-size: 15px;
   }
-  body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navarrow {
-    position: static; flex: 0 0 auto; width: 40px; height: 40px;
-  }
 }
 
-/* Narrow phones (360px): the practice header still fits in one row. */
-@media (max-width: 384px) {
-  .exam--practice .exam-header { padding-inline: 6px; }
-  .exam--practice .exam-header__actions { gap: 3px; }
-  .exam--practice .exam-timer { padding: 0 5px; font-size: 14px; }
-  .exam--practice .exam-theme-toggle,
-  .exam--practice .exam-savebtn { width: 32px; min-width: 32px; }
-  .exam--practice .exam-autoadvance { padding: 0 2px; }
-  .exam--practice #finishBtn { padding: 0 6px; font-size: 12px; }
+/* Phones, upright or sideways: no previous / next buttons; the question changes by swipe or by its number. */
+@media (max-width: 640px), (pointer: coarse) and (max-height: 500px) {
+  body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navarrow { display: none; }
 }

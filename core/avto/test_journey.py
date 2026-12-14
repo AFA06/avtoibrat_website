@@ -193,3 +193,15 @@ class JourneyTests(TestCase):
         response = self.client.get(reverse("test_result", args=[session.id]))
         self.assertContains(response, "rw-toggle")
         self.assertContains(response, "S0-3")
+
+    def test_test_page_names_the_bilet_only_in_bilet_tests(self):
+        bilet = self.bilets[0]
+        for extra, shown in (({}, True), ({"on_journey": True}, True), ({"source": "marafon"}, False),
+                             ({"source": "mavzu"}, False), ({"test_kind": "real"}, False)):
+            session = TestSession.objects.create(**{
+                "user": self.user, "category": bilet, "test_kind": "shablon", "source": "shablon",
+                "started_at": timezone.now(), "question_order": list(bilet.question_set.values_list("id", flat=True)), **extra,
+            })
+            page = self.client.get(reverse("test_page", args=[session.id]))
+            self.assertEqual(page.context["bilet_name"], bilet.nomi if shown else "")
+            (self.assertContains if shown else self.assertNotContains)(page, 'id="examBilet"')

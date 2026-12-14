@@ -432,7 +432,7 @@ class SelectedAssignmentTests(AssignmentFixture):
             reset = "clear_topic_statistics" if kind == "topic" else "clear_statistics"
             self.client.post(reverse(reset))
             completion = AssignmentCompletion.objects.get(assignment=task)
-            self.assertIsNone(completion.session_id)
+            self.assertEqual(completion.session_id, session.pk)
             self.assertTrue(progress(task, [self.ali])[0].done_today)
             self.assertEqual(self.client.get(reverse("task_detail", args=[task.pk])).status_code, 200)
 

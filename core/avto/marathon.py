@@ -79,7 +79,8 @@ def is_valid_size(size):
 def active_session(user):
     """The student's unfinished marathon that still has time left, if any."""
     now = timezone.now()
-    for session in TestSession.objects.filter(user=user, source=SOURCE, finished_at__isnull=True).select_related("category"):
+    for session in TestSession.objects.filter(user=user, source=SOURCE, finished_at__isnull=True,
+                                              cleared_at__isnull=True).select_related("category"):
         if session.elapsed_seconds(now) < session.time_limit_seconds:
             return session
     return None
@@ -108,7 +109,7 @@ def answer_states(user):
     states = {}
     answers = (UserAnswer.objects
                .filter(session__user=user, session__source=SOURCE, selected_answer__isnull=False,
-                       session__marathon_size__isnull=False)
+                       session__marathon_size__isnull=False, session__cleared_at__isnull=True)
                .order_by("id")
                .values_list("question_id", "is_correct",
                             "session__marathon_size", "session__marathon_section", "session__marathon_retry"))
@@ -148,7 +149,8 @@ def sections(user, size):
     active = active_session(user)
     latest = {}
     for session in (TestSession.objects
-                    .filter(user=user, source=SOURCE, marathon_size=size, marathon_retry=False)
+                    .filter(user=user, source=SOURCE, marathon_size=size, marathon_retry=False,
+                            cleared_at__isnull=True)
                     .order_by("started_at")):
         latest[session.marathon_section] = session  # later attempts overwrite earlier ones
     retry_active = active if active and active.marathon_retry and active.marathon_size == size else None

@@ -2931,11 +2931,8 @@ msgid "Statistikani tozalaysizmi?"
 msgstr "Очистить статистику?"
 
 #: templates/dashboard/mavzulashtirilgan.html:112
-msgid ""
-"Mavzulashtirilgan testlar natijalari va o‘zlashtirish statistikasi "
-"tozalanadi."
-msgstr ""
-"Результаты тематических тестов и статистика освоения тем будут сброшены."
+msgid "Mavzular bo‘yicha o‘zlashtirish noldan boshlanadi. Ballaringiz va umumiy natijalaringiz saqlanib qoladi."
+msgstr "Освоение тем начнётся с нуля. Ваши баллы и общие результаты сохранятся."
 
 #: templates/dashboard/mavzulashtirilgan.html:114
 #: templates/dashboard/real-imtihon.html:88 templates/exam/exam.html:135
@@ -3204,9 +3201,8 @@ msgid "Keyingi safar soʻramang"
 msgstr "Больше не спрашивать"
 
 #: templates/dashboard/real-imtihon.html:86
-msgid ""
-"Barcha real imtihon natijalaringiz o‘chiriladi. Buni qaytarib bo‘lmaydi."
-msgstr "Все результаты реальных экзаменов будут удалены. Это нельзя отменить."
+msgid "Imtihonlar ro‘yxati tozalanadi. Ballaringiz va umumiy natijalaringiz saqlanib qoladi."
+msgstr "Список экзаменов будет очищен. Ваши баллы и общие результаты сохранятся."
 
 #: templates/dashboard/result.html:7 templates/dashboard/result.html:35
 msgid "Test natijasi"
@@ -5096,3 +5092,11 @@ msgstr "День"
 
 msgid "Avto"
 msgstr "Авто"
+
+#: templates/dashboard/shablon-test.html
+msgid "Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?"
+msgstr "Страницы тестов начнутся с нуля. Ваши баллы, место в рейтинге и общие результаты сохранятся. Продолжить?"
+
+#: templates/exam/exam.html
+msgid "Sozlamalar"
+msgstr "Настройки"

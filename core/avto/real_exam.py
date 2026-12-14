@@ -80,7 +80,7 @@ def start(user, size):
 def history(user):
     close_expired([user.pk])
     sessions = TestSession.objects.filter(
-        user=user, test_kind="real", finished_at__isnull=False
+        user=user, test_kind="real", finished_at__isnull=False, cleared_at__isnull=True,
     ).order_by("-finished_at")[:HISTORY_LIMIT]
     rows = []
     for session in sessions:

@@ -261,7 +261,7 @@ def student_items(assignment, user):
     for completion in completed.values():
         completion.late = bool(due and completion.completed_at > due)
     ongoing = {}
-    for session in assignment.sessions.filter(user=user, finished_at__isnull=True).select_related("category").order_by("-started_at", "-pk"):
+    for session in assignment.sessions.filter(user=user, finished_at__isnull=True, cleared_at__isnull=True).select_related("category").order_by("-started_at", "-pk"):
         key = session_item_key(session)
         if key not in ongoing and session.remaining_seconds > 0:
             ongoing[key] = session

@@ -18,9 +18,15 @@ QUICK_SIZE = 20
 MODES = ("quick", "all", "mistakes")
 
 
-def latest_results(user):
-    """{question_id: True/False} — whether the student's latest answer to each question was correct."""
+def latest_results(user, include_cleared=False):
+    """{question_id: True/False} — whether the student's latest answer to each question was correct.
+
+    Counted since the student last cleared their statistics, or over everything with include_cleared.
+    """
     answers = UserAnswer.objects.filter(session__user=user, selected_answer__isnull=False)
+    if include_cleared:
+        return dict(answers.order_by("id").values_list("question_id", "is_correct"))
+    answers = answers.filter(session__cleared_at__isnull=True)
     reset_at = user.statistics_resets.filter(topic_only=True).values_list("at", flat=True).first()
     if reset_at:
         answers = answers.filter(
@@ -30,9 +36,9 @@ def latest_results(user):
     return dict(answers.order_by("id").values_list("question_id", "is_correct"))
 
 
-def page_groups(user):
+def page_groups(user, include_cleared=False):
     """The topic groups with their topics and the student's progress in each; empty groups are left out."""
-    results = latest_results(user)
+    results = latest_results(user, include_cleared)
     by_topic = {}
     live = Question.objects.filter(kategoriya__aktiv=True, is_archived=False, use_in_topics=True)
     pairs = list(live.filter(mavzu__isnull=False).values_list("id", "mavzu_id"))

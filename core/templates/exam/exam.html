@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n avto_extras %}
 {% load l10n %}
 {% load static %}
 <!DOCTYPE html>
@@ -11,11 +11,12 @@
 <link rel="stylesheet" href="{% static 'assets_dashboard/css/icons.min.css' %}">
 <link rel="stylesheet" href="{% static 'exam/exam.css' %}">
 <link rel="stylesheet" href="{% static 'exam/driving-animation.css' %}">
+<link rel="stylesheet" href="{% static 'exam/exam-phone.css' %}" media="(max-width: 640px)">
 <script src="{% static 'exam/theme-sync.js' %}"></script>
 <script src="{% static 'dashboard/protect.js' %}" defer></script>
 {% include "_webapp_head.html" %}
 </head>
-<body class="{% if practice %}exam--practice{% else %}exam--real{% if not answered_data %} exam--intro{% endif %}{% endif %}">
+<body id="exam" class="{% if practice %}exam--practice{% else %}exam--real{% if not answered_data %} exam--intro{% endif %}{% endif %}">
 
 <nav class="exam-panel-nav" aria-label="{% trans 'Menyu' %}">
   <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}"><img class="exam-logo exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat"></a>
@@ -28,6 +29,8 @@
   </div>
   <div class="exam-header__actions">
     <div class="exam-counter" id="examCounter">{% trans "Savol" %} 1 / 1</div>
+    {# Phones fold these into the gear button (exam-phone.css); on computers the wrappers do not exist for the layout. #}
+    <div class="exam-settings" id="examSettings">
     {% if practice %}
     <label class="exam-autoadvance" id="autoAdvanceToggle"
            title="{% trans 'Yoqilgan boʻlsa, javob tanlangach keyingi savolga avtomatik oʻtiladi.' %}">
@@ -38,11 +41,13 @@
       </span>
     </label>
     {% endif %}
+    <div class="exam-settings__row"><span class="exam-settings__label" aria-hidden="true">{% trans 'Savol tili' %}</span>
     <div class="exam-lang" id="examLang" role="group" aria-label="{% trans 'Savol tili' %}">
       <span class="exam-lang__thumb" aria-hidden="true"></span>
       {% for code in content_languages %}
       <button type="button" class="exam-lang__btn" data-lang="{{ code }}" aria-pressed="false"
         {% language code %}
+        {% if bilet_name %}data-bilet="{{ bilet_name|ticket }}"{% endif %}
         data-finish-label="{% trans 'Yakunlash' %}"
         data-finish-title="{% trans 'Testni yakunlaysizmi?' %}"
         data-finish-hint="{% trans 'Yakunlagandan soʻng savollarga qayta javob berib boʻlmaydi.' %}"
@@ -50,14 +55,19 @@
         {% endlanguage %}>{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
       {% endfor %}
     </div>
+    </div>
     {% if practice %}
+    <div class="exam-settings__row"><span class="exam-settings__label" aria-hidden="true">{% trans 'Tungi rejim' %}</span>
     <button type="button" class="exam-iconbtn exam-theme-toggle" id="examThemeToggle"
             aria-label="{% trans 'Tungi rejim' %}" aria-pressed="false"
             data-to-dark="{% trans 'Tungi rejim' %}" data-to-light="{% trans 'Kunduzgi rejim' %}">
       <i class="ti ti-moon" aria-hidden="true"></i>
       <i class="ti ti-sun" aria-hidden="true"></i>
     </button>
+    </div>
+    <div class="exam-settings__row exam-phone-only" id="textSizeSlot"><span class="exam-settings__label" aria-hidden="true">{% trans 'Matn oʻlchami' %}</span></div>
     {% endif %}
+    </div>
     <button type="button" class="exam-iconbtn exam-savebtn" id="saveBtn"
             title="{% trans 'Savolni saqlash' %} (S)" aria-pressed="false">
       <span class="exam-keyhint">S</span>
@@ -69,6 +79,7 @@
       <i class="fas fa-pause"></i>
     </button>
     {% endif %}
+    {% if bilet_name %}<div class="exam-bilet exam-phone-only" id="examBilet">{{ bilet_name|ticket }}</div>{% endif %}
     <div class="exam-timer" id="examTimer">
       <i class="fas fa-clock"></i>
       <span id="examTimerValue">--:--</span>
@@ -77,9 +88,14 @@
       <span class="exam-keyhint">L</span>
       <i class="fas fa-expand"></i>
     </button>
+    <button type="button" class="exam-iconbtn exam-phone-only" id="settingsBtn" title="{% trans 'Sozlamalar' %}"
+            aria-label="{% trans 'Sozlamalar' %}" aria-expanded="false" aria-controls="examSettings">
+      <i class="ti ti-settings" aria-hidden="true"></i>
+    </button>
     <button type="button" class="exam-iconbtn exam-iconbtn--danger" id="finishBtn" title="{% trans 'Yakunlash' %} (ESC)">
       <span class="exam-iconbtn__label">{% trans "Yakunlash" %}</span>
       <i class="fas fa-sign-out-alt"></i>
+      <i class="ti ti-flag exam-phone-only" aria-hidden="true"></i>
     </button>
   </div>
 </header>

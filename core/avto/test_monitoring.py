@@ -4,6 +4,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
+from . import real_exam
 from .models import LoginEvent, StatisticsReset, TestSession, UserAnswer
 from .monitoring import IDLE_CAP_SECONDS, active_seconds, collect, lesson_insight
 from .test_groups import LeaderboardFixture
@@ -164,6 +165,12 @@ class TrackingTests(MonitoringFixture):
         self.client.force_login(self.teacher)
         page = self.client.get(reverse("monitoring:student", args=[self.ali.pk]))
         self.assertContains(page, "statistikasini tozalagan")
+        self.assertContains(page, "saqlangan va hisobga olinadi")
+        self.assertEqual(page.context["a"].tests, 1)
+        # A second click has nothing to clear, so it must not replace the note with «0 tests».
+        self.client.force_login(self.ali)
+        self.client.post(reverse("clear_statistics"))
+        self.assertEqual(StatisticsReset.objects.filter(user=self.ali).count(), 1)
 
     def test_clearing_real_statistics_keeps_practice_tests(self):
         self.solve(self.ali, [True, False])
@@ -174,8 +181,9 @@ class TrackingTests(MonitoringFixture):
         UserAnswer.objects.create(session=real, question=self.questions[0], is_correct=True)
         self.client.force_login(self.ali)
         self.assertEqual(self.client.post(reverse("clear_real_statistics")).status_code, 200)
-        self.assertFalse(TestSession.objects.filter(user=self.ali, test_kind="real").exists())
-        self.assertEqual(TestSession.objects.filter(user=self.ali).count(), 1)
+        self.assertEqual(real_exam.history(self.ali), [])
+        self.assertEqual(TestSession.objects.filter(user=self.ali).count(), 2)
+        self.assertEqual(TestSession.objects.get(user=self.ali, cleared_at__isnull=True).test_kind, "shablon")
         self.assertEqual(StatisticsReset.objects.get(user=self.ali).tests, 1)
 
     def test_new_answers_get_a_timestamp(self):

@@ -109,7 +109,7 @@ class TopicTestsTests(TestCase):
         self.assertEqual(self.client.get(reset_url).status_code, 405)
         response = self.client.post(reset_url, follow=True)
         self.assertRedirects(response, reverse("mavzulashtirilgan"))
-        self.assertFalse(TestSession.objects.filter(pk=topic_session.pk).exists())
+        self.assertIsNotNone(TestSession.objects.get(pk=topic_session.pk).cleared_at)
         self.assertEqual(UserAnswer.objects.filter(session__user=self.user).count(), 1)
         self.assertEqual(topic_tests.latest_results(self.user), {})
         self.assertNotContains(response, "tp-card__progress")

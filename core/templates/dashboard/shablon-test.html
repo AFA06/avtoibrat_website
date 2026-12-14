@@ -143,7 +143,7 @@
 
                     <script>
                         document.querySelector(".clear-btn").addEventListener("click", () => {
-                            if (!confirm("Haqiqatan ham barcha statistikani tozalamoqchimisiz?")) {
+                            if (!confirm("{% filter escapejs %}{% trans 'Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?' %}{% endfilter %}")) {
                                 return;
                             }
 
@@ -271,26 +271,6 @@
                             // yoki toâ€˜gâ€˜ridan-toâ€˜gâ€˜ri:
                             // window.location.href = "/shablon/start/" + selectedCategory + "/";
                         }
-
-                        // Statistikani tozalash (bu joyda allaqachon toâ€˜gâ€˜ri)
-                        document.querySelector(".clear-btn").addEventListener("click", () => {
-                            if (!confirm("Haqiqatan ham barcha statistikani tozalamoqchimisiz?")) {
-                                return;
-                            }
-
-                            fetch("{% url 'clear_statistics' %}", {
-                                method: "POST",
-                                headers: {
-                                    "X-CSRFToken": "{{ csrf_token }}",
-                                },
-                            })
-                            .then(res => res.json())
-                            .then(data => {
-                                if (data.success) {
-                                    location.reload();  // sahifani yangilash
-                                }
-                            });
-                        });
                         </script>
                     <script>
                         // Status filter (all / not solved / with mistakes / 100%) together with «only tasks».

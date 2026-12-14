@@ -17,7 +17,8 @@ from .models import Question, TestSession, UserAnswer
 
 
 def _sessions(user, part):
-    return TestSession.objects.filter(user=user, source=numeric.SOURCE, numeric_part=part)
+    """The student's runs of this part since they last cleared their statistics."""
+    return TestSession.objects.filter(user=user, source=numeric.SOURCE, numeric_part=part, cleared_at__isnull=True)
 
 
 def _active(user, part):
@@ -35,7 +36,7 @@ def _answer_states(user, part, question_ids):
     states = {}
     for qid, correct in (UserAnswer.objects
                          .filter(session__user=user, session__source=numeric.SOURCE, session__numeric_part=part,
-                                 selected_answer__isnull=False)
+                                 session__cleared_at__isnull=True, selected_answer__isnull=False)
                          .order_by("id").values_list("question_id", "is_correct")):
         if qid in wanted:
             states[qid] = correct
@@ -104,7 +105,8 @@ def numeric_page(request):
 
 def _open(user, part, question_ids, retry=False):
     # One run of a part at a time: an unfinished one is closed when a new one starts.
-    _sessions(user, part).filter(finished_at__isnull=True).update(finished_at=timezone.now())
+    TestSession.objects.filter(user=user, source=numeric.SOURCE, numeric_part=part, finished_at__isnull=True).update(
+        finished_at=timezone.now())
     first = Question.objects.only("kategoriya_id").get(id=question_ids[0])
     session = TestSession.objects.create(
         user=user, category_id=first.kategoriya_id, test_kind="shablon", source=numeric.SOURCE,

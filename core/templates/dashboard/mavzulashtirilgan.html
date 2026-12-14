@@ -109,7 +109,7 @@
   <form class="tp-sheet__panel" method="post" action="{% url 'clear_topic_statistics' %}">
     {% csrf_token %}
     <h3 id="tp-reset-title">{% trans "Statistikani tozalaysizmi?" %}</h3>
-    <p>{% trans "Mavzulashtirilgan testlar natijalari va o‘zlashtirish statistikasi tozalanadi." %}</p>
+    <p>{% trans "Mavzular bo‘yicha o‘zlashtirish noldan boshlanadi. Ballaringiz va umumiy natijalaringiz saqlanib qoladi." %}</p>
     <div class="tp-reset-dialog__actions">
       <button type="submit" class="tp-reset" formmethod="dialog" autofocus>{% trans "Bekor qilish" %}</button>
       <button type="submit" class="tp-reset tp-reset--danger">{% trans "Tozalash" %}</button>

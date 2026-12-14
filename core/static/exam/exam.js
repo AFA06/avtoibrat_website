@@ -59,7 +59,7 @@
   let currentIndex = 0;
   let language = config.defaultLanguage;
   let pendingSelection = null;
-  let submitting = false;
+  const sending = new Set(); // questions whose answer is on its way to the server; the others can still be answered
   let autoAdvanceEnabled = true;
   let leaving = false; // set once the test is being finished, so leaving the page is no longer blocked
   const optionOrders = {};
@@ -415,9 +415,11 @@
   }
 
   // Swipe left / right anywhere on the question (text, picture, answers, the space below) for the next / previous one.
-  // The question follows the finger; a touch that moved never counts as a tap, so no answer is chosen by accident.
+  // The question follows the finger; a swipe or a scroll never chooses an answer, but a tap with a slightly rolling thumb does.
   function setupSwipeNavigation() {
-    const MOVED = 10; // px after which a touch is a swipe or a scroll, not a tap
+    const MOVED = 10; // px after which the question starts to follow the finger
+    const TAP_SLIP = 24; // px a thumb may slip and still press the answer it landed on
+    const TAP_TIME = 700; // ms
     const DISTANCE = 45; // px that always change the question
     const FLICK_DISTANCE = 20; // px that are enough for a quick flick
     const FLICK_SPEED = 0.35; // px per ms
@@ -452,6 +454,7 @@
       if (paused || leaving || anyModalOpen() || event.target.closest?.(ignored)) return;
       const { identifier, clientX, clientY } = event.touches[0];
       swipe = { identifier, x: clientX, y: clientY, time: performance.now(), index: currentIndex,
+                option: event.target.closest?.(".exam-option"), slip: 0, scrolled: false,
                 moved: false, horizontal: false, offset: 0 };
     }, { passive: true });
 
@@ -461,6 +464,7 @@
       if (!touch) return;
       const dx = touch.clientX - swipe.x;
       const dy = touch.clientY - swipe.y;
+      swipe.slip = Math.max(swipe.slip, Math.hypot(dx, dy));
       if (!swipe.moved) {
         if (Math.hypot(dx, dy) < MOVED) return;
         swipe.moved = true;
@@ -475,6 +479,9 @@
       follow(swipe.offset);
     }, { passive: false });
 
+    document.addEventListener("scroll", (event) => {
+      if (swipe && !event.target.closest?.(ignored)) swipe.scrolled = true;
+    }, { capture: true, passive: true });
     document.addEventListener("touchcancel", cancel, { passive: true });
     document.addEventListener("touchend", (event) => {
       if (!swipe) return;
@@ -484,11 +491,21 @@
         blockClicksUntil = performance.now() + 500;
         if (event.cancelable) event.preventDefault();
       }
-      if (!swipe.horizontal) { swipe = null; return; }
-
       const dx = touch.clientX - swipe.x;
-      const speed = Math.abs(dx) / Math.max(performance.now() - swipe.time, 1);
-      const far = Math.abs(dx) >= DISTANCE || (Math.abs(dx) >= FLICK_DISTANCE && speed >= FLICK_SPEED);
+      const duration = performance.now() - swipe.time;
+      const speed = Math.abs(dx) / Math.max(duration, 1);
+      const far = swipe.horizontal &&
+        (Math.abs(dx) >= DISTANCE || (Math.abs(dx) >= FLICK_DISTANCE && speed >= FLICK_SPEED));
+      if (swipe.moved && !far && !swipe.scrolled && swipe.slip < TAP_SLIP && duration < TAP_TIME && swipe.option?.isConnected) {
+        // The browser sends no click for this touch, so press the answer here.
+        const { option } = swipe;
+        cancel();
+        blockClicksUntil = 0;
+        option.click();
+        blockClicksUntil = performance.now() + 500;
+        return;
+      }
+      if (!swipe.horizontal) { swipe = null; return; }
       const target = swipe.index + (dx < 0 ? 1 : -1);
       if (!far || leaving || paused || anyModalOpen() || swipe.index !== currentIndex ||
           target < 0 || target >= questions.length) {
@@ -510,7 +527,7 @@
   }
 
   function selectOption(question, answer) {
-    if (submitting) return;
+    if (leaving || sending.has(question.id) || answered[question.id]) return;
     if (practice) {
       submitAnswer(question, answer);
       return;
@@ -536,8 +553,8 @@
   }
 
   function submitAnswer(question, answer) {
-    if (submitting) return;
-    submitting = true;
+    if (leaving || sending.has(question.id) || answered[question.id]) return;
+    sending.add(question.id);
     fetch(config.submitUrl, {
       method: "POST",
       headers: {
@@ -562,7 +579,7 @@
           is_correct: data.is_correct,
           animation_scenario: data.animation_scenario || null,
         };
-        submitting = false;
+        sending.delete(question.id);
         const answeredIndex = questions.indexOf(question);
         // The student may already have moved on while the answer was being sent: leave their question as it is.
         if (currentIndex === answeredIndex) renderQuestion(); else renderNav();
@@ -1031,6 +1048,8 @@
       els.lang.style.setProperty("--lang-index", String(Math.max(index, 0)));
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === language)));
       const labels = buttons[index]?.dataset;
+      const bilet = document.getElementById("examBilet");
+      if (bilet && labels?.bilet) bilet.textContent = labels.bilet;
       if (labels?.finishLabel) {
         const { finishLabel, finishTitle, finishHint, finishCancel } = labels;
         els.finishBtn.querySelector(".exam-iconbtn__label").textContent = finishLabel;
@@ -1062,25 +1081,38 @@
 
     buttons.forEach((button) => button.addEventListener("click", () => choose(button.dataset.lang)));
     paint();
+  }
 
-    // Phones (practice tests): the languages fold into a dropdown that shows only the chosen one.
-    // The first tap opens it; tapping a language there chooses it and closes it; a tap elsewhere closes it.
-    const close = () => { els.lang.classList.remove("is-open"); els.lang.setAttribute("aria-expanded", "false"); };
-    els.lang.addEventListener("click", (event) => {
-      if (!config.practice || !phone.matches) return;
-      if (!els.lang.classList.contains("is-open")) {
-        event.stopPropagation();
-        event.preventDefault();
-        els.lang.classList.add("is-open");
-        els.lang.setAttribute("aria-expanded", "true");
-        return;
-      }
-      setTimeout(close, 0);
+  // Phones: the gear opens the settings (language, text size, night mode, automatic next question).
+  function setupSettings() {
+    const button = document.getElementById("settingsBtn");
+    const panel = document.getElementById("examSettings");
+    const show = (open) => {
+      panel.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => show(!panel.classList.contains("is-open")));
+    // A tap anywhere else only closes the settings; it never chooses the answer under the finger.
+    document.addEventListener("click", (event) => {
+      if (!panel.classList.contains("is-open") || panel.contains(event.target) || button.contains(event.target)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      show(false);
     }, true);
-    document.addEventListener("click", (event) => { if (!els.lang.contains(event.target)) close(); });
+
+    // The text size buttons stand above the answers on computers and in the settings on phones.
+    const textSize = document.querySelector(".exam-textsize");
+    const slot = document.getElementById("textSizeSlot");
+    if (textSize && slot) {
+      const column = textSize.parentElement;
+      const place = () => { if (phone.matches) slot.append(textSize); else column.prepend(textSize); };
+      place();
+      phone.addEventListener?.("change", place);
+    }
   }
 
   setupLanguage();
+  setupSettings();
   setupTextSize();
   setupAutoAdvance();
   setupStickyNumbers();

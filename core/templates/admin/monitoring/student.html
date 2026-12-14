@@ -26,7 +26,7 @@
   {% endif %}
   {% if reset %}
   <div class="mn-alert mn-alert--amber"><i class="fas fa-eraser"></i>
-    <span>Talaba <b>{{ reset.at|date:"d.m.Y" }}</b> kuni statistikasini tozalagan ({{ reset.tests }} ta test, {{ reset.answers }} ta javob o‘chirilgan). Shu sanadan oldingi natijalar ko‘rinmaydi.</span></div>
+    <span>Talaba <b>{{ reset.at|date:"d.m.Y" }}</b> kuni statistikasini tozalagan {% if reset.results_kept %}va testlarni qaytadan boshlagan. Oldingi natijalari ({{ reset.tests }} ta test, {{ reset.answers }} ta javob) saqlangan va hisobga olinadi.{% else %}({{ reset.tests }} ta test, {{ reset.answers }} ta javob o‘chirilgan). Shu sanadan oldingi natijalar ko‘rinmaydi.{% endif %}</span></div>
   {% endif %}
 
   <section class="sd-stats sd-stats--4">

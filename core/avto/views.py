@@ -555,8 +555,8 @@ def _week_solving(user):
 
 def _weak_topics(user):
     """The topics (of Mavzulashtirilgan testlar) where the student's latest answers are wrong most often,
-    counting every test they solved: bilets, raqamli, marathon, topic tests …"""
-    topics = [t for g in topic_tests.page_groups(user) for t in g["topics"] if t["mistakes"]]
+    counting every test they solved: bilets, raqamli, marathon, topic tests … (cleared ones too)"""
+    topics = [t for g in topic_tests.page_groups(user, include_cleared=True) for t in g["topics"] if t["mistakes"]]
     for t in topics:
         t["error_rate"] = round(t["mistakes"] * 100 / t["attempted"])
     return sorted(topics, key=lambda t: (-t["mistakes"], -t["error_rate"], t["number"]))
@@ -760,7 +760,7 @@ def ohshash_savollar(request):
     latest = {}
     for session in (
         TestSession.objects
-        .filter(user=request.user, similar_group__in=sets, finished_at__isnull=False)
+        .filter(user=request.user, similar_group__in=sets, finished_at__isnull=False, cleared_at__isnull=True)
         .order_by("-finished_at", "-id")
         .only("similar_group_id")
     ):
@@ -902,7 +902,7 @@ def _finished_duration_display(session):
 def shablon_test(request):
     categories = list(TestCategory.objects.filter(aktiv=True, show_in_shablon=True))
 
-    latest = _latest_practice_runs(request.user, categories, on_journey=False)
+    latest = _latest_practice_runs(request.user, categories, on_journey=False, cleared_at__isnull=True)
 
     from .task_views import assigned_map, assigned_summary
     assigned = assigned_map(request.user, "bilet")
@@ -941,27 +941,39 @@ def shablon_test(request):
     })
 
 
+def _clear_progress(user, topic_only=False, **filters):
+    """Start the practice pages from zero without losing anything the student earned.
+
+    The tests are only marked as cleared, never deleted: points, the ranking, the dashboard, the road and the
+    teacher's monitoring still count them. A real exam that is still running is left alone.
+    """
+    real_exam.close_expired([user.pk])
+    sessions = TestSession.objects.filter(user=user, cleared_at__isnull=True, **filters).exclude(
+        test_kind="real", finished_at__isnull=True)
+    if not topic_only and not sessions.exists():
+        return  # nothing new to clear; topic progress also comes from other tests, so that reset always counts
+    now = timezone.now()
+    StatisticsReset.objects.create(
+        user=user, at=now, topic_only=topic_only, results_kept=True,
+        tests=sessions.count(), answers=UserAnswer.objects.filter(session__in=sessions).count(),
+    )
+    sessions.update(cleared_at=now)
+
+
 @login_required
 @require_POST
+@transaction.atomic
 def clear_statistics(request):
-    answers = UserAnswer.objects.filter(session__user=request.user)
-    sessions = TestSession.objects.filter(user=request.user)
-    StatisticsReset.objects.create(user=request.user, tests=sessions.count(), answers=answers.count())
-    answers.delete()
-    sessions.delete()
+    _clear_progress(request.user)
     return JsonResponse({"success": True})
 
 
-
 @login_required
 @require_POST
+@transaction.atomic
 def clear_real_statistics(request):
-    """Wipe the student's real-exam history only; practice tests stay."""
-    sessions = TestSession.objects.filter(user=request.user, test_kind="real")
-    answers = UserAnswer.objects.filter(session__in=sessions)
-    StatisticsReset.objects.create(user=request.user, tests=sessions.count(), answers=answers.count())
-    answers.delete()
-    sessions.delete()
+    """Empty the student's list of real exams only; practice tests stay."""
+    _clear_progress(request.user, test_kind="real")
     return JsonResponse({"success": True})
 
 
@@ -969,14 +981,7 @@ def clear_real_statistics(request):
 @require_POST
 @transaction.atomic
 def clear_topic_statistics(request):
-    sessions = TestSession.objects.filter(user=request.user, source=topic_tests.SOURCE)
-    StatisticsReset.objects.create(
-        user=request.user,
-        tests=sessions.count(),
-        answers=UserAnswer.objects.filter(session__in=sessions).count(),
-        topic_only=True,
-    )
-    sessions.delete()
+    _clear_progress(request.user, topic_only=True, source=topic_tests.SOURCE)
     return redirect("mavzulashtirilgan")
 
 
@@ -1177,6 +1182,9 @@ def test_page(request, session_id):
     return render(request, "exam/exam.html", {
         "session": session,
         "practice": session.test_kind == "shablon",
+        # Phones show which bilet is being solved; the other tests mix questions of many bilets.
+        "bilet_name": session.category.nomi if (
+            session.test_kind == "shablon" and session.source == "shablon" and not session.topic_id) else "",
         "passing_correct": passing_correct,
         "remaining_seconds": remaining,
         "questions_data": questions_data,

@@ -1030,6 +1030,9 @@ class TestSession(models.Model):
 
     started_at = models.DateTimeField(null=True, blank=True)
     finished_at = models.DateTimeField(null=True, blank=True)
+    # Set when the student clears their statistics: the practice pages start from zero again, while points,
+    # the ranking, the dashboard, the road and the teacher's monitoring keep counting the test.
+    cleared_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.user} | {self.category} | {self.source}"
@@ -1184,12 +1187,14 @@ class LoginBlockAlert(models.Model):
 
 
 class StatisticsReset(models.Model):
-    """Written when a student clears their statistics, so the teacher can see that history was wiped."""
+    """Written when a student clears their statistics, so the teacher can see that they started over."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="statistics_resets")
     at = models.DateTimeField(default=timezone.now)
     tests = models.PositiveIntegerField(default=0)
     answers = models.PositiveIntegerField(default=0)
     topic_only = models.BooleanField(default=False)
+    # False: an old reset, which deleted the tests. New ones only hide them from the practice pages.
+    results_kept = models.BooleanField(default=False, db_default=False)
 
     class Meta:
         ordering = ["-at"]

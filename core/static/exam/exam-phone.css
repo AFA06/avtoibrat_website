@@ -1,0 +1,206 @@
+/* The test page on phones (up to 640px wide): practice tests and the real exam.
+   Loaded after exam.css with media="(max-width: 640px)", so computers never use it.
+   Every rule starts with #exam (the body), which outranks the desktop rules without !important. */
+
+@font-face {
+  font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
+  src: url("fonts/nunito-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
+  src: url("fonts/nunito-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
+  src: url("fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "Nunito"; font-weight: 200 1000; font-display: swap;
+  src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Colours ---------- */
+#exam {
+  --exam-bg: #131f24;
+  --exam-panel: #18242e;
+  --exam-panel-alt: #1b2838;
+  --exam-border: #2c3c4e;
+  --exam-text: #f1f5f9;
+  --exam-text-dim: #93a4b8;
+  --exam-hover: #223145;
+  --exam-accent: #2f6fed;
+  --exam-accent-dim: #233650;
+  --exam-key-text: #a9bacd;
+  --exam-current: #2bb3f5;
+  --exam-current-fill: #1d3a52;
+  --exam-correct: #43a50b;
+  --exam-wrong: #e5433f;
+  --phone-correct-text: #72d92b;
+  --phone-correct-bg: #20391f;
+  --phone-correct-key: #2c5520;
+  --phone-wrong-text: #ff7672;
+  --phone-wrong-bg: #3f272d;
+  --phone-wrong-key: #643035;
+  --phone-clock: #e0a810;
+  background: var(--exam-bg);
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+[data-theme="light"] #exam.exam--practice {
+  --exam-bg: #f6f8fb;
+  --exam-panel: #ffffff;
+  --exam-panel-alt: #ffffff;
+  --exam-border: #d9e1ea;
+  --exam-text: #1f2a37;
+  --exam-text-dim: #5c6b7e;
+  --exam-hover: #eef2f8;
+  --exam-accent: #2f5fd6;
+  --exam-accent-dim: #e8effc;
+  --exam-key-text: #4a5b70;
+  --exam-current: #1593d6;
+  --exam-current-fill: #dff2fd;
+  --exam-correct: #3f9a0b;
+  --exam-wrong: #dc3b37;
+  --phone-correct-text: #2c7505;
+  --phone-correct-bg: #e7f7da;
+  --phone-correct-key: #cdecb5;
+  --phone-wrong-text: #bf2723;
+  --phone-wrong-bg: #fdeaea;
+  --phone-wrong-key: #f9d0cf;
+  --phone-clock: #b98500;
+}
+#exam button, #exam input { font-family: inherit; }
+
+/* ---------- Header: save and pause | time | settings and finish ---------- */
+#exam .exam-header {
+  position: sticky; top: 0; z-index: 40; display: block;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+  background: var(--exam-bg); border-bottom: 1px solid var(--exam-border); backdrop-filter: none;
+}
+#exam .exam-header__brand, #exam .exam-counter, #exam .exam-keyhint, #exam .exam-zoomable__key { display: none; }
+#exam .exam-header__actions { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; width: 100%; min-height: 44px; }
+#exam .exam-header__actions > .exam-iconbtn {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  width: 44px; min-width: 0; height: 44px; padding: 0;
+  border: 1.5px solid var(--exam-border); border-bottom-width: 4px; border-radius: 15px;
+  background: var(--exam-panel-alt); color: var(--exam-text-dim); font-size: 22px;
+  -webkit-tap-highlight-color: transparent;
+}
+#exam .exam-header__actions > .exam-savebtn { order: 1; font-size: 18px; }
+#exam .exam-header__actions > .exam-pausebtn { order: 2; font-size: 16px; }
+/* The real exam offers full screen again only after the student has left it. */
+#exam .exam-header__actions > #fullscreenBtn { display: none; order: 2; font-size: 16px; }
+#exam.exam--real.exam--windowed .exam-header__actions > #fullscreenBtn { display: flex; }
+#exam .exam-header__actions > #settingsBtn { order: 3; margin-left: auto; }
+#exam .exam-header__actions > #finishBtn { order: 4; }
+#exam .exam-header__actions > #finishBtn .fa-sign-out-alt, #exam #finishBtn .exam-iconbtn__label { display: none; }
+#exam .exam-header__actions > #finishBtn .ti-flag { display: inline; color: var(--phone-wrong-text); }
+#exam .exam-header__actions > .exam-savebtn.is-saved { border-color: var(--exam-current); background: var(--exam-current-fill); }
+#exam .exam-savebtn.is-saved i { color: var(--exam-current); }
+#exam .exam-timer {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  gap: 7px; min-width: 0; height: auto; padding: 0; border: 0; background: none;
+  color: var(--exam-text); font-size: 18px; font-weight: 800;
+}
+#exam .exam-timer i { display: inline; color: var(--phone-clock); font-size: 17px; }
+/* A bilet test: its name («Bilet 12») in the middle, the time under it. */
+#exam .exam-bilet.exam-bilet {
+  position: absolute; left: 50%; top: 1px; transform: translateX(-50%); display: block;
+  max-width: calc(100% - 200px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--exam-text); font-size: 18px; font-weight: 800; line-height: 23px;
+}
+#exam .exam-bilet ~ .exam-timer { top: auto; bottom: 1px; transform: translateX(-50%); gap: 5px; color: var(--exam-text-dim); font-size: 14px; line-height: 19px; }
+#exam .exam-bilet ~ .exam-timer i { font-size: 13px; }
+#exam .exam-timer.exam-timer--danger, #exam .exam-timer.exam-timer--danger i { color: var(--phone-wrong-text); }
+
+/* ---------- Settings: language, text size, night mode, automatic next question ---------- */
+#exam .exam-settings {
+  display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 50; width: min(320px, 100%);
+  padding: 6px 16px; border: 1.5px solid var(--exam-border); border-bottom-width: 4px; border-radius: 20px;
+  background: var(--exam-panel); box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+}
+#exam .exam-settings.is-open { display: block; }
+#exam .exam-settings__row, #exam .exam-autoadvance {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; height: auto; padding: 0;
+  border: 0; border-radius: 0; background: none; color: var(--exam-text); font-size: 15px; font-weight: 700;
+}
+#exam .exam-settings > * + * { border-top: 1px solid var(--exam-border); }
+#exam .exam-settings__label, #exam .exam-autoadvance__label { display: block; min-width: 0; }
+#exam .exam-lang { border: 1.5px solid var(--exam-border); border-radius: 13px; background: var(--exam-bg); }
+#exam .exam-lang__thumb { border-radius: 9px; }
+#exam .exam-lang__btn { min-width: 46px; height: 34px; padding: 0 8px; font-size: 14px; font-weight: 800; }
+#exam .exam-textsize { gap: 4px; }
+#exam .exam-textsize__btn, #exam .exam-theme-toggle {
+  width: 44px; min-width: 0; height: 40px; padding: 0; justify-content: center;
+  border: 1.5px solid var(--exam-border); border-bottom-width: 3px; border-radius: 13px;
+  background: var(--exam-panel-alt); color: var(--exam-text); font-size: 15px; font-weight: 800;
+}
+#exam .exam-theme-toggle { font-size: 19px; }
+#exam .exam-textsize__value { min-width: 44px; font-size: 13px; font-weight: 700; }
+#exam .exam-autoadvance__track { background: var(--exam-border); }
+#exam .exam-autoadvance__switch { width: 46px; height: 27px; }
+#exam .exam-autoadvance__thumb { top: 3px; left: 3px; width: 21px; height: 21px; }
+#exam .exam-autoadvance__switch input:checked + .exam-autoadvance__track { background: var(--exam-correct); }
+#exam .exam-autoadvance__switch input:checked + .exam-autoadvance__track .exam-autoadvance__thumb { transform: translateX(19px); }
+
+/* ---------- Question numbers ---------- */
+#exam .exam-navigator { top: var(--exam-header-height, 65px); padding: 8px 0 4px; background: var(--exam-bg); border-bottom: 0; }
+#exam .exam-navgrid { gap: 6px; padding: 3px 14px; }
+#exam .exam-navcell {
+  flex: 0 0 auto; width: auto; min-width: 43px; height: 43px; padding: 0 7px;
+  border: 1.5px solid var(--exam-border); border-radius: 14px;
+  background: var(--exam-panel-alt); color: var(--exam-text-dim);
+  font-size: 16px; font-weight: 800; box-shadow: none; backdrop-filter: none;
+}
+#exam .exam-navcell.exam-navcell--pass-ready { background: var(--phone-correct-bg); border-color: var(--exam-correct); color: var(--phone-correct-text); }
+#exam .exam-navcell.exam-navcell--correct { background: var(--exam-correct); border-color: var(--exam-correct); color: #fff; }
+#exam .exam-navcell.exam-navcell--wrong { background: var(--exam-wrong); border-color: var(--exam-wrong); color: #fff; }
+#exam .exam-navcell.exam-navcell--current { border: 3px solid var(--exam-current); box-shadow: none; }
+#exam .exam-navcell.exam-navcell--current:not(.exam-navcell--correct):not(.exam-navcell--wrong) { background: var(--exam-current-fill); color: var(--exam-text); }
+
+/* ---------- Question, picture ---------- */
+#exam .exam-question-bar {
+  padding: 14px 18px 12px; border: 0; background: none; backdrop-filter: none;
+  font-size: calc(15px * var(--exam-text-scale)); font-weight: 800; line-height: 1.35; text-wrap: balance;
+}
+#exam .exam-qnum { display: none; } /* the number row right above already shows it */
+#exam .exam-main { gap: 16px; padding: 2px 14px calc(24px + env(safe-area-inset-bottom)); }
+#exam .exam-main__image { order: -1; padding: 0 6px; }
+#exam .exam-main__image img { width: auto; max-width: 100%; max-height: 34vh; border: 0; border-radius: 18px; }
+#exam .exam-zoomable { justify-content: center; border-radius: 18px; }
+#exam .exam-noimage { width: auto; height: 24vh; max-width: 100%; border: 1.5px solid var(--exam-border); border-radius: 18px; }
+
+/* ---------- Answers ---------- */
+#exam .exam-main__options { gap: 9px; padding: 0; overflow: visible; }
+#exam .exam-option {
+  gap: 13px; min-height: 52px; padding: 8px 14px 8px 9px;
+  border: 1.5px solid var(--exam-border); border-bottom-width: 4px; border-radius: 18px;
+  background: var(--exam-panel); color: var(--exam-text); backdrop-filter: none;
+  font-size: calc(14px * var(--exam-text-scale)); line-height: 1.3;
+}
+#exam .exam-option__text { font-weight: 700; }
+#exam .exam-option .exam-option__key {
+  min-width: 2.35em; padding: .42em .3em; border-radius: 11px;
+  background: var(--exam-accent-dim); color: var(--exam-key-text); font-size: calc(13px * var(--exam-text-scale)); font-weight: 800;
+}
+#exam .exam-option--locked { color: var(--exam-text-dim); }
+#exam .exam-option--correct { border-color: var(--exam-correct); background: var(--phone-correct-bg); color: var(--phone-correct-text); }
+#exam .exam-option--correct .exam-option__key { background: var(--phone-correct-key); color: var(--phone-correct-text); }
+#exam .exam-option--wrong { border-color: var(--exam-wrong); background: var(--phone-wrong-bg); color: var(--phone-wrong-text); }
+#exam .exam-option--wrong .exam-option__key { background: var(--phone-wrong-key); color: var(--phone-wrong-text); }
+#exam .exam-option--correct::after, #exam .exam-option--wrong::after {
+  flex: 0 0 auto; padding: 0; font-family: "tabler-icons"; font-size: 1.35em; font-weight: 400; line-height: 1; color: inherit;
+}
+#exam .exam-option--correct::after { content: "\ea5e"; }
+#exam .exam-option--wrong::after { content: "\eb55"; }
+
+/* ---------- Voice explanation, dialogs, pause ---------- */
+#exam .exam-voice { margin-top: 3px; padding: 12px 14px; border: 1.5px solid var(--exam-border); border-bottom-width: 4px; border-radius: 18px; }
+#exam .exam-voice__title { font-weight: 800; }
+#exam .exam-modal__card, #exam .exam-pause__card { border: 1.5px solid var(--exam-border); border-bottom-width: 4px; border-radius: 24px; background: var(--exam-panel); backdrop-filter: none; }
+#exam .exam-modal__card h3 { font-weight: 800; }
+#exam .exam-btn { min-height: 48px; border-radius: 16px; font-weight: 800; }
+#exam .exam-confirm__option { border-radius: 16px; font-weight: 700; }

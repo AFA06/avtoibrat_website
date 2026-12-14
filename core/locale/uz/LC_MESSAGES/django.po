@@ -2805,9 +2805,7 @@ msgid "Statistikani tozalaysizmi?"
 msgstr ""
 
 #: templates/dashboard/mavzulashtirilgan.html:112
-msgid ""
-"Mavzulashtirilgan testlar natijalari va o‘zlashtirish statistikasi "
-"tozalanadi."
+msgid "Mavzular bo‘yicha o‘zlashtirish noldan boshlanadi. Ballaringiz va umumiy natijalaringiz saqlanib qoladi."
 msgstr ""
 
 #: templates/dashboard/mavzulashtirilgan.html:114
@@ -3063,8 +3061,7 @@ msgid "Keyingi safar soʻramang"
 msgstr ""
 
 #: templates/dashboard/real-imtihon.html:86
-msgid ""
-"Barcha real imtihon natijalaringiz o‘chiriladi. Buni qaytarib bo‘lmaydi."
+msgid "Imtihonlar ro‘yxati tozalanadi. Ballaringiz va umumiy natijalaringiz saqlanib qoladi."
 msgstr ""
 
 #: templates/dashboard/result.html:7 templates/dashboard/result.html:35
@@ -4753,4 +4750,12 @@ msgid "Kunlik javoblar"
 msgstr ""
 
 msgid "Har kuni berilgan to‘g‘ri va xato javoblar soni"
+msgstr ""
+
+#: templates/dashboard/shablon-test.html
+msgid "Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?"
+msgstr ""
+
+#: templates/exam/exam.html
+msgid "Sozlamalar"
 msgstr ""
