@@ -12,7 +12,7 @@ from django.views.decorators.http import require_POST
 
 from . import teacher_access, teacher_stats
 from .admin_access import students_for
-from .device_requests import DeviceLimitRequest
+from .device_requests import DEFAULT_DEVICE_LIMIT, MAX_DEVICE_LIMIT
 from .models import StudyGroup, TeacherAccess, User, normalize_phone
 from .student_forms import MIN_PASSWORD_LENGTH, PHONE_DIGITS, generate_password
 from . import lockout
@@ -44,6 +44,10 @@ class TeacherForm(forms.ModelForm):
     )
     scope = forms.ChoiceField(choices=[(key, label) for key, label, _ in teacher_access.SCOPES], initial="own",
                               required=False, widget=forms.RadioSelect)
+    device_limit = forms.TypedChoiceField(
+        label="Har bir talaba nechta qurilmadan kira oladi", coerce=int, required=False, empty_value=None,
+        choices=[(n, f"{n} ta qurilma") for n in range(1, MAX_DEVICE_LIMIT + 1)])
+    device_limit_all = forms.BooleanField(required=False)
     groups = forms.ModelMultipleChoiceField(queryset=StudyGroup.objects.none(), required=False,
                                             widget=forms.CheckboxSelectMultiple)
 
@@ -61,6 +65,10 @@ class TeacherForm(forms.ModelForm):
         access = TeacherAccess.objects.filter(user=self.instance).first() if self.instance.pk else None
         self.initial["permissions"] = list(access.permissions if access else teacher_access.DEFAULT)
         self.initial["scope"] = access.scope if access else "own"
+        self.saved_device_limit = access.device_limit if access else None
+        self.initial["device_limit"] = self.saved_device_limit or DEFAULT_DEVICE_LIMIT
+        self.own_limits = User.objects.filter(
+            group__teacher=self.instance, device_limit__isnull=False).count() if self.instance.pk else 0
         if self.instance.pk:
             self.initial["phone"] = self.instance.phone_display
             self.initial["groups"] = list(self.instance.taught_groups.values_list("pk", flat=True))
@@ -76,6 +84,9 @@ class TeacherForm(forms.ModelForm):
 
     def clean_scope(self):
         return self.cleaned_data["scope"] or "own"
+
+    def clean_device_limit(self):
+        return self.cleaned_data["device_limit"] or self.initial["device_limit"]
 
     def clean_phone(self):
         digits = normalize_phone(self.cleaned_data["phone"])
@@ -108,10 +119,14 @@ class TeacherForm(forms.ModelForm):
         teacher.sync_active_status()
         TeacherAccess.objects.update_or_create(user=teacher, defaults={
             "permissions": self.cleaned_data["permissions"], "scope": self.cleaned_data["scope"], "updated_by": changed_by,
+            "device_limit": self.cleaned_data["device_limit"],
         })
         chosen = self.cleaned_data["groups"]
         StudyGroup.objects.filter(teacher=teacher).exclude(pk__in=[g.pk for g in chosen]).update(teacher=None)
         StudyGroup.objects.filter(pk__in=[g.pk for g in chosen]).update(teacher=teacher)
+        if self.cleaned_data["device_limit"] != self.saved_device_limit or self.cleaned_data["device_limit_all"]:
+            # A newly chosen number is for all the teacher's students: earlier exceptions end.
+            User.objects.filter(group__teacher=teacher, is_staff=False).update(device_limit=None)
         return teacher
 
 
@@ -133,9 +148,6 @@ def teacher_list(request):
         )
     teachers = list(teachers.order_by("first_name"))
     stats = teacher_stats.creator_stats(students_for(request.user))
-    requests = (DeviceLimitRequest.objects.filter(status__in=[DeviceLimitRequest.PENDING, DeviceLimitRequest.APPROVED])
-                .order_by().values_list("requested_by", "status").annotate(n=Count("pk")))
-    request_counts = {(by, status): n for by, status, n in requests}
     for t in teachers:
         access = getattr(t, "teacher_access", None)
         granted = set(access.permissions) if access else set()
@@ -144,8 +156,7 @@ def teacher_list(request):
         t.sections = [{"title": title, "icon": icon, "on": sum(1 for code, _, _ in perms if code in granted), "of": len(perms)}
                       for _, title, icon, perms in teacher_access.SECTIONS]
         t.stats = stats.get(t.pk, teacher_stats.EMPTY)
-        t.pending_requests = request_counts.get((t.pk, DeviceLimitRequest.PENDING), 0)
-        t.approved_requests = request_counts.get((t.pk, DeviceLimitRequest.APPROVED), 0)
+        t.student_devices = access.device_limit if access else DEFAULT_DEVICE_LIMIT
     if sort == "added":
         teachers.sort(key=lambda t: (-t.stats["added"], -t.stats["added_month"]))
     elif sort == "usage":
@@ -160,22 +171,22 @@ def teacher_list(request):
 
 @superuser_required
 def teacher_activity(request, pk):
-    """What one teacher has done: students added (when, how active), device requests and their answers."""
+    """What one teacher has done: students added (when, how active)."""
     teacher = get_object_or_404(_teachers().annotate(group_count=Count("taught_groups")), pk=pk)
     added = students_for(request.user).filter(created_by=teacher)
     now = timezone.now()
     stats = teacher_stats.creator_stats(added, now).get(teacher.pk, teacher_stats.EMPTY)
     statuses = {name: added.filter(q).count() for name, q in status_filters(now).items()}
     since = now - timedelta(days=teacher_stats.ACTIVE_DAYS)
-    recent = list(added.select_related("group").order_by("-date_joined", "-pk")
+    recent = list(added.select_related("group__teacher__teacher_access").order_by("-date_joined", "-pk")
                   .annotate(device_count=Count("devices", distinct=True),
                             uses=teacher_stats.using_platform(since))[:15])
-    requests = DeviceLimitRequest.objects.filter(requested_by=teacher).select_related("student", "decided_by")
+    access = TeacherAccess.objects.filter(user=teacher).first()
     return render(request, "admin/teachers/activity.html", _page(
         request, teacher.get_full_name() or teacher.username,
         teacher=teacher, stats=stats, statuses=statuses, recent=recent,
         months=teacher_stats.monthly_additions(added),
-        requests=requests[:20], request_counts=teacher_stats.request_counts(requests),
+        student_devices=access.device_limit if access else DEFAULT_DEVICE_LIMIT,
         active_days=teacher_stats.ACTIVE_DAYS,
     ))
 

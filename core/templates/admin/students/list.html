@@ -35,7 +35,7 @@
       {% if sees_creators %}
       <select name="added_by" aria-label="Kim qo‘shgan" onchange="this.form.requestSubmit()">
         <option value="">Barcha xodimlar qo‘shganlari</option>
-        {% for c in creators %}<option value="{{ c.pk }}" {% if added_by == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}{% if c.is_admin %} (admin){% endif %} · {{ c.count }}</option>{% endfor %}
+        {% for c in creators %}<option value="{{ c.pk }}" {% if added_by == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}{% if c.is_admin and c.name != 'Bosh admin' %} (bosh admin){% endif %} · {{ c.count }}</option>{% endfor %}
         {% if unknown_count %}<option value="{{ unknown_creator }}" {% if added_by == unknown_creator %}selected{% endif %}>Noma’lum (eski akkauntlar) · {{ unknown_count }}</option>{% endif %}
       </select>
       {% endif %}
@@ -83,7 +83,7 @@
               {% else %}<small class="sd-muted d-block">Noma’lum</small>{% endif %}
             {% endif %}
           </td>
-          <td class="sd-mono" title="Band / ruxsat etilgan qurilmalar">{{ s.device_count }} / {{ s.device_limit }}</td>
+          <td class="sd-mono" title="Band / ruxsat etilgan qurilmalar">{{ s.device_count }} / {{ s.allowed_devices }}</td>
           <td>
             {% if s.archived_at %}<span class="sd-status">Arxivlangan</span>
               {% elif s.access_state == "blocked" %}<span class="sd-status is-red">Bloklangan</span>

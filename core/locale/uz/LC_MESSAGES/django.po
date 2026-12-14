@@ -4755,7 +4755,3 @@ msgstr ""
 #: templates/dashboard/shablon-test.html
 msgid "Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?"
 msgstr ""
-
-#: templates/exam/exam.html
-msgid "Sozlamalar"
-msgstr ""

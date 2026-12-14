@@ -10,7 +10,6 @@ from django.db.models import BooleanField, Count, Exists, ExpressionWrapper, Out
 from django.db.models.functions import TruncMonth
 from django.utils import timezone
 
-from .device_requests import DeviceLimitRequest
 from .models import LoginEvent, TestSession, User
 
 ACTIVE_DAYS = 30
@@ -119,8 +118,3 @@ def monthly_additions(students, months=12, today=None):
     return [{"label": f"{MONTHS[k.month - 1][:3]} {k:%y}", "title": month_label(k), "key": f"{k:%Y-%m}",
              "count": counts.get(f"{k:%Y-%m}", 0),
              "pct": round(100 * counts.get(f"{k:%Y-%m}", 0) / peak) if peak else 0} for k in keys]
-
-
-def request_counts(requests):
-    counts = dict(requests.order_by().values_list("status").annotate(n=Count("pk")))
-    return {status: counts.get(status, 0) for status, _ in DeviceLimitRequest.STATUS_CHOICES}

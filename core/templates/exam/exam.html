@@ -29,11 +29,12 @@
   </div>
   <div class="exam-header__actions">
     <div class="exam-counter" id="examCounter">{% trans "Savol" %} 1 / 1</div>
-    {# Phones fold these into the gear button (exam-phone.css); on computers the wrappers do not exist for the layout. #}
-    <div class="exam-settings" id="examSettings">
+    {# On phones this is the second row of the header (exam-phone.css); on computers the wrapper does not exist for the layout. #}
+    <div class="exam-tools" id="examTools">
     {% if practice %}
     <label class="exam-autoadvance" id="autoAdvanceToggle"
            title="{% trans 'Yoqilgan boʻlsa, javob tanlangach keyingi savolga avtomatik oʻtiladi.' %}">
+      <i class="ti ti-player-track-next exam-phone-only" aria-hidden="true"></i>
       <span class="exam-autoadvance__label">{% trans "Avtomatik oʻtish" %}</span>
       <span class="exam-autoadvance__switch">
         <input type="checkbox" id="autoAdvanceInput" aria-label="{% trans 'Avtomatik oʻtish' %}">
@@ -41,7 +42,6 @@
       </span>
     </label>
     {% endif %}
-    <div class="exam-settings__row"><span class="exam-settings__label" aria-hidden="true">{% trans 'Savol tili' %}</span>
     <div class="exam-lang" id="examLang" role="group" aria-label="{% trans 'Savol tili' %}">
       <span class="exam-lang__thumb" aria-hidden="true"></span>
       {% for code in content_languages %}
@@ -55,17 +55,13 @@
         {% endlanguage %}>{% if code == 'uz-kr' %}ЎЗ{% else %}{{ code|upper }}{% endif %}</button>
       {% endfor %}
     </div>
-    </div>
     {% if practice %}
-    <div class="exam-settings__row"><span class="exam-settings__label" aria-hidden="true">{% trans 'Tungi rejim' %}</span>
     <button type="button" class="exam-iconbtn exam-theme-toggle" id="examThemeToggle"
             aria-label="{% trans 'Tungi rejim' %}" aria-pressed="false"
             data-to-dark="{% trans 'Tungi rejim' %}" data-to-light="{% trans 'Kunduzgi rejim' %}">
       <i class="ti ti-moon" aria-hidden="true"></i>
       <i class="ti ti-sun" aria-hidden="true"></i>
     </button>
-    </div>
-    <div class="exam-settings__row exam-phone-only" id="textSizeSlot"><span class="exam-settings__label" aria-hidden="true">{% trans 'Matn oʻlchami' %}</span></div>
     {% endif %}
     </div>
     <button type="button" class="exam-iconbtn exam-savebtn" id="saveBtn"
@@ -82,20 +78,16 @@
     {% if bilet_name %}<div class="exam-bilet exam-phone-only" id="examBilet">{{ bilet_name|ticket }}</div>{% endif %}
     <div class="exam-timer" id="examTimer">
       <i class="fas fa-clock"></i>
+      <i class="fas fa-hourglass-half exam-phone-only" aria-hidden="true"></i>
       <span id="examTimerValue">--:--</span>
     </div>
     <button type="button" class="exam-iconbtn" id="fullscreenBtn" title="{% trans 'Toʻliq ekran' %}">
       <span class="exam-keyhint">L</span>
       <i class="fas fa-expand"></i>
     </button>
-    <button type="button" class="exam-iconbtn exam-phone-only" id="settingsBtn" title="{% trans 'Sozlamalar' %}"
-            aria-label="{% trans 'Sozlamalar' %}" aria-expanded="false" aria-controls="examSettings">
-      <i class="ti ti-settings" aria-hidden="true"></i>
-    </button>
     <button type="button" class="exam-iconbtn exam-iconbtn--danger" id="finishBtn" title="{% trans 'Yakunlash' %} (ESC)">
       <span class="exam-iconbtn__label">{% trans "Yakunlash" %}</span>
-      <i class="fas fa-sign-out-alt"></i>
-      <i class="ti ti-flag exam-phone-only" aria-hidden="true"></i>
+      <i class="ti ti-clipboard-check" aria-hidden="true"></i>
     </button>
   </div>
 </header>

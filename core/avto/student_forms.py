@@ -6,7 +6,7 @@ from datetime import datetime, time
 from django import forms
 from django.utils import timezone
 
-from .device_requests import DEFAULT_DEVICE_LIMIT, MAX_DEVICE_LIMIT
+from .device_requests import MAX_DEVICE_LIMIT
 from .models import StudyGroup, User, normalize_phone
 
 PHONE_DIGITS = 9
@@ -60,11 +60,14 @@ class StudentForm(forms.ModelForm):
         self.fields["group"].empty_label = "— Guruhsiz —"
         self.fields["group"].label_from_instance = group_label
         if can_set_device_limit:
-            self.fields["device_limit"].required = False
-            self.fields["device_limit"].widget.attrs.update({"min": 1, "max": MAX_DEVICE_LIMIT})
-            self.fields["device_limit"].help_text = f"Odatda {DEFAULT_DEVICE_LIMIT}. O‘zgartirish faqat administratorda."
+            field = self.fields["device_limit"]
+            field.widget.attrs.update({"min": 1, "max": MAX_DEVICE_LIMIT, "placeholder": "O‘qituvchisidagi son"})
+            field.help_text = "Bo‘sh qoldiring — o‘qituvchisiga berilgan son amal qiladi."
+            if self.instance.pk:
+                field.widget.attrs["placeholder"] = f"{self.instance.teacher_device_limit} (o‘qituvchisidagi son)"
+            field.help_text += " Faqat shu talabaga boshqa son kerak bo‘lsa, yozing."
         else:
-            # Teachers ask for more devices through a request the admin approves (device_requests.py).
+            # Only the admin decides how many devices students may use.
             del self.fields["device_limit"]
         if self.instance.pk:
             self.fields["group"].label = "Boshqa guruhga o‘tkazish"
@@ -94,10 +97,6 @@ class StudentForm(forms.ModelForm):
         """Editing keeps an already-expired date as is; only a newly typed past date is rejected."""
         return self.initial.get("account_expires_at")
 
-    def clean_device_limit(self):
-        # Left empty: keep what the student has (the default for a new one).
-        return self.cleaned_data.get("device_limit") or self.instance.device_limit or DEFAULT_DEVICE_LIMIT
-
     def save(self, commit=True):
         student = super().save(commit=False)
         student.username = student.phone
@@ -119,7 +118,7 @@ class StudentForm(forms.ModelForm):
             if student._state.adding:
                 student.save()
             else:
-                # Only fields on this form: a teacher's save must not write back device_limit over an approval.
+                # Only fields on this form: a teacher's save must not write back the admin's device_limit.
                 own = tuple(name for name in self._meta.fields if name in self.fields)
                 fields = (*own, "username", "unlimited", "account_expires_at", "account_started_at")
                 if self.temporary_password:

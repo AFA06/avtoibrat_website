@@ -26,6 +26,7 @@ from django.urls import path, include, re_path
 from avto.db_storage import serve as db_serve
 from django.conf.urls.i18n import i18n_patterns
 
+from avto.admin_profile import password_change, profile as admin_profile
 from avto.group_views import leaderboard as admin_leaderboard
 from avto.views import admin_activity, admin_login, admin_logout, set_site_language
 
@@ -42,7 +43,6 @@ urlpatterns = [
     path('admin/students/', include('avto.student_urls')),
     path('admin/monitoring/', include('avto.monitoring_urls')),
     path('admin/teachers/', include('avto.teacher_urls')),
-    path('admin/device-requests/', include('avto.device_request_urls')),
     path('admin/backup/', include('avto.backup_urls')),
     path('admin/security/', include('avto.security_urls')),
     path('robots.txt', seo.robots_txt, name='robots_txt'),
@@ -60,6 +60,8 @@ urlpatterns = [
     path('admin/leaderboard/', admin_leaderboard, name='admin_leaderboard'),
     path('admin/login/', admin_login),
     path('admin/logout/', admin_logout),
+    path('admin/profile/', admin_profile, name='admin_profile'),
+    path('admin/password_change/', password_change),
     path('admin/activity/', admin_activity, name='admin_activity'),
     path('admin/', admin.site.urls),
 ]

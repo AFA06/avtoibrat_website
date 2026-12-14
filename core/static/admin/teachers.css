@@ -74,8 +74,6 @@
 .tc-added a b { font-size: 17px; color: var(--sd-brand); }
 .tc-delta { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--sd-green-bg); color: var(--sd-green); font-size: 12px; font-weight: 600; }
 .tc-usage { white-space: nowrap; }
-.tc-req { margin-top: 6px; color: var(--sd-amber) !important; font-size: 12.5px; font-weight: 600; }
-.ta-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
 .ta-bars { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; gap: 8px; height: 180px; padding-top: 22px; }
 .ta-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; color: inherit !important; text-decoration: none !important; }
 .ta-bar i { display: block; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--sd-brand); opacity: .85; transition: opacity .15s; }
@@ -94,4 +92,3 @@
 .ta-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 .ta-card-head h2 { margin: 0 !important; }
 .ta-card-head a { color: var(--sd-brand) !important; font-weight: 600; font-size: 13px; }
-@media (max-width: 991px) { .ta-grid { grid-template-columns: 1fr; } }

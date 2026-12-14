@@ -202,12 +202,19 @@ body {
   color: #fff;
 }
 
+/* Retake / exit stand right under the score, before the question numbers. They stick to the bottom of the
+   screen until their place is reached, so they can be pressed without scrolling on any screen. */
 .result-actions {
+  position: sticky;
+  z-index: 5;
+  bottom: calc(var(--result-road-height, 0px) + env(safe-area-inset-bottom));
   display: flex;
   gap: 12px;
   justify-content: center;
-  flex-wrap: wrap;
   align-items: stretch;
+  margin-bottom: 24px;
+  padding: 8px 0;
+  background: #151e23;
 }
 
 .result-btn {
@@ -241,25 +248,25 @@ body {
 
 /* Icon-first actions: the refresh and exit symbols stay recognizable at a glance. */
 .result-btn--action {
-  min-width: 156px;
-  min-height: 92px;
-  padding: 14px 20px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 20px;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 10px;
   border-radius: 14px;
   transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
 
 .result-btn--action i {
-  font-size: 30px;
+  font-size: 25px;
   line-height: 1;
 }
 
 .result-btn--action span {
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.15;
 }
 
@@ -291,28 +298,20 @@ body {
   .result-time strong { font-size: 15px; }
 }
 
-/* ---------- Phones: boxes in one row, then retake / exit, then the question numbers ----------
-   The buttons stick to the bottom of the screen until their place is reached, so they can be
-   pressed without scrolling on any phone, also under the tall real exam certificate. */
+/* ---------- Phones: boxes in one row and smaller buttons ---------- */
 @media (max-width: 640px) {
   .result-page { padding: 12px 10px; align-items: flex-start; }
   .result-card { display: flex; flex-direction: column; padding: 16px 12px; }
   .result-card__brand img { height: 32px; margin-bottom: 12px; }
   .result-heading { margin-bottom: 14px; }
   .result-gauge { margin-bottom: 14px; }
-  .result-grid, .result-card > .rw { order: 1; }
 
   .result-stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 12px; }
   .result-stat { padding: 10px 4px; gap: 2px; }
   .result-stat__label { font-size: 10px; letter-spacing: 0; line-height: 1.2; overflow-wrap: anywhere; }
 
-  .result-actions {
-    position: sticky; z-index: 5;
-    bottom: calc(var(--result-road-height, 0px) + env(safe-area-inset-bottom));
-    flex-wrap: nowrap; gap: 8px; margin-bottom: 14px; padding: 6px 0;
-    background: #151e23;
-  }
-  .result-btn--action { flex: 1 1 0; min-width: 0; min-height: 52px; flex-direction: row; gap: 8px; padding: 8px 10px; }
+  .result-actions { gap: 8px; margin-bottom: 14px; padding: 6px 0; }
+  .result-btn--action { min-height: 52px; gap: 8px; padding: 8px 10px; }
   .result-btn--action i { font-size: 22px; }
   .result-btn--action span { font-size: 14px; }
 }

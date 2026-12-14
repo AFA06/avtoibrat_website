@@ -1083,36 +1083,19 @@
     paint();
   }
 
-  // Phones: the gear opens the settings (language, text size, night mode, automatic next question).
-  function setupSettings() {
-    const button = document.getElementById("settingsBtn");
-    const panel = document.getElementById("examSettings");
-    const show = (open) => {
-      panel.classList.toggle("is-open", open);
-      button.setAttribute("aria-expanded", String(open));
-    };
-    button.addEventListener("click", () => show(!panel.classList.contains("is-open")));
-    // A tap anywhere else only closes the settings; it never chooses the answer under the finger.
-    document.addEventListener("click", (event) => {
-      if (!panel.classList.contains("is-open") || panel.contains(event.target) || button.contains(event.target)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      show(false);
-    }, true);
-
-    // The text size buttons stand above the answers on computers and in the settings on phones.
+  // The text size buttons stand above the answers on computers and in the header's second row on phones.
+  function placeTextSize() {
     const textSize = document.querySelector(".exam-textsize");
-    const slot = document.getElementById("textSizeSlot");
-    if (textSize && slot) {
-      const column = textSize.parentElement;
-      const place = () => { if (phone.matches) slot.append(textSize); else column.prepend(textSize); };
-      place();
-      phone.addEventListener?.("change", place);
-    }
+    if (!textSize) return;
+    const column = textSize.parentElement;
+    const tools = document.getElementById("examTools");
+    const place = () => { if (phone.matches) tools.append(textSize); else column.prepend(textSize); };
+    place();
+    phone.addEventListener?.("change", place);
   }
 
   setupLanguage();
-  setupSettings();
+  placeTextSize();
   setupTextSize();
   setupAutoAdvance();
   setupStickyNumbers();

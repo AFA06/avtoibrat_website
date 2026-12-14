@@ -82,6 +82,15 @@
       </div>
     </section>
 
+    <section class="sd-panel sd-card" id="qurilmalar">
+      <h2><i class="fas fa-mobile-alt tc-h-ico"></i> Talabalarining qurilmalari</h2>
+      <div class="sd-grid">{% include "admin/students/_field.html" with f=form.device_limit %}</div>
+      <p class="sd-help">Bu son shu o‘qituvchi guruhlaridagi <b>har bir talaba</b> uchun amal qiladi, keyin qo‘shilganlar uchun ham. Sonni o‘zgartirsangiz, barcha talabalariga darhol qo‘llanadi.</p>
+      {% if form.own_limits %}
+      <label class="sd-help"><input type="checkbox" name="device_limit_all" value="1" {% if form.device_limit_all.value %}checked{% endif %}> {{ form.own_limits }} ta talabaga alohida son berilgan — ularga ham shu son qo‘yilsin</label>
+      {% endif %}
+    </section>
+
     <section class="sd-panel sd-card">
       <div class="tc-perm-head">
         <h2><i class="fas fa-users tc-h-ico"></i> Guruhlari <span class="tc-count"><b data-group-count>0</b> ta tanlandi</span></h2>

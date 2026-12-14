@@ -97,9 +97,9 @@ body {
   gap: 14px;
 }
 
-/* The phone's settings sheet (exam-phone.css): on computers its controls stand directly in the header. */
-.exam-settings, .exam-settings__row { display: contents; }
-.exam-settings__label, .exam-phone-only.exam-phone-only { display: none; }
+/* The phone's second header row (exam-phone.css): on computers its controls stand directly in the header. */
+.exam-tools { display: contents; }
+.exam-phone-only.exam-phone-only { display: none; }
 
 .exam-counter {
   font-size: 15px;
@@ -235,6 +235,12 @@ body {
 
 .exam-iconbtn--danger i {
   color: #ff7a6e;
+}
+
+.exam-iconbtn--danger .ti {
+  font-size: 1.3em;
+  line-height: 1;
+  margin-block: -0.15em; /* a larger icon, the same button height */
 }
 
 .exam-iconbtn__label {

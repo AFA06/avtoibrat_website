@@ -19,7 +19,7 @@ class DeviceLimitTests(TestCase):
         return client, response
 
     def test_new_students_get_two_devices(self):
-        self.assertEqual(User.objects.create_user(username="x", password="x").device_limit, 2)
+        self.assertEqual(User.objects.create_user(username="x", password="x").allowed_devices, 2)
 
     def test_third_device_is_refused_and_retrying_does_not_sneak_in(self):
         for _ in range(2):

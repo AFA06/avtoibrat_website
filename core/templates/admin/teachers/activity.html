@@ -21,10 +21,10 @@
     <div class="sd-stat"><i class="fas fa-user-plus sd-ico sd-ico--blue"></i><div><span>Qo‘shgan talabalar</span><b>{{ stats.added }}</b><small class="sd-muted">shu oy: +{{ stats.added_month }}</small></div></div>
     <div class="sd-stat"><i class="fas fa-user-check sd-ico sd-ico--green"></i><div><span>Faol akkauntlar</span><b>{{ statuses.active }}</b><small class="sd-muted">{{ statuses.expired }} muddati tugagan · {{ statuses.blocked }} bloklangan · {{ statuses.archived }} arxiv</small></div></div>
     <div class="sd-stat"><i class="fas fa-chart-line sd-ico sd-ico--violet"></i><div><span>Platformadan foydalanmoqda</span><b>{{ stats.usage_pct }}%</b><small class="sd-muted">{{ stats.using }} / {{ stats.current }} talaba · {{ stats.tests }} test · {{ active_days }} kun</small></div></div>
-    <div class="sd-stat"><i class="fas fa-mobile-alt sd-ico sd-ico--amber"></i><div><span>Qurilma so‘rovlari</span><b>{{ request_counts.approved }} / {{ request_counts.approved|add:request_counts.rejected|add:request_counts.pending }}</b><small class="sd-muted">tasdiqlangan · {{ request_counts.pending }} kutilmoqda · {{ request_counts.rejected }} rad</small></div></div>
+    <div class="sd-stat"><i class="fas fa-mobile-alt sd-ico sd-ico--amber"></i><div><span>Har bir talabaga</span><b>{{ student_devices }} ta qurilma</b><small class="sd-muted"><a href="{% url 'teachers:edit' teacher.pk %}#qurilmalar">O‘zgartirish</a></small></div></div>
   </section>
 
-  <div class="ta-grid">
+  <div>
     <div>
       <section class="sd-panel sd-card">
         <div class="ta-card-head"><h2>Oylar bo‘yicha qo‘shilgan talabalar</h2><span class="sd-muted">oxirgi 12 oy</span></div>
@@ -46,7 +46,7 @@
             <span class="ta-dot {% if s.uses %}is-on{% endif %}" title="{% if s.uses %}Oxirgi {{ active_days }} kunda faol{% else %}Oxirgi {{ active_days }} kunda kirmagan{% endif %}"></span>
             <span class="ta-main"><b>{{ s.get_full_name|default:s.username }}</b>
               <small>{{ s.date_joined|date:"d.m.Y H:i" }}{% if s.group %} · {{ s.group.name }}{% endif %}</small></span>
-            <span class="sd-mono" title="Band / ruxsat etilgan qurilmalar">{{ s.device_count }} / {{ s.device_limit }}</span>
+            <span class="sd-mono" title="Band / ruxsat etilgan qurilmalar">{{ s.device_count }} / {{ s.allowed_devices }}</span>
             {% if s.access_state == "archived" %}<span class="sd-status">Arxiv</span>
             {% elif s.access_state == "blocked" %}<span class="sd-status is-red">Bloklangan</span>
             {% elif s.access_state == "expired" %}<span class="sd-status is-amber">Muddati tugagan</span>
@@ -58,21 +58,6 @@
         </ul>
       </section>
     </div>
-
-    <section class="sd-panel sd-card">
-      <div class="ta-card-head"><h2>Qurilma so‘rovlari</h2><a href="{% url 'device_requests:list' %}?tab=all">Hammasi ›</a></div>
-      <ul class="ta-list">
-        {% for r in requests %}
-        <li>
-          <span class="ta-main"><b>{{ r.student.get_full_name|default:r.student.username }} · {{ r.current_limit }} → {{ r.requested_limit }}</b>
-            <small>{{ r.created_at|date:"d.m.Y" }} · {{ r.reason|truncatechars:90 }}</small></span>
-          <span class="sd-status {% if r.status == 'approved' %}is-green{% elif r.status == 'rejected' %}is-red{% elif r.status == 'pending' %}is-amber{% endif %}">{{ r.get_status_display }}</span>
-        </li>
-        {% empty %}
-        <li class="sd-muted">So‘rovlar yo‘q.</li>
-        {% endfor %}
-      </ul>
-    </section>
   </div>
 </div></div>
 {% endblock %}

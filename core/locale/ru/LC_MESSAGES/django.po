@@ -5096,7 +5096,3 @@ msgstr "Авто"
 #: templates/dashboard/shablon-test.html
 msgid "Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?"
 msgstr "Страницы тестов начнутся с нуля. Ваши баллы, место в рейтинге и общие результаты сохранятся. Продолжить?"
-
-#: templates/exam/exam.html
-msgid "Sozlamalar"
-msgstr "Настройки"

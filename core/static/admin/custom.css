@@ -147,3 +147,6 @@
 @media (max-width: 767px) { .sd .dp-stats--9 { grid-template-columns: 1fr 1fr; } .sd .dp-stats--9 > .dp-card:first-child { grid-column: 1 / -1; } }
 .dp-tabn { margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--sd-soft); color: var(--sd-text); font-size: 11.5px; }
 .dp-periods button.is-on .dp-tabn { background: rgba(255,255,255,.25); color: #fff; }
+
+/* The theme's own «See Profile» link: «Profil» above it opens the real page. */
+#jazzy-usermenu .dropdown-footer { display: none; }

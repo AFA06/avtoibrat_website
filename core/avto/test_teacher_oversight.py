@@ -1,15 +1,12 @@
-"""The admin oversees teachers: who added which student and when, device requests, and per-teacher statistics."""
+"""The admin oversees teachers: who added which student and when, device limits, and per-teacher statistics."""
 from datetime import timedelta
 
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from . import device_requests, teacher_stats
-from .device_requests import DeviceLimitRequest
+from . import legal, teacher_stats
 from .models import Branch, LoginEvent, StudyGroup, User
-
-REASON = "Uyda kompyuter, darsda planshet va telefon"
 
 
 class OversightFixture(TestCase):
@@ -34,126 +31,89 @@ class OversightFixture(TestCase):
 
 
 class DeviceLimitRuleTests(OversightFixture):
+    """The admin picks one number per teacher; it counts for each student in that teacher's groups."""
+
     def form_data(self, **extra):
         return {"first_name": "Aziz", "last_name": "Aliyev", "phone": "90-555-11-22", "group": self.group.pk,
                 "group_language": "uz", **extra}
 
-    def test_teacher_creates_a_student_with_two_devices_and_cannot_pick_more(self):
+    def save_teacher(self, **extra):
+        self.client.force_login(self.owner)
+        data = {"first_name": "Ali", "last_name": "Karimov", "username": "t1", "scope": "own",
+                "permissions": ["students_view", "students_add", "students_edit"], "groups": [self.group.pk], **extra}
+        return self.client.post(reverse("teachers:edit", args=[self.teacher.pk]), data)
+
+    def allowed(self, student):
+        return User.objects.get(pk=student.pk).allowed_devices
+
+    def test_the_number_counts_for_all_the_teachers_students_and_nobody_else(self):
+        mine, theirs = self.make_student("901110001"), self.make_student("901110002", group=self.other_group)
+        self.assertEqual((self.allowed(mine), self.allowed(theirs)), (2, 2))
+        self.assertRedirects(self.save_teacher(device_limit=4), reverse("teachers:list"))
+        self.assertEqual((self.allowed(mine), self.allowed(theirs)), (4, 2))
+        self.save_teacher(device_limit=1)
+        self.assertEqual(self.allowed(mine), 1)
+
+    def test_new_and_moved_students_follow_their_teacher(self):
+        self.save_teacher(device_limit=3)
         self.client.force_login(self.teacher)
-        self.assertNotContains(self.client.get(reverse("students:create")), 'name="device_limit"')
         self.client.post(reverse("students:create"), self.form_data(device_limit=9))
         student = User.objects.get(phone="905551122")
-        self.assertEqual(student.device_limit, 2)
-        self.assertEqual(student.created_by, self.teacher)
+        self.assertEqual((student.allowed_devices, student.created_by), (3, self.teacher))
+        User.objects.filter(pk=student.pk).update(group=self.other_group)
+        self.assertEqual(self.allowed(student), 2)
 
-    def test_teacher_edit_cannot_change_the_limit(self):
-        student = self.make_student("905551122", by=self.teacher)
-        self.client.force_login(self.teacher)
-        self.client.post(reverse("students:edit", args=[student.pk]),
-                         self.form_data(device_limit=9, first_name="Yangi"))
-        student.refresh_from_db()
-        self.assertEqual((student.first_name, student.device_limit), ("Yangi", 2))
+    def test_sign_in_uses_the_teachers_number(self):
+        student = self.make_student("901110001")
+        student.set_password("pass-123")
+        student.save()
 
-    def test_admin_sets_the_limit_directly(self):
-        student = self.make_student("905551122", by=self.teacher)
-        self.client.force_login(self.owner)
+        def sign_in():
+            return self.client_class().post(reverse("login"), {
+                "role": "student", "username": "901110001", "password": "pass-123", legal.TERMS_FIELD: "1"}).url
+
+        self.save_teacher(device_limit=1)
+        self.assertEqual(sign_in(), reverse("dashboard"))
+        self.assertIn("device_limit=1", sign_in())
+        self.save_teacher(device_limit=2)
+        self.assertEqual(sign_in(), reverse("dashboard"))
+        self.assertIn("device_limit=1", sign_in())
+
+    def test_the_admins_exception_wins_until_a_new_number_is_chosen_for_everyone(self):
+        student = self.make_student("905551122")
+        self.save_teacher(device_limit=3)
         self.client.post(reverse("students:edit", args=[student.pk]), self.form_data(device_limit=5))
+        self.assertEqual(self.allowed(student), 5)
+        self.save_teacher(device_limit=3)  # saved for another reason
+        self.save_teacher()
+        self.assertEqual(self.allowed(student), 5)
+        self.save_teacher(device_limit=3, device_limit_all="1")
+        self.assertEqual(self.allowed(student), 3)
+        User.objects.filter(pk=student.pk).update(device_limit=5)
+        self.save_teacher(device_limit=4)
+        self.assertEqual(self.allowed(student), 4)
+        User.objects.filter(pk=student.pk).update(device_limit=5)
+        self.client.post(reverse("students:edit", args=[student.pk]), self.form_data(device_limit=""))
+        self.assertEqual(self.allowed(student), 4)
+
+    def test_impossible_numbers_are_refused(self):
+        for bad in ("0", "31", "x"):
+            self.assertEqual(self.save_teacher(device_limit=bad).status_code, 200)
+
+    def test_teacher_cannot_change_the_number(self):
+        student = self.make_student("905551122", device_limit=3)
+        self.client.force_login(self.teacher)
+        url = reverse("students:edit", args=[student.pk])
+        self.assertNotContains(self.client.get(url), 'name="device_limit"')
+        self.assertNotContains(self.client.get(reverse("students:create")), 'name="device_limit"')
+        self.client.post(url, self.form_data(device_limit=9, first_name="Yangi"))
         student.refresh_from_db()
-        self.assertEqual(student.device_limit, 5)
+        self.assertEqual((student.first_name, student.device_limit), ("Yangi", 3))
 
-
-class DeviceRequestFlowTests(OversightFixture):
-    def setUp(self):
-        self.student = self.make_student("901112233", by=self.teacher)
-
-    def ask(self, user=None, limit=4, reason=REASON, student=None):
-        self.client.force_login(user or self.teacher)
-        return self.client.post(reverse("device_requests:create", args=[(student or self.student).pk]),
-                                {"dr-requested_limit": limit, "dr-reason": reason})
-
-    def test_teacher_asks_admin_approves_and_the_limit_changes_at_once(self):
-        self.ask()
-        request = DeviceLimitRequest.objects.get()
-        self.assertEqual((request.status, request.current_limit, request.requested_limit, request.requested_by),
-                         ("pending", 2, 4, self.teacher))
-        self.student.refresh_from_db()
-        self.assertEqual(self.student.device_limit, 2)  # nothing changes before the admin answers
-
+    def test_the_requests_page_is_gone(self):
         self.client.force_login(self.owner)
-        page = self.client.get(reverse("device_requests:list"))
-        self.assertContains(page, REASON)
-        self.assertContains(page, 'badge-warning')
-        self.client.post(reverse("device_requests:decide", args=[request.pk]), {"decision": "approve", "limit": "4"})
-        self.student.refresh_from_db()
-        request.refresh_from_db()
-        self.assertEqual(self.student.device_limit, 4)
-        self.assertEqual((request.status, request.granted_limit, request.decided_by), ("approved", 4, self.owner))
-
-    def test_admin_may_grant_a_different_number(self):
-        self.ask(limit=6)
-        self.client.force_login(self.owner)
-        request = DeviceLimitRequest.objects.get()
-        self.client.post(reverse("device_requests:decide", args=[request.pk]),
-                         {"decision": "approve", "limit": "3", "note": "Hozircha 3 ta yetadi"})
-        self.student.refresh_from_db()
-        request.refresh_from_db()
-        self.assertEqual((self.student.device_limit, request.granted_limit, request.admin_note), (3, 3, "Hozircha 3 ta yetadi"))
-
-    def test_rejection_keeps_the_limit_and_a_decided_request_cannot_be_decided_again(self):
-        self.ask()
-        request = DeviceLimitRequest.objects.get()
-        self.client.force_login(self.owner)
-        self.client.post(reverse("device_requests:decide", args=[request.pk]), {"decision": "reject", "note": "Sabab yetarli emas"})
-        self.client.post(reverse("device_requests:decide", args=[request.pk]), {"decision": "approve"})
-        self.student.refresh_from_db()
-        request.refresh_from_db()
-        self.assertEqual((request.status, self.student.device_limit), ("rejected", 2))
-
-    def test_one_open_request_per_student_and_the_number_must_grow_with_a_reason(self):
-        self.ask(limit=2)  # not more than now
-        self.ask(reason="kerak")  # too short
-        self.assertFalse(DeviceLimitRequest.objects.exists())
-        self.ask()
-        self.ask(limit=5)
-        self.assertEqual(DeviceLimitRequest.objects.count(), 1)
-
-    def test_teachers_cannot_decide_or_reach_students_outside_their_groups(self):
-        outsider = self.make_student("901112299", by=self.other, group=self.other_group)
-        self.assertEqual(self.ask(student=outsider).status_code, 404)
-        self.ask()
-        request = DeviceLimitRequest.objects.get()
-        self.client.post(reverse("device_requests:decide", args=[request.pk]), {"decision": "approve"})
-        request.refresh_from_db()
-        self.assertEqual(request.status, "pending")
-
-    def test_only_the_teacher_who_asked_can_cancel(self):
-        self.ask()
-        request = DeviceLimitRequest.objects.get()
-        self.client.force_login(self.other)
-        self.client.post(reverse("device_requests:cancel", args=[request.pk]))
-        request.refresh_from_db()
-        self.assertEqual(request.status, "pending")
-        self.client.force_login(self.teacher)
-        self.client.post(reverse("device_requests:cancel", args=[request.pk]))
-        request.refresh_from_db()
-        self.assertEqual(request.status, "cancelled")
-
-    def test_teacher_sees_only_their_own_requests_and_the_student_page_shows_the_open_one(self):
-        self.ask()
-        other_student = self.make_student("901112277", by=self.other, group=self.other_group)
-        self.ask(user=self.other, student=other_student, reason="Boshqa o‘qituvchining sababi")
-        self.client.force_login(self.teacher)
-        page = self.client.get(reverse("device_requests:list"))
-        self.assertContains(page, REASON)
-        self.assertNotContains(page, "Boshqa o‘qituvchining sababi")
-        self.assertContains(self.client.get(reverse("students:edit", args=[self.student.pk])), "So‘rov kutilmoqda")
-
-    def test_service_refuses_a_closed_request(self):
-        request = DeviceLimitRequest.objects.create(
-            student=self.student, requested_by=self.teacher, current_limit=2, requested_limit=3, reason=REASON)
-        device_requests.approve(request.pk, by=self.owner)
-        with self.assertRaises(device_requests.RequestClosed):
-            device_requests.reject(request.pk, by=self.owner)
+        self.assertEqual(self.client.get("/admin/device-requests/").status_code, 404)
+        self.assertNotContains(self.client.get(reverse("admin:index")), "Qurilma so‘rovlari")
 
 
 class StudentListFilterTests(OversightFixture):

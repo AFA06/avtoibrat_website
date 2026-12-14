@@ -13,8 +13,6 @@ from django.views.decorators.http import require_GET, require_POST
 
 from .teacher_access import can, sees_all, teacher_can
 from . import lockout, teacher_stats
-from .device_requests import DEFAULT_DEVICE_LIMIT, MAX_DEVICE_LIMIT, DeviceLimitRequest
-from .device_request_views import device_request_form
 from .admin_access import groups_for, students_for
 from .models import User, normalize_phone
 from .student_forms import StudentForm, generate_password
@@ -103,7 +101,7 @@ def student_list(request):
     counts = {name: students.filter(q).count() for name, q in filters.items()}
     total = counts["active"] + counts["expired"] + counts["blocked"]
     rows = (students.filter(filters.get(status, Q(archived_at__isnull=True)))
-            .select_related("group__branch", "group__teacher", "created_by")
+            .select_related("group__branch", "group__teacher__teacher_access", "created_by")
             .annotate(device_count=Count("devices", distinct=True)))
     page = Paginator(rows.order_by(*SORTS[sort][1]), PAGE_SIZE).get_page(request.GET.get("page"))
     filtered = bool(query or group_id or added_by or month)
@@ -140,7 +138,7 @@ def student_create(request):
         User.objects.filter(pk=student.pk).update(created_by=request.user)
         return _temporary_credentials(request, student.phone_display, form.temporary_password, "students:list")
     return render(request, "admin/students/form.html", _page(
-        request, "Yangi talaba", form=form, student=None, default_devices=DEFAULT_DEVICE_LIMIT))
+        request, "Yangi talaba", form=form, student=None))
 
 
 @teacher_can("students_edit")
@@ -158,10 +156,6 @@ def student_edit(request, pk):
     return render(request, "admin/students/form.html", _page(
         request, student.get_full_name(), form=form, student=student,
         devices=student.devices.order_by("-last_used"),
-        device_requests=student.device_requests.select_related("requested_by", "decided_by")[:10],
-        pending_request=student.device_requests.filter(status=DeviceLimitRequest.PENDING).first(),
-        request_form=device_request_form(student),
-        max_devices=MAX_DEVICE_LIMIT,
     ))
 
 

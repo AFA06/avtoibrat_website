@@ -32,7 +32,7 @@
                 <b>{% if a.user %}{{ a.user.get_full_name|default:a.username }}{% else %}{{ a.username }}{% endif %}</b>
                 {% if a.pk in unseen_ids %} <span class="sd-status is-red">Yangi</span>{% endif %}
                 <small>
-                  {% if a.user.is_superuser %}Administrator{% elif a.user.is_staff %}O‘qituvchi{% elif a.user %}Talaba{% else %}O‘chirilgan hisob{% endif %}
+                  {% if a.user.is_superuser %}Bosh admin{% elif a.user.is_staff %}O‘qituvchi{% elif a.user %}Talaba{% else %}O‘chirilgan hisob{% endif %}
                   {% if a.user.phone %} · +998 {{ a.user.phone }}{% endif %}
                 </small>
               </span>

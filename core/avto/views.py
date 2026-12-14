@@ -318,7 +318,7 @@ def _register_device(request, user, device_id):
         device.user_agent = request.META.get("HTTP_USER_AGENT", "")[:500]
         device.save()
         return True
-    if not (user.is_staff or user.is_superuser) and user.devices.count() >= user.device_limit:
+    if not (user.is_staff or user.is_superuser) and user.devices.count() >= user.allowed_devices:
         return False
     UserDevice.objects.create(
         user=user, device_id=device_id,

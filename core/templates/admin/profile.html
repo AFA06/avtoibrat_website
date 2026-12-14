@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Profil{% endblock %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/teachers.css' %}">{% endblock %}
+{% block page_content %}
+<div class="container-fluid"><div class="sd">
+  {% include "admin/students/_messages.html" %}
+  <header class="sd-head"><div>
+    <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
+    <p>{{ request.user.role_label }} · Login: <b>{{ request.user.username }}</b></p>
+  </div></header>
+
+  {% if name_form %}
+  <form method="post" novalidate>
+    {% csrf_token %}<input type="hidden" name="action" value="name">
+    <section class="sd-panel sd-card">
+      <h2><i class="fas fa-id-card tc-h-ico"></i> Ism va familiya</h2>
+      <div class="sd-grid">
+        {% include "admin/students/_field.html" with f=name_form.first_name %}
+        {% include "admin/students/_field.html" with f=name_form.last_name %}
+      </div>
+      <p class="sd-help">Panelda shu ism ko‘rinadi. Login o‘zgarmaydi.</p>
+      <button type="submit" class="sd-btn sd-btn--primary"><i class="fas fa-check"></i> Ismni saqlash</button>
+    </section>
+  </form>
+  {% endif %}
+
+  <form method="post" novalidate id="parol">
+    {% csrf_token %}<input type="hidden" name="action" value="password">
+    <section class="sd-panel sd-card">
+      <h2><i class="fas fa-key tc-h-ico"></i> Parolni almashtirish</h2>
+      <div class="sd-grid">
+        {% include "admin/students/_field.html" with f=password_form.old_password %}
+        {% include "admin/students/_field.html" with f=password_form.new_password1 %}
+        {% include "admin/students/_field.html" with f=password_form.new_password2 %}
+      </div>
+      <p class="sd-help"><label><input type="checkbox" id="show-passwords"> Parollarni ko‘rsatish</label></p>
+      <button type="submit" class="sd-btn sd-btn--primary"><i class="fas fa-check"></i> Yangi parolni saqlash</button>
+    </section>
+  </form>
+</div></div>
+{% endblock %}
+
+{% block extrajs %}<script>
+  document.getElementById("show-passwords").addEventListener("change", (event) => {
+    document.querySelectorAll("#parol input[name*='password']").forEach((input) => { input.type = event.target.checked ? "text" : "password"; });
+  });
+</script>{% endblock %}

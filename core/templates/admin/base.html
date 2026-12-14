@@ -20,7 +20,8 @@
   <div class="sidebar">
     <div class="user-panel mt-3 pb-3 mb-3 d-flex">
       <div class="image"><i class="fas fa-inverse user-profile fa-user-circle"></i></div>
-      <div class="info"><span class="d-block" style="color: white;">{{ request.user }}</span></div>
+      <div class="info"><a class="d-block" href="{% url 'admin_profile' %}" title="Profil va parol" style="color: white; line-height: 1.25;">{{ request.user.get_full_name|default:request.user.username }}
+        {% if request.user.first_name %}<small class="d-block" style="opacity: .7;">{{ request.user.role_label }}</small>{% endif %}</a></div>
     </div>
 
     <nav class="mt-2">
@@ -34,13 +35,6 @@
         <li class="nav-item">
           <a href="{% url 'students:list' %}" class="nav-link {% if '/admin/students/' in request.path %}active{% endif %}">
             <i class="nav-icon fas fa-user-graduate"></i><p>Talabalar</p>
-          </a>
-        </li>
-        {% endif %}
-        {% if can.students_edit %}
-        <li class="nav-item">
-          <a href="{% url 'device_requests:list' %}" class="nav-link {% if '/admin/device-requests/' in request.path %}active{% endif %}">
-            <i class="nav-icon fas fa-mobile-alt"></i><p>Qurilma so‘rovlari{% if device_requests_pending %} <span class="badge badge-warning right" title="Javob kutayotgan so‘rovlar">{{ device_requests_pending }}</span>{% endif %}</p>
           </a>
         </li>
         {% endif %}

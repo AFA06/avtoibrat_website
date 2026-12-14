@@ -579,9 +579,10 @@ class User(AbstractUser):
 
     device_limit = models.PositiveSmallIntegerField(
         "Qurilmalar soni",
-        default=2,
+        null=True,
+        blank=True,
         validators=[MinValueValidator(1), MaxValueValidator(30)],
-        help_text="Talaba nechta qurilmadan (telefon, kompyuter) kira oladi. Odatda 2.",
+        help_text="Faqat shu talaba uchun alohida son. Bo‘sh bo‘lsa, o‘qituvchisiga berilgan son amal qiladi.",
     )
 
     group_language = models.CharField(
@@ -632,6 +633,25 @@ class User(AbstractUser):
     )
     study_start = models.DateField("Ta’lim boshlangan sana", null=True, blank=True)
     study_end = models.DateField("Ta’lim tugaydigan sana", null=True, blank=True)
+
+    def get_full_name(self):
+        """An admin who has not entered a name yet is shown by the role, not by the login."""
+        return super().get_full_name() or ("Bosh admin" if self.is_superuser else "")
+
+    @property
+    def teacher_device_limit(self):
+        """What the admin allowed each student of this student's teacher."""
+        teacher = self.group.teacher if self.group_id else None
+        access = getattr(teacher, "teacher_access", None)
+        return access.device_limit if access else DEFAULT_DEVICE_LIMIT
+
+    @property
+    def allowed_devices(self):
+        return self.device_limit or self.teacher_device_limit
+
+    @property
+    def role_label(self):
+        return "Bosh admin" if self.is_superuser else "O‘qituvchi" if self.is_staff else "Talaba"
 
     @property
     def display_name(self):
@@ -1362,7 +1382,7 @@ class TopicQuestionOrder(models.Model):
         constraints = [models.UniqueConstraint(fields=('topic', 'question'), name='unique_topic_question_order')]
 from .news_models import News, NotificationRead  # noqa: E402,F401
 from .exam_date_models import ExamDate  # noqa: E402,F401
-from .device_requests import DeviceLimitRequest  # noqa: E402,F401
+from .device_requests import DEFAULT_DEVICE_LIMIT, MAX_DEVICE_LIMIT, DeviceLimitRequest  # noqa: E402,F401
 
 
 class TeacherAccess(models.Model):
@@ -1372,6 +1392,9 @@ class TeacherAccess(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="teacher_access")
     permissions = models.JSONField(default=list, blank=True)
     scope = models.CharField(max_length=4, choices=SCOPE_CHOICES, default="own")
+    device_limit = models.PositiveSmallIntegerField(
+        "Har bir talabaga qurilmalar soni", default=DEFAULT_DEVICE_LIMIT,
+        validators=[MinValueValidator(1), MaxValueValidator(MAX_DEVICE_LIMIT)])
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
 

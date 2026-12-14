@@ -29,7 +29,7 @@
           <td class="tc-added">
             <a href="{% url 'students:list' %}?added_by={{ t.pk }}" title="Shu o‘qituvchi qo‘shgan talabalar"><b>{{ t.stats.added }}</b></a>
             {% if t.stats.added_month %}<span class="tc-delta">+{{ t.stats.added_month }} shu oy</span>{% endif %}
-            <small class="sd-muted d-block">{{ t.stats.active }} faol{% if t.approved_requests %} · <span title="Tasdiqlangan qurilma so‘rovlari"><i class="fas fa-mobile-alt"></i> {{ t.approved_requests }}</span>{% endif %}</small>
+            <small class="sd-muted d-block">{{ t.stats.active }} faol</small>
           </td>
           <td class="tc-usage">
             {% if t.stats.current %}
@@ -38,9 +38,8 @@
             {% else %}<span class="sd-muted">—</span>{% endif %}
           </td>
           <td><div class="tc-chips">{% for sec in t.sections %}<span class="tc-chip {% if not sec.on %}is-off{% elif sec.on < sec.of %}is-part{% endif %}" title="{{ sec.on }} / {{ sec.of }}"><i class="fas {{ sec.icon }}"></i>{{ sec.title }}</span>{% endfor %}</div>
-            <small class="sd-muted">{{ t.perm_count }} / {{ perm_total }} ruxsat · {% if t.scope_all %}barcha talabalar{% else %}faqat o‘z guruhlari{% endif %}</small></td>
-          <td>{% if t.is_blocked %}<span class="sd-status is-red">Bloklangan</span>{% else %}<span class="sd-status is-green">Faol</span>{% endif %}
-            {% if t.pending_requests %}<a class="d-block tc-req text-nowrap" href="{% url 'device_requests:list' %}"><i class="fas fa-mobile-alt"></i> {{ t.pending_requests }} so‘rov</a>{% endif %}</td>
+            <small class="sd-muted">{{ t.perm_count }} / {{ perm_total }} ruxsat · {% if t.scope_all %}barcha talabalar{% else %}faqat o‘z guruhlari{% endif %} · <span title="Har bir talabasi nechta qurilmadan kira oladi"><i class="fas fa-mobile-alt"></i> {{ t.student_devices }} ta qurilma</span></small></td>
+          <td>{% if t.is_blocked %}<span class="sd-status is-red">Bloklangan</span>{% else %}<span class="sd-status is-green">Faol</span>{% endif %}</td>
           <td class="sd-row-actions">
             <a class="sd-btn sd-btn--ghost tc-icon-btn" href="{% url 'teachers:activity' t.pk %}" title="Faoliyat va statistika" aria-label="Faoliyat va statistika"><i class="fas fa-chart-bar"></i></a>
             <a class="sd-btn sd-btn--ghost" href="{% url 'teachers:edit' t.pk %}">Tahrirlash</a>
