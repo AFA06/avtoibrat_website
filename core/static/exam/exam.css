@@ -99,6 +99,7 @@ body {
 
 /* The phone's second header row (exam-phone.css): on computers its controls stand directly in the header. */
 .exam-tools { display: contents; }
+.exam-header__time { display: contents; }
 .exam-phone-only.exam-phone-only { display: none; }
 
 .exam-counter {

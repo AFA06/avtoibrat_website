@@ -76,14 +76,16 @@
 }
 #exam button, #exam input { font-family: inherit; }
 
-/* ---------- Header, first row: save and pause | bilet and time | finish ---------- */
+/* ---------- Header, first row: logo, save, bilet and time, finish ---------- */
 #exam .exam-header {
   position: sticky; top: 0; z-index: 40; display: block;
   padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
   background: var(--exam-bg); border-bottom: 1px solid var(--exam-border); backdrop-filter: none;
 }
 #exam .exam-header__brand, #exam .exam-counter, #exam .exam-keyhint, #exam .exam-zoomable__key { display: none; }
-#exam .exam-header__actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; width: 100%; }
+#exam .exam-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; width: 100%; }
+#exam .exam-mobile-logo { order: 0; display: block; flex: 0 0 clamp(54px, 18vw, 88px); }
+#exam .exam-mobile-logo img { display: block; width: 100%; height: auto; }
 #exam .exam-header__actions > .exam-iconbtn {
   flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
   width: 44px; min-width: 0; height: 44px; padding: 0;
@@ -96,14 +98,21 @@
 /* The real exam offers full screen again only after the student has left it. */
 #exam .exam-header__actions > #fullscreenBtn { display: none; order: 2; font-size: 16px; }
 #exam.exam--real.exam--windowed .exam-header__actions > #fullscreenBtn { display: flex; }
-#exam .exam-header__actions > #finishBtn { order: 4; margin-left: auto; border-color: var(--phone-finish-edge); background: var(--phone-finish); }
-#exam #finishBtn .exam-iconbtn__label { display: none; }
-#exam .exam-header__actions > #finishBtn i { margin: 0; color: #fff; font-size: 23px; }
+#exam .exam-header__actions > #finishBtn {
+  order: 4; width: auto; gap: 5px; padding: 0 9px;
+  border-color: var(--phone-finish-edge); background: var(--phone-finish);
+  color: #fff; font-size: 13px; white-space: nowrap;
+}
+#exam #finishBtn .exam-iconbtn__label { font-weight: 800; }
+#exam .exam-header__actions > #finishBtn i { margin: 0; color: inherit; font-size: 17px; }
 #exam .exam-header__actions > .exam-savebtn.is-saved { border-color: var(--exam-current); background: var(--exam-current-fill); }
 #exam .exam-savebtn.is-saved i { color: var(--exam-current); }
 
+#exam .exam-header__time {
+  order: 3; display: flex; flex: 1 1 0; min-width: 82px;
+  flex-direction: column; align-items: center; justify-content: center;
+}
 #exam .exam-timer {
-  position: absolute; left: 50%; top: 22px; transform: translate(-50%, -50%);
   gap: 6px; min-width: 0; height: auto; padding: 0; border: 0; background: none;
   color: var(--exam-text); font-size: 18px; font-weight: 800; white-space: nowrap;
 }
@@ -111,11 +120,10 @@
 #exam .exam-timer .fa-hourglass-half { display: inline; color: var(--phone-timer); font-size: .85em; line-height: 1; }
 /* A bilet test: its name («Bilet 12») in the middle, the time under it. */
 #exam .exam-bilet.exam-bilet {
-  position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: block;
-  max-width: calc(100% - 200px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: var(--exam-text); font-size: 18px; font-weight: 800; line-height: 24px;
+  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--exam-text); font-size: 16px; font-weight: 800; line-height: 21px;
 }
-#exam .exam-bilet ~ .exam-timer { top: 34px; gap: 4px; color: var(--exam-text-dim); font-size: 14px; line-height: 19px; }
+#exam .exam-bilet ~ .exam-timer { gap: 4px; color: var(--exam-text-dim); font-size: 14px; line-height: 19px; }
 #exam .exam-timer.exam-timer--danger, #exam .exam-timer.exam-timer--danger .fa-hourglass-half { color: var(--phone-wrong-text); }
 
 /* ---------- Header, second row: language | night mode | automatic next question | text size ---------- */
@@ -142,17 +150,42 @@
 #exam .exam-textsize { order: 4; gap: 4px; }
 #exam .exam-textsize__value { display: none; }
 
-/* The real exam only offers the language, so everything fits in one row. */
-#exam.exam--real .exam-tools { order: 2; flex: 0 0 auto; }
-#exam.exam--real .exam-lang { height: 44px; }
-#exam.exam--real .exam-timer { position: static; order: 3; margin-inline: auto; transform: none; }
+/* The real exam can fit the language switch in the first row on wider phones. */
+@media (min-width: 560px) {
+  #exam.exam--real .exam-tools { order: 2; flex: 0 0 auto; }
+  #exam.exam--real .exam-lang { height: 44px; }
+}
+
+@media (max-width: 419px) {
+  #exam .exam-header { padding-inline: 10px; }
+  #exam .exam-header__actions { column-gap: 4px; }
+  #exam .exam-mobile-logo { flex-basis: clamp(52px, 16.5vw, 68px); }
+  #exam .exam-header__actions > .exam-iconbtn { width: 38px; }
+  #exam .exam-header__actions > #finishBtn {
+    flex-direction: column-reverse; gap: 1px; padding-inline: 7px; font-size: 12px; line-height: 1;
+  }
+  #exam .exam-header__time { min-width: 74px; }
+  #exam .exam-timer { gap: 4px; font-size: 16px; }
+}
 
 @media (max-width: 359px) {
+  #exam .exam-header__actions > #finishBtn { padding-inline: 5px; }
   #exam .exam-lang__btn { min-width: 32px; font-size: 13px; }
   #exam .exam-theme-toggle, #exam .exam-textsize__btn { width: 36px; }
   #exam .exam-autoadvance { gap: 4px; padding: 0 6px; }
-  #exam.exam--real .exam-timer { gap: 4px; font-size: 16px; }
 }
+
+/* When the side menu is visible, keep the extra fullscreen control with the timer. */
+#exam.exam--real.exam--windowed .exam-header__actions {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+}
+#exam.exam--real.exam--windowed .exam-mobile-logo { grid-area: 1 / 1; width: clamp(52px, 18vw, 88px); }
+#exam.exam--real.exam--windowed .exam-savebtn { grid-area: 1 / 2; }
+#exam.exam--real.exam--windowed #finishBtn { grid-area: 1 / 3 / 2 / 5; justify-self: end; }
+#exam.exam--real.exam--windowed .exam-tools { grid-area: 2 / 1 / 3 / 3; }
+#exam.exam--real.exam--windowed .exam-header__time { grid-area: 2 / 3; min-width: 0; }
+#exam.exam--real.exam--windowed #fullscreenBtn { grid-area: 2 / 4; justify-self: end; }
 
 /* ---------- Question numbers ---------- */
 #exam .exam-navigator { top: var(--exam-header-height, 65px); padding: 8px 0 4px; background: var(--exam-bg); border-bottom: 0; }

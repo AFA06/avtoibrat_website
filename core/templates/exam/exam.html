@@ -67,6 +67,10 @@
     </button>
     {% endif %}
     </div>
+    <div class="exam-mobile-logo exam-phone-only">
+      <img class="exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat" width="800" height="157">
+      <img class="exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat" width="800" height="157">
+    </div>
     <button type="button" class="exam-iconbtn exam-savebtn" id="saveBtn"
             title="{% trans 'Savolni saqlash' %} (S)" aria-pressed="false">
       <span class="exam-keyhint">S</span>
@@ -78,11 +82,13 @@
       <i class="fas fa-pause"></i>
     </button>
     {% endif %}
-    {% if bilet_name %}<div class="exam-bilet exam-phone-only" id="examBilet">{{ bilet_name|ticket }}</div>{% endif %}
-    <div class="exam-timer" id="examTimer">
-      <i class="fas fa-clock"></i>
-      <i class="fas fa-hourglass-half exam-phone-only" aria-hidden="true"></i>
-      <span id="examTimerValue">--:--</span>
+    <div class="exam-header__time">
+      {% if bilet_name %}<div class="exam-bilet exam-phone-only" id="examBilet">{{ bilet_name|ticket }}</div>{% endif %}
+      <div class="exam-timer" id="examTimer">
+        <i class="fas fa-clock"></i>
+        <i class="fas fa-hourglass-half exam-phone-only" aria-hidden="true"></i>
+        <span id="examTimerValue">--:--</span>
+      </div>
     </div>
     <button type="button" class="exam-iconbtn" id="fullscreenBtn" title="{% trans 'Toʻliq ekran' %}">
       <span class="exam-keyhint">L</span>
