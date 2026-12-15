@@ -467,9 +467,6 @@ html.sidebar-collapsed .left-sidebar .navbar-vertical .navbar-nav .menu-label.mt
   background: var(--ai-surface) !important;
   border-color: var(--ai-line);
 }
-[data-theme="light"] .left-sidebar .brand .logo .brand-mark__a { fill: var(--ai-ink); }
-[data-theme="light"] .left-sidebar .brand .logo .ai-brand-lockup__word { color: var(--ai-ink); }
-[data-theme="light"] .left-sidebar .brand .logo .ai-brand-lockup__word b { color: var(--ai-brand) !important; }
 [data-theme="light"] .left-sidebar .navbar-vertical .navbar-nav .menu-label { color: var(--ai-ink-3) !important; }
 html[data-theme="light"].sidebar-collapsed .left-sidebar .navbar-vertical .navbar-nav .menu-label {
   background: var(--ai-line) !important;

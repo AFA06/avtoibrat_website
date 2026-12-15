@@ -99,15 +99,8 @@
     width: calc(100% - var(--sidebar-collapsed-width));
   }
 
-  /* Brand: full logo becomes the small IB mark */
   html.sidebar-collapsed .left-sidebar .brand .logo {
-    display: block;
-    height: 60px;
-    background: url("../brand/icon.png") center / 36px no-repeat;
-  }
-
-  html.sidebar-collapsed .left-sidebar .brand .logo > span {
-    display: none;
+    width: 62px;
   }
 
 
@@ -150,6 +143,10 @@
 
 /* ---------- Tablet and phone: off-canvas drawer ---------- */
 
+.student-mobile-brand {
+  display: none;
+}
+
 @media (max-width: 991.98px) {
   .left-sidebar {
     top: 61px;
@@ -180,6 +177,13 @@
     flex-direction: row-reverse;
     justify-content: space-between;
     margin-left: 0;
+  }
+
+  .student-mobile-brand {
+    display: block;
+    flex: 0 1 148px;
+    min-width: 0;
+    align-self: center;
   }
 
   .topbar .navbar-custom .nav-link.nav-icon {
@@ -217,6 +221,48 @@
   }
 }
 
+@media (max-width: 767.98px) {
+  .topbar .navbar-custom {
+    padding-inline: 2px;
+  }
+
+  .navbar-custom .topbar-nav li:first-child,
+  .navbar-custom .topbar-nav li:last-child,
+  .topbar .navbar-custom .topbar-nav .nav-link,
+  .topbar .navbar-custom .ai-theme-toggle {
+    margin-inline: 0;
+  }
+
+  .topbar .navbar-custom .ai-theme-toggle,
+  .topbar .navbar-custom .user-menu-toggle {
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .topbar .navbar-custom .user-menu-toggle {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .topbar .user-menu-name,
+  .topbar .user-menu-chevron {
+    display: none;
+  }
+
+  .topbar .student-nav-language img {
+    margin-inline-end: 0 !important;
+  }
+
+  .student-nav-language__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .left-sidebar,
   .topbar .navbar-custom,
@@ -227,37 +273,11 @@
   }
 }
 
-/* Brand lockup (same as the public site): A-and-road mark + «AvtoIbrat» wordmark, white on the navy sidebar. */
-.left-sidebar .brand .logo .ai-brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.left-sidebar .brand .logo .ai-brand-lockup .brand-mark {
-  width: 44px;
-  height: auto;
-}
-
-.left-sidebar .brand .logo .ai-brand-lockup .brand-mark__a {
-  fill: #fff;
-}
-
-.ai-brand-lockup__word {
-  color: #fff;
-  font: italic 800 22px/1 "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  letter-spacing: -0.035em;
-}
-
-.left-sidebar .brand .logo .ai-brand-lockup__word b {
-  font-weight: 800;
-  color: #19d3c1 !important;
-}
-
 .left-sidebar .brand .logo {
   display: inline-flex;
   align-items: center;
   height: 100%;
+  width: 164px;
 }
 
 .left-sidebar .brand {
@@ -265,8 +285,4 @@
   align-items: center;
   justify-content: center;
   height: 64px;
-}
-
-html.sidebar-collapsed .left-sidebar .brand .logo {
-  width: 100%;
 }

@@ -9,6 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
 <link rel="stylesheet" href="{% static 'assets_dashboard/css/icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'dashboard/student-logo.css' %}">
 <link rel="stylesheet" href="{% static 'exam/exam.css' %}">
 <link rel="stylesheet" href="{% static 'exam/driving-animation.css' %}">
 <link rel="stylesheet" href="{% static 'exam/exam-phone.css' %}" media="(max-width: 640px)">
@@ -19,18 +20,18 @@
 <body id="exam" class="{% if practice %}exam--practice{% else %}exam--real{% if not answered_data %} exam--intro{% endif %}{% endif %}">
 
 <nav class="exam-panel-nav" aria-label="{% trans 'Menyu' %}">
-  <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}"><img class="exam-logo exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat"></a>
+  <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}">{% include "dashboard/_student_logo.html" %}</a>
   {% include "dashboard/_sidebar_nav.html" %}
 </nav>
 
 <header class="exam-header">
   <div class="exam-header__brand">
-    <img class="exam-logo exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat"><img class="exam-logo exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat">
+    {% include "dashboard/_student_logo.html" %}
   </div>
   <div class="exam-header__actions">
     <div class="exam-counter" id="examCounter">{% trans "Savol" %} 1 / 1</div>
     {# On phones this is the second row of the header (exam-phone.css); on computers the wrapper does not exist for the layout. #}
-    <div class="exam-tools" id="examTools">
+    <div class="exam-tools">
     {% if practice %}
     <label class="exam-autoadvance" id="autoAdvanceToggle"
            title="{% trans 'Yoqilgan boʻlsa, javob tanlangach keyingi savolga avtomatik oʻtiladi.' %}">
@@ -68,14 +69,8 @@
     {% endif %}
     </div>
     <div class="exam-mobile-logo exam-phone-only">
-      <img class="exam-logo--dark" src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat" width="800" height="157">
-      <img class="exam-logo--light" src="{% static 'brand/logo.png' %}" alt="AvtoIbrat" width="800" height="157">
+      {% include "dashboard/_student_logo.html" %}
     </div>
-    <button type="button" class="exam-iconbtn exam-savebtn" id="saveBtn"
-            title="{% trans 'Savolni saqlash' %} (S)" aria-pressed="false">
-      <span class="exam-keyhint">S</span>
-      <i class="far fa-bookmark"></i>
-    </button>
     {% if session.can_pause %}
     <button type="button" class="exam-iconbtn exam-pausebtn" id="pauseBtn" title="{% trans 'Pauza' %} (P)">
       <span class="exam-keyhint">P</span>
@@ -115,22 +110,26 @@
 </div>
 
 <main class="exam-main">
-{% if practice %}
   <section class="exam-main__column">
-    <div class="exam-textsize" role="group" aria-label="{% trans 'Matn oʻlchami' %}">
-      <button type="button" class="exam-textsize__btn" id="textDownBtn"
-              aria-label="{% trans 'Matnni kichraytirish' %}" title="{% trans 'Matnni kichraytirish' %}">A&minus;</button>
-      <span class="exam-textsize__value" id="textScaleValue" aria-live="polite">100%</span>
-      <button type="button" class="exam-textsize__btn" id="textUpBtn"
-              aria-label="{% trans 'Matnni kattalashtirish' %}" title="{% trans 'Matnni kattalashtirish' %}">A+</button>
+    <div class="exam-question-tools">
+      {% if practice %}
+      <div class="exam-textsize" role="group" aria-label="{% trans 'Matn oʻlchami' %}">
+        <button type="button" class="exam-textsize__btn" id="textDownBtn"
+                aria-label="{% trans 'Matnni kichraytirish' %}" title="{% trans 'Matnni kichraytirish' %}">A&minus;</button>
+        <span class="exam-textsize__value" id="textScaleValue" aria-live="polite">100%</span>
+        <button type="button" class="exam-textsize__btn" id="textUpBtn"
+                aria-label="{% trans 'Matnni kattalashtirish' %}" title="{% trans 'Matnni kattalashtirish' %}">A+</button>
+      </div>
+      {% endif %}
+      <button type="button" class="exam-iconbtn exam-savebtn" id="saveBtn"
+              aria-label="{% trans 'Savolni saqlash' %}" title="{% trans 'Savolni saqlash' %} (S)" aria-pressed="false">
+        <span class="exam-keyhint" aria-hidden="true">S</span>
+        <i class="far fa-bookmark" aria-hidden="true"></i>
+      </button>
     </div>
     <div class="exam-main__options" id="examOptions"></div>
   </section>
   <div class="exam-main__image" id="examImageBox"></div>
-{% else %}
-  <div class="exam-main__options" id="examOptions"></div>
-  <div class="exam-main__image" id="examImageBox"></div>
-{% endif %}
 </main>
 
 <nav class="exam-navigator{% if not practice and questions_data|length == 50 %} exam-navigator--two-rows{% endif %}">

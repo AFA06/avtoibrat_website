@@ -39,9 +39,9 @@ body {
   text-align: center;
 }
 
-.result-card__brand img {
-  height: 40px;
-  margin-bottom: 20px;
+.result-card__brand .student-logo {
+  width: 148px;
+  margin: 0 auto 20px;
 }
 
 .result-title {
@@ -302,7 +302,7 @@ body {
 @media (max-width: 640px) {
   .result-page { padding: 12px 10px; align-items: flex-start; }
   .result-card { display: flex; flex-direction: column; padding: 16px 12px; }
-  .result-card__brand img { height: 32px; margin-bottom: 12px; }
+  .result-card__brand .student-logo { margin-bottom: 12px; }
   .result-heading { margin-bottom: 14px; }
   .result-gauge { margin-bottom: 14px; }
 

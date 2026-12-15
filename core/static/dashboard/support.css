@@ -43,19 +43,8 @@
   background: var(--ai-surface);
 }
 
-.support-panel__brand img {
-  width: 132px;
-  max-width: 100%;
-  height: auto;
-}
-
-.support-panel__logo--dark,
-[data-theme="dark"] .support-panel__logo--light {
-  display: none;
-}
-
-[data-theme="dark"] .support-panel__logo--dark {
-  display: block;
+.support-panel__brand .student-logo {
+  width: 148px;
 }
 
 .support-panel h2 {

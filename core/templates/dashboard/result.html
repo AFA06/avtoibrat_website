@@ -9,6 +9,7 @@
     <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
     <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
     <link href="{% static 'dashboard/result.css' %}" rel="stylesheet" type="text/css" />
+    <link href="{% static 'dashboard/student-logo.css' %}" rel="stylesheet">
     <link href="{% static 'brand/brand.css' %}" rel="stylesheet" type="text/css" />
     {% if real_result %}<link href="{% static 'dashboard/real-result.css' %}" rel="stylesheet" type="text/css" />{% endif %}
     {% if mistakes %}<link href="{% static 'dashboard/review.css' %}" rel="stylesheet" type="text/css" />{% endif %}
@@ -19,7 +20,7 @@
 <main class="result-page{% if real_result %} result-page--real{% endif %}{% if review_open and mistakes %} result-page--review{% endif %}"{% if real_result %} data-intro="1"{% endif %}>
   <div class="result-card">
     <div class="result-card__brand">
-      <img src="{% static 'brand/logo-white.png' %}" alt="AvtoIbrat">
+      {% include "dashboard/_student_logo.html" %}
     </div>
 
     {% if not has_session %}

@@ -452,7 +452,7 @@
     const FLICK_DISTANCE = 20; // px that are enough for a quick flick
     const FLICK_SPEED = 0.35; // px per ms
     const sliding = [els.questionBar, document.querySelector(".exam-main")];
-    const ignored = ".exam-header, .exam-navigator, .exam-panel-nav, .exam-modal, .exam-pause, .exam-lightbox, input";
+    const ignored = ".exam-header, .exam-question-tools, .exam-navigator, .exam-panel-nav, .exam-modal, .exam-pause, .exam-lightbox, input";
     let swipe = null;
     let blockClicksUntil = 0;
 
@@ -1111,19 +1111,7 @@
     paint();
   }
 
-  // The text size buttons stand above the answers on computers and in the header's second row on phones.
-  function placeTextSize() {
-    const textSize = document.querySelector(".exam-textsize");
-    if (!textSize) return;
-    const column = textSize.parentElement;
-    const tools = document.getElementById("examTools");
-    const place = () => { if (phone.matches) tools.append(textSize); else column.prepend(textSize); };
-    place();
-    phone.addEventListener?.("change", place);
-  }
-
   setupLanguage();
-  placeTextSize();
   setupTextSize();
   setupAutoAdvance();
   setupStickyNumbers();

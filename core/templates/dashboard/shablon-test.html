@@ -21,6 +21,7 @@
          <link href="{% static 'assets_dashboard/css/app.min.css' %}" rel="stylesheet" type="text/css" />
          <link href="{% static 'dashboard/user-menu.css' %}" rel="stylesheet" type="text/css" />
      <link href="{% static 'dashboard/sidebar.css' %}" rel="stylesheet" type="text/css" />
+     <link href="{% static 'dashboard/student-logo.css' %}" rel="stylesheet">
      <link href="{% static 'dashboard/practice-list.css' %}" rel="stylesheet" type="text/css" />
      <link href="{% static 'dashboard/assigned.css' %}" rel="stylesheet" type="text/css" />
      <script src="{% static 'dashboard/examlaunch.js' %}"></script>
@@ -38,10 +39,7 @@
             <!-- LOGO -->
             <div class="brand">
                 <a href="{% url 'home' %}" class="logo">
-                    <span class="ai-brand-lockup">
-                        {% include "brand/_mark.html" %}
-                        <span class="ai-brand-lockup__word">Avto<b>Ibrat</b></span>
-                    </span>
+                    {% include "dashboard/_student_logo.html" %}
                 </a>
             </div>
             <!-- Tab panes -->
@@ -69,7 +67,7 @@
 
                             {% get_current_language as LANGUAGE_CODE %}
 
-                            <a class="nav-link dropdown-toggle arrow-none nav-icon"
+                            <a class="nav-link dropdown-toggle arrow-none nav-icon student-nav-language"
                                data-bs-toggle="dropdown"
                                href="#"
                                role="button">
@@ -77,15 +75,15 @@
                                 {% if LANGUAGE_CODE == 'uz-kr' %}
                                     <img src="{% static 'assets_dashboard/images/flags/uz_bayroq.png' %}"
                                          class="thumb-xxs rounded me-1">
-                                    Ўзбек
+                                    <span class="student-nav-language__label">Ўзбек</span>
                                 {% elif LANGUAGE_CODE == 'ru' %}
                                     <img src="{% static 'assets_dashboard/images/flags/rus_bayroq.png' %}"
                                          class="thumb-xxs rounded me-1">
-                                    Рус
+                                    <span class="student-nav-language__label">Рус</span>
                                 {% else %}
                                     <img src="{% static 'assets_dashboard/images/flags/uz_bayroq.png' %}"
                                          class="thumb-xxs rounded me-1">
-                                    O‘zbek
+                                    <span class="student-nav-language__label">O‘zbek</span>
                                 {% endif %}
                             </a>
 
@@ -115,6 +113,10 @@
 
                     {% include "dashboard/_user_menu.html" %}
                 </ul><!--end topbar-nav-->
+
+                <a class="student-mobile-brand" href="{% url 'dashboard' %}">
+                    {% include "dashboard/_student_logo.html" %}
+                </a>
 
                 <ul class="list-unstyled topbar-nav mb-0">
                     <li>

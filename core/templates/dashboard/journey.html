@@ -137,7 +137,7 @@
       <article class="jr-cert" id="jr-cert">
         <div class="jr-cert__frame">
           <header class="jr-cert__head">
-            <img src="{% static 'brand/logo.png' %}" alt="AvtoIbrat" class="jr-cert__logo">
+            <div class="jr-cert__logo">{% include "dashboard/_student_logo.html" %}</div>
             <span class="jr-cert__no">№ {{ final.certificate_no }}</span>
           </header>
           <p class="jr-cert__kicker">{% trans "AvtoIbrat avtomaktabi" %}</p>

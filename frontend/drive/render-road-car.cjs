@@ -10,6 +10,7 @@ const [bundle, out, side = '1'] = process.argv.slice(2), stat = path.resolve(__d
     const name = new URL(r.request().url()).pathname.slice(1);
     if (name === '') return r.fulfill({contentType: 'text/html', body: '<!doctype html><body style="margin:0"><script type="module" src="/render.js"></script>'});
     if (name === 'render.js') return r.fulfill({contentType: 'text/javascript', body: fs.readFileSync(bundle)});
+    if (name === 'student-logo.jpg') return r.fulfill({path: path.resolve(stat, '../../dashboard/student-logo.jpg')});
     return r.fulfill({body: fs.readFileSync(path.join(stat, name))});
   });
   await page.goto('http://still.local/'); await page.waitForFunction(() => window.renderRoadCar);

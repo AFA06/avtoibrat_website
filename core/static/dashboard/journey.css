@@ -392,7 +392,7 @@
     repeating-radial-gradient(circle at 100% 100%, transparent 0 9px, rgba(0, 187, 168, 0.06) 9px 10px);
 }
 .jr-cert__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-.jr-cert__logo { height: 28px; width: auto; }
+.jr-cert__logo { width: 100px; }
 .jr-cert__no { font: 600 12px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #008f81; letter-spacing: 0.06em; }
 .jr-cert__kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #009a8a; }
 .jr-cert__title { margin: 6px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3.4vw, 32px); font-weight: 700; letter-spacing: -0.01em; color: #152c2a; }

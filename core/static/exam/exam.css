@@ -54,7 +54,7 @@ body {
   border-right: 1px solid var(--exam-border);
 }
 .exam-panel-nav__brand { display: block; padding: 4px 16px 20px; }
-.exam-panel-nav__brand img { width: 142px; height: auto; }
+.exam-panel-nav__brand .student-logo { width: 152px; }
 .exam-panel-nav ul { list-style: none; margin: 0; padding: 0; }
 .exam-panel-nav .menu-label { margin: 18px 12px 8px; color: var(--exam-text-dim); font-size: 12px; }
 .exam-panel-nav .menu-label br,
@@ -86,9 +86,8 @@ body {
   border-bottom: 1px solid var(--exam-border);
 }
 
-.exam-header__brand img {
-  height: 40px;
-  display: block;
+.exam-header__brand {
+  flex: 0 0 148px;
 }
 
 .exam-header__actions {
@@ -286,9 +285,16 @@ body {
   justify-content: center;
 }
 
-.exam-main__options {
+.exam-main__column {
   flex: 0 1 40%;
+  min-height: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exam-main__options {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -347,7 +353,7 @@ body {
   position: relative;
   width: min(66%, 460px);
   aspect-ratio: 514 / 173;
-  background: url("../dashboard/road-car/gentra-body.webp") center / contain no-repeat;
+  background: url("../dashboard/road-car/gentra-body.webp?v=student-logo") center / contain no-repeat;
   filter: drop-shadow(0 9px 10px rgb(0 0 0 / 30%));
 }
 
@@ -697,15 +703,6 @@ body {
   padding: 20px 20px 14px;
 }
 
-.exam--practice .exam-main__column {
-  flex: 0 1 40%;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
 .exam--practice .exam-main__options {
   flex: 1 1 auto;
   min-height: 0;
@@ -741,13 +738,24 @@ body {
   color: #ff8a7a;
 }
 
-/* Text size controls */
+/* Question controls */
 
-.exam-textsize {
+.exam-question-tools {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.exam-textsize {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exam-savebtn {
+  height: 40px;
+  justify-content: center;
 }
 
 .exam-textsize__btn {
@@ -873,9 +881,8 @@ body {
     padding: 18px 12px 14px;
   }
 
-  .exam--practice .exam-main__column {
+  .exam-main__column {
     flex: 0 0 auto;
-    max-width: none;
   }
 
   .exam--practice .exam-main__options {
@@ -1261,8 +1268,6 @@ img {
 .exam-confirm #answerCancelBtn:hover { background: #a93226; }
 
 /* ---------- Light theme (practice tests): follows the panel's toggle via theme-sync.js ---------- */
-.exam-logo--light { display: none !important; }
-
 [data-theme="light"] .exam--practice {
   --exam-bg: #f3f6fa;
   --exam-panel: #ffffff;
@@ -1278,8 +1283,6 @@ img {
   --exam-hover: #eef2f8;
   --exam-key-text: #2f5fd6;
 }
-[data-theme="light"] .exam--practice .exam-logo--dark { display: none !important; }
-[data-theme="light"] .exam--practice .exam-logo--light { display: block !important; }
 [data-theme="light"] .exam--practice .exam-navcell { box-shadow: none; }
 [data-theme="light"] .exam--practice .exam-timer.exam-timer--danger,
 [data-theme="light"] .exam--practice .exam-iconbtn--danger i { color: #c0392b; }

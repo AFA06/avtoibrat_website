@@ -22,7 +22,7 @@ async function stage() {
   const center = box.getCenter(new THREE.Vector3());
   car.position.sub(new THREE.Vector3(center.x, box.min.y, center.z));
   car.updateMatrixWorld(true);
-  // AvtoIbrat livery on the doors, placed exactly as in the homepage film / render-stills.js.
+  // Place the student-panel logo on the Gentra doors.
   const shell = car.getObjectByName('Coachwork') || car, v = new THREE.Vector3(), pts = [];
   shell.traverse(m => { if (!m.isMesh) return; const p = m.geometry.attributes.position;
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); pts.push(v.x, v.y, v.z); } });
@@ -30,9 +30,21 @@ async function stage() {
   for (let i = 0; i < pts.length; i += 3) { y0 = Math.min(y0, pts[i+1]); y1 = Math.max(y1, pts[i+1]); z0 = Math.min(z0, pts[i+2]); z1 = Math.max(z1, pts[i+2]); }
   const H = y1 - y0, cz = (z0 + z1) / 2; let mx = 0;
   for (let i = 0; i < pts.length; i += 3) { const y = pts[i+1]; if (y > y0 + H*.3 && y < y0 + H*.55 && Math.abs(pts[i+2] - cz) < .6) mx = Math.max(mx, Math.abs(pts[i])); }
-  const tex = await new THREE.TextureLoader().loadAsync('/decal.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const logo = await new THREE.ImageLoader().loadAsync('/student-logo.jpg');
+  const decal = document.createElement('canvas');
+  decal.width = 652;
+  decal.height = 212;
+  const ctx = decal.getContext('2d');
+  ctx.beginPath();
+  ctx.roundRect(0, 0, decal.width, decal.height, 16);
+  ctx.clip();
+  ctx.drawImage(logo, 186, 395, decal.width, decal.height, 0, 0, decal.width, decal.height);
+  const tex = new THREE.CanvasTexture(decal);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  const doorWidth = 1.6;
   for (const sd of [-1, 1]) {
-    const d = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .4), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false}));
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(doorWidth, doorWidth * decal.height / decal.width), new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false}));
     d.position.set(sd * (mx + .012), y0 + H*.42, cz - .1); d.rotation.y = sd * Math.PI / 2; d.renderOrder = 3; car.add(d);
   }
   const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(6, 9, 2); scene.add(sun);
