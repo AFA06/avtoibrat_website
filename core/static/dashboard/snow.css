@@ -1,5 +1,6 @@
 /* Visible, click-through snowfall on the student dashboard only. */
 :root { --ds-snow-rgb: 0, 119, 107; }
+[data-theme="light"] { --ds-snow-rgb: 98, 119, 153; }
 [data-theme="dark"] { --ds-snow-rgb: 235, 250, 252; }
 .page-content-tab > .container-fluid:has(> .ds-snow) { position: relative; isolation: isolate; }
 .ds-snow { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }

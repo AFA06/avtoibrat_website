@@ -253,6 +253,19 @@
 .ds-journey__seg--winter { --tone: #7fd8ec; }
 .ds-journey__seg--final { --tone: #f26b1d; }
 .ds-journey__go { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: #0f232d; background: #fff; }
+[data-theme="light"] .ds-journey {
+  color: var(--ai-ink); background: var(--ai-surface);
+  border: 1px solid var(--ai-line); box-shadow: var(--ai-shadow-sm);
+}
+[data-theme="light"] .ds-journey:hover { border-color: var(--ai-brand); }
+[data-theme="light"] .ds-journey__ring b,
+[data-theme="light"] .ds-journey__main strong { color: var(--ai-ink); }
+[data-theme="light"] .ds-journey__main > small { color: var(--ai-ink-2); }
+[data-theme="light"] .ds-journey__ring circle { stroke: var(--ai-line); }
+[data-theme="light"] .ds-journey__ring circle.is-value { stroke: var(--ai-brand); filter: none; }
+[data-theme="light"] .ds-journey__seg { background: linear-gradient(90deg, var(--tone) var(--p), var(--ai-line) var(--p)); }
+[data-theme="light"] .ds-journey__go { color: var(--ai-brand-600); background: var(--ai-brand-50); }
+[data-theme="light"] .ds-btn { background: var(--ai-brand); }
 @media (max-width: 575.98px) {
   .ds-journey { flex-wrap: wrap; gap: 14px; padding: 14px 16px; }
   .ds-journey__go { width: 100%; justify-content: center; }

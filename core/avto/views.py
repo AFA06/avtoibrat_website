@@ -41,7 +41,7 @@ from . import lockout
 from .public_site import CATEGORIES, CONTACT_TOPICS, handle_consult_form, handle_contact_form
 from .road_signs import ordered_categories, sorted_signs
 from . import instagram, journey, legal, review, topic_tests
-from .marathon import MINUTES_PER_QUESTION
+from .marathon import MINUTES_PER_QUESTION, SOURCE as MARATHON_SOURCE
 from .middleware import ADMIN_ACTIVITY_KEY, ADMIN_IDLE_SECONDS
 from .news_views import unseen_carousel_posts
 
@@ -947,7 +947,9 @@ def _clear_progress(user, topic_only=False, **filters):
     The tests are only marked as cleared, never deleted: points, the ranking, the dashboard, the road and the
     teacher's monitoring still count them. A real exam that is still running is left alone.
     """
-    real_exam.close_expired([user.pk])
+    User.objects.select_for_update().get(pk=user.pk)
+    if filters.get("source") != MARATHON_SOURCE:
+        real_exam.close_expired([user.pk])
     sessions = TestSession.objects.filter(user=user, cleared_at__isnull=True, **filters).exclude(
         test_kind="real", finished_at__isnull=True)
     if not topic_only and not sessions.exists():
@@ -975,6 +977,16 @@ def clear_real_statistics(request):
     """Empty the student's list of real exams only; practice tests stay."""
     _clear_progress(request.user, test_kind="real")
     return JsonResponse({"success": True})
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def clear_marathon_statistics(request, size=None):
+    _clear_progress(request.user, source=MARATHON_SOURCE)
+    if size is not None:
+        return redirect("marathon_sections", size=size)
+    return redirect("marathon")
 
 
 @login_required

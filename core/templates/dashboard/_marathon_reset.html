@@ -1,0 +1,21 @@
+{% load i18n static %}
+<button type="button" class="mr-btn mr-btn--ghost mr-reset" id="mr-reset-open" aria-haspopup="dialog">
+  <i class="ti ti-trash" aria-hidden="true"></i> {% trans "Statistikani tozalash" %}
+</button>
+
+<dialog class="mr-reset-dialog" id="mr-reset-dialog" aria-labelledby="mr-reset-title" aria-describedby="mr-reset-description">
+  {% if size %}
+  <form method="post" action="{% url 'clear_marathon_statistics' size %}">
+  {% else %}
+  <form method="post" action="{% url 'clear_marathon_statistics' %}">
+  {% endif %}
+    {% csrf_token %}
+    <h2 id="mr-reset-title">{% trans "Statistikani tozalaysizmi?" %}</h2>
+    <p id="mr-reset-description">{% trans "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi." %}</p>
+    <div class="mr-reset-dialog__actions">
+      <button type="submit" class="mr-btn mr-btn--ghost" formmethod="dialog" autofocus>{% trans "Bekor qilish" %}</button>
+      <button type="submit" class="mr-btn mr-btn--danger">{% trans "Tozalash" %}</button>
+    </div>
+  </form>
+</dialog>
+<script src="{% static 'dashboard/marathon-reset.js' %}" defer></script>

@@ -1,4 +1,4 @@
-/* Student dashboard → «Imtihongacha» countdown. Always a dark card (navy) so the fire reads in light and dark mode.
+/* Student dashboard → «Imtihongacha» countdown.
    Heat levels: ember (>30 days) · flame (8–30) · blaze (2–7) · inferno (tomorrow / today). */
 .xc {
   --xc-heat: .35; --xc-glow: rgba(242, 107, 29, .28);
@@ -74,7 +74,32 @@
 }
 .xc-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(242, 107, 29, 1); }
 
-/* The panel's generic dark-mode text rules must not dim this always-dark card. */
+/* Light mode uses the same white surfaces as the dashboard. */
+[data-theme="light"] .xc {
+  color: var(--ai-ink); background: var(--ai-surface); border: 1px solid var(--ai-line); box-shadow: var(--ai-shadow-sm);
+}
+[data-theme="light"] .xc-fire,
+[data-theme="light"] .xc-glow { display: none; }
+[data-theme="light"] .xc-days {
+  background-image: none; color: var(--brand-carrot-ink); filter: none;
+}
+[data-theme="light"] .xc-kicker,
+[data-theme="light"] .xc-cell span,
+[data-theme="light"] .xc-msg,
+[data-theme="light"] .xc-plan__text span { color: var(--ai-ink-2); }
+[data-theme="light"] .xc-badge,
+[data-theme="light"] .xc-unit,
+[data-theme="light"] .xc-sep { color: var(--brand-carrot-ink); }
+[data-theme="light"] .xc-title,
+[data-theme="light"] .xc-cell b,
+[data-theme="light"] .xc-ready b,
+[data-theme="light"] .xc-plan__text b { color: var(--ai-ink); }
+[data-theme="light"] .xc-cell,
+[data-theme="light"] .xc-plan { background: var(--ai-neutral); box-shadow: inset 0 0 0 1px var(--ai-line); }
+[data-theme="light"] .xc-ready__track { stroke: var(--ai-line); }
+[data-theme="light"] .xc-ready__bar { stroke: var(--ai-brand); }
+
+/* Keep the countdown text bright against the dark card. */
 [data-theme="dark"] .xc .xc-days { color: transparent !important; }
 [data-theme="dark"] .xc .xc-title,
 [data-theme="dark"] .xc .xc-cell b,

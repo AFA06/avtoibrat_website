@@ -28,6 +28,20 @@
 .mr-back i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--mr-brand-soft); color: var(--mr-brand); font-size: 20px; }
 .mr-back:hover { border-color: var(--mr-brand); color: var(--mr-brand) !important; transform: translateX(-2px); }
 
+.mr-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.mr-actions .mr-back { margin-bottom: 0; }
+.mr-reset { margin-inline-start: auto; }
+.mr-reset-dialog {
+  width: min(420px, calc(100% - 32px)); padding: 24px;
+  color: var(--mr-ink); background: var(--mr-surface);
+  border: 1px solid var(--mr-line); border-radius: 16px; box-shadow: var(--ai-shadow-lg);
+}
+.mr-reset-dialog::backdrop { background: rgb(15 23 42 / .52); }
+.mr-reset-dialog h2 { margin: 0 0 8px; font-size: 20px; font-weight: 750; }
+.mr-reset-dialog p { margin: 0 0 20px; color: var(--mr-muted); }
+.mr-reset-dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.mr-btn.mr-btn--danger { background: #b42335; border-color: #b42335; }
+
 /* ---------- Resume banner ---------- */
 .mr-resume { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; padding: 18px 22px; border: 1px solid var(--mr-line); border-radius: 16px; background: linear-gradient(135deg, var(--mr-brand-soft), var(--mr-surface) 70%); }
 .mr-resume > div { flex: 1 1 280px; }
@@ -118,6 +132,7 @@ a.mr-size:hover .mr-size__go, form.mr-size:hover .mr-size__go { color: var(--mr-
 @media (prefers-reduced-motion: reduce) { .mr-ball, .mr-jar__sparkle path { animation: none; } }
 
 @media (max-width: 575px) {
+  .mr-actions .mr-btn, .mr-actions .mr-back { width: 100%; justify-content: center; }
   .mr-hero { padding: 18px; }
   .mr-hero h1 { font-size: 22px; }
   .mr-kpis { width: 100%; }

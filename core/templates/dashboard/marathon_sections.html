@@ -8,7 +8,10 @@
 
 {% block content %}
 <div class="mr">
-  <a class="mr-back" href="{% url 'marathon' %}"><i class="ti ti-arrow-left"></i> {% trans "Bo‘lim hajmini o‘zgartirish" %}</a>
+  <div class="mr-actions">
+    <a class="mr-back" href="{% url 'marathon' %}"><i class="ti ti-arrow-left" aria-hidden="true"></i> {% trans "Bo‘lim hajmini o‘zgartirish" %}</a>
+    {% include "dashboard/_marathon_reset.html" %}
+  </div>
 
   <header class="mr-hero">
     <span class="mr-hero__icon"><i class="ti ti-flag"></i></span>

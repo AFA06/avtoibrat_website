@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import override
 
 from . import journey, leaderboard, marathon, numeric_views, real_exam, topic_tests
 from .models import TestCategory, TestSession, UserAnswer
@@ -83,6 +84,35 @@ class ClearStatisticsTests(MonitoringFixture):
         TestSession.objects.filter(pk=running.pk).update(finished_at=timezone.now() + timedelta(seconds=1))
         self.assertEqual(len(real_exam.history(self.ali)), 1)
 
+    def test_marathon_reset_only_clears_the_students_marathon_progress(self):
+        active = self.solve(self.ali, [False], finish=False)
+        completed = self.solve(self.ali, [True])
+        other = self.solve(self.vali, [True])
+        TestSession.objects.filter(pk__in=(active.pk, completed.pk, other.pk)).update(
+            source=marathon.SOURCE, marathon_size=50, marathon_section=1,
+        )
+        bilet = self.solve(self.ali, [True])
+        real = self.solve(self.ali, [True], kind="real")
+        points, stats = self.row(), _student_stats(self.ali)
+        url = reverse("clear_marathon_statistics", args=[50])
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertIsNotNone(marathon.active_session(self.ali))
+        self.assertTrue(marathon.answer_states(self.ali))
+
+        self.assertRedirects(self.client.post(url), reverse("marathon_sections", args=[50]), fetch_redirect_response=False)
+        self.assertRedirects(self.client.post(reverse("clear_marathon_statistics")), reverse("marathon"))
+        for run in (active, completed):
+            run.refresh_from_db()
+            self.assertIsNotNone(run.cleared_at)
+        for run in (bilet, real, other):
+            run.refresh_from_db()
+            self.assertIsNone(run.cleared_at)
+        self.assertEqual(self.ali.statistics_resets.get().tests, 2)
+        self.assertEqual(marathon.answer_states(self.ali), {})
+        self.assertIsNone(marathon.active_session(self.ali))
+        self.assertEqual(self.row(), points)
+        self.assertEqual(_student_stats(self.ali), stats)
+
     def test_clearing_touches_only_the_signed_in_student(self):
         other = self.solve(self.vali, [True])
         self.solve(self.ali, [True])
@@ -93,7 +123,8 @@ class ClearStatisticsTests(MonitoringFixture):
 
     def test_the_clear_button_has_one_handler_and_says_what_is_kept(self):
         for lang, text in (("uz", "Ballaringiz"), ("ru", "Ваши баллы")):
-            page = self.client.get(f"/{lang}/" + reverse("shablon_test").split("/", 2)[2])
-            html = page.content.decode()
-            self.assertEqual(html.count('querySelector(".clear-btn")'), 1)
-            self.assertIn(text, html)
+            with override(lang):
+                page = self.client.get(reverse("shablon_test"))
+                html = page.content.decode()
+                self.assertEqual(html.count('querySelector(".clear-btn")'), 1)
+                self.assertIn(text, html)

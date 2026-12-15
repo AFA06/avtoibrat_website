@@ -5108,3 +5108,7 @@ msgstr "Не удалось загрузить изображение"
 #: templates/exam/exam.html
 msgid "Rasmni kattalashtirish"
 msgstr "Увеличить изображение"
+
+#: templates/dashboard/_marathon_reset.html
+msgid "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi."
+msgstr "Прогресс всех разделов марафона, список ошибок и текущие попытки будут сброшены. Ваши баллы, место в рейтинге и результаты других тестов сохранятся."

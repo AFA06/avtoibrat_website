@@ -5118,3 +5118,7 @@ msgstr "Расм юкланмади"
 #: templates/exam/exam.html
 msgid "Rasmni kattalashtirish"
 msgstr "Расмни катталаштириш"
+
+#: templates/dashboard/_marathon_reset.html
+msgid "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi."
+msgstr "Барча Марафон бўлимларидаги натижалар, хатолар ва давом этаётган уринишлар нолдан бошланади. Балларингиз, рейтингдаги ўрнингиз ва бошқа тестлар натижалари сақланади."
