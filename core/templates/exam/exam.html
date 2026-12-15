@@ -48,6 +48,9 @@
       <button type="button" class="exam-lang__btn" data-lang="{{ code }}" aria-pressed="false"
         {% language code %}
         {% if bilet_name %}data-bilet="{{ bilet_name|ticket }}"{% endif %}
+        data-image-loading="{% trans 'Rasm yuklanmoqda…' %}"
+        data-image-error="{% trans 'Rasm yuklanmadi' %}"
+        data-image-zoom="{% trans 'Rasmni kattalashtirish' %}"
         data-finish-label="{% trans 'Yakunlash' %}"
         data-finish-title="{% trans 'Testni yakunlaysizmi?' %}"
         data-finish-hint="{% trans 'Yakunlagandan soʻng savollarga qayta javob berib boʻlmaydi.' %}"
@@ -205,7 +208,6 @@
     explanationTitle: "{% trans 'Ustoz tushuntirishi' %}",
     defaultLanguage: "{{ default_language }}",
     explanationUrl: "{% url 'question_explanation' 0 %}",
-    logoUrl: "{% static 'brand/logo-white.png' %}",
     practice: {{ practice|yesno:"true,false" }},
     passingCorrect: {{ passing_correct|default:0|unlocalize }},
     pauseUrl: {% if session.can_pause %}"{% url 'pause_test' session.id %}"{% else %}null{% endif %},

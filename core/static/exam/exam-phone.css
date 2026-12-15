@@ -177,9 +177,8 @@
 #exam .exam-qnum { display: none; } /* the number row right above already shows it */
 #exam .exam-main { gap: 16px; padding: 2px 14px calc(24px + env(safe-area-inset-bottom)); }
 #exam .exam-main__image { order: -1; padding: 0 6px; }
-#exam .exam-main__image img { width: auto; max-width: 100%; max-height: 34vh; border: 0; border-radius: 18px; }
-#exam .exam-zoomable { justify-content: center; border-radius: 18px; }
-#exam .exam-noimage { width: auto; height: 24vh; max-width: 100%; border: 1.5px solid var(--exam-border); border-radius: 18px; }
+#exam .exam-picture { max-height: 34vh; border-radius: 18px; }
+#exam .exam-noimage { max-height: 24vh; }
 
 /* ---------- Answers ---------- */
 #exam .exam-main__options { gap: 9px; padding: 0; overflow: visible; }

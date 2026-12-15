@@ -5106,3 +5106,15 @@ msgstr "Авто"
 #: templates/dashboard/shablon-test.html
 msgid "Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?"
 msgstr "Тестлар саҳифалари нолдан бошланади. Балларингиз, рейтингдаги ўрнингиз ва умумий натижаларингиз сақланиб қолади. Давом этасизми?"
+
+#: templates/exam/exam.html
+msgid "Rasm yuklanmoqda…"
+msgstr "Расм юкланмоқда…"
+
+#: templates/exam/exam.html
+msgid "Rasm yuklanmadi"
+msgstr "Расм юкланмади"
+
+#: templates/exam/exam.html
+msgid "Rasmni kattalashtirish"
+msgstr "Расмни катталаштириш"

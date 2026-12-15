@@ -176,6 +176,54 @@
 
   if (els.saveBtn) els.saveBtn.addEventListener("click", toggleSave);
 
+  function renderQuestionPicture(src) {
+    const frame = document.createElement("div");
+    frame.className = "exam-picture";
+    els.imageBox.appendChild(frame);
+
+    if (!src) {
+      frame.classList.add("exam-noimage");
+      frame.setAttribute("aria-hidden", "true");
+      const car = document.createElement("span");
+      car.className = "exam-noimage__car";
+      frame.appendChild(car);
+      return;
+    }
+
+    const labels = els.lang.querySelector(`[data-lang="${language}"]`).dataset;
+    const status = document.createElement("span");
+    status.className = "exam-picture__status is-loading";
+    status.setAttribute("role", "status");
+    frame.appendChild(status);
+    status.textContent = labels.imageLoading;
+
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "exam-zoomable";
+    zoom.setAttribute("aria-label", labels.imageZoom);
+    zoom.hidden = true;
+    zoom.addEventListener("click", () => openLightbox(src));
+
+    const img = document.createElement("img");
+    img.alt = "";
+    const hint = document.createElement("span");
+    hint.className = "exam-zoomable__key";
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = "F";
+    zoom.append(img, hint);
+    frame.appendChild(zoom);
+
+    img.addEventListener("load", () => {
+      status.hidden = true;
+      zoom.hidden = false;
+    }, { once: true });
+    img.addEventListener("error", () => {
+      status.classList.remove("is-loading");
+      status.textContent = labels.imageError;
+    }, { once: true });
+    img.src = src;
+  }
+
   // keepOrder: the same question again in another language, so its options stay where they are.
   function renderQuestion({ keepOrder = false } = {}) {
     const question = questions[currentIndex];
@@ -199,28 +247,8 @@
         language,
         config.animationStrings
       );
-    } else if (question.image) {
-      const img = document.createElement("img");
-      img.src = question.image;
-      img.alt = "";
-      const frame = document.createElement("div");
-      frame.className = "exam-zoomable";
-      frame.tabIndex = 0;
-      frame.setAttribute("role", "button");
-      frame.appendChild(img);
-      const hint = document.createElement("span");
-      hint.className = "exam-zoomable__key";
-      hint.textContent = "F";
-      frame.appendChild(hint);
-      frame.addEventListener("click", () => openLightbox(question.image));
-      els.imageBox.appendChild(frame);
-    } else if (config.logoUrl) {
-      const placeholder = document.createElement("div");
-      placeholder.className = "exam-noimage";
-      placeholder.setAttribute("role", "img");
-      placeholder.setAttribute("aria-label", "AvtoIbrat");
-      placeholder.style.setProperty("--exam-logo", `url("${config.logoUrl}")`);
-      els.imageBox.appendChild(placeholder);
+    } else {
+      renderQuestionPicture(question.image);
     }
 
     els.optionsBox.textContent = "";
@@ -821,8 +849,8 @@
     }
 
     if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      const img = els.imageBox.querySelector("img");
-      if (img) { e.preventDefault(); openLightbox(img.src); }
+      const zoom = els.imageBox.querySelector(".exam-zoomable:not([hidden])");
+      if (zoom) { e.preventDefault(); zoom.click(); }
       return;
     }
 

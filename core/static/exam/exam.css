@@ -285,14 +285,6 @@ body {
   justify-content: center;
 }
 
-.exam-main__image img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--exam-border);
-  display: block;
-}
-
 .exam-main__options {
   flex: 0 1 40%;
   min-width: 0;
@@ -333,17 +325,69 @@ body {
 .exam-voice.is-error .exam-voice__time::after { content: "!"; color: var(--exam-wrong); margin-left: 4px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .exam-voice__play { transition: none; } }
 
-/* Question without a picture: the school logo, centred on a panel the size of a picture (16:9). */
-.exam-noimage {
+.exam-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 100%;
-  aspect-ratio: 945 / 530;
+  aspect-ratio: 16 / 9;
   max-height: 100%;
   border-radius: 10px;
   border: 1px solid var(--exam-border);
-  background: var(--exam-logo) center / min(46%, 280px) auto no-repeat, var(--exam-panel);
-  user-select: none;
-  -webkit-user-select: none;
+  background: var(--exam-panel);
+}
+
+.exam-noimage {
+  background: radial-gradient(ellipse at 50% 55%, var(--exam-hover), var(--exam-panel) 72%);
   pointer-events: none;
+}
+
+.exam-noimage__car {
+  position: relative;
+  width: min(66%, 460px);
+  aspect-ratio: 514 / 173;
+  background: url("../dashboard/road-car/gentra-body.webp") center / contain no-repeat;
+  filter: drop-shadow(0 9px 10px rgb(0 0 0 / 30%));
+}
+
+/* Match the axles on the shared Gentra render. */
+.exam-noimage__car::before,
+.exam-noimage__car::after {
+  content: "";
+  position: absolute;
+  top: 75.7%;
+  width: 13.33%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url("../dashboard/road-car/gentra-wheel.webp") center / contain no-repeat;
+}
+
+.exam-noimage__car::before { left: 24.37%; }
+.exam-noimage__car::after { left: 79.92%; }
+
+.exam-picture__status:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  color: var(--exam-text-dim);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.exam-picture__status.is-loading::before {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  border: 2px solid var(--exam-border);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: exam-picture-spin .8s linear infinite;
+}
+
+@keyframes exam-picture-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .exam-picture__status.is-loading::before { animation: none; }
 }
 
 .exam-main__image:empty {
@@ -674,14 +718,6 @@ body {
   align-items: flex-start;
 }
 
-.exam--practice .exam-main__image img {
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: 100%;
-  object-fit: contain;
-}
-
 .exam--practice .exam-option {
   padding: 14px 16px;
 }
@@ -850,10 +886,6 @@ body {
     flex: 0 0 auto;
   }
 
-  .exam--practice .exam-main__image img {
-    max-height: none;
-  }
-
   .exam--practice .exam-navcell,
   .exam--practice .exam-navarrow {
     width: 38px;
@@ -863,14 +895,24 @@ body {
 
 /* Zoomable question image + lightbox */
 .exam-zoomable {
-  position: relative;
-  display: flex;
-  max-width: 100%;
-  max-height: 100%;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
-  border-radius: 10px;
+  border-radius: inherit;
   outline: none;
+}
+
+.exam-zoomable img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
 }
 
 .exam-zoomable:focus-visible {
@@ -1240,7 +1282,6 @@ img {
 [data-theme="light"] .exam--practice .exam-navcell { box-shadow: none; }
 [data-theme="light"] .exam--practice .exam-timer.exam-timer--danger,
 [data-theme="light"] .exam--practice .exam-iconbtn--danger i { color: #c0392b; }
-[data-theme="light"] .exam--practice .exam-noimage { --exam-logo: url("../brand/logo.png") !important; }
 [data-theme="light"] .exam--practice .exam-navcell--current:not(.exam-navcell--correct):not(.exam-navcell--wrong) { color: var(--exam-accent); }
 
 /* ---------- Pause (marathon) ---------- */
@@ -1338,13 +1379,10 @@ img {
   .exam-header__actions { min-width: 0; max-width: 100%; }
   .exam-main { gap: 12px; padding: 12px; }
   .exam--real .exam-main__image { order: -1; }
-  .exam--real .exam-main__image img { max-height: 32vh; object-fit: contain; }
   .exam-modal__actions { flex-wrap: wrap; }
 
   .exam--practice .exam-question-bar { padding: 10px 12px; font-size: calc(16px * var(--exam-text-scale)); line-height: 1.4; }
   .exam--practice .exam-main { gap: 8px; padding: 8px 10px 10px; }
-  .exam--practice .exam-main__image img { max-height: 27vh; width: auto; max-width: 100%; object-fit: contain; }
-  .exam--practice .exam-main__image .exam-zoomable { justify-content: center; }
   .exam--practice .exam-textsize { gap: 6px; }
   .exam--practice .exam-textsize__btn { min-width: 40px; height: 30px; padding: 0 10px; font-size: 14px; border-radius: 8px; }
   .exam--practice .exam-textsize__value { font-size: 12px; }
