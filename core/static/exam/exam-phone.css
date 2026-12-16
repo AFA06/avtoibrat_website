@@ -212,6 +212,15 @@
 #exam .exam-picture { max-height: 34vh; border-radius: 18px; }
 #exam .exam-noimage { max-height: 24vh; }
 
+@media (prefers-reduced-motion: no-preference) {
+  #exam .exam-noimage__car { animation: exam-car-drive 2s ease-in-out infinite; }
+  #exam .exam-noimage__car::before,
+  #exam .exam-noimage__car::after { animation: exam-car-wheel-spin .6s linear infinite; }
+}
+
+@keyframes exam-car-drive { 50% { transform: translate(10px, -2px); } }
+@keyframes exam-car-wheel-spin { to { transform: rotate(1turn); } }
+
 /* ---------- Answers ---------- */
 #exam .exam-main__options { gap: 9px; padding: 0; overflow: visible; }
 #exam .exam-option {
