@@ -31,6 +31,18 @@
 .mr-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .mr-actions .mr-back { margin-bottom: 0; }
 .mr-reset { margin-inline-start: auto; }
+
+@media (min-width: 641px) {
+  .mr--picker, .mr--sections { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .mr--picker > *, .mr--sections > * { grid-column: 1 / -1; }
+  .mr--picker .mr-actions--reset { grid-row: 2; }
+  .mr--sections .mr-actions--back { grid-area: 1 / 1; }
+  .mr--sections .mr-actions--reset { grid-area: 1 / 2; }
+}
+
+@media (max-width: 640px) {
+  .mr--picker .mr-actions--reset { margin-top: 14px; }
+}
 .mr-reset-dialog {
   width: min(420px, calc(100% - 32px)); padding: 24px;
   color: var(--mr-ink); background: var(--mr-surface);

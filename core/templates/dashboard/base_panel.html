@@ -36,7 +36,7 @@
             <!-- LOGO -->
             <div class="brand">
                 <a href="{% url 'home' %}" class="logo">
-                    {% include "dashboard/_student_logo.html" %}
+                    {% include "dashboard/_student_logo.html" with logo_id="sidebar" %}
                 </a>
             </div>
             <!-- Tab panes -->
@@ -113,7 +113,7 @@
                 </ul><!--end topbar-nav-->
 
                 <a class="student-mobile-brand" href="{% url 'dashboard' %}">
-                    {% include "dashboard/_student_logo.html" %}
+                    {% include "dashboard/_student_logo.html" with logo_id="navbar" %}
                 </a>
 
                 <ul class="list-unstyled topbar-nav mb-0">

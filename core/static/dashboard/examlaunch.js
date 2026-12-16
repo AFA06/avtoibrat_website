@@ -68,7 +68,8 @@
   };
 
   function open(openIt) {
-    if (layer) return false;
+    // On phones, use normal navigation so the exam is the only document on screen.
+    if (layer || window.matchMedia("(max-width: 640px)").matches) return false;
     expanded = true;
     layer = document.createElement("div");
     layer.id = "examLaunchLayer";

@@ -1,20 +1,21 @@
 .student-logo {
-  position: relative;
+  --student-logo-ink: #ecf5f7;
+  --student-logo-accent: #00a697;
   display: block;
   width: 100%;
-  aspect-ratio: 652 / 212;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #fff;
+  height: auto;
 }
 
-/* Frame the supplied square image around its artwork. */
-.student-logo img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 157%;
-  max-width: none;
-  height: auto;
-  transform: translate(-50%, -49%);
+[data-theme="light"] :is(.left-sidebar, .student-mobile-brand, .support-panel__brand, .exam--practice) .student-logo,
+.jr-cert__logo .student-logo {
+  --student-logo-ink: #171b1d;
+  --student-logo-accent: #008e80;
+}
+
+.student-logo__ink {
+  flood-color: var(--student-logo-ink);
+}
+
+.student-logo__accent {
+  flood-color: var(--student-logo-accent);
 }

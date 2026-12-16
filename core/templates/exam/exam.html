@@ -20,13 +20,13 @@
 <body id="exam" class="{% if practice %}exam--practice{% else %}exam--real{% if not answered_data %} exam--intro{% endif %}{% endif %}">
 
 <nav class="exam-panel-nav" aria-label="{% trans 'Menyu' %}">
-  <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}">{% include "dashboard/_student_logo.html" %}</a>
+  <a class="exam-panel-nav__brand" href="{% url 'dashboard' %}">{% include "dashboard/_student_logo.html" with logo_id="exam-sidebar" %}</a>
   {% include "dashboard/_sidebar_nav.html" %}
 </nav>
 
 <header class="exam-header">
   <div class="exam-header__brand">
-    {% include "dashboard/_student_logo.html" %}
+    {% include "dashboard/_student_logo.html" with logo_id="exam-header" %}
   </div>
   <div class="exam-header__actions">
     <div class="exam-counter" id="examCounter">{% trans "Savol" %} 1 / 1</div>
@@ -69,7 +69,7 @@
     {% endif %}
     </div>
     <div class="exam-mobile-logo exam-phone-only">
-      {% include "dashboard/_student_logo.html" %}
+      {% include "dashboard/_student_logo.html" with logo_id="exam-phone" %}
     </div>
     {% if session.can_pause %}
     <button type="button" class="exam-iconbtn exam-pausebtn" id="pauseBtn" title="{% trans 'Pauza' %} (P)">

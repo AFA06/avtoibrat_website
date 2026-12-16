@@ -20,7 +20,7 @@
 <main class="result-page{% if real_result %} result-page--real{% endif %}{% if review_open and mistakes %} result-page--review{% endif %}"{% if real_result %} data-intro="1"{% endif %}>
   <div class="result-card">
     <div class="result-card__brand">
-      {% include "dashboard/_student_logo.html" %}
+      {% include "dashboard/_student_logo.html" with logo_id="result" %}
     </div>
 
     {% if not has_session %}
@@ -98,9 +98,14 @@
           <span>{% trans "Qayta boshlash" %}</span>
         </a>
         {% endif %}
-        <a href="{{ list_url }}" class="result-btn result-btn--primary result-btn--action" title="{{ list_label }}" aria-label="{{ list_label }}">
+        <a href="{{ list_url }}" class="result-btn result-btn--primary result-btn--action result-btn--list" title="{{ list_label }}" aria-label="{{ list_label }}">
           <i class="ti ti-arrow-left" aria-hidden="true"></i>
           <span>{{ list_label }}</span>
+        </a>
+        <a href="{% if session.assignment_id or session.on_journey %}{{ list_url }}{% else %}{% url 'dashboard' %}{% endif %}" target="_top"
+           class="result-btn result-btn--action result-btn--exit">
+          <i class="ti ti-logout" aria-hidden="true"></i>
+          <span>{% trans "Chiqish" %}</span>
         </a>
       </div>
 

@@ -7,10 +7,9 @@
 {% endblock %}
 
 {% block content %}
-<div class="mr">
-  <div class="mr-actions">
+<div class="mr mr--sections">
+  <div class="mr-actions mr-actions--back">
     <a class="mr-back" href="{% url 'marathon' %}"><i class="ti ti-arrow-left" aria-hidden="true"></i> {% trans "Bo‘lim hajmini o‘zgartirish" %}</a>
-    {% include "dashboard/_marathon_reset.html" %}
   </div>
 
   <header class="mr-hero">
@@ -25,6 +24,10 @@
       <div><dt>{% trans "100% o‘zlashtirilgan" %}</dt><dd>{{ mastered_count }}</dd></div>
     </dl>
   </header>
+
+  <div class="mr-actions mr-actions--reset">
+    {% include "dashboard/_marathon_reset.html" %}
+  </div>
 
   {% include "dashboard/_marathon_jar.html" %}
 

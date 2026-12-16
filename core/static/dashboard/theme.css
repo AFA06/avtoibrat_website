@@ -630,11 +630,15 @@ html[data-theme="light"].sidebar-collapsed .left-sidebar .navbar-vertical .navba
   .ds-kpi__value--sm { font-size: 18px !important; }
   .ds-kpi__label { font-size: 10.5px !important; letter-spacing: 0.04em; }
   .ds-kpi__hint { font-size: 11.5px; }
-  .ds-hero { padding: 22px 18px !important; }
-  .ds-hero__avatar { width: 48px; height: 48px; font-size: 20px; }
+  .ds-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px 16px; }
+  .ds-hero__who { align-items: flex-start; gap: 12px; }
+  .ds-hero__avatar { width: 48px; height: 48px; font-size: 18px; }
+  .ds-hero__name { font-size: 21px !important; line-height: 1.18; }
+  .ds-hero__role { margin: 4px 0 8px; font-size: 13px; line-height: 1.3; }
+  .ds-hero__cta { width: 100%; min-height: 46px; justify-content: center; text-align: center; }
 }
 
-/* Phones: the page under an open test must not scroll behind it (its scrollbar moved while the test stood still). */
-@media (max-width: 991px) {
+/* If a window with an open exam frame becomes narrow, lock the panel behind it. */
+@media (max-width: 991.98px) {
   html.exam-active, html.exam-active body { overflow: hidden !important; overscroll-behavior: none; }
 }

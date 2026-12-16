@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="mr">
+<div class="mr mr--picker">
   <header class="mr-hero">
     <span class="mr-hero__icon"><i class="ti ti-flag"></i></span>
     <div>
@@ -15,10 +15,6 @@
       <p>{% blocktrans with n=available %}Bazadagi barcha {{ n }} ta savol tartib bilan bo‘limlarga bo‘lingan: 1-bo‘lim 1-biletning 1-savolidan boshlanadi, yangi qo‘shilgan savollar oxirgi bo‘limda. Bo‘lim hajmini tanlang.{% endblocktrans %}</p>
     </div>
   </header>
-
-  <div class="mr-actions">
-    {% include "dashboard/_marathon_reset.html" %}
-  </div>
 
   {% if active %}
   <section class="mr-resume">
@@ -64,6 +60,10 @@
     </a>
     {% endif %}
     {% endfor %}
+  </div>
+
+  <div class="mr-actions mr-actions--reset">
+    {% include "dashboard/_marathon_reset.html" %}
   </div>
 
   {% include "dashboard/_marathon_jar.html" %}

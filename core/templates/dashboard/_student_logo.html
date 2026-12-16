@@ -1,2 +1,16 @@
 {% load static %}
-<span class="student-logo"><img src="{% static 'dashboard/student-logo.jpg' %}" width="1024" height="1024" alt="AvtoIbrat"></span>
+<svg class="student-logo" viewBox="186 395 652 212" role="img" aria-label="AvtoIbrat">
+  <defs>
+    <filter id="student-logo-{{ logo_id }}" color-interpolation-filters="sRGB">
+      {% comment %}The red channel separates the artwork from white. Green minus red isolates the teal print.{% endcomment %}
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.19 0 0 0 1.16" result="artwork"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.45 2.45 0 0 -.05" result="teal"/>
+      <feFlood class="student-logo__ink" flood-color="#ecf5f7" result="ink"/>
+      <feComposite in="ink" in2="artwork" operator="in" result="wordmark"/>
+      <feFlood class="student-logo__accent" flood-color="#00a697" result="accent"/>
+      <feComposite in="accent" in2="teal" operator="in" result="colored"/>
+      <feMerge><feMergeNode in="wordmark"/><feMergeNode in="colored"/></feMerge>
+    </filter>
+  </defs>
+  <image href="{% static 'dashboard/student-logo.jpg' %}" width="1024" height="1024" filter="url(#student-logo-{{ logo_id }})"/>
+</svg>
