@@ -35,10 +35,24 @@ async function stage() {
   decal.width = 652;
   decal.height = 212;
   const ctx = decal.getContext('2d');
-  ctx.beginPath();
-  ctx.roundRect(0, 0, decal.width, decal.height, 16);
-  ctx.clip();
   ctx.drawImage(logo, 186, 395, decal.width, decal.height, 0, 0, decal.width, decal.height);
+  // Use the same masks as the dark student logo. White pixels become transparent,
+  // and the neutral lettering becomes light enough to read against the black paint.
+  const pixels = ctx.getImageData(0, 0, decal.width, decal.height);
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const red = pixels.data[i] / 255;
+    const green = pixels.data[i + 1] / 255;
+    const teal = clamp(2.45 * (green - red) - .05);
+    const ink = clamp(1.16 - 1.19 * red) * (1 - teal);
+    const opacity = ink + teal;
+    const accent = opacity ? teal / opacity : 0;
+    pixels.data[i] = 236 * (1 - accent);
+    pixels.data[i + 1] = 245 * (1 - accent) + 166 * accent;
+    pixels.data[i + 2] = 247 * (1 - accent) + 151 * accent;
+    pixels.data[i + 3] = 255 * opacity;
+  }
+  ctx.putImageData(pixels, 0, 0);
   const tex = new THREE.CanvasTexture(decal);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;

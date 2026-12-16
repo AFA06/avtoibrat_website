@@ -783,6 +783,7 @@ class ResultPageActionsTests(TestCase):
                 session = self.make_session(test_kind, source)
                 response = self.client.get(reverse("test_result", args=[session.id]))
                 self.assertContains(response, f'href="{reverse(list_url_name)}"')
+                self.assertContains(response, f'href="{reverse(list_url_name)}" target="_top"')
 
     def test_qayta_boshlash_still_restarts_the_same_category(self):
         session = self.make_session("shablon", "shablon")

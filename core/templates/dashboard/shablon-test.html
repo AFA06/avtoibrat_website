@@ -137,52 +137,53 @@
                 <div class="container-fluid">
                     <!-- Page-Title -->
                     <!-- end page title end breadcrumb -->
-                    <div class="top-actions">
-                        <button class="clear-btn">
-                            <i class="ti ti-trash"></i>{% trans "Statistikani tozalash" %}
-                        </button>
-                    </div>
+               <div class="bilet-toolbar">
+                   {% include "dashboard/_assigned_summary.html" with s=assigned_summary kind="bilet" %}
+                   <div class="bilet-filter" role="group" aria-label="{% trans 'Biletlarni saralash' %}">
+                       <button type="button" class="bilet-filter__btn is-all" data-filter="all" aria-pressed="true">
+                           <span class="bilet-filter__icon"><i class="ti ti-layout-grid"></i></span>
+                           <span class="bilet-filter__text"><b>{{ status_counts.all }}</b><span>{% trans "Hammasi" %}</span></span>
+                       </button>
+                       <button type="button" class="bilet-filter__btn is-new" data-filter="new" aria-pressed="false">
+                           <span class="bilet-filter__icon"><i class="ti ti-circle-dashed"></i></span>
+                           <span class="bilet-filter__text"><b>{{ status_counts.new }}</b><span>{% trans "Yechilmagan" %}</span></span>
+                       </button>
+                       <button type="button" class="bilet-filter__btn is-errors" data-filter="errors" aria-pressed="false">
+                           <span class="bilet-filter__icon"><i class="ti ti-alert-triangle"></i></span>
+                           <span class="bilet-filter__text"><b>{{ status_counts.errors }}</b><span>{% trans "Xatolar bor" %}</span></span>
+                       </button>
+                       <button type="button" class="bilet-filter__btn is-perfect" data-filter="perfect" aria-pressed="false">
+                           <span class="bilet-filter__icon"><i class="ti ti-circle-check"></i></span>
+                           <span class="bilet-filter__text"><b>{{ status_counts.perfect }}</b><span>{% trans "100% to‘g‘ri" %}</span></span>
+                       </button>
+                   </div>
+                   <div class="top-actions">
+                       <button type="button" class="clear-btn">
+                           <i class="ti ti-trash"></i>{% trans "Statistikani tozalash" %}
+                       </button>
+                   </div>
 
-                    <script>
-                        document.querySelector(".clear-btn").addEventListener("click", () => {
-                            if (!confirm("{% filter escapejs %}{% trans 'Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?' %}{% endfilter %}")) {
-                                return;
-                            }
+                   <script>
+                       document.querySelector(".clear-btn").addEventListener("click", () => {
+                           if (!confirm("{% filter escapejs %}{% trans 'Testlar sahifalari noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va umumiy natijalaringiz saqlanib qoladi. Davom etasizmi?' %}{% endfilter %}")) {
+                               return;
+                           }
 
-                            fetch("{% url 'clear_statistics' %}", {
-                                method: "POST",
-                                headers: {
-                                    "X-CSRFToken": "{{ csrf_token }}",
-                                },
-                            })
-                            .then(res => res.json())
-                            .then(data => {
-                                if (data.success) {
-                                    // ðŸ”¥ sahifani yangilaymiz
-                                    location.reload();
-                                }
-                            });
-                        });
-                    </script>
-
-               {% include "dashboard/_assigned_summary.html" with s=assigned_summary kind="bilet" %}
-               <div class="bilet-filter" role="group" aria-label="{% trans 'Biletlarni saralash' %}">
-                   <button type="button" class="bilet-filter__btn is-all" data-filter="all" aria-pressed="true">
-                       <span class="bilet-filter__icon"><i class="ti ti-layout-grid"></i></span>
-                       <span class="bilet-filter__text"><b>{{ status_counts.all }}</b><span>{% trans "Hammasi" %}</span></span>
-                   </button>
-                   <button type="button" class="bilet-filter__btn is-new" data-filter="new" aria-pressed="false">
-                       <span class="bilet-filter__icon"><i class="ti ti-circle-dashed"></i></span>
-                       <span class="bilet-filter__text"><b>{{ status_counts.new }}</b><span>{% trans "Yechilmagan" %}</span></span>
-                   </button>
-                   <button type="button" class="bilet-filter__btn is-errors" data-filter="errors" aria-pressed="false">
-                       <span class="bilet-filter__icon"><i class="ti ti-alert-triangle"></i></span>
-                       <span class="bilet-filter__text"><b>{{ status_counts.errors }}</b><span>{% trans "Xatolar bor" %}</span></span>
-                   </button>
-                   <button type="button" class="bilet-filter__btn is-perfect" data-filter="perfect" aria-pressed="false">
-                       <span class="bilet-filter__icon"><i class="ti ti-circle-check"></i></span>
-                       <span class="bilet-filter__text"><b>{{ status_counts.perfect }}</b><span>{% trans "100% to‘g‘ri" %}</span></span>
-                   </button>
+                           fetch("{% url 'clear_statistics' %}", {
+                               method: "POST",
+                               headers: {
+                                   "X-CSRFToken": "{{ csrf_token }}",
+                               },
+                           })
+                           .then(res => res.json())
+                           .then(data => {
+                               if (data.success) {
+                                   // ðŸ”¥ sahifani yangilaymiz
+                                   location.reload();
+                               }
+                           });
+                       });
+                   </script>
                </div>
                <p class="bilet-filter__empty" hidden>{% trans "Bu bo‘limda bilet yo‘q." %}</p>
                <div class="bilet-container">

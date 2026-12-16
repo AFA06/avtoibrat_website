@@ -353,7 +353,7 @@ body {
   position: relative;
   width: min(66%, 460px);
   aspect-ratio: 514 / 173;
-  background: url("../dashboard/road-car/gentra-body.webp?v=student-logo") center / contain no-repeat;
+  background: url("../dashboard/road-car/gentra-body.webp?v=transparent-logo") center / contain no-repeat;
   filter: drop-shadow(0 9px 10px rgb(0 0 0 / 30%));
 }
 
