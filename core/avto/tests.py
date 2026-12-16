@@ -754,7 +754,7 @@ class ResultPageActionsTests(TestCase):
         )
         return session
 
-    def test_bosh_sahifa_is_the_primary_blue_button_on_the_right(self):
+    def test_exit_action_uses_the_exit_style_and_icon_after_restart(self):
         session = self.make_session("shablon", "shablon")
         response = self.client.get(reverse("test_result", args=[session.id]))
         html = response.content.decode()
@@ -762,14 +762,15 @@ class ResultPageActionsTests(TestCase):
         restart_start = html.index("Qayta boshlash")
         home_tag = html[html.rindex("<a", 0, home_start):home_start]
         restart_tag = html[html.rindex("<a", 0, restart_start):restart_start]
-        self.assertIn("result-btn--primary", home_tag)
+        self.assertIn("result-btn--exit", home_tag)
+        self.assertIn('class="ti ti-logout"', html[home_start:html.index("</a>", home_start)])
         self.assertIn("result-btn--ghost", restart_tag)
         self.assertLess(restart_start, home_start)
 
-    def test_bosh_sahifa_links_to_shablon_test_list(self):
+    def test_exit_action_links_to_shablon_test_list(self):
         session = self.make_session("shablon", "shablon")
         response = self.client.get(reverse("test_result", args=[session.id]))
-        self.assertContains(response, f'href="{reverse("shablon_test")}" class="result-btn result-btn--primary ')
+        self.assertContains(response, f'href="{reverse("shablon_test")}" class="result-btn result-btn--exit ')
 
     def test_bosh_sahifa_links_match_the_finished_test_kind(self):
         cases = {

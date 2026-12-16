@@ -176,7 +176,7 @@ class MarathonViewTests(MarathonFixture):
         self.assertEqual(response.status_code, 200)
         sections_url = reverse("marathon_sections", args=[50])
         self.assertEqual(response.context["restart_url"], sections_url)
-        self.assertContains(response, f'href="{sections_url}" class="result-btn result-btn--primary ')
+        self.assertContains(response, f'href="{sections_url}" class="result-btn result-btn--exit ')
         self.assertEqual(len(response.context["cells"]), 50)
 
 
