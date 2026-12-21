@@ -556,7 +556,7 @@ def _week_solving(user):
 def _weak_topics(user):
     """The topics (of Mavzulashtirilgan testlar) where the student's latest answers are wrong most often,
     counting every test they solved: bilets, raqamli, marathon, topic tests … (cleared ones too)"""
-    topics = [t for g in topic_tests.page_groups(user, include_cleared=True) for t in g["topics"] if t["mistakes"]]
+    topics = [t for g in topic_tests.page_groups(user, include_cleared=True, since=user.dashboard_topics_reset_at) for t in g["topics"] if t["mistakes"]]
     for t in topics:
         t["error_rate"] = round(t["mistakes"] * 100 / t["attempted"])
     return sorted(topics, key=lambda t: (-t["mistakes"], -t["error_rate"], t["number"]))
@@ -987,6 +987,14 @@ def clear_marathon_statistics(request, size=None):
     if size is not None:
         return redirect("marathon_sections", size=size)
     return redirect("marathon")
+
+
+@login_required
+@require_POST
+def clear_dashboard_topics(request):
+    request.user.dashboard_topics_reset_at = timezone.now()
+    request.user.save(update_fields=["dashboard_topics_reset_at"])
+    return redirect("dashboard")
 
 
 @login_required

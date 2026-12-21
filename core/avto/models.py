@@ -575,6 +575,7 @@ class User(AbstractUser):
 
     account_started_at = models.DateTimeField(null=True, blank=True)
     account_expires_at = models.DateTimeField(null=True, blank=True)
+    dashboard_topics_reset_at = models.DateTimeField(null=True, blank=True)
     unlimited = models.BooleanField(default=False)
 
     device_limit = models.PositiveSmallIntegerField(

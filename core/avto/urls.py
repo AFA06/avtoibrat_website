@@ -27,6 +27,7 @@ urlpatterns = [
     path('logout/', user_logout, name="logout"),
     path('profile/', profile, name="profile"),
     path('dashboard/', dashboard, name="dashboard"),
+    path('dashboard/clear-topics/', clear_dashboard_topics, name="clear_dashboard_topics"),
     path('yangiliklar/', news_list, name="news"),
     path('yangiliklar/<int:pk>/', news_detail, name="news_detail"),
     path('bildirishnomalar/', notification_feed, name="notifications"),

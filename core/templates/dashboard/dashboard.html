@@ -129,7 +129,10 @@
   </section>
 
   <section class="ds-panel ds-panel--topics">
-    <header class="ds-panel__head"><h2>{% trans "Ko‘proq xato qilingan mavzular" %}</h2></header>
+    <header class="ds-panel__head ds-panel__head--topics">
+      <h2>{% trans "Ko‘proq xato qilingan mavzular" %}</h2>
+      {% if weak_topics %}<button type="button" class="ds-reset" id="ds-reset-open"><i class="ti ti-trash" aria-hidden="true"></i> {% trans "Statistikani tozalash" %}</button>{% endif %}
+    </header>
     {% if weak_topics %}
     <ul class="ds-list ds-topics" tabindex="0" aria-label="{% trans 'Ko‘proq xato qilingan mavzular' %}">
       {% for t in weak_topics %}
@@ -237,4 +240,13 @@
     {% endif %}
   </section>
 </div>
+<dialog class="ds-reset-dialog" id="ds-reset-dialog" aria-labelledby="ds-reset-title">
+  <h2 id="ds-reset-title">{% trans "Statistikani tozalaysizmi?" %}</h2>
+  <p>{% trans "Faqat shu bo‘limdagi xatolar statistikasi noldan boshlanadi. Ballaringiz va test natijalaringiz saqlanadi." %}</p>
+  <div class="ds-reset-actions">
+    <form method="dialog"><button class="ds-reset" autofocus>{% trans "Bekor qilish" %}</button></form>
+    <form method="post" action="{% url 'clear_dashboard_topics' %}">{% csrf_token %}<button class="ds-reset ds-reset--danger">{% trans "Tozalash" %}</button></form>
+  </div>
+</dialog>
+<script src="{% static 'dashboard/dashboard-reset.js' %}" defer></script>
 {% endblock %}

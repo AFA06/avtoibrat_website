@@ -1440,3 +1440,12 @@ img {
 @media (max-width: 640px), (pointer: coarse) and (max-height: 500px) {
   body:is(.exam--practice.exam--many, .exam--practice, .exam--real) .exam-navarrow { display: none; }
 }
+
+/* Finish stays clearly visible in both themes and on phones. */
+#exam .exam-header__actions > #finishBtn {
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #fff;
+}
+#exam .exam-header__actions > #finishBtn:hover { background: #b91c1c; }
+#exam .exam-header__actions > #finishBtn i { color: inherit; }

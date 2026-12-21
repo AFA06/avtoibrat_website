@@ -98,7 +98,7 @@
 #exam.exam--real.exam--windowed .exam-header__actions > #fullscreenBtn { display: flex; }
 #exam .exam-header__actions > #finishBtn {
   order: 4; width: auto; gap: 5px; padding: 0 9px;
-  border-color: var(--phone-finish-edge); background: var(--phone-finish);
+  border-color: #b91c1c; background: #dc2626;
   color: #fff; font-size: 13px; white-space: nowrap;
 }
 #exam #finishBtn .exam-iconbtn__label { font-weight: 800; }

@@ -45,6 +45,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const FEEDBACK_DELAY_MS = 1200;
+  const PRACTICE_ADVANCE_DELAY_MS = 300;
   const TEXT_SIZE = {
     minLevel: -9,
     maxLevel: 15,
@@ -617,17 +618,20 @@
           setTimeout(submitFinish, FEEDBACK_DELAY_MS);
           return;
         }
+        // Keep mistakes visible, including the last answer, until the student moves or finishes.
+        if (practice && !data.is_correct) return;
+        const advanceDelay = practice ? PRACTICE_ADVANCE_DELAY_MS : FEEDBACK_DELAY_MS;
         if (questions.every((q) => answered[q.id])) {
           // Everything is answered: offer to finish, same dialog as the Yakunlash button.
-          setTimeout(() => { closeLightbox(); openModal(els.finishModal); }, FEEDBACK_DELAY_MS);
+          setTimeout(() => { closeLightbox(); openModal(els.finishModal); }, advanceDelay);
           return;
         }
         if (practice && !autoAdvanceEnabled) return;
         setTimeout(() => {
-          if (currentIndex === answeredIndex && !anyModalOpen()) {
+          if (currentIndex === answeredIndex && !anyModalOpen() && (!practice || autoAdvanceEnabled)) {
             goToIndex(currentIndex + 1);
           }
-        }, FEEDBACK_DELAY_MS);
+        }, advanceDelay);
       })
       .catch(() => {
         leaving = true;

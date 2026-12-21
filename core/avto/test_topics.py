@@ -102,6 +102,23 @@ class TopicTestsTests(TestCase):
         self.assertContains(response, "tp-card__progress")
         self.assertContains(response, "<b>0%</b>")
 
+    def test_dashboard_reset_only_clears_own_weak_topics(self):
+        from .views import _weak_topics, _student_stats
+        self.answer(self.questions[0], correct=False)
+        before = _student_stats(self.user)
+        self.assertTrue(_weak_topics(self.user))
+        page = self.client.get(reverse("dashboard"))
+        self.assertContains(page, 'id="ds-reset-open"')
+        url = reverse("clear_dashboard_topics")
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertRedirects(self.client.post(url), reverse("dashboard"))
+        self.user.refresh_from_db()
+        self.assertEqual(_weak_topics(self.user), [])
+        self.assertEqual(_student_stats(self.user), before)
+        self.assertEqual(topic_tests.latest_results(self.user), {self.questions[0].pk: False})
+        self.answer(self.questions[1], correct=False)
+        self.assertEqual(_weak_topics(self.user)[0]["mistakes"], 1)
+
     def test_reset_clears_topic_progress_and_keeps_other_test_history(self):
         self.answer(self.questions[0], correct=True)
         _, topic_session = self.start("all")
