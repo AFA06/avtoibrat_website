@@ -3,6 +3,7 @@
 
 {% block title %}{% trans "O‘xshash savollar" %} - AvtoIbrat{% endblock %}
 {% block extra_css %}
+<link href="{% static 'dashboard/numeric.css' %}" rel="stylesheet" type="text/css" />
 <link href="{% static 'dashboard/similar.css' %}" rel="stylesheet" type="text/css" />
 {% endblock %}
 
@@ -69,4 +70,11 @@
   </div>
   {% endif %}
 </div>
+<section class="nt" id="numeric-parts" aria-labelledby="numeric-parts-title">
+  <header class="nt-hero">
+    <span class="nt-hero__icon"><i class="ti ti-calculator" aria-hidden="true"></i></span>
+    <div><h2 id="numeric-parts-title">{% trans "Raqamli savollar" %}</h2></div>
+  </header>
+  {% include "dashboard/_numeric_parts.html" with parts=numeric.parts question_count=numeric.question_count %}
+</section>
 {% endblock %}

@@ -3,6 +3,7 @@
   --nt-surface: var(--ai-surface, #fff); --nt-soft: var(--ai-bg, #f4f7f8); --nt-line: var(--ai-line, #e7eef1);
   --nt-ink: var(--ai-ink, #101b21); --nt-muted: var(--ai-ink-2, #4a5d66); --nt-faint: var(--ai-ink-3, #97abb5);
   --nt-brand: var(--ai-brand, #00776b); --nt-brand-soft: var(--ai-brand-50, #ecfbf8);
+  --nt-track: #c4d0e0;
   --nt-ok: #16a34a; --nt-bad: #e5484d;
   --nt-accent: #f97316; --nt-accent-soft: color-mix(in srgb, #f97316 13%, var(--nt-surface));
   width: 100%; padding: 0 0 24px; color: var(--nt-ink);
@@ -16,7 +17,7 @@
 }
 .nt-hero > div:not(.nt-hero__progress) { flex: 1; min-width: 0; }
 .nt-hero__icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--nt-brand-soft); color: var(--nt-brand); font-size: 26px; }
-.nt-hero h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.02em; color: var(--nt-ink); }
+.nt-hero h1, .nt-hero h2 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.02em; color: var(--nt-ink); }
 .nt-hero__progress { flex: none; margin-left: auto; display: flex; align-items: center; gap: 18px; padding: 14px 24px 14px 14px; border: 1px solid var(--nt-line); border-radius: 18px; background: var(--nt-surface); }
 .nt-hero__progress b, .nt-hero__progress span, .nt-hero__progress small { display: block; }
 .nt-hero__progress > div:last-child b { font-size: 22px; font-variant-numeric: tabular-nums; }
@@ -24,7 +25,7 @@
 .nt-hero__progress small { color: var(--nt-faint); font-size: 13px; }
 .nt-hero__ring {
   flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
-  background: radial-gradient(closest-side, var(--nt-surface) 78%, transparent 79% 100%), conic-gradient(var(--nt-brand) calc(var(--p) * 1%), var(--nt-soft) 0);
+  background: radial-gradient(closest-side, var(--nt-surface) 78%, transparent 79% 100%), conic-gradient(var(--nt-brand) calc(var(--p) * 1%), var(--nt-track) 0);
 }
 .nt-hero__ring b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .nt-hero p { max-width: 820px; margin: 4px 0 0; color: var(--nt-muted); font-size: 14px; line-height: 1.4; }
@@ -52,7 +53,7 @@
 .nt-ring {
   --c: var(--nt-brand);
   flex: none; display: grid; place-content: center; justify-items: center; width: 126px; height: 126px; border-radius: 50%;
-  background: radial-gradient(closest-side, var(--nt-surface) 84%, transparent 85% 100%), conic-gradient(var(--c) calc(var(--p) * 1%), var(--nt-soft) 0);
+  background: radial-gradient(closest-side, var(--nt-surface) 84%, transparent 85% 100%), conic-gradient(var(--c) calc(var(--p) * 1%), var(--nt-track) 0);
 }
 .nt-part.has-mistakes .nt-ring { --c: var(--nt-accent); }
 .nt-part.is-mastered .nt-ring { --c: var(--nt-ok); }
@@ -70,7 +71,7 @@
 .nt-stats b { font-size: 18px; font-variant-numeric: tabular-nums; }
 .nt-stats b small { color: var(--nt-muted); font-size: 15px; font-weight: 600; }
 
-.nt-bar { height: 12px; overflow: hidden; border-radius: 99px; background: var(--nt-soft); border: 1px solid var(--nt-line); }
+.nt-bar { height: 12px; overflow: hidden; border-radius: 99px; background: var(--nt-track); border: 1px solid var(--nt-line); }
 .nt-bar i { display: block; height: 100%; border-radius: 99px; background: var(--nt-brand); }
 
 /* Actions */
@@ -102,7 +103,7 @@
   .nt-hero { flex-wrap: wrap; gap: 14px; padding: 18px; }
   .nt-hero__progress { width: 100%; }
   .nt-hero__icon { width: 48px; height: 48px; font-size: 24px; }
-  .nt-hero h1 { font-size: 23px; }
+  .nt-hero h1, .nt-hero h2 { font-size: 23px; }
   .nt-part { padding: 18px; }
   .nt-part__name { font-size: 36px; }
   .nt-score { gap: 16px; margin: 22px 0 18px; }
@@ -114,3 +115,5 @@
 /* Dark theme: the brand blue is light there, so filled blue buttons get dark text. */
 [data-theme="dark"] .nt-btn:not(.nt-btn--ghost):not(.nt-btn--warn) { color: #0d1d25 !important; }
 [data-theme="dark"] .nt-part.is-active .nt-badge { color: #0d1d25; }
+
+[data-theme="dark"] .nt { --nt-track: #405661; }

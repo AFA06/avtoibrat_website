@@ -7,7 +7,7 @@ unfinished run is continued instead of started anew.
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -86,21 +86,14 @@ def part_card(user, number, question_ids):
 
 @login_required
 def numeric_page(request):
+    return redirect("ohshash_savollar")
+
+
+def numeric_context(user):
+    """Both numeric parts use their existing sessions on the combined practice page."""
     parts = numeric.build_parts()
-    cards = [part_card(request.user, n, [q.id for q in parts[n]]) for n in numeric.PARTS]
-    total = sum(c["total"] for c in cards)
-    learned = sum(c["learned"] for c in cards)
-    return render(request, "dashboard/raqamli-testlar.html", {
-        "parts": cards,
-        "question_count": total,
-        # Both parts together: a question counts as learned while its latest answer is right.
-        "overall": {
-            "attempted": any(c["attempted"] for c in cards),
-            "learned": learned,
-            "total": total,
-            "percent": round(learned * 100 / total) if total else 0,
-        },
-    })
+    cards = [part_card(user, n, [q.id for q in parts[n]]) for n in numeric.PARTS]
+    return {"parts": cards, "question_count": sum(c["total"] for c in cards)}
 
 
 def _open(user, part, question_ids, retry=False):

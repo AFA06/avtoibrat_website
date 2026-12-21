@@ -801,9 +801,12 @@ def ohshash_savollar(request):
             )
         groups.append(group)
 
+    from .numeric_views import numeric_context
+
     done = [g for g in groups if g["started"]]
     return render(request, "dashboard/ohshash-savollar.html", {
         "groups": groups,
+        "numeric": numeric_context(request.user),
         "question_count": sum(g["total"] for g in groups),
         "done_count": len(done),
         "avg_percent": round(sum(g["percent"] for g in done) / len(done)) if done else None,
