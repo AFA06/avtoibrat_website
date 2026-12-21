@@ -227,3 +227,36 @@
 @media (prefers-reduced-motion: reduce) {
   .tp-card, .tp-sheet__panel, .tp-bar i, .tp-mode, .tp-sheet::backdrop { animation: none !important; transition: none !important; }
 }
+
+/* Group headings are section bands; only the topic rows below are buttons. */
+.tp .tp-group__head {
+  background: #dfe9f8;
+  border-bottom: 2px solid #9bb3d6;
+  box-shadow: inset 5px 0 #345eaa;
+  cursor: default;
+}
+.tp .tp-group__icon {
+  background: transparent;
+  border-radius: 0;
+  color: #345eaa;
+  width: 32px;
+}
+.tp-group__eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: #42618e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tp .tp-group__title h2 { font-size: 19px; font-weight: 800; }
+.tp .tp-group__title small { color: #435773; }
+[data-theme="dark"] .tp .tp-group__head {
+  background: #1c3944;
+  border-bottom-color: #477986;
+  box-shadow: inset 5px 0 #4be2d3;
+}
+[data-theme="dark"] .tp .tp-group__icon,
+[data-theme="dark"] .tp .tp-group__eyebrow { color: #7ceadf; }
+[data-theme="dark"] .tp .tp-group__title small { color: #c0d5df; }
