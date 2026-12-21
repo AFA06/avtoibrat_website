@@ -1449,3 +1449,14 @@ img {
 }
 #exam .exam-header__actions > #finishBtn:hover { background: #b91c1c; }
 #exam .exam-header__actions > #finishBtn i { color: inherit; }
+
+/* Immediate selection feedback while the answer is being saved. */
+#exam .exam-option--pending {
+  border-color: var(--exam-accent);
+  background: var(--exam-panel-alt);
+  box-shadow: inset 4px 0 var(--exam-accent);
+}
+#exam .exam-option--pending .exam-option__key {
+  background: var(--exam-accent);
+  color: #fff;
+}

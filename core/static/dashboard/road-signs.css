@@ -82,11 +82,12 @@
 
 .rs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 16px;
 }
 
 .rs-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -278,8 +279,8 @@ a.rs-card__media { cursor: pointer; }
 body.rs-locked { overflow: hidden; }
 
 @media (max-width: 560px) {
-  .rs-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .rs-card { padding: 10px; }
+  .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rs-card { padding: 10px; content-visibility: visible; contain-intrinsic-size: none; }
   .rs-card__media { height: 100px; }
   .rs-card__title { font-size: 13px; }
   .rs-search { flex-basis: 100%; margin-left: 0; }

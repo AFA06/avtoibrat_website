@@ -60,6 +60,7 @@
   let currentIndex = 0;
   let language = config.defaultLanguage;
   let pendingSelection = null;
+  const pendingAnswers = new Map();
   const sending = new Set(); // questions whose answer is on its way to the server; the others can still be answered
   let autoAdvanceEnabled = true;
   let leaving = false; // set once the test is being finished, so leaving the page is no longer blocked
@@ -285,6 +286,13 @@
           row.classList.add("exam-option--wrong");
         }
       } else {
+        if (sending.has(question.id)) {
+          row.classList.add("exam-option--locked");
+          if (pendingAnswers.get(question.id) === answer.id) {
+            row.classList.add("exam-option--pending");
+            row.setAttribute("aria-busy", "true");
+          }
+        }
         row.addEventListener("click", () => selectOption(question, answer));
       }
 
@@ -525,8 +533,9 @@
       const speed = Math.abs(dx) / Math.max(duration, 1);
       const far = swipe.horizontal &&
         (Math.abs(dx) >= DISTANCE || (Math.abs(dx) >= FLICK_DISTANCE && speed >= FLICK_SPEED));
-      if (swipe.moved && !far && !swipe.scrolled && swipe.slip < TAP_SLIP && duration < TAP_TIME && swipe.option?.isConnected) {
-        // The browser sends no click for this touch, so press the answer here.
+      if (!far && !swipe.scrolled && swipe.slip < TAP_SLIP && duration < TAP_TIME && swipe.index === currentIndex && !paused && !leaving && !anyModalOpen() && swipe.option?.isConnected) {
+        // Handle taps on release, without waiting for a delayed synthetic browser click.
+        if (event.cancelable) event.preventDefault();
         const { option } = swipe;
         cancel();
         blockClicksUntil = 0;
@@ -584,6 +593,17 @@
   function submitAnswer(question, answer) {
     if (leaving || sending.has(question.id) || answered[question.id]) return;
     sending.add(question.id);
+    pendingAnswers.set(question.id, answer.id);
+    // Acknowledge the tap immediately; correctness still comes only from the server.
+    if (questions[currentIndex] === question) {
+      els.optionsBox.querySelectorAll(".exam-option").forEach((row) => {
+        row.classList.add("exam-option--locked");
+        if (row.dataset.answerId === String(answer.id)) {
+          row.classList.add("exam-option--pending");
+          row.setAttribute("aria-busy", "true");
+        }
+      });
+    }
     fetch(config.submitUrl, {
       method: "POST",
       headers: {
@@ -609,6 +629,7 @@
           animation_scenario: data.animation_scenario || null,
         };
         sending.delete(question.id);
+        pendingAnswers.delete(question.id);
         const answeredIndex = questions.indexOf(question);
         // The student may already have moved on while the answer was being sent: leave their question as it is.
         if (currentIndex === answeredIndex) renderQuestion(); else renderNav();
