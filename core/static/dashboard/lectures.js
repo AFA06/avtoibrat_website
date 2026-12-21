@@ -223,13 +223,15 @@
     const link = event.target.closest("[data-slide]");
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault(); show(link.dataset.slide);
+    setIndexOpen(false);
     if (matchMedia("(max-width: 767px)").matches) {
       byId("reader-stage").style.scrollMarginTop = "80px";
       byId("reader-stage").scrollIntoView({ behavior: "instant", block: "start" });
     }
   });
-  on(byId("reader-search"), "input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(updateList, 100); });
+  on(byId("reader-search"), "input", () => { setIndexOpen(true); clearTimeout(searchTimer); searchTimer = setTimeout(updateList, 100); });
   root.querySelectorAll("[data-filter]").forEach(button => on(button, "click", () => {
+    setIndexOpen(true);
     filter = button.dataset.filter;
     root.querySelectorAll("[data-filter]").forEach(b => { const active = b === button; b.classList.toggle("is-active", active); b.setAttribute("aria-pressed", String(active)); });
     updateList();
@@ -267,10 +269,15 @@
   on(window, "popstate", () => { if (root.isConnected) { const value = Number(new URL(location.href).searchParams.get("slide") || 1); show(value, false); } });
   const toggle = node("button", "notes-index-toggle");
   toggle.innerHTML = '<i class="ti ti-chevron-down" aria-hidden="true"></i>';
+  toggle.append(document.createTextNode(copy.contents));
   toggle.setAttribute("aria-label", copy.contents); toggle.title = copy.contents;
   toggle.type = "button"; toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "reader-list");
   byId("reader-list").closest("aside").querySelector(".notes-index__head").append(toggle);
-  on(toggle, "click", () => { const open = toggle.closest("aside").classList.toggle("is-open"); toggle.setAttribute("aria-expanded", String(open)); });
+  function setIndexOpen(open) {
+    toggle.closest("aside").classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  on(toggle, "click", () => setIndexOpen(!toggle.closest("aside").classList.contains("is-open")));
   byId("reader-text").open = matchMedia("(max-width: 767px)").matches;
   show(page);
   const active = links[page - 1];
