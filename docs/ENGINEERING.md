@@ -73,7 +73,7 @@ One template (`templates/exam/exam.html`) serves both practice tests (Shablon, M
 
 **Real exam** (image left, options right, square number cells): selecting an option opens a "Javobni tasdiqlaysizmi?" confirmation before it's submitted; after confirming, correctness shows briefly and it auto-advances to the next question.
 
-**Practice tests** (options left, image right, circular number cells): selecting an option submits immediately — no confirmation — and shows the result in place (correct option turns green with a ✓, a wrong pick turns red with a ✕). A header toggle, "Avtomatik o'tish" (on by default, remembered per browser), controls whether correct answers advance after 300 ms. Wrong answers remain open for review, including the final question. A+/A− controls scale question and option text up to 175% / down to 73%, remembered per browser; the interface adapts to phone and desktop layouts.
+**Practice tests** (options left, image right, circular number cells): selecting an option submits immediately — no confirmation — and shows the result in place (correct option turns green with a ✓, a wrong pick turns red with a ✕). A header toggle, "Avtomatik o'tish" (on by default, remembered per browser), controls whether correct answers advance after 600 ms. Wrong answers remain open for review, including the final question. A+/A− controls scale question and option text up to 175% / down to 73%, remembered per browser; the interface adapts to phone and desktop layouts.
 
 Keyboard: F1…F9 choose an option, Enter confirm (real exam only), ← → previous/next question, L fullscreen, Esc finish.
 

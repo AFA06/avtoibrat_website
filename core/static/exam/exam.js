@@ -45,7 +45,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const FEEDBACK_DELAY_MS = 1200;
-  const PRACTICE_ADVANCE_DELAY_MS = 300;
+  const PRACTICE_ADVANCE_DELAY_MS = 600;
   const TEXT_SIZE = {
     minLevel: -9,
     maxLevel: 15,
