@@ -71,6 +71,7 @@ urlpatterns = [
 
 
     path('saqlangan/', saqlangan, name="saqlangan"),
+    path('saqlangan/clear/', clear_saved_questions, name="clear_saved_questions"),
     path('saqlangan/start/', start_saqlangan_test, name="start_saqlangan_test"),
     path(
         "toggle-save-question/",

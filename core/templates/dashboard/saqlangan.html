@@ -26,6 +26,8 @@
      <script src="{% static 'dashboard/examlaunch.js' %}"></script>
      <script src="{% static 'dashboard/sidebar.js' %}"></script>
      <script src="{% static 'dashboard/protect.js' %}" defer></script>
+    <script src="{% static 'dashboard/csrf.js' %}"></script>
+    <link href="{% static 'dashboard/saved-clear.css' %}" rel="stylesheet">
 
         <link href="{% static 'dashboard/theme.css' %}" rel="stylesheet" type="text/css" />
     <link href="{% static 'brand/brand.css' %}" rel="stylesheet" type="text/css" />
@@ -168,6 +170,7 @@
                       <a href="{% url 'start_saqlangan_test' %}" class="saved-intro__btn">
                         <i class="ti ti-player-play"></i> {% trans "Saqlanganlardan test boshlash" %}
                       </a>
+                      <button type="button" class="saved-clear" id="saved-clear-open"><i class="ti ti-trash" aria-hidden="true"></i> {% trans "Hammasini o‘chirish" %}</button>
                       <span class="saved-intro__note">{{ test_size }} {% trans "ta savol" %} · {% trans "jami saqlangan" %}: {{ saved_count }}</span>
                       {% else %}
                       <span class="saved-intro__btn saved-intro__btn--off">{% trans "Saqlanganlardan test boshlash" %}</span>
@@ -175,6 +178,18 @@
                       {% endif %}
                     </div>
                   </div>
+
+                  {% if saved_count %}
+                  <dialog id="saved-clear-dialog" class="saved-clear-dialog" aria-labelledby="saved-clear-title">
+                    <h2 id="saved-clear-title">{% trans "Barcha saqlangan savollarni o‘chirasizmi?" %}</h2>
+                    <p>{% trans "Faqat saqlanganlar ro‘yxati tozalanadi. Test natijalaringiz va ballaringiz saqlanadi." %}</p>
+                    <div class="saved-clear-actions">
+                      <form method="dialog"><button class="saved-clear-cancel" autofocus>{% trans "Bekor qilish" %}</button></form>
+                      <form method="post" action="{% url 'clear_saved_questions' %}">{% csrf_token %}<button class="saved-clear">{% trans "Hammasini o‘chirish" %}</button></form>
+                    </div>
+                  </dialog>
+                  {% endif %}
+                  <script src="{% static 'dashboard/saved-clear.js' %}" defer></script>
 
                   {% for group in saved_groups %}
                   <details class="saved-group">
@@ -225,22 +240,19 @@
                         <script>
                         document.querySelectorAll(".saved-bookmark").forEach(btn => {
                           btn.onclick = () => {
-                            fetch("/delete-saved-question/", {
+                            fetch("{% url 'delete_saved_question' %}", {
                               method: "POST",
                               headers: {
-                                "X-CSRFToken": "{{ csrf_token }}",
+                                "X-CSRFToken": window.avtoCsrfToken("{{ csrf_token }}"),
                                 "Content-Type": "application/x-www-form-urlencoded",
                               },
                               body: new URLSearchParams({
                                 id: btn.dataset.id
                               }),
-                            }).then(() => {
-                              const group = btn.closest(".saved-group");
-                              btn.closest(".saved-test-card").remove();
-                              const left = group.querySelectorAll(".saved-test-card").length;
-                              if (left === 0) group.remove();
-                              else group.querySelector(".saved-group__count").textContent = left;
-                            });
+                            }).then(response => {
+                              if (!response.ok) throw new Error("delete_failed");
+                              location.reload();
+                            }).catch(() => alert("{% filter escapejs %}{% trans 'O‘chirib bo‘lmadi. Sahifani yangilab, qayta urinib ko‘ring.' %}{% endfilter %}"));
                           };
                         });
                         </script>

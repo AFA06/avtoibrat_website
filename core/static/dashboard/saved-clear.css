@@ -1,0 +1,10 @@
+.saved-clear, .saved-clear-cancel { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid #b91c1c; border-radius: 10px; background: #b91c1c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.saved-intro .saved-clear { display: flex; width: 100%; margin-top: 10px; }
+.saved-clear:hover { background: #991b1b; }
+.saved-clear:focus-visible, .saved-clear-cancel:focus-visible { outline: 2px solid var(--ai-brand); outline-offset: 3px; }
+.saved-clear-dialog { width: min(460px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--ai-line); border-radius: 18px; background: var(--ai-surface); color: var(--ai-ink); box-shadow: 0 24px 80px #0005; }
+.saved-clear-dialog::backdrop { background: #14233d99; }
+.saved-clear-dialog h2 { font-size: 20px; margin: 0 0 12px; }
+.saved-clear-dialog p { color: var(--ai-ink-2); }
+.saved-clear-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.saved-clear-cancel { background: var(--ai-surface); color: var(--ai-ink); border-color: var(--ai-line); }

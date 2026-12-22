@@ -843,6 +843,14 @@ def saqlangan(request):
 
 
 @login_required
+@require_POST
+def clear_saved_questions(request):
+    """Remove only this student's bookmarks, preserving questions and test history."""
+    SavedQuestion.objects.filter(user=request.user).delete()
+    return redirect("saqlangan")
+
+
+@login_required
 def start_saqlangan_test(request):
     """Practice test built only from the student's saved questions (max 20, random order)."""
     question_ids = list(
