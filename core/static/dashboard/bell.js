@@ -63,7 +63,7 @@
   function markRead(body) {
     return fetch(root.dataset.read, {
       method: "POST", credentials: "same-origin", keepalive: true,
-      headers: { "Content-Type": "application/json", "X-CSRFToken": root.dataset.csrf },
+      headers: { "Content-Type": "application/json", "X-CSRFToken": window.avtoCsrfToken(root.dataset.csrf) },
       body: JSON.stringify(body),
     }).then(function (r) { return r.json(); }).then(function (d) { setUnread(d.unread || 0); }).catch(function () {});
   }

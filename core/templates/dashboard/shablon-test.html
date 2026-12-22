@@ -172,7 +172,7 @@
                            fetch("{% url 'clear_statistics' %}", {
                                method: "POST",
                                headers: {
-                                   "X-CSRFToken": "{{ csrf_token }}",
+                                   "X-CSRFToken": window.avtoCsrfToken("{{ csrf_token }}"),
                                },
                            })
                            .then(res => res.json())

@@ -18,7 +18,7 @@
     clearDialog.addEventListener("click", (event) => { if (event.target === clearDialog) hide(); });
     confirm.addEventListener("click", () => {
       confirm.disabled = true;
-      fetch(clearDialog.dataset.url, { method: "POST", headers: { "X-CSRFToken": clearDialog.dataset.csrf } })
+      fetch(clearDialog.dataset.url, { method: "POST", headers: { "X-CSRFToken": window.avtoCsrfToken(clearDialog.dataset.csrf) } })
         .then((response) => { if (!response.ok) throw new Error(); window.location.reload(); })
         .catch(() => { confirm.disabled = false; });
     });
