@@ -3,7 +3,7 @@ from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, render
 
 from .teacher_access import teacher_can
-from . import monitoring
+from . import monitoring, topic_tests
 from .admin_access import groups_for, students_for
 from .models import Question, TestSession
 from .monitoring import (
@@ -110,6 +110,7 @@ def student_monitor(request, pk):
         insight=lesson_insight(activity, student.group), missed=missed,
         history=activity.sessions[:HISTORY_LIMIT], history_limit=HISTORY_LIMIT,
         reset=student.statistics_resets.first(),
+        topic_practice=topic_tests.practice_evidence(student, topic_tests.page_groups(student)),
     ))
 
 

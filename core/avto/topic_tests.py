@@ -90,6 +90,43 @@ def page_groups(user, include_cleared=False, since=None):
     return groups
 
 
+def practice_evidence(user, groups):
+    """Keep lifetime topic-mode evidence separate from cross-mode mastery and practice resets.
+
+    Opening a test is not evidence: only submitted answers in that topic's own session count.
+    Repeating a question counts once; its latest topic-mode answer supplies correctness.
+    """
+    topics = {t["id"]: t for g in groups for t in g["topics"]}
+    live = Question.objects.filter(kategoriya__aktiv=True, is_archived=False, use_in_topics=True)
+    allowed = {}
+    pairs = list(live.values_list("id", "mavzu_id"))
+    pairs += list(live.filter(extra_topics__isnull=False).values_list("id", "extra_topics"))
+    for qid, tid in pairs:
+        if tid in topics:
+            allowed.setdefault(tid, set()).add(qid)
+    states = {}
+    last = {}
+    answers = UserAnswer.objects.filter(
+        session__user=user, session__source=SOURCE, session__topic_id__in=topics,
+        selected_answer__isnull=False,
+    ).order_by("id").values_list(
+        "session__topic_id", "question_id", "is_correct", "answered_at", "session__started_at",
+    )
+    for tid, qid, correct, answered_at, started_at in answers:
+        if qid not in allowed.get(tid, ()):
+            continue
+        states.setdefault(tid, {})[qid] = correct
+        when = answered_at or started_at
+        if tid not in last or when > last[tid]:
+            last[tid] = when
+    for tid, topic in topics.items():
+        results = states.get(tid, {})
+        topic["direct_answered"] = len(results)
+        topic["direct_correct"] = sum(results.values())
+        topic["direct_last_at"] = last.get(tid)
+    return groups
+
+
 def summary(groups):
     total = sum(g["total"] for g in groups)
     learned = sum(t["learned"] for g in groups for t in g["topics"])

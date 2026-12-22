@@ -102,6 +102,48 @@ class TopicTestsTests(TestCase):
         self.assertContains(response, "tp-card__progress")
         self.assertContains(response, "<b>0%</b>")
 
+    def evidence(self):
+        groups = topic_tests.practice_evidence(self.user, topic_tests.page_groups(self.user))
+        return groups[0]["topics"][0]
+
+    def test_bilet_mastery_does_not_claim_topic_practice(self):
+        self.answer(self.questions[0], correct=True)
+        row = self.evidence()
+        self.assertEqual((row["learned"], row["percent"], row["direct_answered"]), (1, 4, 0))
+        self.start("all")  # opening the topic alone is not work
+        self.assertEqual(self.evidence()["direct_answered"], 0)
+        self.assertContains(self.client.get(reverse("mavzulashtirilgan")), "Mavzu rejimida: 0/25")
+
+    def test_teacher_monitor_shows_topic_evidence(self):
+        _, session = self.start("all")
+        question = self.questions[0]
+        UserAnswer.objects.create(session=session, question=question,
+                                  selected_answer=question.javoblar.get(togri=True), is_correct=True)
+        teacher = User.objects.create_superuser(username="evidence-admin", password="x", email="admin@example.com")
+        self.client.force_login(teacher)
+        response = self.client.get(reverse("monitoring:student", args=[self.user.pk]))
+        self.assertContains(response, "1/25 yechilgan · 1 to‘g‘ri")
+        self.assertContains(response, "Oxirgi javob:")
+
+    def test_topic_evidence_is_unique_source_specific_and_survives_reset(self):
+        _, session = self.start("all")
+        question = self.questions[0]
+        UserAnswer.objects.create(session=session, question=question,
+                                  selected_answer=question.javoblar.get(togri=False), is_correct=False)
+        first = self.evidence()
+        self.assertEqual((first["direct_answered"], first["direct_correct"]), (1, 0))
+        self.assertIsNotNone(first["direct_last_at"])
+        _, retry = self.start("all")
+        UserAnswer.objects.create(session=retry, question=question,
+                                  selected_answer=question.javoblar.get(togri=True), is_correct=True)
+        self.answer(self.questions[1], correct=True)  # bilet answers never enter this count
+        other = User.objects.create_user(username="other-topic-student")
+        TestSession.objects.filter(pk=session.pk).update(user=other)
+        self.client.post(reverse("clear_topic_statistics"))
+        row = self.evidence()
+        self.assertEqual((row["direct_answered"], row["direct_correct"]), (1, 1))
+        self.assertEqual(topic_tests.latest_results(self.user), {})
+
     def test_dashboard_reset_only_clears_own_weak_topics(self):
         from .views import _weak_topics, _student_stats
         self.answer(self.questions[0], correct=False)

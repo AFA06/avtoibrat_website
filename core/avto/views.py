@@ -733,7 +733,7 @@ def manular_view(request, pk):
 @login_required
 def mavzulashtirilgan(request):
     from .task_views import assigned_map, assigned_summary
-    groups = topic_tests.page_groups(request.user)
+    groups = topic_tests.practice_evidence(request.user, topic_tests.page_groups(request.user))
     assigned = assigned_map(request.user, "topic")
     shown = set()
     for group in groups:

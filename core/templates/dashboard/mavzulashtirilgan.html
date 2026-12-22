@@ -35,6 +35,7 @@
 
   {% include "dashboard/_assigned_summary.html" with s=assigned_summary kind="topic" %}
 
+  <p class="tp-evidence-note">{% trans "Foiz — barcha testlardagi umumiy o‘zlashtirish. Mavzu rejimida — aynan shu mavzu testida javob berilgan savollar (barcha vaqt). Biletlar bu hisobga kirmaydi." %}</p>
   {% if groups %}
   <div class="tp-toolbar">
     <label class="tp-search">
@@ -85,6 +86,11 @@
             <span>{% blocktrans with n=topic.total %}{{ n }} ta savol{% endblocktrans %}</span>
             {% if topic.mistakes %}<span class="tp-card__mistakes">{% blocktrans with n=topic.mistakes %}{{ n }} ta xato{% endblocktrans %}</span>{% endif %}
             {% include "dashboard/_assigned_tag.html" with a=topic.assigned %}
+          </span>
+          <span class="tp-card__evidence{% if topic.direct_answered %} has-practice{% endif %}">
+            <i class="ti ti-list-check" aria-hidden="true"></i>
+            {% blocktrans with a=topic.direct_answered n=topic.total %}Mavzu rejimida: {{ a }}/{{ n }} ta savol{% endblocktrans %}
+            {% if topic.direct_last_at %} · {{ topic.direct_last_at|date:"d.m.Y H:i" }}{% endif %}
           </span>
         </span>
         {% if topic.attempted %}

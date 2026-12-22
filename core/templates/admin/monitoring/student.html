@@ -54,6 +54,21 @@
     <p class="mn-legend"><span><i class="mn-dot mn-dot--solved"></i> test yechgan kun</span><span><i class="mn-dot mn-dot--login"></i> faqat kirgan kun</span></p>
   </section>
 
+  <section class="sd-panel sd-card">
+    <h2>Mavzulashtirilgan testlarda bajarilgan ish</h2>
+    <p class="sd-muted">Barcha vaqt. Faqat mavzuning o‘z testida yuborilgan javoblar hisoblanadi. Biletlar, boshqa testlar va testni shunchaki ochish bu hisobga kirmaydi. Takroriy savol bir marta sanaladi; to‘g‘ri javob — oxirgi mavzu urinishidan. Statistikani tozalash bu tarixni o‘chirmaydi.</p>
+    {% for group in topic_practice %}
+    <h3>{{ group.name }}</h3>
+    {% for t in group.topics %}
+    <div class="mn-topic-practice">
+      <span>{{ t.name }}</span>
+      <strong>{{ t.direct_answered }}/{{ t.total }} yechilgan · {{ t.direct_correct }} to‘g‘ri</strong>
+      <small>{% if t.direct_last_at %}Oxirgi javob: {{ t.direct_last_at|date:"d.m.Y H:i" }}{% else %}Mavzu rejimida javob berilmagan{% endif %}</small>
+    </div>
+    {% endfor %}
+    {% empty %}<p class="sd-muted">Mavzular yo‘q.</p>{% endfor %}
+  </section>
+
   <div class="mn-two">
     <section class="sd-panel sd-card">
       <h2>Qaysi vaqtda yechadi</h2>

@@ -260,3 +260,7 @@
 [data-theme="dark"] .tp .tp-group__icon,
 [data-theme="dark"] .tp .tp-group__eyebrow { color: #7ceadf; }
 [data-theme="dark"] .tp .tp-group__title small { color: #c0d5df; }
+
+.tp-evidence-note { padding: 12px 16px; border: 1px solid var(--tp-line); border-radius: 12px; background: var(--tp-brand-soft); color: var(--tp-muted); font-size: 13px; line-height: 1.5; }
+.tp-card__evidence { display: block; margin-top: 7px; color: var(--tp-muted); font-size: 12px; line-height: 1.5; font-weight: 600; white-space: normal; }
+.tp-card__evidence.has-practice { color: var(--tp-brand); }
