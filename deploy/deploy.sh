@@ -4,7 +4,7 @@
 # `current` link and reloads gunicorn. Keeps the last 3 releases; roll back by pointing `current`
 # at an older one and running `systemctl reload avtoibrat`.
 set -euo pipefail
-SERVER="${AVTO_SERVER:-root@189.74.96.215}"
+SERVER="${AVTO_SERVER:-avtoadmin@189.74.96.215}"
 KEY="${AVTO_SSH_KEY:-$HOME/.ssh/id_ed25519}"
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
@@ -13,9 +13,9 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
 fi
 REL="$(date +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)"
 echo "Uploading release $REL"
-git archive --format=tar HEAD | ssh -i "$KEY" "$SERVER" "mkdir -p /srv/avtoibrat/releases/$REL && tar -x -C /srv/avtoibrat/releases/$REL"
+git archive --format=tar HEAD | ssh -i "$KEY" "$SERVER" "sudo -n mkdir -p /srv/avtoibrat/releases/$REL && sudo -n tar -x -C /srv/avtoibrat/releases/$REL"
 
-ssh -i "$KEY" "$SERVER" REL="$REL" bash -s <<'REMOTE'
+ssh -i "$KEY" "$SERVER" sudo -n env REL="$REL" bash -s <<'REMOTE'
 set -euo pipefail
 cd /srv/avtoibrat
 chown -R avtoibrat:avtoibrat "releases/$REL"
