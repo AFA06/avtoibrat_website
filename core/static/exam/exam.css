@@ -847,6 +847,8 @@ body {
 }
 
 .exam--practice .exam-navcell--current {
+  position: relative;
+  z-index: 1;
   color: #fff;
   border-color: var(--exam-current);
   box-shadow: 0 0 0 3px var(--exam-bg), 0 0 0 5px var(--exam-current);
@@ -1065,6 +1067,10 @@ body {
   width: 36px;
   height: 36px;
   font-size: 13px;
+}
+
+/* Compact cells must keep the current-question ring, including on answered questions. */
+.exam--many .exam-navcell:not(.exam-navcell--current) {
   box-shadow: none;
 }
 
@@ -1292,7 +1298,7 @@ img {
   --exam-hover: #eef2f8;
   --exam-key-text: #2f5fd6;
 }
-[data-theme="light"] .exam--practice .exam-navcell { box-shadow: none; }
+[data-theme="light"] .exam--practice .exam-navcell:not(.exam-navcell--current) { box-shadow: none; }
 [data-theme="light"] .exam--practice .exam-timer.exam-timer--danger,
 [data-theme="light"] .exam--practice .exam-iconbtn--danger i { color: #c0392b; }
 [data-theme="light"] .exam--practice .exam-navcell--current:not(.exam-navcell--correct):not(.exam-navcell--wrong) { color: var(--exam-accent); }

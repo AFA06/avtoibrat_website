@@ -188,7 +188,7 @@
 
 /* ---------- Question numbers ---------- */
 #exam .exam-navigator { top: var(--exam-header-height, 65px); padding: 8px 0 4px; background: var(--exam-bg); border-bottom: 0; }
-#exam .exam-navgrid { gap: 6px; padding: 3px 14px; }
+#exam .exam-navgrid { gap: 6px; padding: 5px 14px; }
 #exam .exam-navcell {
   flex: 0 0 auto; width: auto; min-width: 43px; height: 43px; padding: 0 7px;
   border: 1.5px solid var(--exam-border); border-radius: 14px;
@@ -198,7 +198,11 @@
 #exam .exam-navcell.exam-navcell--pass-ready { background: var(--phone-correct-bg); border-color: var(--exam-correct); color: var(--phone-correct-text); }
 #exam .exam-navcell.exam-navcell--correct { background: var(--exam-correct); border-color: var(--exam-correct); color: #fff; }
 #exam .exam-navcell.exam-navcell--wrong { background: var(--exam-wrong); border-color: var(--exam-wrong); color: #fff; }
-#exam .exam-navcell.exam-navcell--current { border: 3px solid var(--exam-current); box-shadow: none; }
+#exam .exam-navcell.exam-navcell--current {
+  position: relative; z-index: 1;
+  border: 3px solid var(--exam-current);
+  box-shadow: 0 0 0 2px var(--exam-bg), 0 0 0 4px var(--exam-current);
+}
 #exam .exam-navcell.exam-navcell--current:not(.exam-navcell--correct):not(.exam-navcell--wrong) { background: var(--exam-current-fill); color: var(--exam-text); }
 
 /* ---------- Question, picture ---------- */
