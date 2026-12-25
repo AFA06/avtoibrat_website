@@ -1,0 +1,411 @@
+/* Seasonal skin. Selectors require the dashboard preference and leave the
+   shared light/dark theme and its controls in charge of the rest of the app. */
+.ds-winter-greeting, .ds-winter-road { display: none; }
+
+[data-dashboard-winter="on"] {
+  --winter-border: #9ac4cc;
+  --winter-paper: #f3fafc;
+  --winter-shadow: 0 8px 20px -12px #426e8c45;
+}
+
+[data-dashboard-winter="on"][data-theme="dark"] {
+  --winter-border: #21525e;
+  --winter-paper: #09252f;
+  --winter-shadow: 0 10px 24px -16px #000a;
+}
+
+[data-dashboard-winter="on"][data-theme="light"] .page-content-tab:has(.ds-home) {
+  background: radial-gradient(ellipse at 70% 0%, #d9ebf6, #edf5f9 65%) !important;
+}
+
+[data-dashboard-winter="on"][data-theme="dark"] .page-content-tab:has(.ds-home) {
+  background: radial-gradient(ellipse at 72% 0%, #102c38 0, #04151e 650px, #06171f 100%) !important;
+}
+
+[data-dashboard-winter="on"][data-theme="dark"] .topbar .navbar-custom {
+  background: #061922 !important;
+  border-bottom-color: #163740 !important;
+}
+
+.ds-winter-control .ds-winter-toggle { margin-inline: 2px; }
+.ds-winter-control .ds-winter-toggle[aria-pressed="true"] {
+  color: #12695e;
+  border-color: #2c9f92;
+  background: #e1f6f3;
+}
+[data-theme="dark"] .ds-winter-toggle[aria-pressed="true"] {
+  color: #a0fff1;
+  border-color: #27998f;
+  background: #0a3c42;
+}
+.ds-winter-toggle:focus-visible { outline: 2px solid var(--ai-brand); outline-offset: 2px; }
+.exam-active .ds-winter-control { display: none !important; }
+
+[data-dashboard-winter="on"] .ds-home :is(.ds-hero, .ds-kpi, .ds-journey, .ds-panel) {
+  border: 1px solid var(--winter-border);
+  box-shadow: var(--winter-shadow) !important;
+}
+[data-dashboard-winter="on"] .ds-home :is(.ds-kpi, .ds-panel) {
+  position: relative;
+  background: var(--winter-paper);
+}
+[data-dashboard-winter="on"][data-theme="dark"] .ds-home {
+  --ai-ink: #eff9fc;
+  --ai-ink-2: #c7dce6;
+  --ai-ink-3: #a6becb;
+  --ai-line: #21434d;
+  --ai-bg: #071e27;
+}
+[data-dashboard-winter="on"][data-theme="light"] .ds-home { --ai-ink-3: #526b78; }
+
+[data-dashboard-winter="on"] .ds-home :is(.ds-hero, .ds-kpi, .ds-journey, .ds-panel)::before {
+  content: "";
+  position: absolute;
+  display: block;
+  inset: -7px auto auto 2px;
+  inline-size: clamp(54px, 7vw, 105px);
+  block-size: 22px;
+  background: url("winter/frost.webp") left top / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-dashboard-winter="on"] .ds-home .ds-panel::before {
+  inset: -6px 2px auto auto;
+  inline-size: 74px;
+  block-size: 17px;
+  transform: scaleX(-1);
+}
+[data-dashboard-winter="on"] .ds-panel--wide::before { opacity: .6; }
+
+/* Profile and greeting occupy dedicated columns, clear of the car and button. */
+[data-dashboard-winter="on"] .ds-home .ds-hero {
+  display: grid;
+  grid-template-columns: minmax(208px, 1.1fr) minmax(172px, .93fr) minmax(70px, .76fr) minmax(0, max-content);
+  align-items: center;
+  min-height: clamp(190px, 14vw, 228px);
+  gap: clamp(12px, 1.5vw, 26px);
+  padding: clamp(20px, 2.1vw, 34px);
+  margin-bottom: 20px;
+  overflow: visible;
+  color: #f5fbff;
+  background: linear-gradient(90deg, #071d28 0%, #071e2bf7 22%, #071e2b51 45%, transparent 57% 72%, #071d28 77%),
+    url("winter/hero.webp") 24% 59% / min(75%, 1180px) auto no-repeat #071d28 !important;
+}
+[data-dashboard-winter="on"] .ds-home .ds-hero::before {
+  inline-size: clamp(92px, 12vw, 170px);
+  block-size: 30px;
+}
+[data-dashboard-winter="on"] .ds-home .ds-hero::after {
+  display: block;
+  inset: -7px 3px auto auto;
+  inline-size: clamp(72px, 10vw, 144px);
+  block-size: 24px;
+  background: url("winter/frost.webp") center / 100% 100% no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+[data-dashboard-winter="on"] .ds-home .ds-hero__name {
+  color: #f5fbff;
+  font-size: clamp(20px, 1.7vw, 30px) !important;
+}
+[data-dashboard-winter="on"] .ds-home .ds-hero__role { color: #cbe0ea !important; }
+[data-dashboard-winter="on"] .ds-hero .ds-chip {
+  background: #0b3542;
+  border-color: #316776;
+  color: #dbf2fb;
+}
+[data-dashboard-winter="on"] .ds-hero .ds-chip--ok { color: #a6f5e9; }
+[data-dashboard-winter="on"] .ds-hero .ds-chip--bad { color: #ffced5; }
+[data-dashboard-winter="on"] .ds-home .ds-hero__avatar {
+  color: #efffff !important;
+  background: linear-gradient(145deg, #087c76, #06262e) !important;
+  box-shadow: 0 0 0 1.5px #59dacf, 0 8px 18px #04131c88 !important;
+}
+[data-dashboard-winter="on"] .ds-hero .ds-hero__cta {
+  grid-column: 4;
+  justify-self: end;
+  padding-inline: clamp(14px, 1.5vw, 24px) !important;
+  color: #0a2733 !important;
+  background: #f4fbff !important;
+  box-shadow: 0 8px 18px #0004 !important;
+  min-height: 45px;
+}
+[data-dashboard-winter="on"] .ds-hero .ds-hero__cta:hover { background: #ccf5ef !important; }
+[data-dashboard-winter="on"] .ds-winter-greeting {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  line-height: 1.12;
+  color: #f8fbfc;
+  text-align: center;
+  text-shadow: 0 2px 13px #031822;
+}
+.ds-winter-greeting span {
+  font: italic 500 clamp(24px, 3.9vw, 53px)/.98 Georgia, serif;
+  letter-spacing: -.045em;
+}
+[data-dashboard-winter="on"] .ds-winter-greeting strong {
+  color: #96f5ea !important;
+  font-size: clamp(15px, 1.6vw, 26px);
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.ds-winter-greeting::after {
+  content: "";
+  justify-self: center;
+  width: min(49%, 125px);
+  height: 8px;
+  border-top: 2px solid #38c9b9;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+/* Physical objects are confined to the vacant side of each tile. */
+[data-dashboard-winter="on"] .ds-kpis { gap: clamp(10px, 1.35vw, 20px); margin-bottom: 20px; }
+[data-dashboard-winter="on"] .ds-home .ds-kpi {
+  min-width: 0;
+  min-height: 150px;
+  overflow: visible;
+  padding: 18px clamp(63px, 7.7vw, 118px) 18px clamp(15px, 1.35vw, 24px) !important;
+}
+[data-dashboard-winter="on"] .ds-kpi--tests { --winter-figure: url("winter/cone.webp"); }
+[data-dashboard-winter="on"] .ds-kpi--average { --winter-figure: url("winter/trophy.webp"); }
+[data-dashboard-winter="on"] .ds-kpi--time { --winter-figure: url("winter/stopwatch.webp"); }
+[data-dashboard-winter="on"] .ds-kpi--streak { --winter-figure: url("winter/campfire.webp"); }
+[data-dashboard-winter="on"] .ds-home .ds-kpi::after {
+  content: "";
+  position: absolute;
+  inset: auto 5px 13px auto;
+  width: clamp(65px, 7.4vw, 116px);
+  height: clamp(74px, 8.2vw, 116px);
+  background: var(--winter-figure) right bottom / contain no-repeat;
+  opacity: 1;
+  pointer-events: none;
+}
+[data-dashboard-winter="on"] .ds-home .ds-kpi__icon {
+  margin-bottom: 8px;
+  color: #0b655d !important;
+  background: #cdeeea !important;
+  border-color: #8fc5bd !important;
+}
+[data-dashboard-winter="on"][data-theme="dark"] .ds-home .ds-kpi__icon {
+  color: #8cfaef !important;
+  background: #0b4349 !important;
+  box-shadow: inset 0 0 0 1px #22737a;
+}
+[data-dashboard-winter="on"] .ds-home .ds-kpi__value--sm {
+  font-size: clamp(15px, 1.55vw, 24px) !important;
+  overflow-wrap: anywhere;
+}
+[data-dashboard-winter="on"] .ds-home .ds-kpi__label {
+  overflow-wrap: anywhere;
+  letter-spacing: .035em;
+}
+
+/* The real ring and stage segments stay visible alongside the scenic route. */
+[data-dashboard-winter="on"] .ds-home .ds-journey {
+  display: grid;
+  grid-template-columns: auto minmax(166px, .86fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  overflow: visible;
+  color: #f1f9fc;
+  background: #082630;
+}
+[data-dashboard-winter="on"] .ds-home .ds-journey__ring b,
+[data-dashboard-winter="on"] .ds-home .ds-journey__main strong { color: #f2faff; }
+[data-dashboard-winter="on"] .ds-home .ds-journey__main strong { white-space: normal; }
+[data-dashboard-winter="on"] .ds-home .ds-journey__main > small { color: #a4d8df; }
+[data-dashboard-winter="on"] .ds-home .ds-journey__ring circle { stroke: #235561; }
+[data-dashboard-winter="on"] .ds-home .ds-journey__ring circle.is-value { stroke: #49ead5; }
+[data-dashboard-winter="on"] .ds-home .ds-journey__seg {
+  background: linear-gradient(90deg, var(--tone) var(--p), #24505a var(--p));
+}
+[data-dashboard-winter="on"] .ds-home .ds-journey__go {
+  color: #0a2733;
+  background: #f3fbff;
+  min-height: 40px;
+  justify-content: center;
+}
+[data-dashboard-winter="on"] .ds-winter-road {
+  display: block;
+  position: relative;
+  min-width: 0;
+  height: clamp(62px, 6.6vw, 96px);
+  border-radius: 9px;
+  background: linear-gradient(90deg, #082630 0%, transparent 11% 94%, #082630 100%),
+    linear-gradient(0deg, #082630 0%, transparent 25% 75%, #082630 100%),
+    url("winter/road.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.ds-winter-road__car {
+  position: absolute;
+  inset: 0 clamp(30px, 5vw, 64px) 0 27px;
+}
+.ds-winter-road__car::before {
+  content: "";
+  position: absolute;
+  inset: auto auto 29% calc(var(--r) * 1%);
+  width: clamp(48px, 5vw, 82px);
+  height: clamp(17px, 1.9vw, 32px);
+  translate: -50% 0;
+  background: url("winter/car.webp") center bottom / contain no-repeat;
+  filter: drop-shadow(4px 2px 2px #071b22c7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-winter-road__car::before { transition: left .55s var(--ai-ease); }
+}
+
+/* Illustration space is outside chart values and below the topic list. */
+[data-dashboard-winter="on"] .ds-panel--accuracy .ds-donut::before,
+[data-dashboard-winter="on"] .ds-panel--accuracy .ds-donut::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: -47px;
+  width: 56px;
+  height: 53px;
+  pointer-events: none;
+  background: url("winter/pines.webp") center bottom / contain no-repeat;
+  opacity: .85;
+}
+[data-dashboard-winter="on"] .ds-panel--accuracy .ds-donut::after {
+  left: auto;
+  right: -48px;
+  transform: scaleX(-1);
+}
+[data-dashboard-winter="on"] .ds-panel--topics::after {
+  content: "";
+  display: block;
+  flex: 0 0 auto;
+  height: clamp(62px, 7vw, 101px);
+  margin-top: 10px;
+  background: url("winter/warning.webp") right bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Dedicated space under the menu keeps its existing links and scroll area usable. */
+@media (min-width: 992px) {
+  [data-dashboard-winter="on"] { --sidebar-width: clamp(218px, 15vw, 248px); }
+  [data-dashboard-winter="on"] .left-sidebar { display: flex; flex-direction: column; }
+  [data-dashboard-winter="on"]:not(.sidebar-collapsed) .left-sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+  }
+  [data-dashboard-winter="on"] .left-sidebar > .brand {
+    position: relative;
+    flex: none;
+    min-height: 81px;
+  }
+  [data-dashboard-winter="on"] .left-sidebar > .brand::before,
+  [data-dashboard-winter="on"] .left-sidebar > .brand::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 17px;
+    background: url("winter/frost.webp") center top / 100% 100% no-repeat;
+  }
+  [data-dashboard-winter="on"] .left-sidebar > .brand::after {
+    inset: auto 0 -9px;
+    height: 35px;
+    background: url("winter/lights.svg") center bottom / 100% 100% no-repeat;
+  }
+  [data-dashboard-winter="on"] .left-sidebar > .menu-content {
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 0;
+  }
+  [data-dashboard-winter="on"] .left-sidebar::after {
+    content: "";
+    flex: 0 0 clamp(70px, 14vh, 146px);
+    background: url("winter/lantern.webp") center bottom / auto 108% no-repeat;
+    pointer-events: none;
+  }
+  [data-dashboard-winter="on"][data-theme="dark"] .left-sidebar { background: #061a23 !important; }
+  [data-dashboard-winter="on"][data-theme="dark"] body .left-sidebar > .brand {
+    background-color: #061a23 !important;
+  }
+  [data-dashboard-winter="on"].sidebar-collapsed .left-sidebar > .brand { min-height: 64px; }
+  [data-dashboard-winter="on"].sidebar-collapsed .left-sidebar > .brand::after { display: none; }
+  [data-dashboard-winter="on"].sidebar-collapsed .left-sidebar::after {
+    flex-basis: 55px;
+    background-size: contain;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1310px) {
+  [data-dashboard-winter="on"] .ds-home .ds-kpi { padding-inline-end: 82px !important; }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi::after { width: 79px; height: 85px; }
+}
+
+@media (max-width: 1100px) {
+  [data-dashboard-winter="on"] .ds-home .ds-hero {
+    grid-template-columns: minmax(180px, 1fr) minmax(150px, .8fr) minmax(0, .6fr);
+    min-height: 214px;
+    padding: 20px 24px;
+    background: linear-gradient(90deg, #061d28 0%, #071e2be8 24%, #061f2e36 58%, transparent 86%),
+      url("winter/hero.webp") 60% center / cover no-repeat #071d28 !important;
+  }
+  [data-dashboard-winter="on"] .ds-hero .ds-hero__cta { grid-column: 1; justify-self: start; }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi { padding-inline-end: clamp(94px, 13vw, 132px) !important; }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi::after { width: clamp(85px, 12vw, 115px); height: 100px; }
+  [data-dashboard-winter="on"] .ds-home .ds-journey {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  [data-dashboard-winter="on"] .ds-winter-road { grid-area: 2 / 2 / auto / 4; }
+  [data-dashboard-winter="on"] .ds-panel--topics::after { height: 72px; }
+}
+
+@media (max-width: 740px) {
+  [data-dashboard-winter="on"] .ds-home .ds-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 23px 17px 16px;
+    background: linear-gradient(180deg, #071d28 0%, #071d28 44%, #071d282e 58%, #071d2800 73%, #071d28 94%),
+      url("winter/hero-mobile.webp") center bottom 32px / 100% auto no-repeat #071d28 !important;
+  }
+  [data-dashboard-winter="on"] .ds-home .ds-hero::before { block-size: 20px; }
+  [data-dashboard-winter="on"] .ds-home .ds-hero::after { block-size: 17px; }
+  [data-dashboard-winter="on"] .ds-hero .ds-hero__cta {
+    justify-self: stretch;
+    justify-content: center;
+    margin-top: clamp(110px, 29vw, 196px);
+    width: 100%;
+  }
+  [data-dashboard-winter="on"] .ds-winter-greeting { text-align: start; }
+  .ds-winter-greeting span { font-size: clamp(29px, 5.5vw, 40px); }
+  [data-dashboard-winter="on"] .ds-winter-greeting strong { font-size: clamp(17px, 3.5vw, 23px); }
+  .ds-winter-greeting::after { justify-self: start; width: 66px; }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi {
+    min-height: 116px;
+    padding: 12px 12px 14px !important;
+  }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi::after {
+    inset: 6px 9px auto auto;
+    width: clamp(44px, 13vw, 67px);
+    height: 48px;
+  }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi__value { margin-top: 5px; }
+  [data-dashboard-winter="on"] .ds-home .ds-kpi__value--sm { font-size: 18px !important; }
+  [data-dashboard-winter="on"] .ds-home .ds-journey { padding: 13px; gap: 10px; }
+  [data-dashboard-winter="on"] .ds-journey__ring { width: 52px; height: 52px; }
+  [data-dashboard-winter="on"] .ds-winter-road {
+    grid-area: 2 / 1 / auto / -1;
+    height: 58px;
+  }
+  [data-dashboard-winter="on"] .ds-home .ds-journey__go { grid-area: 3 / 1 / auto / -1; }
+  [data-dashboard-winter="on"] .ds-panel--topics::after { display: none; }
+  .ds-winter-control .ds-winter-toggle { width: 34px; height: 34px; font-size: 18px; margin-inline: 2px; }
+  .topbar .navbar-custom:has(.ds-winter-control) .student-mobile-brand { flex-basis: 112px; }
+}
+
+@media (max-width: 380px) {
+  .ds-winter-control .ds-winter-toggle { width: 30px; height: 32px; margin-inline: 0; }
+  [data-dashboard-winter="on"] .ds-panel--accuracy .ds-donut::before { left: -38px; }
+  [data-dashboard-winter="on"] .ds-panel--accuracy .ds-donut::after { right: -38px; }
+}

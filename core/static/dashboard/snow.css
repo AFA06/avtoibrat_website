@@ -1,26 +1,17 @@
-/* Visible, click-through snowfall on the student dashboard only. */
-:root { --ds-snow-rgb: 0, 119, 107; }
-[data-theme="light"] { --ds-snow-rgb: 98, 119, 153; }
-[data-theme="dark"] { --ds-snow-rgb: 235, 250, 252; }
-.page-content-tab > .container-fluid:has(> .ds-snow) { position: relative; isolation: isolate; }
-.ds-snow { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
-.ds-snow ~ .ds-grid .ds-panel--wide { position: relative; z-index: 21; }
-.ds-snow::before, .ds-snow::after {
-  content: ""; position: absolute; inset: -600px 0 0;
-  will-change: transform;
-  animation: ds-snowfall 18s linear infinite;
+/* The isolated dashboard paints the canvas behind its opaque surfaces.
+   Component frost is a separate, static part of the winter stylesheet. */
+[data-dashboard-winter="on"] .ds-home {
+  position: relative;
+  isolation: isolate;
 }
-/* Real six-armed snowflakes: the tile is an SVG mask, painted in the theme's snow colour. */
-.ds-snow::before, .ds-snow::after {
-  background: rgba(var(--ds-snow-rgb), .85);
-  -webkit-mask-size: 400px 600px; mask-size: 400px 600px;
-  -webkit-mask-repeat: repeat; mask-repeat: repeat;
+.ds-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
-.ds-snow::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24' overflow='visible'%3E%3Cg stroke='%23000' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M0 0V-10M0-6.5l-3-3M0-6.5l3-3M0-2.8l-2-1.8M0-2.8l2-1.8'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='17.5' y='41.5' width='11' height='11' transform='rotate(10 23 47)' opacity='0.9'/%3E%3Cuse href='%23f' x='99.5' y='163.5' width='15' height='15' transform='rotate(25 107 171)' opacity='0.8'/%3E%3Cuse href='%23f' x='186.0' y='304.0' width='10' height='10' transform='rotate(40 191 309)' opacity='1'/%3E%3Cuse href='%23f' x='312.0' y='70.0' width='14' height='14' transform='rotate(5 319 77)' opacity='0.85'/%3E%3Cuse href='%23f' x='365.5' y='435.5' width='11' height='11' transform='rotate(30 371 441)' opacity='0.9'/%3E%3Cuse href='%23f' x='241.0' y='521.0' width='16' height='16' transform='rotate(15 249 529)' opacity='0.8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24' overflow='visible'%3E%3Cg stroke='%23000' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M0 0V-10M0-6.5l-3-3M0-6.5l3-3M0-2.8l-2-1.8M0-2.8l2-1.8'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='17.5' y='41.5' width='11' height='11' transform='rotate(10 23 47)' opacity='0.9'/%3E%3Cuse href='%23f' x='99.5' y='163.5' width='15' height='15' transform='rotate(25 107 171)' opacity='0.8'/%3E%3Cuse href='%23f' x='186.0' y='304.0' width='10' height='10' transform='rotate(40 191 309)' opacity='1'/%3E%3Cuse href='%23f' x='312.0' y='70.0' width='14' height='14' transform='rotate(5 319 77)' opacity='0.85'/%3E%3Cuse href='%23f' x='365.5' y='435.5' width='11' height='11' transform='rotate(30 371 441)' opacity='0.9'/%3E%3Cuse href='%23f' x='241.0' y='521.0' width='16' height='16' transform='rotate(15 249 529)' opacity='0.8'/%3E%3C/svg%3E"); }
-.ds-snow::after {
-  opacity: .6; animation-duration: 27s; animation-delay: -9s;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24' overflow='visible'%3E%3Cg stroke='%23000' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M0 0V-10M0-6.5l-3-3M0-6.5l3-3M0-2.8l-2-1.8M0-2.8l2-1.8'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='58.5' y='214.5' width='9' height='9' transform='rotate(20 63 219)' opacity='0.9'/%3E%3Cuse href='%23f' x='141.5' y='401.5' width='11' height='11' transform='rotate(0 147 407)' opacity='0.9'/%3E%3Cuse href='%23f' x='280.5' y='122.5' width='13' height='13' transform='rotate(35 287 129)' opacity='0.8'/%3E%3Cuse href='%23f' x='332.5' y='352.5' width='9' height='9' transform='rotate(12 337 357)' opacity='1'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Cdefs%3E%3Csymbol id='f' viewBox='-12 -12 24 24' overflow='visible'%3E%3Cg stroke='%23000' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cg id='a'%3E%3Cpath d='M0 0V-10M0-6.5l-3-3M0-6.5l3-3M0-2.8l-2-1.8M0-2.8l2-1.8'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/symbol%3E%3C/defs%3E%3Cuse href='%23f' x='58.5' y='214.5' width='9' height='9' transform='rotate(20 63 219)' opacity='0.9'/%3E%3Cuse href='%23f' x='141.5' y='401.5' width='11' height='11' transform='rotate(0 147 407)' opacity='0.9'/%3E%3Cuse href='%23f' x='280.5' y='122.5' width='13' height='13' transform='rotate(35 287 129)' opacity='0.8'/%3E%3Cuse href='%23f' x='332.5' y='352.5' width='9' height='9' transform='rotate(12 337 357)' opacity='1'/%3E%3C/svg%3E");
+.ds-snow[hidden], .exam-active .ds-snow {
+  display: none;
 }
-@keyframes ds-snowfall { to { transform: translate3d(0, 600px, 0); } }
-@media (max-width: 600px) { .ds-snow::after { display: none; } }
-@media (prefers-reduced-motion: reduce) { .ds-snow::before, .ds-snow::after { animation: none; will-change: auto; } }

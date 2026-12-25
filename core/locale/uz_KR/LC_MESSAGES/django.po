@@ -5150,3 +5150,13 @@ msgstr "Телефон рақамингиз ёки Telegram фойдаланув
 
 msgid "Rahmat! So‘rovingiz qabul qilindi — sizga Telegram orqali yozamiz."
 msgstr "Раҳмат! Сўровингиз қабул қилинди — сизга Telegram орқали ёзамиз."
+
+# Student dashboard winter edition
+msgid "Qishki bezaklar"
+msgstr "Қишки безаклар"
+
+msgid "Yangi yil —"
+msgstr "Янги йил —"
+
+msgid "yangi manzillar sari!"
+msgstr "янги манзиллар сари!"

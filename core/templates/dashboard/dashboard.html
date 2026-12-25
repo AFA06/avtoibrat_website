@@ -4,11 +4,22 @@
 {% block extra_css %}
 <link href="{% static 'dashboard/dashboard-stats.css' %}" rel="stylesheet" type="text/css" />
 <link href="{% static 'dashboard/snow.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'dashboard/winter.css' %}" rel="stylesheet" type="text/css" />
 {% if countdown %}<link href="{% static 'dashboard/exam-countdown.css' %}" rel="stylesheet" type="text/css" />{% endif %}
 {% endblock %}
 
 {% block content %}
-<div class="ds-snow" aria-hidden="true"></div>
+<script src="{% static 'dashboard/winter.js' %}"></script>
+<div class="ds-home">
+<canvas class="ds-snow" aria-hidden="true" hidden></canvas>
+<template id="winterControl">
+  <li class="ds-winter-control d-flex align-items-center">
+    <button type="button" id="winterToggle" class="ai-theme-toggle ds-winter-toggle" aria-pressed="false"
+            aria-label="{% trans 'Qishki bezaklar' %}" title="{% trans 'Qishki bezaklar' %}">
+      <i class="ti ti-snowflake" aria-hidden="true"></i>
+    </button>
+  </li>
+</template>
 <section class="ds-hero">
   <div class="ds-hero__who">
     <div class="ds-hero__avatar">{% if user.photo %}<img src="{{ user.photo.url }}" alt="">{% else %}<span>{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</span>{% endif %}</div>
@@ -29,6 +40,10 @@
       </div>
     </div>
   </div>
+  <p class="ds-winter-greeting">
+    <span>{% trans "Yangi yil —" %}</span>
+    <strong>{% trans "yangi manzillar sari!" %}</strong>
+  </p>
   <a class="ds-hero__cta" href="{% url 'shablon_test' %}">
     <i class="ti ti-player-play"></i> {% trans "Test yechishni boshlash" %}
   </a>
@@ -39,24 +54,24 @@
 {% include "dashboard/_news_carousel.html" %}
 
 <section class="ds-kpis" aria-label="{% trans 'Asosiy koʻrsatkichlar' %}">
-  <article class="ds-kpi">
+  <article class="ds-kpi ds-kpi--tests">
     <span class="ds-kpi__icon ds-kpi__icon--green"><i class="ti ti-circle-check"></i></span>
     <div class="ds-kpi__value" data-count="{{ tests_done }}">{{ tests_done }}</div>
     <div class="ds-kpi__label">{% trans "Topshirilgan testlar" %}</div>
   </article>
-  <article class="ds-kpi">
+  <article class="ds-kpi ds-kpi--average">
     <span class="ds-kpi__icon ds-kpi__icon--blue"><i class="ti ti-trophy"></i></span>
     <div class="ds-kpi__value">{{ avg_score }}<small>%</small></div>
     <div class="ds-kpi__label">{% trans "O‘rtacha natija" %}</div>
     <div class="ds-kpi__hint">{% trans "Eng yaxshi" %}: {{ best_score }}%</div>
   </article>
-  <article class="ds-kpi">
+  <article class="ds-kpi ds-kpi--time">
     <span class="ds-kpi__icon ds-kpi__icon--amber"><i class="ti ti-clock"></i></span>
     <div class="ds-kpi__value ds-kpi__value--sm">{{ total_time }}</div>
     <div class="ds-kpi__label">{% trans "Jami o‘qish vaqti" %}</div>
     <div class="ds-kpi__hint">{% trans "Bugun" %}: {{ today_time }}</div>
   </article>
-  <article class="ds-kpi">
+  <article class="ds-kpi ds-kpi--streak">
     <span class="ds-kpi__icon ds-kpi__icon--rose"><i class="ti ti-flame"></i></span>
     <div class="ds-kpi__value" data-count="{{ streak }}">{{ streak }}</div>
     <div class="ds-kpi__label">{% trans "Ketma-ket kunlar" %}</div>
@@ -81,11 +96,12 @@
       <i class="ds-journey__seg ds-journey__seg--final" style="--p:{% if journey.final.certified %}100{% else %}0{% endif %}%" title="{% trans 'Marra' %}"></i>
     </span>
   </span>
+  <span class="ds-winter-road" aria-hidden="true"><span class="ds-winter-road__car"></span></span>
   <span class="ds-journey__go">{% trans "Yo‘lni ochish" %} <i class="ti ti-arrow-right"></i></span>
 </a>
 
 <div class="ds-grid">
-  <section class="ds-panel">
+  <section class="ds-panel ds-panel--accuracy">
     <header class="ds-panel__head"><h2>{% trans "Umumiy aniqlik" %}</h2></header>
     <div class="ds-donut">
       <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -106,7 +122,7 @@
     </a>
   </section>
 
-  <section class="ds-panel">
+  <section class="ds-panel ds-panel--recent">
     <header class="ds-panel__head"><h2>{% trans "Oxirgi natijalar" %}</h2></header>
     {% if recent %}
     <ul class="ds-list">
@@ -248,5 +264,6 @@
     <form method="post" action="{% url 'clear_dashboard_topics' %}">{% csrf_token %}<button class="ds-reset ds-reset--danger">{% trans "Tozalash" %}</button></form>
   </div>
 </dialog>
+</div>
 <script src="{% static 'dashboard/dashboard-reset.js' %}" defer></script>
 {% endblock %}

@@ -5140,3 +5140,13 @@ msgstr "Укажите номер телефона или имя пользов�
 
 msgid "Rahmat! So‘rovingiz qabul qilindi — sizga Telegram orqali yozamiz."
 msgstr "Спасибо! Ваша заявка принята. Мы напишем вам в Telegram."
+
+# Student dashboard winter edition
+msgid "Qishki bezaklar"
+msgstr "Зимнее оформление"
+
+msgid "Yangi yil —"
+msgstr "Новый год —"
+
+msgid "yangi manzillar sari!"
+msgstr "к новым горизонтам!"
