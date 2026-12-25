@@ -14,10 +14,15 @@ def configured():
 
 
 def send_application(application):
+    contact = ""
+    if application.phone:
+        contact += f"Telefon: {application.phone}\n"
+    if application.telegram_username:
+        contact += f"Telegram: @{application.telegram_username}\n"
     text = (
         f"Yangi kurs arizasi #{application.pk}\n"
         f"Ism: {application.first_name} {application.last_name}\n"
-        f"Telefon: {application.phone}\n"
+        f"{contact}"
         f"Toifa: {application.category or 'Hali tanlanmagan'}\n"
         f"Izoh: {application.message or '—'}\n"
         f"Yuborilgan: {timezone.localtime(application.created_at):%d.%m.%Y %H:%M}"

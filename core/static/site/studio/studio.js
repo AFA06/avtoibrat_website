@@ -247,19 +247,45 @@
     });
   });
 
-  /* Sign-up form: one submission at a time; the success message comes only from the server. */
-  $$("form[data-apply]").forEach(function (form) {
-    form.addEventListener("submit", function () {
-      var b = form.querySelector("button[type=submit]");
-      if (form.dataset.sent) return;
-      form.dataset.sent = "1";
-      b.setAttribute("aria-busy", "true"); b.textContent = b.dataset.sending;
-      setTimeout(function () { b.disabled = true; }, 0);
+  var applicationPanel = document.querySelector("#apply .s-form");
+  function showApplicationFeedback(target) {
+    if (!target) return;
+    applicationPanel.classList.add("is-in");
+    target.focus({ preventScroll: true });
+    (target.closest(".s-field") || target).scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
+  if (applicationPanel) {
+    showApplicationFeedback(applicationPanel.querySelector("[data-focus], [aria-invalid='true']"));
+    applicationPanel.addEventListener("submit", async function (event) {
+      var form = event.target;
+      if (!form.matches("form[data-apply]") || !window.fetch) return;
+      event.preventDefault();
+      var button = form.querySelector("button[type=submit]");
+      if (button.disabled) return;
+      var originalLabel = button.textContent;
+      var sendError = form.querySelector("[data-send-error]");
+      sendError.hidden = true;
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = button.dataset.sending;
+      try {
+        var response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok && response.status !== 400) throw new Error("Submission failed");
+        var result = await response.json();
+        if (typeof result.html !== "string") throw new Error("Missing form response");
+        applicationPanel.innerHTML = result.html;
+        showApplicationFeedback(applicationPanel.querySelector("[data-focus], [aria-invalid='true']"));
+      } catch {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.textContent = originalLabel;
+        sendError.hidden = false;
+        showApplicationFeedback(sendError.firstElementChild);
+      }
     });
-  });
-  var applicationFeedback = document.querySelector("#apply [data-focus], #apply [aria-invalid='true']");
-  if (applicationFeedback) {
-    applicationFeedback.focus({ preventScroll: true });
-    applicationFeedback.scrollIntoView({ block: "center" });
   }
 })();

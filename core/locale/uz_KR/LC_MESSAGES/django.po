@@ -5122,3 +5122,31 @@ msgstr "Расмни катталаштириш"
 #: templates/dashboard/_marathon_reset.html
 msgid "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi."
 msgstr "Барча Марафон бўлимларидаги натижалар, хатолар ва давом этаётган уринишлар нолдан бошланади. Балларингиз, рейтингдаги ўрнингиз ва бошқа тестлар натижалари сақланади."
+
+# Homepage course inquiry form
+msgid "Ismingizni va telefon raqamingiz yoki Telegram foydalanuvchi nomingizni qoldiring."
+msgstr "Исмингизни ва телефон рақамингиз ёки Telegram фойдаланувчи номингизни қолдиринг."
+
+msgid "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi yoki Telegram orqali yozadi."
+msgstr "Администратор иш вақтида сизга қўнғироқ қилади ёки Telegram орқали ёзади."
+
+msgid "Telegram foydalanuvchi nomi"
+msgstr "Telegram фойдаланувчи номи"
+
+msgid "Aloqa ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi."
+msgstr "Алоқа маълумотларингиз фақат сиз билан боғланиш учун ишлатилади."
+
+msgid "Arizani yuborib bo‘lmadi. Iltimos, qayta urinib ko‘ring."
+msgstr "Аризани юбориб бўлмади. Илтимос, қайта уриниб кўринг."
+
+msgid "Telefon raqamini to‘liq yozing, masalan +998 90 123 45 67 yoki +7 900 123 45 67."
+msgstr "Телефон рақамини тўлиқ ёзинг, масалан +998 90 123 45 67 ёки +7 900 123 45 67."
+
+msgid "Telegram foydalanuvchi nomini to‘g‘ri yozing, masalan @foydalanuvchi."
+msgstr "Telegram фойдаланувчи номини тўғри ёзинг, масалан @username."
+
+msgid "Telefon raqamingiz yoki Telegram foydalanuvchi nomingizni kiriting."
+msgstr "Телефон рақамингиз ёки Telegram фойдаланувчи номингизни киритинг."
+
+msgid "Rahmat! So‘rovingiz qabul qilindi — sizga Telegram orqali yozamiz."
+msgstr "Раҳмат! Сўровингиз қабул қилинди — сизга Telegram орқали ёзамиз."

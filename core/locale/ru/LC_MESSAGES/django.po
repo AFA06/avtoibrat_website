@@ -5112,3 +5112,31 @@ msgstr "Увеличить изображение"
 #: templates/dashboard/_marathon_reset.html
 msgid "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi."
 msgstr "Прогресс всех разделов марафона, список ошибок и текущие попытки будут сброшены. Ваши баллы, место в рейтинге и результаты других тестов сохранятся."
+
+# Homepage course inquiry form
+msgid "Ismingizni va telefon raqamingiz yoki Telegram foydalanuvchi nomingizni qoldiring."
+msgstr "Оставьте имя и номер телефона или имя пользователя в Telegram."
+
+msgid "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi yoki Telegram orqali yozadi."
+msgstr "Администратор позвонит вам или напишет в Telegram в рабочее время."
+
+msgid "Telegram foydalanuvchi nomi"
+msgstr "Имя пользователя в Telegram"
+
+msgid "Aloqa ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi."
+msgstr "Мы используем ваши контактные данные только для связи с вами."
+
+msgid "Arizani yuborib bo‘lmadi. Iltimos, qayta urinib ko‘ring."
+msgstr "Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз."
+
+msgid "Telefon raqamini to‘liq yozing, masalan +998 90 123 45 67 yoki +7 900 123 45 67."
+msgstr "Введите номер телефона полностью, например +998 90 123 45 67 или +7 900 123 45 67."
+
+msgid "Telegram foydalanuvchi nomini to‘g‘ri yozing, masalan @foydalanuvchi."
+msgstr "Введите корректное имя пользователя в Telegram, например @username."
+
+msgid "Telefon raqamingiz yoki Telegram foydalanuvchi nomingizni kiriting."
+msgstr "Укажите номер телефона или имя пользователя в Telegram."
+
+msgid "Rahmat! So‘rovingiz qabul qilindi — sizga Telegram orqali yozamiz."
+msgstr "Спасибо! Ваша заявка принята. Мы напишем вам в Telegram."

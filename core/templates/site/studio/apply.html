@@ -3,10 +3,10 @@
   <div class="s-wrap s-apply__grid">
     <div class="s-apply__intro">
       <h2 id="apply-title" data-reveal>{% trans "Kursga yozilish" %}</h2>
-      <p>{% trans "Ismingiz va telefoningizni qoldiring. Administrator qo‘ng‘iroq qilib, guruh, dars vaqti va to‘lovni tushuntiradi. Ariza sizni hech narsaga majburlamaydi." %}</p>
+      <p>{% trans "Ismingizni va telefon raqamingiz yoki Telegram foydalanuvchi nomingizni qoldiring." %}</p>
       <h3 class="s-apply__next-title">{% trans "Ariza yuborgandan keyin" %}</h3>
       <ol class="s-apply__next">
-        <li>{% trans "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi." %}</li>
+        <li>{% trans "Administrator ish vaqtida sizga qo‘ng‘iroq qiladi yoki Telegram orqali yozadi." %}</li>
         <li>{% trans "Toifa, guruh va dars vaqtini birga tanlaysiz." %}</li>
         <li>{% trans "To‘lov va hujjatlarni ofisda rasmiylashtirasiz." %}</li>
       </ol>
@@ -14,19 +14,26 @@
     </div>
     <div class="s-form" data-reveal>
       {% for message in messages %}<div class="s-alert s-alert--ok" role="status" tabindex="-1" data-focus><i class="ti ti-circle-check" aria-hidden="true"></i><span>{{ message }}</span></div>{% endfor %}
+      {% partialdef consult_form inline %}
+      {% if consult_success %}<div class="s-alert s-alert--ok" role="status" tabindex="-1" data-focus><i class="ti ti-circle-check" aria-hidden="true"></i><span>{{ consult_success }}</span></div>{% endif %}
       {% if form_errors.form %}<div class="s-alert s-alert--err" role="alert" tabindex="-1" data-focus>{{ form_errors.form }}</div>{% endif %}
       <form method="post" action="{% url 'home' %}#apply" novalidate data-apply>
         {% csrf_token %}
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="s-field{% if form_errors.name %} has-error{% endif %}">
+        <div class="s-field s-field--wide{% if form_errors.name %} has-error{% endif %}">
           <label for="f-name">{% trans "Ismingiz" %}</label>
           <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required value="{{ form_values.name }}"{% if form_errors.name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
           {% if form_errors.name %}<small id="e-name">{{ form_errors.name }}</small>{% endif %}
         </div>
         <div class="s-field{% if form_errors.phone %} has-error{% endif %}">
           <label for="f-phone">{% trans "Telefon" %}</label>
-          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="30" required value="{{ form_values.phone }}"{% if form_errors.phone %} aria-invalid="true" aria-describedby="e-phone"{% endif %}>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="30" value="{{ form_values.phone }}"{% if form_errors.phone %} aria-invalid="true" aria-describedby="e-phone"{% endif %}>
           {% if form_errors.phone %}<small id="e-phone">{{ form_errors.phone }}</small>{% endif %}
+        </div>
+        <div class="s-field{% if form_errors.telegram_username %} has-error{% endif %}">
+          <label for="f-telegram">{% trans "Telegram foydalanuvchi nomi" %}</label>
+          <input id="f-telegram" name="telegram_username" type="text" autocapitalize="none" spellcheck="false" placeholder="@username" maxlength="33" value="{{ form_values.telegram_username }}"{% if form_errors.telegram_username %} aria-invalid="true" aria-describedby="e-telegram"{% endif %}>
+          {% if form_errors.telegram_username %}<small id="e-telegram">{{ form_errors.telegram_username }}</small>{% endif %}
         </div>
         <fieldset class="s-field s-field--wide">
           <legend>{% trans "Qaysi toifa?" %}</legend>
@@ -41,9 +48,13 @@
         </div>
         <div class="s-field--wide s-form__send">
           <button type="submit" class="sx-btn sx-btn--primary" data-sending="{% trans 'Yuborilmoqda…' %}">{% trans "Ariza yuborish" %}</button>
-          <small>{% trans "Telefon raqamingiz faqat siz bilan bog‘lanish uchun ishlatiladi." %}</small>
+          <small>{% trans "Aloqa ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi." %}</small>
+        </div>
+        <div class="s-field--wide" data-send-error hidden>
+          <div class="s-alert s-alert--err" role="alert" tabindex="-1">{% trans "Arizani yuborib bo‘lmadi. Iltimos, qayta urinib ko‘ring." %}</div>
         </div>
       </form>
+      {% endpartialdef %}
     </div>
   </div>
 </section>

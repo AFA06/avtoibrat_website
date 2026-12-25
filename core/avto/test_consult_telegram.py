@@ -20,7 +20,7 @@ class ConsultTelegramTests(TestCase):
     def test_form_queues_once_without_sending_during_the_request(self):
         with patch("avto.consult_telegram.urlopen") as transport:
             for _ in range(2):
-                self.assertTrue(handle_consult_form({"name": "Ali", "phone": "901234567"})[0])
+                self.assertEqual(handle_consult_form({"name": "Ali", "phone": "901234567"})[0], {})
             handle_consult_form({"name": "Spam", "phone": "901234568", "website": "spam"})
             transport.assert_not_called()
         self.assertEqual(ConsultRequest.objects.filter(telegram_pending=True).count(), 1)
@@ -65,3 +65,15 @@ class ConsultTelegramTests(TestCase):
         self.assertIn("Ali <name>", payload["text"])
         self.assertIn(application.phone, payload["text"])
         self.assertNotIn("parse_mode", payload)
+
+    def test_telegram_only_payload_has_the_applicant_handle(self):
+        application = self.application()
+        application.phone = ""
+        application.telegram_username = "avto_student"
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok":true}'
+        with patch("avto.consult_telegram.urlopen", return_value=response) as transport:
+            send_application(application)
+        payload = json.loads(transport.call_args.args[0].data)
+        self.assertIn("Telegram: @avto_student", payload["text"])
+        self.assertNotIn("Telefon:", payload["text"])

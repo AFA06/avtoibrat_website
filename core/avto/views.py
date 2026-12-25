@@ -12,6 +12,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import get_language, gettext_lazy as _, override
 from django.shortcuts import render, redirect, get_object_or_404
+from django.template.loader import render_to_string
 from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
@@ -38,7 +39,7 @@ from .models import (
 )
 
 from . import lockout
-from .public_site import CATEGORIES, CONTACT_TOPICS, handle_consult_form, handle_contact_form
+from .public_site import CATEGORIES, CONSULT_PHONE_PREFIX, CONTACT_TOPICS, handle_consult_form, handle_contact_form
 from .road_signs import ordered_categories, sorted_signs
 from . import instagram, journey, legal, review, topic_tests
 from .marathon import MINUTES_PER_QUESTION, SOURCE as MARATHON_SOURCE
@@ -121,11 +122,27 @@ LIST_LABELS = {
 
 def index(request):
     """Public home page: the school, courses and prices, the exam platform and a sign-up form."""
-    form_errors, form_values = {}, {}
+    form_errors = {}
+    form_values = {"phone": CONSULT_PHONE_PREFIX}
     if request.method == "POST":
-        ok, form_errors, form_values = handle_consult_form(request.POST)
-        if ok:
-            messages.success(request, _("Rahmat! So‘rovingiz qabul qilindi — tez orada sizga qo‘ng‘iroq qilamiz."))
+        form_errors, form_values, contact_method = handle_consult_form(request.POST)
+        confirmation = ""
+        if not form_errors:
+            if contact_method == "phone":
+                confirmation = _("Rahmat! So‘rovingiz qabul qilindi — tez orada sizga qo‘ng‘iroq qilamiz.")
+            else:
+                confirmation = _("Rahmat! So‘rovingiz qabul qilindi — sizga Telegram orqali yozamiz.")
+            form_values = {"phone": CONSULT_PHONE_PREFIX}
+        if request.headers.get("Accept") == "application/json":
+            html = render_to_string("site/studio/apply.html#consult_form", {
+                "consult_success": confirmation,
+                "form_errors": form_errors,
+                "form_values": form_values,
+                "categories": CATEGORIES,
+            }, request=request)
+            return JsonResponse({"html": html}, status=400 if form_errors else 200)
+        if confirmation:
+            messages.success(request, confirmation)
             return redirect(reverse("home") + "#apply")
 
     # Licence order (A, B, BC, C, D), whatever «order» numbers the courses have in the database.

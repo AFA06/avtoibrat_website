@@ -1,5 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.translation import activate, get_language
 
 from .models import ConsultRequest, Course, SchoolProfile
 from .public_site import MAX_PER_HOUR, normalize_phone
@@ -11,6 +12,7 @@ class HomePageTests(TestCase):
         self.assertIn(SchoolProfile.current().headline, html)
         self.assertIn("4 500 000", html)  # demo B course price, formatted
         self.assertIn('id="apply"', html)
+        self.assertIn('value="+998 "', html)
         self.assertIn("namuna", html)  # demo content is flagged on the page
 
     def test_no_links_to_the_template_seller(self):
@@ -33,6 +35,9 @@ class HomePageTests(TestCase):
 
 
 class ConsultFormTests(TestCase):
+    def setUp(self):
+        self.addCleanup(activate, get_language())
+
     def post(self, **data):
         return self.client.post(reverse("home"), {"name": "Ali", "phone": "90 123 45 67", **data})
 
@@ -46,8 +51,42 @@ class ConsultFormTests(TestCase):
     def test_bad_phone_is_refused_with_the_values_kept(self):
         response = self.post(phone="12345")
         self.assertEqual(response.status_code, 400)
-        self.assertContains(response, "Telefon raqamni to‘liq yozing", status_code=400)
+        self.assertContains(response, "Telefon raqamini to‘liq yozing", status_code=400)
         self.assertContains(response, 'value="Ali"', status_code=400)
+        self.assertFalse(ConsultRequest.objects.exists())
+
+    def test_explicit_international_number_is_saved(self):
+        self.post(phone="+7 (900) 123-45-67")
+        self.assertEqual(ConsultRequest.objects.get().phone, "+79001234567")
+
+    def test_telegram_only_submission_and_case_insensitive_duplicate(self):
+        response = self.client.post("/ru/", {"name": "Ali", "phone": "+998 ", "telegram_username": "@Student_01"},
+                                    HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Мы напишем вам в Telegram.", response.json()["html"])
+        request = ConsultRequest.objects.get()
+        self.assertEqual((request.phone, request.telegram_username, request.telegram_pending), ("", "student_01", True))
+        self.post(phone="", telegram_username="STUDENT_01")
+        self.assertEqual(ConsultRequest.objects.count(), 1)
+
+    def test_inline_contact_errors_follow_page_language(self):
+        for language, expected in (
+            ("uz", "Telefon raqamingiz yoki Telegram foydalanuvchi nomingizni kiriting."),
+            ("uz-kr", "Телефон рақамингиз ёки Telegram фойдаланувчи номингизни киритинг."),
+            ("ru", "Укажите номер телефона или имя пользователя в Telegram."),
+        ):
+            with self.subTest(language=language):
+                response = self.client.post(f"/{language}/", {"name": "Ali", "phone": "+998 "},
+                                            HTTP_ACCEPT="application/json")
+                self.assertEqual(response.status_code, 400)
+                self.assertIn(expected, response.json()["html"])
+                self.assertIn('value="Ali"', response.json()["html"])
+        self.assertFalse(ConsultRequest.objects.exists())
+
+    def test_partial_uzbek_number_and_invalid_username_are_rejected(self):
+        response = self.post(phone="+998123456", telegram_username="@not-valid")
+        self.assertContains(response, 'id="e-phone"', status_code=400)
+        self.assertContains(response, 'id="e-telegram"', status_code=400)
         self.assertFalse(ConsultRequest.objects.exists())
 
     def test_honeypot_pretends_success_and_saves_nothing(self):
