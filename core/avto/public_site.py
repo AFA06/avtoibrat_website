@@ -71,6 +71,7 @@ def handle_consult_form(post):
     if ok and phone:
         ConsultRequest.objects.create(
             first_name=values["name"], phone=phone, category=values["category"], message=values["message"],
+            telegram_pending=True,
         )
     return ok, errors, values
 

@@ -1,0 +1,11 @@
+[Unit]
+Description=Deliver AvtoIbrat course applications to Telegram
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=avtoibrat
+Group=avtoibrat
+WorkingDirectory=/srv/avtoibrat/current/core
+EnvironmentFile=/srv/avtoibrat/.env
+ExecStart=/srv/avtoibrat/venv/bin/python manage.py deliver_consult_requests

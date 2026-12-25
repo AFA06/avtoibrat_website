@@ -14,7 +14,7 @@
     </div>
     <div class="s-form" data-reveal>
       {% for message in messages %}<div class="s-alert s-alert--ok" role="status" tabindex="-1" data-focus><i class="ti ti-circle-check" aria-hidden="true"></i><span>{{ message }}</span></div>{% endfor %}
-      {% if form_errors.form %}<div class="s-alert s-alert--err" role="alert">{{ form_errors.form }}</div>{% endif %}
+      {% if form_errors.form %}<div class="s-alert s-alert--err" role="alert" tabindex="-1" data-focus>{{ form_errors.form }}</div>{% endif %}
       <form method="post" action="{% url 'home' %}#apply" novalidate data-apply>
         {% csrf_token %}
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>

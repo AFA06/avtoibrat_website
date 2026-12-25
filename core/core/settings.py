@@ -133,6 +133,10 @@ AUTHENTICATION_BACKENDS = ["avto.lockout.LockoutBackend"]
 
 LOGIN_URL = "login"
 
+# Dedicated bot for new course applications; configure secrets on the server only.
+CONSULT_TELEGRAM_BOT_TOKEN = os.environ.get("CONSULT_TELEGRAM_BOT_TOKEN", "").strip()
+CONSULT_TELEGRAM_CHAT_ID = os.environ.get("CONSULT_TELEGRAM_CHAT_ID", "").strip()
+
 SCHOOL_CONTACT_PHONE = "+998 94 627 41 11"
 SCHOOL_SUPPORT_TELEGRAM_URL = os.environ.get("SCHOOL_SUPPORT_TELEGRAM_URL", "").strip()
 

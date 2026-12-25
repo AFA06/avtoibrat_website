@@ -1,0 +1,10 @@
+[Unit]
+Description=Check queued AvtoIbrat course applications
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=30s
+Unit=avtoibrat-consult.service
+
+[Install]
+WantedBy=timers.target

@@ -257,6 +257,9 @@
       setTimeout(function () { b.disabled = true; }, 0);
     });
   });
-  var sent = document.querySelector(".s-alert[data-focus]");
-  if (sent) sent.focus({ preventScroll: true });
+  var applicationFeedback = document.querySelector("#apply [data-focus], #apply [aria-invalid='true']");
+  if (applicationFeedback) {
+    applicationFeedback.focus({ preventScroll: true });
+    applicationFeedback.scrollIntoView({ block: "center" });
+  }
 })();

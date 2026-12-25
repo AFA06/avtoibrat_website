@@ -103,6 +103,8 @@ class ConsultRequest(models.Model):
     category = models.CharField("Toifa", max_length=2, blank=True)
     message = models.TextField("Izoh", blank=True)
     is_handled = models.BooleanField("Bog‘lanildi", default=False)
+    telegram_pending = models.BooleanField(default=False)
+    telegram_sent_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField("Yuborilgan", auto_now_add=True)
 
     class Meta:
