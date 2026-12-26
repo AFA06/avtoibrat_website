@@ -1,0 +1,45 @@
+/*! Tabler Icons subset; MIT https://github.com/tabler/tabler-icons/blob/master/LICENSE */
+@font-face{font-family:tabler-icons;font-style:normal;font-weight:400;src:url(home-icons.woff2) format("woff2")}
+.ti {
+    font-family: tabler-icons !important;
+    speak: none;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+.ti-arrow-left:before{content:"\ea19"}
+.ti-arrow-right:before{content:"\ea1f"}
+.ti-arrow-up-right:before{content:"\ea24"}
+.ti-award:before{content:"\ea2c"}
+.ti-book:before{content:"\ea39"}
+.ti-brand-instagram:before{content:"\ec20"}
+.ti-brand-telegram:before{content:"\ec26"}
+.ti-brand-youtube:before{content:"\ec90"}
+.ti-certificate:before{content:"\ed76"}
+.ti-chevron-down:before{content:"\ea5f"}
+.ti-circle-check:before{content:"\ea67"}
+.ti-clock:before{content:"\ea70"}
+.ti-device-laptop:before{content:"\eb64"}
+.ti-hand-finger:before{content:"\ee94"}
+.ti-home:before{content:"\eac1"}
+.ti-license:before{content:"\ebc0"}
+.ti-map-2:before{content:"\eae7"}
+.ti-map-pin:before{content:"\eae8"}
+.ti-menu-2:before{content:"\ec42"}
+.ti-message-circle:before{content:"\eaed"}
+.ti-messages:before{content:"\eb6c"}
+.ti-moon:before{content:"\eaf8"}
+.ti-phone:before{content:"\eb09"}
+.ti-player-pause:before{content:"\ed45"}
+.ti-player-play:before{content:"\ed46"}
+.ti-plus:before{content:"\eb0b"}
+.ti-route:before{content:"\eb17"}
+.ti-snowflake:before{content:"\ec0b"}
+.ti-steering-wheel:before{content:"\ec7b"}
+.ti-sun:before{content:"\eb30"}
+.ti-user:before{content:"\eb4d"}
+.ti-x:before{content:"\eb55"}

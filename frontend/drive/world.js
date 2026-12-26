@@ -1,19 +1,20 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadModel} from './load-model.js';
 import {buildRoad,path,length,frame,at} from './road.js';
 import {districts,carShadow} from './districts.js';
 import {brandVehicle} from './branding.js';
 import {makeWeather} from './weather.js';
 import {winterEnvironment} from './winter.js';
-export async function makeWorld(renderer,url){
+export async function makeWorld(renderer,url,compressedUrl){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.55,290);
  scene.background=new T.Color(0xdcd8cd);scene.fog=new T.FogExp2(0xdcd8cd,.014);
  const env=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer),reflection=pm.fromScene(env,.025);scene.environment=reflection.texture;env.dispose();pm.dispose();
  const sky=new T.HemisphereLight(0xffe8cc,0x94a0aa,1.75);scene.add(sky);
  const sun=new T.DirectionalLight(0xffdfbc,2.9);sun.position.set(20,34,15);scene.add(sun,sun.target);
  const ground=new T.Mesh(new T.PlaneGeometry(1000,1000),new T.MeshStandardMaterial({color:0xc5b8a1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.16;scene.add(ground);buildRoad(scene);
- const car=(await new GLTFLoader().loadAsync(url)).scene;scene.add(car);await brandVehicle(car);
+ const car=(await loadModel(new GLTFLoader(),url,compressedUrl)).scene;scene.add(car);await brandVehicle(car);
  const wheels=[],front=[];car.traverse(o=>{if(o.name.startsWith('Wheel_'))wheels.push(o);if(o.name.startsWith('Knuckle_F'))front.push(o)});
 
  const district=districts(scene);

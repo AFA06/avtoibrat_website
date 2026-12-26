@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#eef0ef" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#07161d" media="(prefers-color-scheme: dark)">
     <link rel="shortcut icon" href="{% static 'brand/favicon.png' %}">
-    <link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet">
+    {% block icons %}<link href="{% static 'assets_dashboard/css/icons.min.css' %}" rel="stylesheet">{% endblock %}
     {% block styles %}
     <link href="{% static 'site/site.css' %}" rel="stylesheet">
     <link href="{% static 'site/redesign.css' %}" rel="stylesheet">

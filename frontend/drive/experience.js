@@ -44,7 +44,7 @@ async function start() {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
-    world = await makeWorld(renderer, layer.dataset.car);
+    world = await makeWorld(renderer, layer.dataset.car, layer.dataset.carCompressed);
     if (token !== generation) {world.dispose();return}
     layer.append(canvas);
     hero.classList.add('driving');
