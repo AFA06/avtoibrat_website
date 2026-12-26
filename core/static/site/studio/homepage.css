@@ -1,0 +1,214 @@
+/* Public homepage palette. The cabinet, admin and other public pages use their own styles. */
+body.studio-home {
+  --s-paper: #f4f5ef;
+  --s-surface: #fffef8;
+  --s-stone: #e5ece3;
+  --s-line: #d5ded4;
+  --s-ink: #142c28;
+  --s-ink-2: #3d554e;
+  --s-ink-3: #53675f;
+  --s-blue: #006b57;
+  --s-blue-2: #005442;
+  --s-yellow: #98723e;
+  --s-dark: #0a211e;
+  --s-dark-2: #122d30;
+  --s-on-dark: #fff8e9;
+  --s-on-dark-2: #b9cec5;
+  --s-r: 16px;
+  --home-gold: #eac789;
+  --home-season-wash: #e6dfcd;
+  --home-cta-ink: #fff;
+  --s-shadow: 0 28px 55px -38px rgb(10 40 31 / .45);
+  background: var(--s-paper);
+}
+
+:root[data-theme="dark"] body.studio-home {
+  --s-paper: #0b1c1a;
+  --s-surface: #122925;
+  --s-stone: #193733;
+  --s-line: #2c4941;
+  --s-ink: #f8f5e9;
+  --s-ink-2: #bbcec4;
+  --s-ink-3: #9db8ae;
+  --s-blue: #83d7bd;
+  --s-blue-2: #a1e7d1;
+  --s-yellow: #eac789;
+  --home-season-wash: #253227;
+  --home-cta-ink: #0b241d;
+  --s-shadow: 0 28px 55px -35px rgb(0 0 0 / .75);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.studio-home {
+    --s-paper: #0b1c1a;
+    --s-surface: #122925;
+    --s-stone: #193733;
+    --s-line: #2c4941;
+    --s-ink: #f8f5e9;
+    --s-ink-2: #bbcec4;
+    --s-ink-3: #9db8ae;
+    --s-blue: #83d7bd;
+    --s-blue-2: #a1e7d1;
+    --s-yellow: #eac789;
+    --home-season-wash: #253227;
+    --home-cta-ink: #0b241d;
+    --s-shadow: 0 28px 55px -35px rgb(0 0 0 / .75);
+  }
+}
+
+body.studio-home .sx-head {
+  border-bottom-color: color-mix(in srgb, var(--s-line) 70%, transparent);
+}
+.studio-home .sx-head .brand-lockup__word { color: var(--s-ink); }
+.studio-home .sx-head .brand-mark__a { fill: var(--s-ink); }
+
+body.studio-home .sx-btn--primary {
+  color: var(--home-cta-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+}
+body.studio-home .sx-btn--primary:hover { color: var(--home-cta-ink); }
+
+.studio-home--new-year .s-drive .pass .pass-slogan em { color: var(--home-gold); }
+.studio-home--new-year .s-drive .locator i { background: var(--home-gold); }
+.studio-home--new-year .s-drive .pass-actions .primary {
+  background: var(--home-gold) !important;
+  box-shadow: 0 12px 26px -12px rgb(234 199 137 / .65) !important;
+}
+.pass-season {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: .79rem;
+  font-weight: 650;
+  color: #fae0ab;
+}
+.pass-season i { font-size: 1.15rem; }
+
+.s-new-year {
+  padding: clamp(26px, 5.5vw, 78px) 0;
+  background:
+    radial-gradient(ellipse at 75% 0%, rgb(211 167 106 / .15), transparent 62%),
+    linear-gradient(160deg, #0c2823, #091d1b);
+}
+.s-new-year__card {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  overflow: hidden;
+  border: 1px solid #485442;
+  border-radius: clamp(16px, 2vw, 28px);
+  background: #142f27;
+  color: #fff7e8;
+  box-shadow: 0 25px 75px -40px #030b08;
+}
+.s-new-year__copy {
+  align-self: center;
+  padding: clamp(26px, 5vw, 70px);
+}
+.s-new-year__year {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--home-gold);
+  font-weight: 600;
+  letter-spacing: .18em;
+  font-variant-numeric: tabular-nums;
+}
+.s-new-year__year::after { content: ""; width: 42px; height: 1px; background: currentColor; }
+.studio .s-new-year h2 { font-size: clamp(34px, 3.8vw, 56px); }
+.s-new-year p { max-width: 32ch; margin: 18px 0 24px; color: #d6e2d7; }
+body.studio-home .s-new-year .sx-btn--primary { background: var(--home-gold); color: #18261e; }
+body.studio-home .s-new-year .sx-btn--primary:hover { background: #f7dcaa; color: #18261e; }
+.s-new-year__visual { position: relative; min-height: clamp(360px, 36vw, 470px); }
+.studio .s-new-year__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+
+/* Soft section transitions and consistent framing for courses, stories and learning tools. */
+.studio-home main > section + section { border-top: 1px solid var(--s-line); }
+.studio-home :is(.s-exp, .s-team, .s-journey, .s-insta, .s-faq) {
+  background: radial-gradient(ellipse at 96% 0%, var(--home-season-wash), transparent 53%), var(--s-paper);
+}
+.studio-home :is(.s-courses, .s-voices, .s-online, .s-where) {
+  background: linear-gradient(145deg, var(--s-surface) 40%, var(--s-paper));
+}
+.studio-home .s-exp__feature {
+  margin-inline: 0;
+  border-radius: 22px;
+  box-shadow: var(--s-shadow);
+}
+.studio-home .s-exp__trio { gap: clamp(16px, 2.25vw, 30px); }
+.studio-home .s-exp__item {
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-r);
+  background: var(--s-surface);
+}
+.studio-home .s-exp__item--drive { border-top: 2px solid var(--s-yellow); }
+.studio-home .s-exp__item--drive h3 { margin-top: 0; }
+.studio-home .s-course__stage {
+  margin-top: 14px;
+  border: 1px solid var(--s-line);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 88%, var(--tint, var(--s-stone)), transparent 80%), var(--s-paper);
+}
+.studio-home .s-course__road { opacity: .48; }
+.studio-home :is(.s-mentor__photo, .s-person__photo, .s-insta__profile) {
+  border: 1px solid var(--s-line);
+  box-shadow: var(--s-shadow);
+}
+.studio-home .s-fame {
+  background: radial-gradient(ellipse at 80% 5%, #204033, transparent 66%), var(--s-dark);
+  --s-blue: #a6e4cb;
+}
+.studio-home .s-videos {
+  overflow-x: clip;
+  background: radial-gradient(ellipse at 0% 0%, #244449, transparent 60%), var(--s-dark-2);
+  --s-yellow: var(--home-gold);
+}
+.studio-home .s-player__poster { border: 1px solid #4c665e; }
+.studio-home .s-player__play { background: #f7ddaa; }
+.studio-home :is(.s-player, .s-playlist) { min-width: 0; }
+.studio-home .s-player__title { overflow-wrap: anywhere; }
+.studio-home .s-quote { background: var(--s-surface); box-shadow: var(--s-shadow); }
+.studio-home .s-route__road { width: 8px; margin-left: -4px; }
+.studio-home .s-route__fill::after, .studio-home .s-route__road::before { left: 3px; }
+.studio-home :is(.s-quiz, .s-form, .s-where__panel) {
+  border: 1px solid var(--s-line);
+  border-radius: 22px;
+  background: var(--s-surface);
+  box-shadow: var(--s-shadow);
+}
+.studio-home .s-qa details {
+  margin-bottom: 8px;
+  padding-inline: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+  background: var(--s-surface);
+}
+.studio-home .s-qa details[open] { border-color: color-mix(in srgb, var(--s-blue) 35%, var(--s-line)); }
+.studio-home .s-where__frame { border: 1px solid var(--s-line); border-radius: 22px; }
+.studio-home .s-apply {
+  background: radial-gradient(ellipse at 15% 10%, var(--home-season-wash), transparent 58%), var(--s-stone);
+}
+body.studio-home .sx-foot {
+  border-top: 1px solid #4c5542;
+  background: radial-gradient(ellipse at 12% 15%, #153a2e, transparent 58%), var(--s-dark);
+}
+
+@media (max-width: 1180px) {
+  .studio-home .s-cinema { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .s-new-year__card { grid-template-columns: minmax(0, 1fr); }
+  .s-new-year__visual { min-height: 0; aspect-ratio: 16 / 10; }
+  .studio-home .s-exp__feature, .studio-home .s-course__stage { border-radius: 16px; }
+}
+
+@media (max-width: 700px) {
+  .pass-season { margin-top: 7px; }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .pass-season { display: none; }
+}

@@ -1,0 +1,31 @@
+const {chromium}=require('playwright');const assert=require('assert/strict'),fs=require('fs');
+const path=require('path');
+const out=path.resolve(__dirname,'../../design-review/cinematic-final');
+const base=process.env.PREVIEW_URL||'http://127.0.0.1:8027';
+assert(['localhost','127.0.0.1'].includes(new URL(base).hostname),'Localhost verification only');
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});const report=[];try{
+for(const width of [1440,390]){
+ const p=await b.newPage({viewport:{width,height:width===390?844:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))});
+ await p.goto(base+'/uz/');await p.waitForFunction(()=>document.querySelector('.pass')?.driveFrame?.(),null,{timeout:60000});await p.waitForTimeout(1000);
+ const sample=()=>p.locator('.pass').evaluate(e=>e.driveFrame());
+ async function seek(progress){await p.evaluate(progress=>{const t=ScrollTrigger.getById('drive');scrollTo({top:t.start+progress*(t.end-t.start),behavior:'instant'})},progress);await p.waitForFunction(progress=>{const f=document.querySelector('.pass').driveFrame(),t=ScrollTrigger.getById('drive');return Math.abs(f.progress-progress)<.0006&&Math.abs(f.progress-t.progress)<.000002},progress);}
+ async function mode(value){await p.evaluate(value=>{localStorage.setItem('avtoibrat.publicWinter',value);dispatchEvent(new StorageEvent('storage',{key:'avtoibrat.publicWinter'}))},value);await p.waitForTimeout(100);}
+ assert.equal(await p.locator('.winter-atmosphere,.winter-greeting').count(),0);assert((await p.locator('h1').boundingBox()).width>50);
+ const seo=await p.locator('head meta,head title,script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(e=>e.outerHTML));const prices=await p.locator('.s-price').allTextContents();
+ await mode('on');await seek(0);await p.waitForTimeout(300);await p.screenshot({path:`${out}/winter-${width}.png`});
+ const stationary=await sample();assert(stationary.snowParticles>0);assert.equal(stationary.tireParticles,0);assert(stationary.woodenSignVisible&&stationary.festiveLights);
+ const performanceSample=await p.evaluate(async()=>{const frames=[],cost=[];let prev=performance.now();const start=prev;await new Promise(resolve=>{function tick(t){frames.push(t-prev);prev=t;cost.push(document.querySelector('.pass').driveFrame().atmosphereMs);if(t-start<1400)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)});frames.sort((a,b)=>a-b);cost.sort((a,b)=>a-b);return {observedRAFps:Math.round(frames.length/((performance.now()-start)/1000)),p95FrameMs:frames[Math.floor(frames.length*.95)],p95AtmosphereCpuMs:cost[Math.floor(cost.length*.95)]}});
+ await seek(.1);const before=await sample();
+ const moving=p.evaluate(async()=>{const t=ScrollTrigger.getById('drive'),start=t.start+.1*(t.end-t.start),end=t.start+.2*(t.end-t.start),then=performance.now();let max=0;await new Promise(resolve=>{function step(now){const a=Math.min(1,(now-then)/2200);scrollTo({top:start+(end-start)*a,behavior:'instant'});max=Math.max(max,document.querySelector('.pass').driveFrame().tireParticles);if(a<1)requestAnimationFrame(step);else resolve()}requestAnimationFrame(step)});return max});
+ await p.waitForTimeout(1200);await p.screenshot({path:`${out}/tire-spray-${width}.png`});const maxTireParticles=await moving;assert(maxTireParticles>0,'Tire spray must follow actual movement');const moved=await sample();assert(moved.tireEmitted>before.tireEmitted);
+ await p.waitForTimeout(900);assert.equal((await sample()).tireParticles,0);const emitted=(await sample()).tireEmitted;await p.waitForTimeout(200);assert.equal((await sample()).tireEmitted,emitted);
+ await seek(.41);await p.waitForTimeout(200);const stopped=(await sample()).tireEmitted;await seek(.46);await p.waitForTimeout(150);assert.equal((await sample()).tireEmitted,stopped,'Scrolling while held at the light must not emit tire spray');
+ const states={};for(const value of ['on','off']){await mode(value);states[value]=[];let i=0;for(const progress of [0,.15,.29,.43,.69,.96]){await seek(progress);states[value].push(await sample());if(width===1440&&value==='on'){await p.waitForTimeout(80);await p.screenshot({path:`${out}/stage-${++i}.png`});}}await seek(0);if(value==='off'){await p.waitForTimeout(180);await p.screenshot({path:`${out}/original-${width}.png`});assert.equal((await sample()).snowParticles,0);assert.equal((await sample()).tireParticles,0);assert.equal((await sample()).woodenSignVisible,false);}}
+ for(let i=0;i<6;i++){assert(Math.hypot(...states.on[i].position.map((v,j)=>v-states.off[i].position[j]))<.005);assert(Math.hypot(...states.on[i].camera.map((v,j)=>v-states.off[i].camera[j]))<.005);}assert.equal(states.on[3].braking,true);
+ if(width===1440){await mode('on');await seek(.96);await p.locator('.game-launch').click();const a=(await sample()).position;await p.keyboard.down('ArrowUp');await p.waitForTimeout(400);await p.keyboard.up('ArrowUp');const z=(await sample()).position;assert(Math.hypot(...a.map((v,j)=>v-z[j]))>.1);await p.keyboard.press('Escape');}
+ await p.evaluate(()=>ScrollTrigger.getById('drive').disable(true));for(const cat of ['A','B','BC','C']){await p.locator(`[data-plate="${cat}"]`).click();await p.waitForTimeout(700);await p.locator('.s-course:visible .s-course__stage').screenshot({path:`${out}/category-${cat}-${width}.png`});}
+ assert.deepEqual(await p.locator('.s-price').allTextContents(),prices);assert.deepEqual(await p.locator('head meta,head title,script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(e=>e.outerHTML)),seo);
+ assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));assert.deepEqual(errors,[]);report.push({width,errors,maxTireParticles,performanceSample,stationary,sixStages:'matching in both modes',trafficStop:'no false tire emission',manualDriving:width===1440?'passed':'desktop check',prices:'unchanged',seo:'unchanged'});await p.close();
+}
+fs.writeFileSync(out+'/verification.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

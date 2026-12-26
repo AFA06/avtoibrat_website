@@ -16,13 +16,13 @@ async function start() {
   const canvas = document.createElement('canvas');
   const events = new AbortController();
   let renderer, world, director, playground, observer, last, blinkTimer;
-  let ready = false, disposed = false;
+  let ready = false, disposed = false, weatherFrame=0, weatherLast=0, inView=true, atmosphereObserver;
   function dispose() {
     if (disposed) return;
     disposed = true;
     ready = false;
     events.abort();
-    observer?.disconnect();
+    observer?.disconnect();atmosphereObserver?.disconnect();cancelAnimationFrame(weatherFrame);
     clearInterval(blinkTimer);
     playground?.dispose();
     director?.dispose();
@@ -82,9 +82,25 @@ async function start() {
       last={...world.pose(1,1,car),progress:director.state.progress};
     },resize,events.signal);
     ready = true;
+    function animateWeather(now){
+      weatherFrame=0;
+      if(disposed||document.hidden||!inView||!document.documentElement.dataset.publicWinter)return;
+      if(now-weatherLast>=(tier==='mobile'?50:33)){
+        weatherLast=now;world.animate(now,!playground?.active);if(playground?.active)playground.invalidate();
+        if(world.effectState().atmosphereMs>55)slow++;else slow=Math.max(0,slow-1);
+        if(slow>6&&ratio>.76){ratio=Math.max(.75,ratio*.85);renderer.setPixelRatio(ratio);slow=0;}
+      }
+      weatherFrame=requestAnimationFrame(animateWeather);
+    }
+    function syncWeather(){const r=hero.getBoundingClientRect();inView=playground?.active||r.bottom>0&&r.top<innerHeight;cancelAnimationFrame(weatherFrame);weatherFrame=0;if(!disposed&&!document.hidden&&inView&&document.documentElement.dataset.publicWinter)weatherFrame=requestAnimationFrame(animateWeather);}
+    atmosphereObserver=new IntersectionObserver(syncWeather);atmosphereObserver.observe(hero.closest('.s-drive'));
+    window.addEventListener('scroll',()=>{const r=hero.getBoundingClientRect(),visible=playground?.active||r.bottom>0&&r.top<innerHeight;if(visible!==inView)syncWeather()},{passive:true,signal:events.signal});
+    document.addEventListener('visibilitychange',syncWeather,{signal:events.signal});
+    window.addEventListener('avto:public-winter',()=>{if(playground?.active)playground.invalidate();else director.frame();syncWeather()},{signal:events.signal});
+    syncWeather();
     // Only redraw a stationary story frame while a turn signal is active.
     blinkTimer=setInterval(()=>{if(last?.indicator && !document.hidden && hero.getBoundingClientRect().bottom>0 && hero.getBoundingClientRect().top<innerHeight)director.frame()},120);
-    hero.driveFrame = () => ({...last});
+    hero.driveFrame = () => ({...last,...world.effectState()});
     observer = new ResizeObserver(resize);
     observer.observe(layer);
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dispose()},{signal:events.signal});

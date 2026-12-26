@@ -13,6 +13,7 @@ const views = {
   await page.route('http://still.local/**', r => {
     const name = new URL(r.request().url()).pathname.slice(1);
     if (name === '' ) return r.fulfill({contentType: 'text/html', body: '<!doctype html><body style="margin:0"><script type="module" src="/render.js"></script>'});
+    if (name === 'official-logo.png') return r.fulfill({path:path.resolve(stat,'../../brand/logo-white.png')});
     if (name === 'render.js') return r.fulfill({contentType: 'text/javascript', body: fs.readFileSync(bundle)});
     return r.fulfill({body: fs.readFileSync(path.join(stat, name))});
   });

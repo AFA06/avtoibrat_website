@@ -1,0 +1,79 @@
+/* Winter is confined to the homepage navigation and existing driving hero. */
+#public-winter-toggle { color: inherit; }
+#public-winter-toggle[aria-pressed="true"] { color: #66e3d6; background: #123c45; }
+#public-winter-toggle:disabled { opacity: .45; }
+html[data-public-winter] .studio-home .sx-head {
+  --s-paper: #071c27; --s-surface: #0d2b36; --s-stone: #133541; --s-line: #2b4c59;
+  --s-ink: #f0f8fa; --s-ink-2: #bfd2da; --s-ink-3: #a3bdc9;
+  --s-blue: #62dfd0; --s-blue-2: #94f0e4; --s-yellow: #e8c48b;
+  --home-cta-ink: #062c30;
+  background: #071c27f7; border-color: #5e9d9f44;
+}
+html[data-public-winter] .studio-home .sx-head .sx-brand { position: relative; }
+html[data-public-winter] .studio-home .sx-head .sx-brand::after {
+  content: ""; position: absolute; left: 2px; top: -6px; width: 96%; height: 10px;
+  background: url(frost.webp) top center / 100% 28px no-repeat; pointer-events: none;
+  filter: drop-shadow(0 2px 2px #bde9ff33);
+}
+html[data-public-winter="new-year"] .studio-home .sx-head::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 11px;
+  background: url(lights.svg) center top / 300px 24px repeat-x; pointer-events: none; opacity: .9;
+}
+html[data-public-winter] .studio-home .sx-head__in { gap: 18px; }
+html[data-public-winter][data-theme="light"] .studio-home .sx-head { background: #0d2b37f7; }
+html[data-public-winter] .s-drive .pass-season { display: none; }
+html[data-public-winter] .studio-home .s-drive .pass .pass-slogan em { color: #8de5dc; }
+html[data-public-winter] .studio-home .s-drive .pass-actions .primary {
+  background: #70ddcf!important; color: #082b32!important; box-shadow: 0 8px 32px #29d5c01a!important;
+}
+html[data-public-winter] .studio-home .s-drive .locator i { background: #70ddcf; }
+html[data-public-winter] .s-drive .drive-hud :is(a,button,summary) { border-radius: 8px; border-color: #b8e1e144; }
+html[data-public-winter] .studio-home .s-drive .pass-shade {
+  background: linear-gradient(90deg,#041826ed,#061d3299 34%,transparent 68%),linear-gradient(0deg,#071c27b3,transparent 23%);
+}
+@media(min-width:1181px) and (max-width:1360px) {
+  html[data-public-winter] .studio-home .sx-head .sx-nav a { padding-inline: 7px; font-size: 14px; }
+  html[data-public-winter] .studio-home .sx-head__in { gap: 10px; }
+}
+@media(max-width:760px) {
+  html[data-public-winter] .studio-home .s-drive .pass-shade { background: linear-gradient(#061c30eb,#061c3088 40%,transparent 64%,#071c2788); }
+  html[data-public-winter] .studio-home .sx-head__in { gap: 6px; }
+  html[data-public-winter] .studio-home .sx-head .sx-tools { gap: 0; }
+  html[data-public-winter] .studio-home .sx-head .sx-icon { width: 36px; min-height: 44px; }
+}
+/* Quiet, visible geographic h1; the existing campaign line leads visually. */
+.studio-home .s-drive .pass-layout > .locator {
+  position: static; width: auto; height: auto; padding: 0; margin: 0 0 16px;
+  overflow: visible; clip-path: none; white-space: normal;
+  font: 600 11px/1.5 var(--text); letter-spacing: .08em; color: #b7c9d1;
+}
+.studio-home .s-drive .pass .pass-slogan {
+  font-size: clamp(70px,7.8vw,132px); margin: 0 0 26px; line-height: .99;
+}
+.studio-home .s-drive .pass-actions p { max-width: 30ch; margin-bottom: 24px; font-size: clamp(16px,1.15vw,18px); line-height: 1.55; }
+.studio-home .s-drive .pass-season { display: none; }
+@media(max-width:700px) {
+  .studio-home .s-drive .pass .pass-slogan { font-size: clamp(54px,14.7vw,86px); margin-bottom: 18px; }
+  .studio-home .s-drive .pass-actions p { font-size: 15px; margin-bottom: 18px; }
+}
+
+/* Non-seasonal showroom; original content, category tabs and entry animation. */
+.studio-home .s-course__stage {
+  background: radial-gradient(ellipse at 28% 0%,#7ba9b52b,transparent 55%),radial-gradient(ellipse at 78% 25%,#225c6d55,transparent 55%),linear-gradient(#071d29 73%,#12333f 74%,#09232e);
+  border: 1px solid #355361; box-shadow: inset 0 1px #c8edf01c,0 24px 50px -35px #0008;
+}
+.studio-home .s-course__stage::before {
+  content: ""; position: absolute; z-index: 0; width: 70%; height: 13%; left: 15%; bottom: 1%;
+  background: radial-gradient(ellipse,#000a,transparent 68%); pointer-events: none;
+}
+.studio-home .s-course__stage .s-course__vehicle,.studio-home .s-course__stage .s-course__reflection {
+  height: 130%; bottom: 5%; max-width: 94%; filter: drop-shadow(0 12px 10px #0007) contrast(1.06) saturate(1.06);
+}
+.studio-home .s-course__stage .s-course__reflection {
+  z-index: 0; transform: scaleY(-1); transform-origin: 50% 94%; opacity: .22;
+  filter: blur(1.4px) brightness(.72); mask-image: linear-gradient(transparent 55%,#000 92%); pointer-events: none;
+}
+.js .studio-home .s-course.is-entering .s-course__stage .s-course__reflection { animation: none; }
+.studio-home .s-course[data-course="A"] .s-course__vehicle { filter: drop-shadow(0 12px 10px #0008) saturate(1.17) contrast(1.10) brightness(1.05); }
+.studio-home .s-course__big { color: #c4e4e9; opacity: .045; }
+.studio-home .s-course__road { display: none; }

@@ -23,7 +23,8 @@
     <div class="s-course__stage">
       <span class="s-course__big" aria-hidden="true">{{ course.category }}</span>
       {% if course.category == 'A' or course.category == 'B' or course.category == 'BC' or course.category == 'C' %}
-      <img src="{% static 'site/studio/img/vehicle-'|add:course.category|lower|add:'.webp' %}" width="1200" height="720" loading="lazy" alt="{% if course.category == 'A' %}{% trans 'Mototsikl' %}{% elif course.category == 'B' %}{% trans 'Chevrolet Gentra o‘quv avtomobili' %}{% elif course.category == 'BC' %}{% trans 'Yengil avtomobil va yuk mashinasi' %}{% else %}{% trans 'Isuzu yuk mashinasi' %}{% endif %}">
+      <img class="s-course__vehicle" src="{% static 'site/studio/img/vehicle-'|add:course.category|lower|add:'.webp' %}" width="1200" height="720" loading="lazy" alt="{% if course.category == 'A' %}{% trans 'Mototsikl' %}{% elif course.category == 'B' %}{% trans 'Chevrolet Gentra o‘quv avtomobili' %}{% elif course.category == 'BC' %}{% trans 'Yengil avtomobil va yuk mashinasi' %}{% else %}{% trans 'Isuzu yuk mashinasi' %}{% endif %}">
+      <img class="s-course__reflection" src="{% static 'site/studio/img/vehicle-'|add:course.category|lower|add:'.webp' %}" width="1200" height="720" loading="lazy" alt="" aria-hidden="true">
       {% endif %}
       <span class="s-course__road" aria-hidden="true"></span>
     </div>

@@ -21,6 +21,7 @@
     {% endblock %}
     <link href="{% static 'brand/brand.css' %}" rel="stylesheet">
     <link href="{% static 'site/studio/chrome.css' %}" rel="stylesheet">
+    {% block seasonal_head %}{% endblock %}
     <script>document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('avtoibrat.theme');if(t)document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}})()</script>
 {% include "_webapp_head.html" %}
 </head>
@@ -43,6 +44,7 @@
             <a class="sx-btn sx-btn--primary sx-nav__extra" href="{% url 'home' %}#apply">{% trans "Kursga yozilish" %}</a>
         </nav>
         <div class="sx-tools">
+            {% block seasonal_toggle %}{% endblock %}
             <details class="sx-lang"><summary aria-label="{% trans 'Til' %}">{% if LANGUAGE_CODE == 'ru' %}RU{% elif LANGUAGE_CODE == 'uz-kr' %}ЎЗ{% else %}UZ{% endif %}<i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
             <form action="{% url 'set_language' %}" method="post">
                 {% csrf_token %}

@@ -3,6 +3,9 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {buildRoad,path,length,frame,at} from './road.js';
 import {districts,carShadow} from './districts.js';
+import {brandVehicle} from './branding.js';
+import {makeWeather} from './weather.js';
+import {winterEnvironment} from './winter.js';
 export async function makeWorld(renderer,url){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.55,290);
  scene.background=new T.Color(0xdcd8cd);scene.fog=new T.FogExp2(0xdcd8cd,.014);
@@ -10,7 +13,7 @@ export async function makeWorld(renderer,url){
  const sky=new T.HemisphereLight(0xffe8cc,0x94a0aa,1.75);scene.add(sky);
  const sun=new T.DirectionalLight(0xffdfbc,2.9);sun.position.set(20,34,15);scene.add(sun,sun.target);
  const ground=new T.Mesh(new T.PlaneGeometry(1000,1000),new T.MeshStandardMaterial({color:0xc5b8a1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.16;scene.add(ground);buildRoad(scene);
- const car=(await new GLTFLoader().loadAsync(url)).scene;scene.add(car);
+ const car=(await new GLTFLoader().loadAsync(url)).scene;scene.add(car);await brandVehicle(car);
  const wheels=[],front=[];car.traverse(o=>{if(o.name.startsWith('Wheel_'))wheels.push(o);if(o.name.startsWith('Knuckle_F'))front.push(o)});
 
  const district=districts(scene);
@@ -20,9 +23,9 @@ export async function makeWorld(renderer,url){
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:75});sun.shadow.normalBias=.025;
  const dome=new T.Mesh(new T.SphereGeometry(260,24,12),new T.ShaderMaterial({
    side:T.BackSide,depthWrite:false,
-   uniforms:{dusk:{value:0}},
+   uniforms:{dusk:{value:0},winter:{value:0}},
    vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:`uniform float dusk;varying vec3 v;void main(){vec3 d=normalize(v);float k=smoothstep(-.03,.76,d.y);vec3 base=mix(mix(vec3(.92,.71,.51),vec3(.69,.82,.84),dusk),mix(vec3(.24,.42,.52),vec3(.22,.46,.66),dusk),k);float sun=pow(max(dot(d,normalize(vec3(-.6,.23,-.7))),0.),150.);gl_FragColor=vec4(base+sun*vec3(.9,.62,.35),1.);
+   fragmentShader:`uniform float dusk;uniform float winter;varying vec3 v;void main(){vec3 d=normalize(v);float k=smoothstep(-.03,.76,d.y);vec3 base=mix(mix(vec3(.92,.71,.51),vec3(.69,.82,.84),dusk),mix(vec3(.24,.42,.52),vec3(.22,.46,.66),dusk),k);base=mix(base,mix(vec3(.19,.32,.40),vec3(.018,.065,.12),k),winter);float sun=pow(max(dot(d,normalize(vec3(-.6,.23,-.7))),0.),150.);gl_FragColor=vec4(base+sun*vec3(.9,.62,.35),1.);
    #include <colorspace_fragment>
    }`
  }));scene.add(dome);
@@ -41,6 +44,9 @@ export async function makeWorld(renderer,url){
  const lamps=shell.children.filter(o=>o.name==='Headlamp');
  const indicators=shell.children.filter(o=>o.name.startsWith('Indicator_'));
  const brakes=shell.children.filter(o=>o.name==='Brake');
+ const winter=winterEnvironment(scene,car,ground,dome,sky,sun,lamps,renderer);
+ const weather=makeWeather(scene,car);
+ let lastRender=0,lastTick=performance.now(),atmosphereMs=0;
  let indicator=null,blink=false;
  function renderCar(position,yaw,travel,steer){
   car.position.copy(position);car.position.y=.030;car.rotation.y=yaw;
@@ -52,12 +58,14 @@ export async function makeWorld(renderer,url){
   const turn=Math.atan2(f.t.z*next.x-f.t.x*next.z,f.t.dot(next));
   const steer=Math.atan(2.86*turn/(length*.004));
   renderCar(manual?manual.position:at(u,2.5),manual?manual.yaw:Math.atan2(f.t.x,f.t.z),manual?manual.travel:distance(u)-distance(.075),manual?manual.steer:steer);
+  const now=performance.now();
+  const motion=weather.observe(now,manual?Math.abs(f.side.dot(scratch.copy(car.position).sub(f.center))):2.5);
   const steering=manual?manual.steer:steer;
   indicator=Math.abs(steering)>.018?(steering>0?'L':'R'):null;
   blink=indicator!==null && Math.floor(performance.now()/420)%2===0;
   indicators.forEach(o=>o.material.emissiveIntensity=blink && o.name==='Indicator_'+indicator?3:0);
-  const braking=manual?manual.braking:p>.37&&p<.48;
-  brakes.forEach(o=>o.material.emissiveIntensity=braking?2.4:.18);
+  const braking=manual?manual.braking:motion.decelerating||(p>=.40&&p<.48);
+  brakes.forEach(o=>o.material.emissiveIntensity=braking?2.4:.45);
   const change=smooth(p,.52,.80);dome.material.uniforms.dusk.value=change;scene.fog.color.copy(warm).lerp(cool,change);scene.fog.density=mix(.012,.0075,change);
   sun.color.copy(baseLight).lerp(day,change);sun.intensity=1.75+.65*opening;sky.intensity=1.05+.32*opening;
   lamps.forEach(o=>o.material.emissiveIntensity=.20+1.25*opening);
@@ -73,10 +81,18 @@ export async function makeWorld(renderer,url){
    camera.position.y=height;
   }
   look.copy(car.position);look.addScaledVector(f.t,manual?0:(camera.aspect<1?.65:1.8)*(smooth(p,.29,.40)-smooth(p,.48,.57)));look.y+=.9;camera.lookAt(look);dome.position.copy(camera.position);
-  renderer.render(scene,camera);
+  winter.update(opening,camera);
+  weather.tick(0,now,Boolean(document.documentElement.dataset.publicWinter),camera,renderer.domElement.height);
+  renderer.render(scene,camera);lastRender=now;
   return {u,position:car.position.toArray(),camera:camera.position.toArray(),wheel:wheels[0].rotation.x,steer:front[0].rotation.y,indicator,blink,braking,wheels:wheels.length,...state};
  }
- return {scene,camera,pose,dispose(){
+ return {scene,camera,pose,animate(now,draw=true){
+   const start=performance.now(),dt=Math.min(.06,(now-lastTick)/1000);lastTick=now;
+   weather.tick(dt,now,Boolean(document.documentElement.dataset.publicWinter),camera,renderer.domElement.height);
+   if(draw&&now-lastRender>22){renderer.render(scene,camera);lastRender=now;}
+   atmosphereMs=performance.now()-start;
+ },effectState(){return {...weather.state(),...winter.state(),atmosphereMs,drawCalls:renderer.info.render.calls,pixelRatio:renderer.getPixelRatio()};},dispose(){
+   winter.dispose();
    const geometries=new Set(),materials=new Set(),textures=new Set();
    scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of [].concat(o.material))materials.add(m)});
    for(const m of materials){for(const v of Object.values(m))if(v?.isTexture)textures.add(v);m.dispose()}

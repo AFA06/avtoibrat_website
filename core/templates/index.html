@@ -6,13 +6,17 @@
 {% block og_title %}{% trans "Avtoibrat — avtomaktab Toshkent: prava kursi va avtotest" %}{% endblock %}
 {% block og_description %}{% trans "Avtoibrat — Toshkentdagi avtomaktab: prava olish uchun nazariy va amaliy darslar, onlayn imtihon testlari va yo‘l belgilari." %}{% endblock %}
 {% block seo %}{% seo_head "home" %}{% endblock %}
-{% block body_class %}studio{% endblock %}
+{% block body_class %}studio studio-home{% endblock %}
 {% block styles %}<link href="{% static 'site/studio/studio.css' %}" rel="stylesheet">
 <link href="{% static 'site/atlas/drive-hero.css' %}" rel="stylesheet">
 <link href="{% static 'site/drive/drive.css' %}" rel="stylesheet">
+<link href="{% static 'site/studio/homepage.css' %}" rel="stylesheet">
 <link rel="preload" as="image" href="{% static 'site/drive/poster-desktop.webp' %}" media="(min-width: 651px)">
 <link rel="preload" as="image" href="{% static 'site/drive/poster-mobile.webp' %}" media="(max-width: 650px)">{% endblock %}
 {% block head_class %} top{% endblock %}
+{% block seasonal_head %}<link href="{% static 'site/winter/winter.css' %}" rel="stylesheet">
+<script src="{% static 'site/winter/winter.js' %}"></script>{% endblock %}
+{% block seasonal_toggle %}<button type="button" class="sx-icon" id="public-winter-toggle" aria-label="{% trans 'Qishki bezaklar' %}" aria-pressed="false"><i class="ti ti-snowflake" aria-hidden="true"></i></button>{% endblock %}
 
 {% block content %}
 {# Visitor journey: the drive film → who we are and how learning works → which course → who teaches → proof → voices → how it works → try it → questions → where → sign up #}
@@ -22,7 +26,6 @@
 {% include "site/studio/team.html" %}
 {% include "site/studio/fame.html" %}
 {% include "site/studio/reviews.html" %}
-{% include "site/studio/videos.html" %}
 {% include "site/studio/instagram.html" %}
 {% include "site/studio/journey.html" %}
 {% include "site/studio/online.html" %}
