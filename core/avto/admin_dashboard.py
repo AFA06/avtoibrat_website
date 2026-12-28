@@ -4,7 +4,7 @@ import json
 from datetime import datetime, time, timedelta
 
 from django.db.models import Count, Max, Min, Q
-from django.db.models.functions import Coalesce
+from django.db.models.functions import Coalesce, TruncDate
 from django.utils import timezone
 
 from . import real_exam
@@ -95,23 +95,23 @@ def _period_activity(students, today):
     ids = [u.pk for u in students]
     days = {}  # (user, date) -> [answers, correct, tests, logins]
 
-    def bump(user_id, moment, index, amount=1):
-        cell = days.setdefault((user_id, timezone.localtime(moment).date()), [0, 0, 0, 0])
-        cell[index] += amount
-
+    # Return one row per student/day instead of transferring every answer to Python.
     answers = (UserAnswer.objects
                .filter(session__user_id__in=ids, selected_answer__isnull=False)
                .annotate(moment=Coalesce("answered_at", "session__started_at"))
                .filter(moment__gte=since)
-               .values_list("session__user_id", "moment", "is_correct"))
-    for user_id, moment, correct in answers:
-        bump(user_id, moment, 0)
-        if correct:
-            bump(user_id, moment, 1)
-    for user_id, moment in TestSession.objects.filter(user_id__in=ids, finished_at__gte=since).values_list("user_id", "finished_at"):
-        bump(user_id, moment, 2)
-    for user_id, moment in LoginEvent.objects.filter(user_id__in=ids, at__gte=since).values_list("user_id", "at"):
-        bump(user_id, moment, 3)
+               .annotate(day=TruncDate("moment"))
+               .order_by().values("session__user_id", "day")
+               .annotate(total=Count("pk"), correct=Count("pk", filter=Q(is_correct=True))))
+    for row in answers:
+        days[(row["session__user_id"], row["day"])] = [row["total"], row["correct"], 0, 0]
+    for model, field, index in ((TestSession, "finished_at", 2), (LoginEvent, "at", 3)):
+        rows = (model.objects.filter(user_id__in=ids, **{f"{field}__gte": since})
+                .annotate(day=TruncDate(field)).order_by().values("user_id", "day")
+                .annotate(total=Count("pk")))
+        for row in rows:
+            cell = days.setdefault((row["user_id"], row["day"]), [0, 0, 0, 0])
+            cell[index] = row["total"]
 
     last_answer = dict(UserAnswer.objects.filter(session__user_id__in=ids, selected_answer__isnull=False)
                        .values_list("session__user_id").annotate(m=Max(Coalesce("answered_at", "session__started_at"))))
@@ -175,6 +175,10 @@ def _joined(students, today, staff):
 
 def _test_rows(sessions, limit=PROOF_LIMIT):
     """Finished tests with their score, newest first: who solved what, when, and how well."""
+    if limit is not None:
+        # Pick the visible tests before joining their answers; LIMIT after the
+        # aggregation would score the entire history just to display 100 rows.
+        sessions = sessions.filter(pk__in=sessions.order_by("-finished_at").values("pk")[:limit])
     rows = list(
         sessions.select_related("user", "user__group", "category", "topic", "similar_group")
         .annotate(
@@ -217,10 +221,9 @@ def _accuracy_rows(students, answers):
 def _activity_chart(today, finished_tests):
     """Finished tests per day for the last CHART_DAYS days, with bar heights in percent."""
     since = today - timezone.timedelta(days=CHART_DAYS - 1)
-    counts = {}
-    for finished in finished_tests.filter(finished_at__date__gte=since).values_list("finished_at", flat=True):
-        day = timezone.localtime(finished).date()
-        counts[day] = counts.get(day, 0) + 1
+    counts = dict(finished_tests.filter(finished_at__date__gte=since)
+                  .annotate(day=TruncDate("finished_at")).order_by()
+                  .values("day").annotate(total=Count("pk")).values_list("day", "total"))
     days = [since + timezone.timedelta(days=i) for i in range(CHART_DAYS)]
     peak = max([counts.get(d, 0) for d in days] + [1])
     return [

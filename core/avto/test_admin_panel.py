@@ -220,6 +220,16 @@ class DashboardProofTests(TestCase):
         self.assertIn("<b>34</b>", acc)
         self.assertIn("<b>85%</b>", acc)
 
+    def test_recent_test_limit_preserves_scores_and_unlimited_results(self):
+        from .admin_dashboard import _test_rows
+        from .models import TestSession
+        sessions = TestSession.objects.filter(user__in=[self.active, self.expiring])
+        rows = _test_rows(sessions, limit=1)
+        self.assertEqual([(s.pk, s.correct, s.wrong, s.result) for s in rows],
+                         [(self.passed.pk, 19, 1, "passed")])
+        self.assertEqual([s.pk for s in _test_rows(sessions, limit=None)],
+                         [self.passed.pk, self.failed.pk])
+
 
 class ActiveAccountPeriodTests(TestCase):
     """«Faol akkauntlar» splits students per period: answered questions / only signed in / nothing."""
@@ -266,6 +276,46 @@ class ActiveAccountPeriodTests(TestCase):
         self.assertEqual(i["d7"], [0, 0, 0, 0])
         self.assertEqual(solver.last_answer, now)
         self.assertIsNone(idle.last_seen)
+
+
+    def test_daily_totals_keep_local_midnight_legacy_answers_and_student_scope(self):
+        import json
+        from datetime import date, datetime, timezone as dt_timezone
+        from django.utils import timezone
+        from .admin_dashboard import _activity_chart, _period_activity
+        from .models import Answer, LoginEvent, Question, TestCategory, TestSession, TestType, UserAnswer
+
+        student = User.objects.create_user(username="daily", unlimited=True)
+        other = User.objects.create_user(username="outside", unlimited=True)
+        kind = TestType.objects.create(nomi="B", vaqt_daqiqa=25, savollar_soni=20)
+        bilet = TestCategory.objects.create(nomi="Bilet 1")
+        before = datetime(2026, 7, 5, 18, 50, tzinfo=dt_timezone.utc)
+        after = datetime(2026, 7, 5, 19, 10, tzinfo=dt_timezone.utc)
+        session = TestSession.objects.create(user=student, category=bilet, started_at=before,
+                                             finished_at=after, cleared_at=after)
+        for index, moment in enumerate((None, after, after)):
+            question = Question.objects.create(test_turi=kind, kategoriya=bilet, matn_uzb=str(index))
+            answer = Answer.objects.create(question=question, matn_uzb="a", togri=True)
+            UserAnswer.objects.create(session=session, question=question, selected_answer=answer,
+                                      is_correct=index != 2, answered_at=moment)
+        question = Question.objects.create(test_turi=kind, kategoriya=bilet, matn_uzb="unanswered")
+        UserAnswer.objects.create(session=session, question=question, is_correct=False, answered_at=after)
+        TestSession.objects.create(user=student, category=bilet, started_at=before, finished_at=before)
+        TestSession.objects.create(user=other, category=bilet, started_at=before, finished_at=after)
+        LoginEvent.objects.create(user=student, at=after)
+        LoginEvent.objects.create(user=student, at=after)
+        LoginEvent.objects.create(user=other, at=after)
+
+        with timezone.override("Asia/Tashkent"):
+            _period_activity([student], date(2026, 7, 6))
+            activity = json.loads(student.activity_json)
+            chart = _activity_chart(date(2026, 7, 6), TestSession.objects.filter(user=student))
+        self.assertEqual(activity["today"], [2, 1, 1, 2])
+        self.assertEqual(activity["yesterday"], [1, 1, 1, 0])
+        self.assertEqual(activity["d3"], [3, 2, 2, 2])
+        self.assertEqual(student.last_answer, after)
+        self.assertEqual(student.last_seen, after)
+        self.assertEqual([row["count"] for row in chart], [0, 0, 0, 0, 0, 1, 1])
 
 
 class JoinedStudentsTests(TestCase):
