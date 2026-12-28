@@ -24,3 +24,7 @@ class StatisticsResetCsrfTests(TestCase):
     def test_panel_loads_the_shared_token_refresh_before_page_scripts(self):
         html = self.client.get(reverse("dashboard")).content.decode()
         self.assertLess(html.index("dashboard/csrf.js"), html.index("dashboard/dashboard-reset.js"))
+
+    def test_bilet_page_loads_token_helper_before_reset_handler(self):
+        html = self.client.get(reverse("shablon_test")).content.decode()
+        self.assertLess(html.index("dashboard/csrf.js"), html.index("window.avtoCsrfToken("))
