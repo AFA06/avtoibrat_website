@@ -4,7 +4,7 @@
 {% block extrastyle %}<link rel="stylesheet" href="{% static 'admin/students.css' %}"><link rel="stylesheet" href="{% static 'admin/road-signs.css' %}"><link rel="stylesheet" href="{% static 'admin/questions.css' %}">{% endblock %}
 {% block page_content %}
 <div class="container-fluid"><div class="sd">
-  <a class="sd-back" href="{% url 'questions:list' %}"><i class="fas fa-arrow-left"></i> Savollar</a>
+  <a class="sd-back" href="{{ list_url }}"><i class="fas fa-arrow-left"></i> Savollar</a>
   <header class="sd-head"><div>
     <h1>{% if question %}Savolni tahrirlash{% else %}Yangi savol{% endif %}</h1>
     <p>{% if question %}{{ question.kategoriya.nomi }}{% if number %}, {{ number }}-savol{% else %} · Bilet testida yo‘q{% endif %}. {% endif %}Savol matni, javoblar, bilet va mavzularni to‘ldiring. Javoblar doim shu tartibda saqlanadi.</p>
@@ -91,6 +91,7 @@
     <section class="sd-panel sd-card">
       <h2>4. Ovozli tushuntirish <small>(ixtiyoriy)</small></h2>
       <p class="sd-help">Ovozli tushuntirish (hozircha faqat o‘zbekcha; ruscha keyinroq qo‘shiladi). Yozuv davomiyligi cheklanmagan — tugatgach, to‘xtatish tugmasini bosing. Talaba bu savolga to‘g‘ri yoki noto‘g‘ri javob bergach tinglay oladi. Javob tanlanmaguncha ko‘rinmaydi va yuklanmaydi.</p>
+      <p class="sd-help" data-voice-target></p>
       <div class="sd-grid qs-voices">
         {% include "admin/questions/_voice.html" with f=form.audio_uzb language="uz" title="O‘zbekcha (lotin va кирилл)" stored=question.audio_uzb %}
       </div>
@@ -139,7 +140,7 @@
     <div class="sd-submit">
       <button type="submit" class="sd-btn sd-btn--primary"><i class="fas fa-check"></i> Saqlash</button>
       {% if can.questions_add %}<button type="submit" name="add_another" value="1" class="sd-btn sd-btn--ghost"><i class="fas fa-plus"></i> Saqlash va yana qo‘shish</button>{% endif %}
-      <a class="sd-btn sd-btn--ghost" href="{% url 'questions:list' %}">Bekor qilish</a>
+      <a class="sd-btn sd-btn--ghost" href="{{ list_url }}">Bekor qilish</a>
     </div>
   </form>
 

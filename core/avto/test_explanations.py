@@ -131,6 +131,52 @@ class VoiceExplanationTests(TestCase):
         self.question.refresh_from_db()
         self.assertTrue(self.question.audio_uzb)
 
+    def test_admin_uploads_and_student_playback_stay_in_their_own_bilets(self):
+        from .models import Topic, TopicGroup
+        teacher = User.objects.create_superuser(username="voice-editor", password="x")
+        topic = Topic.objects.create(group=TopicGroup.objects.create(slug="voice-group", nomi_uzb="G"), slug="voice-topic", nomi_uzb="T")
+        second_bilet = TestCategory.objects.create(nomi="Bilet 2")
+        original_name = self.question.audio_uzb.name
+        created = []
+        base = {
+            "mavzu": topic.pk, "matn_uz_kr": "q", "matn_rus": "q",
+            "uz_id": ["", ""], "uz_uz": ["a", "b"], "uz_kr": ["a", "b"], "uz_correct": "0",
+            "ru_id": ["", ""], "ru_ru": ["x", "y"], "ru_correct": "0",
+        }
+        self.client.force_login(teacher)
+        for bilet, content in ((self.category, b"first-bilet-voice"), (second_bilet, b"second-bilet-voice")):
+            editor = self.client.get(reverse("questions:create"), {"kategoriya": bilet.pk})
+            self.assertEqual(str(editor.context["form"]["kategoriya"].value()), str(bilet.pk))
+            response = self.client.post(reverse("questions:create"), {
+                **base, "kategoriya": bilet.pk, "matn_uzb": f"voice-{bilet.pk}",
+                "audio_uzb": SimpleUploadedFile("tushuntirish.webm", content, content_type="audio/webm"),
+            })
+            self.assertRedirects(response, f"{reverse('questions:list')}?bilet={bilet.pk}")
+            question = Question.objects.get(matn_uzb=f"voice-{bilet.pk}")
+            self.assertEqual(question.kategoriya_id, bilet.pk)
+            self.assertEqual(self.client.get(reverse("questions:audio", args=[question.pk, "uz"])).content, content)
+            created.append((question, content))
+        self.assertNotEqual(created[0][0].audio_uzb.name, created[1][0].audio_uzb.name)
+        self.question.refresh_from_db()
+        self.assertEqual(self.question.audio_uzb.name, original_name)
+        self.assertEqual(self.client.get(reverse("questions:audio", args=[self.question.pk, "uz"])).content, b"0123456789")
+        # Replacing Bilet 2's recording must not change either Bilet 1 recording.
+        second = created[1][0]
+        uz = second.answers_for("uz")
+        ru = second.answers_for("ru")
+        response = self.client.post(reverse("questions:edit", args=[second.pk]), {
+            **base, "kategoriya": second_bilet.pk, "matn_uzb": second.matn_uzb,
+            "uz_id": [a.pk for a in uz], "ru_id": [a.pk for a in ru],
+            "audio_uzb": SimpleUploadedFile("tushuntirish.webm", b"replacement-for-second-bilet"),
+        })
+        self.assertRedirects(response, f"{reverse('questions:list')}?bilet={second_bilet.pk}")
+        self.client.force_login(self.student)
+        for question, content in ((created[0][0], created[0][1]), (second, b"replacement-for-second-bilet")):
+            session = TestSession.objects.create(user=self.student, category=question.kategoriya, test_kind="shablon", started_at=timezone.now(), question_order=[question.pk])
+            right = question.correct_answer_for("uz")
+            UserAnswer.objects.create(session=session, question=question, selected_answer=right, is_correct=True)
+            self.assertEqual(self.client.get(reverse("question_explanation", args=[question.pk])).content, content)
+
     def test_students_cannot_delete_explanations(self):
         student = User.objects.create_user(username="s2", password="x", unlimited=True)
         self.client.force_login(student)

@@ -63,11 +63,11 @@ class QuestionAdminTests(TestCase):
 
         access.permissions = teacher_access.normalize(["questions_add", "questions_edit"])
         access.save(update_fields=["permissions"])
-        self.assertRedirects(self.client.post(create, self.posted()), listing)
+        self.assertRedirects(self.client.post(create, self.posted()), f"{listing}?bilet={self.bilet.pk}")
         response = self.client.get(edit)
         self.assertNotContains(response, reverse("admin:avto_topic_add"))
         self.assertNotContains(response, archive)
-        self.assertRedirects(self.client.post(edit, self.posted(matn_uzb="Tahrirlangan savol")), listing)
+        self.assertRedirects(self.client.post(edit, self.posted(matn_uzb="Tahrirlangan savol")), f"{listing}?bilet={self.bilet.pk}")
         self.question.refresh_from_db()
         self.assertEqual(self.question.matn_uzb, "Tahrirlangan savol")
         self.assertEqual(self.client.post(archive).status_code, 403)
@@ -117,7 +117,7 @@ class QuestionAdminTests(TestCase):
 
     def test_adding_a_question_with_two_topics(self):
         response = self.client.post(reverse("questions:create"), self.posted(extra_topics=[self.second.pk]))
-        self.assertRedirects(response, reverse("questions:list"))
+        self.assertRedirects(response, f"{reverse('questions:list')}?bilet={self.bilet.pk}")
         question = Question.objects.get(matn_uzb="Yangi savol")
         self.assertEqual(question.mavzu, self.topic)
         self.assertEqual(list(question.extra_topics.all()), [self.second])

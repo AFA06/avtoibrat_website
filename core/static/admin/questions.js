@@ -80,6 +80,16 @@
     const searchStatus = document.querySelector("[data-search-status]");
     const clearLink = searchForm.querySelector("[data-question-clear]");
     const searchInput = searchForm.elements.q;
+    const createLink = document.querySelector("[data-question-create]");
+    const syncCreateLink = () => {
+      if (!createLink) return;
+      const url = new URL(createLink.href);
+      url.search = "";
+      const bilet = searchForm.elements.bilet.value;
+      if (bilet) url.searchParams.set("kategoriya", bilet);
+      createLink.href = url;
+    };
+    syncCreateLink();
     let debounce = null;
     let controller = null;
     let revision = 0;
@@ -94,6 +104,7 @@
       return url;
     };
     const loadResults = async (url) => {
+      syncCreateLink();
       cancelPending();
       const requestRevision = revision;
       controller = new AbortController();
@@ -491,7 +502,9 @@
   const note = document.getElementById("bilet-note");
   const counts = JSON.parse(document.getElementById("bilet-counts")?.textContent || "{}");
   const inBilet = document.getElementById("id_use_in_bilet");
+  const voiceTarget = document.querySelector("[data-voice-target]");
   function showCount() {
+    if (voiceTarget) voiceTarget.textContent = bilet.value ? `Ovoz saqlanadigan bilet: ${bilet.selectedOptions[0].textContent}` : "Avval biletni tanlang.";
     const total = counts[bilet.value] || 0;
     const editing = location.pathname.match(/\/questions\/\d+\/$/);
     note.textContent = `Bu biletda hozir ${total} ta savol bor.`;

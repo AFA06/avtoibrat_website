@@ -216,7 +216,7 @@ class QuestionForm(forms.ModelForm):
         if self.instance.pk:
             self.fields["collections"].initial = self.instance.similar_groups.filter(aktiv=True)
         self.fields["kategoriya"].queryset = TestCategory.objects.order_by("tartib", "id")
-        self.fields["kategoriya"].empty_label = None
+        self.fields["kategoriya"].empty_label = None if self.instance.pk else "— biletni tanlang —"
         self.fields["mavzu"].required = False
         self.fields["mavzu"].empty_label = "— mavzuni tanlang —"
         topics = _topics()
@@ -373,10 +373,12 @@ def _question_form(request, pk=None):
                     current = Question.objects.filter(kategoriya_id=bilet_id, use_in_bilet=True, is_archived=False).count()
                     if limit == previous and current:
                         TestCategory.objects.filter(pk=bilet_id).update(question_count=current)
-            messages.success(request, "Savol saqlandi.")
+            number = _with_numbers([saved])[0].number
+            location = f"{saved.kategoriya.nomi}" + (f", {number}-savol" if number else "")
+            messages.success(request, f"Savol saqlandi: {location}.")
             if request.POST.get("add_another") and can(request.user, "questions_add"):
                 return redirect(f"{reverse('questions:create')}?kategoriya={saved.kategoriya_id}&mavzu={saved.mavzu_id}")
-            return redirect("questions:list")
+            return redirect(f"{reverse('questions:list')}?bilet={saved.kategoriya_id}")
     elif question:
         uz_rows, ru_rows = _initial_answers(question)
     else:
@@ -389,6 +391,7 @@ def _question_form(request, pk=None):
         request, "Savolni tahrirlash" if question else "Yangi savol", form=form, question=question,
         uz_rows=uz_rows, ru_rows=ru_rows, answer_limit=ANSWER_LIMIT,
         bilet_counts={b.pk: b.total for b in _bilets()},
+        list_url=f"{reverse('questions:list')}?bilet={form['kategoriya'].value()}" if str(form['kategoriya'].value()).isdigit() else reverse('questions:list'),
         number=_with_numbers([question])[0].number if question else None,
     ))
 

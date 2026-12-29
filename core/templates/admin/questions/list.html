@@ -11,7 +11,7 @@
       <h1><i class="fas fa-question-circle"></i> Savollar</h1>
       <p>Barcha imtihon savollarini qidiring va mavzu yoki bilet bo‘yicha saralang.</p>
     </div>
-    {% if can.questions_add %}<a class="sd-btn sd-btn--primary" href="{% url 'questions:create' %}{% if bilet_id %}?kategoriya={{ bilet_id }}{% endif %}"><i class="fas fa-plus"></i> Yangi savol</a>{% endif %}
+    {% if can.questions_add %}<a class="sd-btn sd-btn--primary" data-question-create href="{% url 'questions:create' %}{% if bilet_id %}?kategoriya={{ bilet_id }}{% endif %}"><i class="fas fa-plus"></i> Yangi savol</a>{% endif %}
   </header>
 
   <section class="sd-stats sd-stats--3">
