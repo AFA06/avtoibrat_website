@@ -1,7 +1,9 @@
 {% extends "admin/base.html" %}
 {% load i18n static %}
 
-{% block extrahead %}{{ block.super }}{% include "_webapp_head.html" %}
+{% block extrahead %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'interaction/cursor.css' %}">
+{% include "_webapp_head.html" %}
 <script src="{% static 'admin/sidebar-labels.js' %}" defer></script>
 {% if request.admin_idle_deadline %}
 <script src="{% static 'admin/session-lock.js' %}" defer

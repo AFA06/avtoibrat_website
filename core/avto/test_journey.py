@@ -205,3 +205,6 @@ class JourneyTests(TestCase):
             page = self.client.get(reverse("test_page", args=[session.id]))
             self.assertEqual(page.context["bilet_name"], bilet.nomi if shown else "")
             (self.assertContains if shown else self.assertNotContains)(page, 'id="examBilet"')
+            self.assertNotContains(page, 'class="exam-bilet exam-phone-only"')
+            self.assertContains(page, 'id="examQuestionNum"')
+            self.assertContains(page, f'<span class="exam-qnum__total">/{len(session.question_order)}</span>')

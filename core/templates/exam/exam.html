@@ -78,7 +78,7 @@
     </button>
     {% endif %}
     <div class="exam-header__time">
-      {% if bilet_name %}<div class="exam-bilet exam-phone-only" id="examBilet">{{ bilet_name|ticket }}</div>{% endif %}
+      {% if bilet_name %}<div class="exam-bilet" id="examBilet">{{ bilet_name|ticket }}</div>{% endif %}
       <div class="exam-timer" id="examTimer">
         <i class="fas fa-clock"></i>
         <i class="fas fa-hourglass-half exam-phone-only" aria-hidden="true"></i>
@@ -105,7 +105,7 @@
     </span>
   </div>
   {% endif %}
-  {% if not practice %}<span class="exam-qnum" aria-hidden="true"><span id="examQuestionNum">1</span></span>{% endif %}
+  <span class="exam-qnum" aria-label="{% trans 'Savol' %}"><span id="examQuestionNum">1</span><span class="exam-qnum__total">/{{ questions_data|length }}</span></span>
   <span id="examQuestionText"></span>
 </div>
 

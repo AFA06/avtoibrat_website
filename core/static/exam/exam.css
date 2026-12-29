@@ -1481,3 +1481,10 @@ img {
   #exam .exam-voice-slot { flex: 1 1 100%; }
   #exam .exam-voice-slot .exam-voice { margin: 0; padding: 8px 10px; }
 }
+
+/* The active bilet and question number are visible at every screen size. */
+.exam-bilet { display: block; color: var(--exam-text); font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; }
+.exam-qnum { gap: 3px; min-width: 56px; width: auto; padding-inline: 8px; }
+.exam-qnum__total { font-size: 12px; opacity: .75; }
+
+.exam-header__time { display: flex; flex-direction: column; align-items: center; gap: 3px; }

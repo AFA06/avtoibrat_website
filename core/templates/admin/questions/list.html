@@ -22,16 +22,16 @@
 
   <section class="sd-panel">
     <div class="sd-toolbar">{% include "admin/questions/_topic_language.html" %}</div>
-    <form class="sd-toolbar qs-toolbar" method="get">
+    <form class="sd-toolbar qs-toolbar" method="get" data-question-search>
       <label class="sd-search">
         <i class="fas fa-search"></i>
         <input type="search" name="q" value="{{ query }}" placeholder="Savol yoki javob matni, yoki bilet-savol raqami (masalan 10-12)…" autocomplete="off">
       </label>
-      <select name="bilet" aria-label="Bilet" onchange="this.form.requestSubmit()">
+      <select name="bilet" aria-label="Bilet">
         <option value="">Barcha biletlar</option>
         {% for b in bilets %}<option value="{{ b.pk }}" {% if bilet_id == b.pk|stringformat:"s" %}selected{% endif %}>{{ b.nomi }} ({{ b.total }})</option>{% endfor %}
       </select>
-      <select name="topic" aria-label="Mavzu" data-topic-select onchange="this.form.requestSubmit()">
+      <select name="topic" aria-label="Mavzu" data-topic-select>
         <option value="">Barcha mavzular</option>
         <option value="none" {% if topic_id == "none" %}selected{% endif %}>Mavzusiz savollar</option>
         {% for group, items in topic_choices %}
@@ -40,15 +40,17 @@
         </optgroup>
         {% endfor %}
       </select>
-      <select name="picture" aria-label="Rasm" onchange="this.form.requestSubmit()">
+      <select name="picture" aria-label="Rasm">
         <option value="">Rasm: hammasi</option>
         <option value="yes" {% if picture == "yes" %}selected{% endif %}>Rasmli</option>
         <option value="no" {% if picture == "no" %}selected{% endif %}>Rasmsiz</option>
       </select>
       <button class="sd-btn sd-btn--primary" type="submit">Qidirish</button>
-      {% if filtered %}<a class="sd-btn sd-btn--ghost" href="{% url 'questions:list' %}"><i class="fas fa-times"></i> Tozalash</a>{% endif %}
+      <a class="sd-btn sd-btn--ghost" href="{% url 'questions:list' %}" data-question-clear{% if not filtered %} hidden{% endif %}><i class="fas fa-times"></i> Tozalash</a>
     </form>
 
+    <p class="sd-help" data-search-status role="status" hidden></p>
+    <div data-question-results aria-live="polite">
     <table class="sd-table qs-table">
       <thead><tr><th>Bilet</th><th>Rasm va savol</th><th>Mavzular</th><th>Javoblar</th><th></th></tr></thead>
       <tbody>
@@ -125,6 +127,7 @@
       </div>
     </footer>
     {% endif %}
+    </div>
   </section>
   <dialog class="qs-image-dialog" id="question-image-dialog" aria-label="Kattalashtirilgan savol rasmi">
     <form method="dialog">

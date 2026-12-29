@@ -210,7 +210,7 @@
   padding: 14px 18px 12px; border: 0; background: none; backdrop-filter: none;
   font-size: calc(15px * var(--exam-text-scale)); font-weight: 800; line-height: 1.35; text-wrap: balance;
 }
-#exam .exam-qnum { display: none; } /* the number row right above already shows it */
+#exam .exam-qnum { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 48px; height: 30px; font-size: 15px; }
 #exam .exam-main { gap: 16px; padding: 2px 14px calc(24px + env(safe-area-inset-bottom)); }
 #exam .exam-main__image { order: -1; padding: 0 6px; }
 #exam .exam-picture { max-height: 34vh; border-radius: 18px; }

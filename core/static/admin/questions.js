@@ -51,13 +51,12 @@
   const imageDialog = document.getElementById("question-image-dialog");
   if (typeof imageDialog?.showModal === "function") {
     const preview = imageDialog.querySelector("img");
-    document.querySelectorAll("[data-question-image]").forEach((link) => {
-      link.addEventListener("click", (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        preview.src = link.href;
-        imageDialog.showModal();
-      });
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-question-image]");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.src = link.href;
+      imageDialog.showModal();
     });
     imageDialog.addEventListener("click", (event) => {
       if (event.target === imageDialog || event.target === preview) imageDialog.close();
@@ -65,14 +64,95 @@
     imageDialog.addEventListener("close", () => preview.removeAttribute("src"));
   }
 
-  document.querySelectorAll("[data-quick-picture]").forEach((input) => {
-    input.addEventListener("change", () => {
-      if (!input.files.length) return;
-      const pic = input.closest(".qs-pic");
-      pic.classList.add("is-busy");
-      pic.requestSubmit();
-    });
+  document.addEventListener("change", (event) => {
+    const input = event.target.closest("[data-quick-picture]");
+    if (!input || !input.files.length) return;
+    const pic = input.closest(".qs-pic");
+    pic.classList.add("is-busy");
+    pic.requestSubmit();
   });
+
+  // Keep the search input mounted so typing and the caret survive result updates.
+  let updateTopicLabels = () => {};
+  const searchForm = document.querySelector("[data-question-search]");
+  if (searchForm) {
+    const results = document.querySelector("[data-question-results]");
+    const searchStatus = document.querySelector("[data-search-status]");
+    const clearLink = searchForm.querySelector("[data-question-clear]");
+    const searchInput = searchForm.elements.q;
+    let debounce = null;
+    let controller = null;
+    let revision = 0;
+    const cancelPending = () => {
+      clearTimeout(debounce);
+      controller?.abort();
+      revision += 1;
+    };
+    const searchUrl = () => {
+      const url = new URL(searchForm.action || location.href);
+      url.search = new URLSearchParams(new FormData(searchForm)).toString();
+      return url;
+    };
+    const loadResults = async (url) => {
+      cancelPending();
+      const requestRevision = revision;
+      controller = new AbortController();
+      results.setAttribute("aria-busy", "true");
+      searchStatus.hidden = false;
+      searchStatus.textContent = "Qidirilmoqda…";
+      try {
+        const response = await fetch(url, { signal: controller.signal, credentials: "same-origin" });
+        if (!response.ok) throw new Error(String(response.status));
+        const html = new DOMParser().parseFromString(await response.text(), "text/html");
+        if (requestRevision !== revision) return;
+        const nextResults = html.querySelector("[data-question-results]");
+        if (!nextResults) {
+          if (response.redirected) { location.assign(response.url); return; }
+          throw new Error("Missing question results");
+        }
+        results.replaceChildren(...nextResults.childNodes);
+        clearLink.hidden = !Array.from(new URL(url).searchParams.entries()).some(([key, value]) => key !== "page" && value);
+        history.replaceState(null, "", url);
+        updateTopicLabels();
+        searchStatus.hidden = true;
+      } catch (error) {
+        if (error.name === "AbortError" || requestRevision !== revision) return;
+        searchStatus.textContent = "Qidiruv yuklanmadi. Qidirish tugmasini bosib qayta urinib ko‘ring.";
+      } finally {
+        if (requestRevision === revision) results.removeAttribute("aria-busy");
+      }
+    };
+    searchInput.addEventListener("input", (event) => {
+      cancelPending();
+      results.removeAttribute("aria-busy");
+      searchStatus.hidden = true;
+      if (!event.isComposing) debounce = setTimeout(() => loadResults(searchUrl()), 250);
+    });
+    searchInput.addEventListener("compositionend", () => {
+      cancelPending();
+      debounce = setTimeout(() => loadResults(searchUrl()), 250);
+    });
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      loadResults(searchUrl());
+    });
+    searchForm.addEventListener("change", (event) => {
+      if (event.target.matches("select")) loadResults(searchUrl());
+    });
+    clearLink.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      searchInput.value = "";
+      searchForm.querySelectorAll("select[name]").forEach((select) => { select.value = ""; });
+      loadResults(new URL(clearLink.href));
+    });
+    results.addEventListener("click", (event) => {
+      const link = event.target.closest(".sd-pager a");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      loadResults(new URL(link.href));
+    });
+  }
 
   document.querySelectorAll("[data-add]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -148,7 +228,7 @@
   const boxes = Array.from(document.querySelectorAll("[data-topic-list] input[type=checkbox]"));
   if (topicLanguage) {
     const key = "avtoibrat.admin.topic-language";
-    const updateTopicLabels = () => {
+    updateTopicLabels = () => {
       const language = topicLanguage.value;
       document.querySelectorAll("#id_mavzu option, [data-topic-select] option").forEach((option) => {
         const labels = topicLabels[option.value];
