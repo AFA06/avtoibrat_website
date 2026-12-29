@@ -72,6 +72,8 @@
     const savedRate = Number(localStorage.getItem("avtoibrat.exam.voiceRate"));
     if (VOICE_RATES.includes(savedRate)) voiceRate = savedRate;
   } catch (error) { /* Storage can be unavailable in private browsing. */ }
+  const promptedVoices = new Set();
+  const listenedVoices = new Set();
   let currentVoice = null; // the explanation being played, stopped when the question changes
   let currentAnimation = null;
   document.addEventListener("pointerdown", (event) => {
@@ -359,11 +361,33 @@
           </div>
         </details>
       </div>`;
+    const voiceKey = `${question.id}:${language}`;
+    const needsListen = answered[question.id]?.is_correct === false && !listenedVoices.has(voiceKey);
+    const listenHint = document.createElement("button");
+    listenHint.type = "button";
+    listenHint.className = "exam-voice__hint";
+    listenHint.id = `exam-voice-hint-${question.id}`;
+    listenHint.setAttribute("aria-live", "polite");
+    listenHint.textContent = {
+      uz: "Tushuntirishni tinglang",
+      "uz-kr": "Тушунтиришни тингланг",
+      ru: "Послушайте объяснение",
+    }[language] || "Tushuntirishni tinglang";
+    card.appendChild(listenHint);
+    if (needsListen) {
+      card.classList.add("needs-listen");
+      if (!promptedVoices.has(voiceKey)) {
+        card.classList.add("is-attention");
+        promptedVoices.add(voiceKey);
+      }
+    }
     const speed = card.querySelector(".exam-voice__speed");
     const speedControl = card.querySelector(".exam-voice__speed-control");
     const speedMenu = card.querySelector(".exam-voice__speeds");
     const rateButtons = Array.from(card.querySelectorAll("[data-voice-rate]"));
     const play = card.querySelector(".exam-voice__play");
+    if (needsListen) play.setAttribute("aria-describedby", listenHint.id);
+    listenHint.addEventListener("click", () => play.click());
     const time = card.querySelector(".exam-voice__time");
     const currentTime = card.querySelector(".exam-voice__current");
     const totalTime = card.querySelector(".exam-voice__duration");
@@ -514,6 +538,9 @@
     audio.addEventListener("durationchange", paint);
     audio.addEventListener("play", () => setPlaying(true));
     audio.addEventListener("playing", () => {
+      listenedVoices.add(voiceKey);
+      card.classList.remove("needs-listen", "is-attention");
+      play.removeAttribute("aria-describedby");
       setBuffering(false);
       stopProgress();
       animateProgress();
