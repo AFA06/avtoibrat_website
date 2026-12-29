@@ -286,8 +286,42 @@
     const elapsed = box.querySelector("[data-record-time]");
     const deleteButton = box.querySelector("[data-voice-delete]");
     const storedUrl = player.getAttribute("src");
-    const show = (url, text) => {
+    const tools = box.querySelector("[data-voice-tools]");
+    const durationLabel = box.querySelector("[data-voice-duration]");
+    const download = box.querySelector("[data-voice-download]");
+    const speed = box.querySelector("[data-voice-speed]");
+    let knownDuration = 0;
+    const formatDuration = (value) => {
+      const seconds = Math.max(0, Math.round(value));
+      return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    };
+    const paintDuration = () => {
+      const duration = Number.isFinite(player.duration) && player.duration > 0 ? player.duration : knownDuration;
+      durationLabel.textContent = duration > 0 ? `Davomiyligi: ${formatDuration(duration)}` : "Davomiyligi: —";
+    };
+    player.addEventListener("durationchange", paintDuration);
+    player.addEventListener("loadedmetadata", () => {
+      paintDuration();
+      // Older streaming recordings need a seek to discover their final timestamp.
+      if (!Number.isFinite(player.duration)) {
+        player.addEventListener("timeupdate", () => { player.currentTime = 0; paintDuration(); }, { once: true });
+        player.currentTime = 1e10;
+      }
+    });
+    speed.addEventListener("change", () => {
+      player.defaultPlaybackRate = Number(speed.value);
+      player.playbackRate = Number(speed.value);
+      player.preservesPitch = true;
+    });
+    const show = (url, text, duration = 0, filename = "tushuntirish") => {
+      player.pause();
+      knownDuration = duration;
       player.src = url;
+      player.playbackRate = Number(speed.value);
+      download.href = url.startsWith("blob:") ? url : `${url}?download=1`;
+      download.download = filename;
+      tools.hidden = false;
+      paintDuration();
       player.hidden = false;
       status.textContent = text;
       deleteButton.hidden = false;
@@ -296,11 +330,15 @@
       player.pause();
       player.removeAttribute("src");
       player.hidden = true;
+      player.load();
+      tools.hidden = true;
+      knownDuration = 0;
+      elapsed.hidden = true;
       deleteButton.hidden = true;
       status.textContent = "Hali yo‘q.";
     };
     input.addEventListener("change", () => {
-      if (input.files[0]) show(URL.createObjectURL(input.files[0]), `Tanlandi: ${input.files[0].name}`);
+      if (input.files[0]) show(URL.createObjectURL(input.files[0]), `Tanlandi: ${input.files[0].name}`, 0, input.files[0].name);
     });
 
     // Delete: a new, unsaved recording is just dropped (the saved one comes back);
@@ -350,12 +388,14 @@
     let timer = null;
     let startedAt = 0;
     let stoppedSeconds = null;
+    let stoppedAt = null;
     let failed = false;
     let previewUrl = null;
     const seconds = () => Math.max(0, Math.floor((performance.now() - startedAt) / 1000));
     const paintTime = () => { elapsed.textContent = `${stoppedSeconds ?? seconds()} soniya`; };
     const stop = () => {
       if (recorder && recorder.state !== "inactive") {
+        stoppedAt = performance.now();
         stoppedSeconds = seconds();
         paintTime();
         clearInterval(timer);
@@ -394,33 +434,38 @@
           recordButton.querySelector("span").textContent = "Ovoz yozish";
           status.textContent = "Yozib bo‘lmadi. Qayta urinib ko‘ring.";
         });
-        active.addEventListener("stop", () => {
+        active.addEventListener("stop", async () => {
+          recordButton.disabled = input.disabled = deleteButton.disabled = true;
           clearInterval(timer);
           paintTime();
           stream.getTracks().forEach((track) => track.stop());
-          recordButton.disabled = false;
-          input.disabled = false;
-          deleteButton.disabled = false;
           recordButton.classList.remove("is-recording");
           recordButton.querySelector("span").textContent = "Ovoz yozish";
           if (failed || !chunks.length) {
+            recordButton.disabled = input.disabled = deleteButton.disabled = false;
             status.textContent = "Yozib bo‘lmadi. Qayta urinib ko‘ring.";
             return;
           }
           const type = active.mimeType || "audio/webm";
           const extension = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
-          const file = new File(chunks, `tushuntirish.${extension}`, { type });
+          const durationMs = Math.max(1, (stoppedAt ?? performance.now()) - startedAt);
+          const raw = new Blob(chunks, { type });
+          let blob = raw;
+          try { blob = await window.withVoiceDuration(raw, durationMs); } catch (error) { /* Preserve the recording. */ }
+          const file = new File([blob], `tushuntirish.${extension}`, { type });
           const transfer = new DataTransfer();
           transfer.items.add(file);
           input.files = transfer.files;
           if (previewUrl) URL.revokeObjectURL(previewUrl);
           previewUrl = URL.createObjectURL(file);
-          show(previewUrl, `Yozildi (${elapsed.textContent}) — saqlash tugmasini bosing.`);
+          show(previewUrl, `Yozildi (${elapsed.textContent}) — saqlash tugmasini bosing.`, durationMs / 1000, file.name);
+          recordButton.disabled = input.disabled = deleteButton.disabled = false;
         });
         player.pause();
         active.start(1000);
         startedAt = performance.now();
         stoppedSeconds = null;
+        stoppedAt = null;
         elapsed.hidden = false;
         paintTime();
         timer = setInterval(paintTime, 200);

@@ -94,6 +94,9 @@ class VoiceExplanationTests(TestCase):
         teacher = User.objects.create_user(username="t", password="x", is_staff=True, is_superuser=True)
         self.client.force_login(teacher)
         self.assertEqual(self.client.get(reverse("questions:audio", args=[self.question.pk, "uz"])).content, b"0123456789")
+        download = self.client.get(reverse("questions:audio", args=[self.question.pk, "uz"]), {"download": "1"})
+        self.assertEqual(download.content, b"0123456789")
+        self.assertEqual(download["Content-Disposition"], 'attachment; filename="tushuntirish.mp3"')
         self.assertEqual(self.client.get(reverse("questions:audio", args=[self.question.pk, "ru"])).status_code, 404)
 
         from .models import Topic, TopicGroup

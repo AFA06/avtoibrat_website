@@ -135,3 +135,12 @@
 
 [data-question-clear][hidden] { display: none; }
 [data-question-results][aria-busy="true"] { opacity: .65; }
+
+.qs-voice__preview { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.qs-voice__preview[hidden] { display: none; }
+.qs-voice__menu { position: relative; }
+.qs-voice__menu summary { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--sd-line); border-radius: 8px; cursor: pointer; list-style: none; font-size: 25px; }
+.qs-voice__menu summary::-webkit-details-marker { display: none; }
+.qs-voice__menu-body { position: absolute; right: 0; bottom: 46px; z-index: 10; display: grid; gap: 12px; min-width: 185px; padding: 12px; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg, #fff); box-shadow: 0 6px 24px #0002; }
+.qs-voice__menu-body label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.qs-voice__menu-body select { min-height: 36px; }

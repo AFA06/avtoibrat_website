@@ -430,7 +430,13 @@ def question_audio(request, pk, language):
     if not audio:
         raise Http404
     with audio.open("rb") as handle:
-        return serve_audio(request, handle)
+        response = serve_audio(request, handle)
+    extension = audio.name.rsplit(".", 1)[-1].lower()
+    if extension not in {"mp3", "m4a", "mp4", "aac", "ogg", "oga", "opus", "webm", "wav"}:
+        extension = "mp3"
+    disposition = "attachment" if request.GET.get("download") == "1" else "inline"
+    response["Content-Disposition"] = f'{disposition}; filename="tushuntirish.{extension}"'
+    return response
 
 
 @content_permission_required("questions_edit")
