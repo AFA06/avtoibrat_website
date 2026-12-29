@@ -268,7 +268,12 @@
     els.optionsBox.textContent = "";
     els.voiceSlot.replaceChildren();
     els.voiceSlot.hidden = true;
-    if (currentVoice) { currentVoice.pause(); currentVoice = null; }
+    if (currentVoice) {
+      currentVoice.pause();
+      currentVoice.removeAttribute("src");
+      currentVoice.load();
+      currentVoice = null;
+    }
     const order = keepOrder ? orderInLanguage(question) : questionOptionOrder(question);
     const answersById = {};
     content.answers.forEach((a) => { answersById[a.id] = a; });
@@ -365,7 +370,7 @@
     const bar = card.querySelector(".exam-voice__bar");
 
     const audio = new Audio(`${config.explanationUrl.replace(/0\/$/, `${question.id}/`)}?lang=${language}`);
-    audio.preload = "metadata";
+    audio.preload = "auto";
     audio.defaultPlaybackRate = voiceRate;
     audio.playbackRate = voiceRate;
     audio.preservesPitch = true;
@@ -433,14 +438,35 @@
       }
     });
     paintSpeed();
-    const paint = () => {
+    let progressFrame = 0;
+    let scrubbing = false;
+    let seekTimer = null;
+    const paintPosition = (position) => {
       const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-      const fraction = duration ? Math.max(0, Math.min(1, audio.currentTime / duration)) : 0;
+      const fraction = duration ? Math.max(0, Math.min(1, position / duration)) : 0;
       bar.value = Math.round(fraction * 1000);
       bar.style.setProperty("--fill", `${fraction * 100}%`);
-      currentTime.textContent = formatVoiceTime(audio.currentTime);
-      totalTime.textContent = duration ? ` / ${formatVoiceTime(duration)}` : "";
-      time.title = time.textContent;
+      const current = formatVoiceTime(position);
+      const total = duration ? ` / ${formatVoiceTime(duration)}` : "";
+      if (currentTime.textContent !== current) currentTime.textContent = current;
+      if (totalTime.textContent !== total) totalTime.textContent = total;
+      if (time.title !== current + total) time.title = current + total;
+    };
+    const paint = () => { if (!scrubbing) paintPosition(audio.currentTime); };
+    const stopProgress = () => {
+      cancelAnimationFrame(progressFrame);
+      progressFrame = 0;
+      paint();
+    };
+    const animateProgress = () => {
+      progressFrame = 0;
+      if (audio.paused || audio.ended || currentVoice !== audio) return;
+      paint();
+      progressFrame = requestAnimationFrame(animateProgress);
+    };
+    const setBuffering = (on) => {
+      card.classList.toggle("is-buffering", on);
+      play.setAttribute("aria-busy", String(on));
     };
     const setPlaying = (on) => {
       card.classList.toggle("is-playing", on);
@@ -450,21 +476,68 @@
 
     play.addEventListener("click", () => {
       if (!audio.paused) { audio.pause(); return; }
+      if (audio.error) audio.load();
       if (audio.ended) audio.currentTime = 0;
       card.classList.remove("is-error");
-      audio.play().catch(() => card.classList.add("is-error"));
+      audio.play().catch((error) => {
+        // Pausing or changing questions can legitimately cancel a pending play.
+        if (error.name === "AbortError" || currentVoice !== audio) return;
+        setBuffering(false);
+        setPlaying(false);
+        stopProgress();
+        card.classList.add("is-error");
+      });
     });
+    const commitSeek = () => {
+      clearTimeout(seekTimer);
+      if (!scrubbing || currentVoice !== audio) return;
+      const fraction = Number(bar.value) / 1000;
+      scrubbing = false;
+      // Seek once on release, rather than repeatedly interrupting audio during a drag.
+      if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = fraction * audio.duration;
+      paint();
+    };
+    bar.addEventListener("pointerdown", () => { scrubbing = true; });
     bar.addEventListener("input", () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (bar.value / 1000) * audio.duration;
+      scrubbing = true;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) paintPosition(Number(bar.value) / 1000 * audio.duration);
+    });
+    bar.addEventListener("change", commitSeek);
+    bar.addEventListener("pointerup", () => { seekTimer = setTimeout(commitSeek, 0); });
+    bar.addEventListener("pointercancel", () => {
+      clearTimeout(seekTimer);
+      scrubbing = false;
       paint();
     });
     audio.addEventListener("loadedmetadata", paint);
     audio.addEventListener("timeupdate", paint);
     audio.addEventListener("durationchange", paint);
     audio.addEventListener("play", () => setPlaying(true));
-    audio.addEventListener("pause", () => setPlaying(false));
-    audio.addEventListener("ended", () => { setPlaying(false); paint(); });
-    audio.addEventListener("error", () => card.classList.add("is-error"));
+    audio.addEventListener("playing", () => {
+      setBuffering(false);
+      stopProgress();
+      animateProgress();
+    });
+    audio.addEventListener("waiting", () => {
+      if (!audio.paused) setBuffering(true);
+      stopProgress();
+    });
+    audio.addEventListener("pause", () => {
+      setPlaying(false);
+      setBuffering(false);
+      stopProgress();
+    });
+    audio.addEventListener("ended", () => {
+      setPlaying(false);
+      setBuffering(false);
+      stopProgress();
+    });
+    audio.addEventListener("error", () => {
+      setBuffering(false);
+      setPlaying(false);
+      stopProgress();
+      if (currentVoice === audio) card.classList.add("is-error");
+    });
     currentVoice = audio;
     return card;
   }
