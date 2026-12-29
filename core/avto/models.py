@@ -97,10 +97,13 @@ class ConsultRequest(models.Model):
     """A visitor's «sign me up» request from the public home page."""
     first_name = models.CharField("Ism", max_length=100)
     last_name = models.CharField("Familiya", max_length=100, blank=True)
-    phone = models.CharField("Telefon", max_length=20)
+    phone = models.CharField("Telefon", max_length=20, blank=True)
+    telegram_username = models.CharField("Telegram", max_length=32, blank=True, db_default="")
     category = models.CharField("Toifa", max_length=2, blank=True)
     message = models.TextField("Izoh", blank=True)
     is_handled = models.BooleanField("Bog‘lanildi", default=False)
+    telegram_pending = models.BooleanField(default=False)
+    telegram_sent_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField("Yuborilgan", auto_now_add=True)
 
     class Meta:

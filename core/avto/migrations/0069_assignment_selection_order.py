@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('avto', '0066_dashboard_topics_reset'),
+        ('avto', '0068_consult_telegram_username'),
     ]
 
     operations = [
