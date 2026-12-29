@@ -66,7 +66,7 @@
   let autoAdvanceEnabled = true;
   let leaving = false; // set once the test is being finished, so leaving the page is no longer blocked
   const optionOrders = {};
-  const VOICE_RATES = [1, 1.25, 1.5, 1.75, 2];
+  const VOICE_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
   let voiceRate = 1;
   try {
     const savedRate = Number(localStorage.getItem("avtoibrat.exam.voiceRate"));
@@ -74,6 +74,11 @@
   } catch (error) { /* Storage can be unavailable in private browsing. */ }
   let currentVoice = null; // the explanation being played, stopped when the question changes
   let currentAnimation = null;
+  document.addEventListener("pointerdown", (event) => {
+    document.querySelectorAll(".exam-voice__speeds[open]").forEach((menu) => {
+      if (!menu.parentElement.contains(event.target)) menu.open = false;
+    });
+  });
 
   // Text, answers and voice explanation of a question in the language the student has chosen.
   function contentOf(question) {
@@ -318,13 +323,14 @@
   }
 
   // After a mistake: the teacher's short voice explanation. The server only serves it to a student who got it wrong.
-  function formatTime(seconds) {
-    const whole = Math.max(0, Math.floor(seconds || 0));
+  function formatVoiceTime(seconds) {
+    const whole = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
     return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
   }
 
   function explanationPlayer(question) {
     const title = config.explanationTitle || "Ustoz tushuntirishi";
+    const speedLabel = config.animationStrings?.speed || "Tezlik";
     const card = document.createElement("div");
     card.className = "exam-voice";
     card.innerHTML = `
@@ -338,11 +344,19 @@
         </div>
         <input type="range" class="exam-voice__bar" min="0" max="1000" value="0" step="1" aria-label="${title}">
       </div>
-      <select class="exam-voice__speed" aria-label="${config.animationStrings?.speed || "Tezlik"}">
-        ${VOICE_RATES.map((rate) => `<option value="${rate}">${rate}×</option>`).join("")}
-      </select>`;
+      <div class="exam-voice__speed-control">
+        <button type="button" class="exam-voice__speed">${voiceRate}×</button>
+        <details class="exam-voice__speeds">
+          <summary aria-label="${speedLabel}" aria-haspopup="menu">▾</summary>
+          <div class="exam-voice__speed-menu" role="menu" aria-label="${speedLabel}">
+            ${VOICE_RATES.map((rate) => `<button type="button" role="menuitemradio" data-voice-rate="${rate}" aria-checked="false">${rate}×</button>`).join("")}
+          </div>
+        </details>
+      </div>`;
     const speed = card.querySelector(".exam-voice__speed");
-    speed.value = String(voiceRate);
+    const speedControl = card.querySelector(".exam-voice__speed-control");
+    const speedMenu = card.querySelector(".exam-voice__speeds");
+    const rateButtons = Array.from(card.querySelectorAll("[data-voice-rate]"));
     const play = card.querySelector(".exam-voice__play");
     const icon = play.querySelector("i");
     const time = card.querySelector(".exam-voice__time");
@@ -353,20 +367,76 @@
     audio.defaultPlaybackRate = voiceRate;
     audio.playbackRate = voiceRate;
     audio.preservesPitch = true;
-    speed.addEventListener("change", () => {
-      const rate = Number(speed.value);
+    const paintSpeed = () => {
+      speed.textContent = `${voiceRate}×`;
+      speed.setAttribute("aria-label", `${speedLabel}: ${voiceRate}×`);
+      speed.setAttribute("aria-pressed", String(voiceRate !== 1));
+      speedControl.classList.toggle("is-fast", voiceRate > 1);
+      rateButtons.forEach((button) => button.setAttribute("aria-checked", String(Number(button.dataset.voiceRate) === voiceRate)));
+    };
+    const setRate = (rate) => {
       if (!VOICE_RATES.includes(rate)) return;
       voiceRate = rate;
       audio.defaultPlaybackRate = rate;
       audio.playbackRate = rate;
+      audio.preservesPitch = true;
+      paintSpeed();
       try { localStorage.setItem("avtoibrat.exam.voiceRate", String(rate)); } catch (error) {}
+    };
+    let holdTimer = null;
+    let held = false;
+    const clearHold = () => { clearTimeout(holdTimer); holdTimer = null; };
+    speed.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      held = false;
+      clearHold();
+      holdTimer = setTimeout(() => {
+        if (!card.isConnected) return;
+        held = true;
+        speedMenu.open = true;
+      }, 450);
     });
+    ["pointerup", "pointercancel", "pointerleave", "lostpointercapture"].forEach((type) => speed.addEventListener(type, clearHold));
+    speed.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      clearHold();
+      speedMenu.open = true;
+    });
+    speed.addEventListener("click", () => {
+      clearHold();
+      if (held) { held = false; return; }
+      // A quick tap cycles the usual voice-message speeds; the menu keeps fine choices.
+      setRate(voiceRate < 1 ? 1 : voiceRate < 1.5 ? 1.5 : voiceRate < 2 ? 2 : 1);
+      speedMenu.open = false;
+    });
+    rateButtons.forEach((button) => button.addEventListener("click", () => {
+      setRate(Number(button.dataset.voiceRate));
+      speedMenu.open = false;
+      speed.focus();
+    }));
+    card.addEventListener("keydown", (event) => {
+      // Voice controls keep their own arrow/space keys, without navigating the test.
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Enter"].includes(event.key) || (event.key === "Escape" && speedMenu.open)) event.stopPropagation();
+      if (event.key === "Escape" && speedMenu.open) {
+        event.preventDefault();
+        speedMenu.open = false;
+        speed.focus();
+      } else if (speedControl.contains(event.target) && ["ArrowDown", "ArrowUp"].includes(event.key)) {
+        event.preventDefault();
+        speedMenu.open = true;
+        const index = rateButtons.indexOf(document.activeElement);
+        const next = index < 0 ? rateButtons.findIndex((button) => Number(button.dataset.voiceRate) === voiceRate)
+          : (index + (event.key === "ArrowDown" ? 1 : -1) + rateButtons.length) % rateButtons.length;
+        rateButtons[Math.max(0, next)].focus();
+      }
+    });
+    paintSpeed();
     const paint = () => {
       const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-      const fraction = duration ? audio.currentTime / duration : 0;
+      const fraction = duration ? Math.max(0, Math.min(1, audio.currentTime / duration)) : 0;
       bar.value = Math.round(fraction * 1000);
       bar.style.setProperty("--fill", `${fraction * 100}%`);
-      time.textContent = duration ? `${formatTime(audio.currentTime)} / ${formatTime(duration)}` : formatTime(audio.currentTime);
+      time.textContent = duration ? `${formatVoiceTime(audio.currentTime)} / ${formatVoiceTime(duration)}` : formatVoiceTime(audio.currentTime);
     };
     const setPlaying = (on) => {
       card.classList.toggle("is-playing", on);

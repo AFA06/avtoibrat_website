@@ -1488,3 +1488,15 @@ img {
 .exam-qnum__total { font-size: 12px; opacity: .75; }
 
 .exam-header__time { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+
+/* Voice-message speed pill: tap to cycle, hold or open the arrow for fine speeds. */
+.exam-voice__speed-control { position: relative; display: flex; align-items: center; flex: none; border: 1px solid var(--exam-border); border-radius: 18px; background: var(--exam-panel-alt); }
+.exam-voice__speed-control .exam-voice__speed { min-width: 48px; min-height: 40px; max-width: none; border: 0; border-radius: 18px 0 0 18px; background: transparent; padding: 0 6px 0 10px; font-size: 13px; font-weight: 800; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.exam-voice__speed-control.is-fast { border-color: var(--exam-accent); color: var(--exam-accent); }
+.exam-voice__speed-control.is-fast .exam-voice__speed { color: inherit; }
+.exam-voice__speeds summary { display: grid; place-items: center; width: 24px; min-height: 40px; border-radius: 0 18px 18px 0; color: inherit; font-size: 13px; cursor: pointer; list-style: none; touch-action: manipulation; }
+.exam-voice__speeds summary::-webkit-details-marker { display: none; }
+.exam-voice__speeds summary:focus-visible, .exam-voice__speed-menu button:focus-visible { outline: 2px solid var(--exam-current); outline-offset: 2px; }
+.exam-voice__speed-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 80; display: grid; gap: 3px; width: 120px; max-height: 240px; overflow-y: auto; padding: 6px; border: 1px solid var(--exam-border); border-radius: 12px; background: var(--exam-panel); box-shadow: 0 8px 24px #0003; }
+.exam-voice__speed-menu button { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--exam-text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.exam-voice__speed-menu button:hover, .exam-voice__speed-menu button[aria-checked="true"] { background: var(--exam-current-fill); color: var(--exam-current); }
