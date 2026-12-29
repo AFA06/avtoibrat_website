@@ -1,4 +1,4 @@
-<div class="qs-voice" data-voice{% if stored %} data-delete-url="{% url 'questions:audio_delete' question.pk language %}"{% endif %}>
+<div class="qs-voice" id="voice-panel-{{ language }}" role="tabpanel" aria-labelledby="voice-tab-{{ language }}" data-voice data-voice-language="{{ language }}"{% if language == "ru" %} hidden{% endif %}{% if stored %} data-delete-url="{% url 'questions:audio_delete' question.pk language %}"{% endif %}>
   <h3>{{ title }}</h3>
   <div class="qs-voice__actions">
     <button type="button" class="sd-btn sd-btn--ghost" data-record><i class="fas fa-microphone"></i> <span>Ovoz yozish</span></button>
@@ -7,7 +7,7 @@
   </div>
   <output data-record-time hidden style="margin-top:10px;font-variant-numeric:tabular-nums;font-weight:700" aria-label="Yozuv davomiyligi">0 soniya</output>
   <div class="sd-field" style="margin:0">{{ f }}</div>
-  <audio controls preload="metadata" data-voice-player {% if stored %}src="{% url 'questions:audio' question.pk language %}"{% else %}hidden{% endif %}></audio>
+  <audio controls preload="metadata" data-voice-player {% if stored %}src="{% url 'questions:audio' question.pk language %}?v={{ version }}"{% else %}hidden{% endif %}></audio>
   <div class="qs-voice__preview" data-voice-tools{% if not stored %} hidden{% endif %}>
     <output data-voice-duration>Davomiyligi: —</output>
     <details class="qs-voice__menu">
@@ -21,7 +21,7 @@
             <option value="2">2×</option><option value="2.5">2.5×</option><option value="3">3×</option>
           </select>
         </label>
-        <a class="sd-btn sd-btn--ghost" data-voice-download{% if stored %} href="{% url 'questions:audio' question.pk language %}?download=1"{% endif %} download="tushuntirish"><i class="fas fa-download" aria-hidden="true"></i> Yuklab olish</a>
+        <a class="sd-btn sd-btn--ghost" data-voice-download{% if stored %} href="{% url 'questions:audio' question.pk language %}?v={{ version }}&amp;download=1"{% endif %} download="tushuntirish"><i class="fas fa-download" aria-hidden="true"></i> Yuklab olish</a>
       </div>
     </details>
   </div>

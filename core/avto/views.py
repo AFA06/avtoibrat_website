@@ -1210,6 +1210,7 @@ def test_page(request, session_id):
                     "answers": [{"id": a.id, "text": a.get_text(lang)} for a in q.answers_for(lang)],
                     # Only the fact that a voice explanation exists; the file is served after an answer.
                     "has_explanation": bool(q.explanation_for(lang)),
+                    "explanation_version": q.explanation_version_for(lang),
                 }
                 for lang in CONTENT_LANGUAGES
             },

@@ -144,3 +144,12 @@
 .qs-voice__menu-body { position: absolute; right: 0; bottom: 46px; z-index: 10; display: grid; gap: 12px; min-width: 185px; padding: 12px; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg, #fff); box-shadow: 0 6px 24px #0002; }
 .qs-voice__menu-body label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .qs-voice__menu-body select { min-height: 36px; }
+
+.qs-voices [data-voice][hidden] { display: none; }
+.qs-voices { grid-template-columns: minmax(0, 1fr); }
+.qs-voice-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.qs-voice-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 12px; border: 1px solid var(--sd-line); border-radius: 10px; background: var(--sd-bg); color: var(--sd-text); font: inherit; cursor: pointer; }
+.qs-voice-tabs button[aria-selected="true"] { border-color: var(--sd-brand); box-shadow: 0 0 0 2px var(--sd-green-bg); }
+.qs-voice-tabs button:disabled { cursor: not-allowed; opacity: .65; }
+.qs-voice-tabs small { color: var(--sd-muted); font-size: 11px; }
+.qs-voice-tabs button.has-voice small { color: var(--sd-brand); font-weight: 700; }

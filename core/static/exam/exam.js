@@ -393,7 +393,11 @@
     const totalTime = card.querySelector(".exam-voice__duration");
     const bar = card.querySelector(".exam-voice__bar");
 
-    const audio = new Audio(`${config.explanationUrl.replace(/0\/$/, `${question.id}/`)}?lang=${language}`);
+    const audioUrl = new URL(config.explanationUrl.replace(/0\/$/, `${question.id}/`), location.href);
+    audioUrl.searchParams.set("lang", language);
+    const voiceVersion = contentOf(question).explanation_version;
+    if (voiceVersion) audioUrl.searchParams.set("v", voiceVersion);
+    const audio = new Audio(audioUrl.href);
     audio.preload = "auto";
     audio.defaultPlaybackRate = voiceRate;
     audio.playbackRate = voiceRate;

@@ -183,7 +183,7 @@ class QuestionForm(forms.ModelForm):
 
     class Meta:
         model = Question
-        fields = ("use_in_bilet", "use_in_topics", "use_in_mixed", "auto_similar", "kategoriya", "mavzu", "extra_topics", "matn_uzb", "matn_uz_kr", "matn_rus", "rasm", "audio_uzb")
+        fields = ("use_in_bilet", "use_in_topics", "use_in_mixed", "auto_similar", "kategoriya", "mavzu", "extra_topics", "matn_uzb", "matn_uz_kr", "matn_rus", "rasm", "audio_uzb", "audio_rus")
         labels = {
             "kategoriya": "Bilet", "mavzu": "Asosiy mavzu", "extra_topics": "Qo‘shimcha mavzular",
             "matn_uzb": "Savol — o‘zbekcha (lotin)", "matn_uz_kr": "Савол — ўзбекча (кирилл)",
@@ -226,7 +226,7 @@ class QuestionForm(forms.ModelForm):
         self.fields["extra_topics"].queryset = topics
         self.fields["extra_topics"].choices = [(pk, name) for _, items in choices for pk, name in items]
         self.fields["rasm"].widget = forms.FileInput(attrs={"accept": "image/*", "data-image-input": ""})
-        for name in ("audio_uzb",):
+        for name in ("audio_uzb", "audio_rus"):
             self.fields[name].widget = forms.FileInput(attrs={"accept": "audio/*", "data-audio-input": ""})
 
     def clean(self):
@@ -331,6 +331,8 @@ def question_edit(request, pk):
 def _question_form(request, pk=None):
     question = get_object_or_404(Question.objects.prefetch_related("javoblar"), pk=pk) if pk else None
     old_category = question.kategoriya_id if question else None
+    stored_voices = {lang: question.explanation_for(lang).name if question and question.explanation_for(lang) else "" for lang in ("uz", "ru")}
+    voice_versions = {lang: question.explanation_version_for(lang) if question else "" for lang in ("uz", "ru")}
     initial = {}
     if not question:
         initial = {k: request.GET[k] for k in ("kategoriya", "mavzu", "position") if request.GET.get(k, "").isdigit()}
@@ -390,6 +392,7 @@ def _question_form(request, pk=None):
     return render(request, "admin/questions/form.html", _page(
         request, "Savolni tahrirlash" if question else "Yangi savol", form=form, question=question,
         uz_rows=uz_rows, ru_rows=ru_rows, answer_limit=ANSWER_LIMIT,
+        stored_voices=stored_voices, voice_versions=voice_versions,
         bilet_counts={b.pk: b.total for b in _bilets()},
         list_url=f"{reverse('questions:list')}?bilet={form['kategoriya'].value()}" if str(form['kategoriya'].value()).isdigit() else reverse('questions:list'),
         number=_with_numbers([question])[0].number if question else None,
@@ -428,8 +431,10 @@ def question_picture(request, pk):
 @content_permission_required("questions_edit")
 def question_audio(request, pk, language):
     """Lets a teacher listen to the stored explanation while editing (students use a gated view)."""
+    if language not in ("uz", "ru"):
+        raise Http404
     question = get_object_or_404(Question, pk=pk)
-    audio = question.audio_rus if language == "ru" else question.audio_uzb
+    audio = question.explanation_for(language)
     if not audio:
         raise Http404
     with audio.open("rb") as handle:
@@ -446,6 +451,8 @@ def question_audio(request, pk, language):
 @require_POST
 def question_audio_delete(request, pk, language):
     """Delete the stored explanation at once (file and field), so a new one can be recorded."""
+    if language not in ("uz", "ru"):
+        raise Http404
     question = get_object_or_404(Question, pk=pk)
     name = "audio_rus" if language == "ru" else "audio_uzb"
     getattr(question, name).delete(save=False)

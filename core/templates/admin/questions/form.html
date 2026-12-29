@@ -90,10 +90,17 @@
 
     <section class="sd-panel sd-card">
       <h2>4. Ovozli tushuntirish <small>(ixtiyoriy)</small></h2>
-      <p class="sd-help">Ovozli tushuntirish (hozircha faqat o‘zbekcha; ruscha keyinroq qo‘shiladi). Yozuv davomiyligi cheklanmagan — tugatgach, to‘xtatish tugmasini bosing. Talaba bu savolga to‘g‘ri yoki noto‘g‘ri javob bergach tinglay oladi. Javob tanlanmaguncha ko‘rinmaydi va yuklanmaydi.</p>
+      <p class="sd-help">Bitta savol uchun o‘zbekcha va ruscha yozuvlar alohida saqlanadi. O‘zbekcha yozuv lotin va kirill uchun umumiy. Yozuv davomiyligi cheklanmagan — tugatgach, to‘xtatish tugmasini bosing. Talaba bu savolga to‘g‘ri yoki noto‘g‘ri javob bergach tinglay oladi. Javob tanlanmaguncha ko‘rinmaydi va yuklanmaydi.</p>
       <p class="sd-help" data-voice-target></p>
-      <div class="sd-grid qs-voices">
-        {% include "admin/questions/_voice.html" with f=form.audio_uzb language="uz" title="O‘zbekcha (lotin va кирилл)" stored=question.audio_uzb %}
+      <div data-voice-languages>
+        <div class="qs-voice-tabs" role="tablist" aria-label="Ovoz yozuvi tili">
+          <button type="button" id="voice-tab-uz" role="tab" aria-controls="voice-panel-uz" aria-selected="true" data-voice-tab="uz">O‘zbekcha <small data-voice-badge>{% if stored_voices.uz %}Yozilgan{% else %}Hali yo‘q{% endif %}</small></button>
+          <button type="button" id="voice-tab-ru" role="tab" aria-controls="voice-panel-ru" aria-selected="false" tabindex="-1" data-voice-tab="ru">Русский <small data-voice-badge>{% if stored_voices.ru %}Yozilgan{% else %}Hali yo‘q{% endif %}</small></button>
+        </div>
+        <div class="sd-grid qs-voices">
+          {% include "admin/questions/_voice.html" with f=form.audio_uzb language="uz" title="O‘zbekcha (lotin va кирилл)" stored=stored_voices.uz version=voice_versions.uz %}
+          {% include "admin/questions/_voice.html" with f=form.audio_rus language="ru" title="Русский" stored=stored_voices.ru version=voice_versions.ru %}
+        </div>
       </div>
     </section>
 

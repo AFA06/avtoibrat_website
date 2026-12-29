@@ -177,6 +177,70 @@ class VoiceExplanationTests(TestCase):
             UserAnswer.objects.create(session=session, question=question, selected_answer=right, is_correct=True)
             self.assertEqual(self.client.get(reverse("question_explanation", args=[question.pk])).content, content)
 
+    def test_two_languages_save_replace_delete_and_play_independently(self):
+        from .models import Topic, TopicGroup
+        teacher = User.objects.create_superuser(username="bilingual-editor", password="x")
+        topic = Topic.objects.create(group=TopicGroup.objects.create(slug="bilingual-group", nomi_uzb="G"), slug="bilingual-topic", nomi_uzb="T")
+        edit = reverse("questions:edit", args=[self.question.pk])
+        data = {
+            "kategoriya": self.category.pk, "mavzu": topic.pk, "matn_uzb": "q", "matn_uz_kr": "q", "matn_rus": "q",
+            "uz_id": [self.right.pk, self.wrong.pk], "uz_uz": ["a", "b"], "uz_kr": ["a", "b"], "uz_correct": "0",
+            "ru_id": ["", ""], "ru_ru": ["x", "y"], "ru_correct": "0",
+        }
+        self.client.force_login(teacher)
+        response = self.client.post(edit, {**data,
+            "audio_uzb": SimpleUploadedFile("voice.webm", b"uzbek-voice"),
+            "audio_rus": SimpleUploadedFile("voice.webm", b"russian-voice"),
+        })
+        self.assertEqual(response.status_code, 302)
+        self.question.refresh_from_db()
+        self.assertNotEqual(self.question.audio_uzb.name, self.question.audio_rus.name)
+        uz_name = self.question.audio_uzb.name
+        uz_version = self.question.explanation_version_for("uz")
+        ru_version = self.question.explanation_version_for("ru")
+        self.assertEqual(uz_version, self.question.explanation_version_for("uz-kr"))
+        self.assertNotEqual(uz_version, ru_version)
+        page = self.client.get(edit)
+        self.assertTrue(page.context["stored_voices"]["uz"])
+        self.assertTrue(page.context["stored_voices"]["ru"])
+        self.assertContains(page, f'?v={ru_version}')
+        self.assertEqual(self.client.get(reverse("questions:audio", args=[self.question.pk, "uz"])).content, b"uzbek-voice")
+        self.assertEqual(self.client.get(reverse("questions:audio", args=[self.question.pk, "ru"])).content, b"russian-voice")
+        ru_answers = self.question.answers_for("ru")
+        self.client.post(edit, {**data, "ru_id": [a.pk for a in ru_answers], "audio_rus": SimpleUploadedFile("voice.webm", b"new-russian-voice")})
+        self.question.refresh_from_db()
+        self.assertEqual(self.question.audio_uzb.name, uz_name)
+        self.assertEqual(self.question.explanation_version_for("uz"), uz_version)
+        self.assertNotEqual(self.question.explanation_version_for("ru"), ru_version)
+        self.client.force_login(self.student)
+        self.assertEqual(self.client.get(self.url, {"lang": "ru"}).status_code, 404)
+        self.answer(self.student, correct=True)
+        for lang, content in (("uz", b"uzbek-voice"), ("uz-kr", b"uzbek-voice"), ("ru", b"new-russian-voice")):
+            self.assertEqual(self.client.get(self.url, {"lang": lang}).content, content)
+        session = TestSession.objects.latest("pk")
+        page = self.client.get(reverse("test_page", args=[session.pk]))
+        languages = page.context["questions_data"][0]["languages"]
+        self.assertEqual(languages["uz"]["explanation_version"], uz_version)
+        self.assertNotEqual(languages["ru"]["explanation_version"], ru_version)
+        self.client.force_login(teacher)
+        delete = reverse("questions:audio_delete", args=[self.question.pk, "ru"])
+        self.assertEqual(self.client.post(delete).status_code, 200)
+        self.question.refresh_from_db()
+        self.assertFalse(self.question.audio_rus)
+        self.assertEqual(self.question.audio_uzb.name, uz_name)
+        self.client.force_login(self.student)
+        self.assertEqual(self.client.get(self.url, {"lang": "ru"}).status_code, 404)
+        self.assertEqual(self.client.get(self.url, {"lang": "uz"}).content, b"uzbek-voice")
+
+    def test_invalid_admin_audio_language_never_changes_the_uzbek_recording(self):
+        teacher = User.objects.create_superuser(username="language-guard", password="x")
+        self.client.force_login(teacher)
+        for lang in ("invalid", "uz-kr"):
+            self.assertEqual(self.client.get(reverse("questions:audio", args=[self.question.pk, lang])).status_code, 404)
+            self.assertEqual(self.client.post(reverse("questions:audio_delete", args=[self.question.pk, lang])).status_code, 404)
+        self.question.refresh_from_db()
+        self.assertTrue(self.question.audio_uzb)
+
     def test_students_cannot_delete_explanations(self):
         student = User.objects.create_user(username="s2", password="x", unlimited=True)
         self.client.force_login(student)

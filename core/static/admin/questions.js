@@ -288,8 +288,54 @@
     refreshTopics();
   }
 
-  // --- Voice explanations: record until the teacher presses stop. ---
-  document.querySelectorAll("[data-voice]").forEach((box) => {
+  // --- Voice explanations: two independent languages, one microphone at a time. ---
+  const voicePanels = [...document.querySelectorAll("[data-voice]")];
+  const voiceTabs = [...document.querySelectorAll("[data-voice-tab]")];
+  const updateVoiceState = (box, state) => {
+    box.dataset.voiceState = state;
+    const tab = voiceTabs.find((item) => item.dataset.voiceTab === box.dataset.voiceLanguage);
+    if (!tab) return;
+    tab.classList.toggle("has-voice", state !== "empty");
+    tab.querySelector("[data-voice-badge]").textContent = { saved: "Yozilgan", draft: "Saqlanmagan", empty: "Hali yo‘q" }[state];
+  };
+  const setVoiceBusy = (box, busy) => {
+    box.dataset.voiceBusy = String(busy);
+    const active = voicePanels.some((panel) => panel.dataset.voiceBusy === "true");
+    voiceTabs.forEach((tab) => { tab.disabled = active; });
+  };
+  const selectVoiceLanguage = (language) => {
+    if (voicePanels.some((panel) => panel.dataset.voiceBusy === "true")) return;
+    voiceTabs.forEach((tab) => {
+      const selected = tab.dataset.voiceTab === language;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    voicePanels.forEach((panel) => {
+      panel.querySelector("[data-voice-player]")?.pause();
+      panel.hidden = panel.dataset.voiceLanguage !== language;
+    });
+    try { localStorage.setItem("avtoibrat.admin.voiceLanguage", language); } catch (error) {}
+  };
+  voiceTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectVoiceLanguage(tab.dataset.voiceTab));
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? voiceTabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + voiceTabs.length) % voiceTabs.length;
+      if (voiceTabs[next].disabled) return;
+      selectVoiceLanguage(voiceTabs[next].dataset.voiceTab);
+      voiceTabs[next].focus();
+    });
+  });
+  if (voiceTabs.length) {
+    let selected = "uz";
+    try { selected = localStorage.getItem("avtoibrat.admin.voiceLanguage") || selected; } catch (error) {}
+    const invalid = voicePanels.find((panel) => panel.querySelector(".sd-error"));
+    if (invalid) selected = invalid.dataset.voiceLanguage;
+    if (!voiceTabs.some((tab) => tab.dataset.voiceTab === selected)) selected = "uz";
+    selectVoiceLanguage(selected);
+  }
+  voicePanels.forEach((box) => {
     const input = box.querySelector("[data-audio-input]");
     const player = box.querySelector("[data-voice-player]");
     const status = box.querySelector("[data-voice-status]");
@@ -297,6 +343,7 @@
     const elapsed = box.querySelector("[data-record-time]");
     const deleteButton = box.querySelector("[data-voice-delete]");
     const storedUrl = player.getAttribute("src");
+    updateVoiceState(box, storedUrl ? "saved" : "empty");
     const tools = box.querySelector("[data-voice-tools]");
     const durationLabel = box.querySelector("[data-voice-duration]");
     const download = box.querySelector("[data-voice-download]");
@@ -329,7 +376,13 @@
       knownDuration = duration;
       player.src = url;
       player.playbackRate = Number(speed.value);
-      download.href = url.startsWith("blob:") ? url : `${url}?download=1`;
+      if (url.startsWith("blob:")) download.href = url;
+      else {
+        const downloadUrl = new URL(url, location.href);
+        downloadUrl.searchParams.set("download", "1");
+        download.href = downloadUrl.href;
+      }
+      updateVoiceState(box, url.startsWith("blob:") ? "draft" : "saved");
       download.download = filename;
       tools.hidden = false;
       paintDuration();
@@ -347,6 +400,7 @@
       elapsed.hidden = true;
       deleteButton.hidden = true;
       status.textContent = "Hali yo‘q.";
+      updateVoiceState(box, "empty");
     };
     input.addEventListener("change", () => {
       if (input.files[0]) show(URL.createObjectURL(input.files[0]), `Tanlandi: ${input.files[0].name}`, 0, input.files[0].name);
@@ -422,6 +476,8 @@
     });
     recordButton.addEventListener("click", async () => {
       if (recorder && recorder.state === "recording") return stop();
+      if (voicePanels.some((panel) => panel.dataset.voiceBusy === "true")) return;
+      setVoiceBusy(box, true);
       recordButton.disabled = true;
       let stream;
       try {
@@ -435,6 +491,7 @@
         });
         active.addEventListener("error", () => {
           failed = true;
+          setVoiceBusy(box, false);
           stoppedSeconds = seconds();
           clearInterval(timer);
           stream.getTracks().forEach((track) => track.stop());
@@ -453,6 +510,7 @@
           recordButton.classList.remove("is-recording");
           recordButton.querySelector("span").textContent = "Ovoz yozish";
           if (failed || !chunks.length) {
+            setVoiceBusy(box, false);
             recordButton.disabled = input.disabled = deleteButton.disabled = false;
             status.textContent = "Yozib bo‘lmadi. Qayta urinib ko‘ring.";
             return;
@@ -471,6 +529,7 @@
           previewUrl = URL.createObjectURL(file);
           show(previewUrl, `Yozildi (${elapsed.textContent}) — saqlash tugmasini bosing.`, durationMs / 1000, file.name);
           recordButton.disabled = input.disabled = deleteButton.disabled = false;
+          setVoiceBusy(box, false);
         });
         player.pause();
         active.start(1000);
@@ -493,6 +552,7 @@
         status.textContent = stream ? "Yozib bo‘lmadi. Qayta urinib ko‘ring." : "Mikrofonga ruxsat berilmadi.";
       } finally {
         recordButton.disabled = false;
+        if (!recorder || recorder.state === "inactive") setVoiceBusy(box, false);
       }
     });
   });

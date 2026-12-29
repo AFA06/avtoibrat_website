@@ -1,4 +1,5 @@
 import datetime
+import hashlib
 import re
 from urllib.parse import urlencode
 from django.utils.translation import gettext_lazy as _
@@ -906,6 +907,10 @@ class Question(models.Model):
         """The voice explanation in the student's language (Uzbek Latin and Cyrillic share one), or None."""
         audio = self.audio_rus if lang == "ru" else self.audio_uzb
         return audio if audio else None
+
+    def explanation_version_for(self, lang):
+        audio = self.explanation_for(lang)
+        return hashlib.sha256(audio.name.encode()).hexdigest()[:16] if audio else ""
 
 
 class Answer(models.Model):
