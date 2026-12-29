@@ -334,13 +334,14 @@
     const card = document.createElement("div");
     card.className = "exam-voice";
     card.innerHTML = `
-      <button type="button" class="exam-voice__play" aria-label="${title}">
-        <i class="ti ti-player-play-filled" aria-hidden="true"></i>
+      <button type="button" class="exam-voice__play" aria-label="${title}" aria-pressed="false">
+        <svg class="exam-voice__play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+        <svg class="exam-voice__pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4Z"/></svg>
       </button>
       <div class="exam-voice__body">
         <div class="exam-voice__head">
           <span class="exam-voice__title"><i class="ti ti-microphone-2" aria-hidden="true"></i>${title}</span>
-          <span class="exam-voice__time">0:00</span>
+          <span class="exam-voice__time"><span class="exam-voice__current">0:00</span><span class="exam-voice__duration"></span></span>
         </div>
         <input type="range" class="exam-voice__bar" min="0" max="1000" value="0" step="1" aria-label="${title}">
       </div>
@@ -358,8 +359,9 @@
     const speedMenu = card.querySelector(".exam-voice__speeds");
     const rateButtons = Array.from(card.querySelectorAll("[data-voice-rate]"));
     const play = card.querySelector(".exam-voice__play");
-    const icon = play.querySelector("i");
     const time = card.querySelector(".exam-voice__time");
+    const currentTime = card.querySelector(".exam-voice__current");
+    const totalTime = card.querySelector(".exam-voice__duration");
     const bar = card.querySelector(".exam-voice__bar");
 
     const audio = new Audio(`${config.explanationUrl.replace(/0\/$/, `${question.id}/`)}?lang=${language}`);
@@ -436,11 +438,14 @@
       const fraction = duration ? Math.max(0, Math.min(1, audio.currentTime / duration)) : 0;
       bar.value = Math.round(fraction * 1000);
       bar.style.setProperty("--fill", `${fraction * 100}%`);
-      time.textContent = duration ? `${formatVoiceTime(audio.currentTime)} / ${formatVoiceTime(duration)}` : formatVoiceTime(audio.currentTime);
+      currentTime.textContent = formatVoiceTime(audio.currentTime);
+      totalTime.textContent = duration ? ` / ${formatVoiceTime(duration)}` : "";
+      time.title = time.textContent;
     };
     const setPlaying = (on) => {
       card.classList.toggle("is-playing", on);
-      icon.className = on ? "ti ti-player-pause-filled" : "ti ti-player-play-filled";
+      play.setAttribute("aria-pressed", String(on));
+      play.setAttribute("aria-label", on ? (config.animationStrings?.pause || title) : (config.animationStrings?.play || title));
     };
 
     play.addEventListener("click", () => {

@@ -256,3 +256,22 @@
 #exam .exam-modal__card h3 { font-weight: 800; }
 #exam .exam-btn { min-height: 48px; border-radius: 16px; font-weight: 800; }
 #exam .exam-confirm__option { border-radius: 16px; font-weight: 700; }
+
+/* One mobile row: voice, speed, A−/A+, bookmark. */
+#exam .exam-question-tools { flex-wrap: nowrap; gap: 4px; }
+#exam .exam-voice-slot { flex: 1 1 0; min-width: 0; }
+#exam .exam-voice-slot .exam-voice { gap: 4px; padding: 4px; border-radius: 12px; }
+#exam .exam-voice-slot .exam-voice__play { width: 32px; height: 32px; }
+#exam .exam-voice__body { display: flex; align-items: center; gap: 4px; }
+#exam .exam-voice__head { order: 2; flex: none; flex-wrap: nowrap; gap: 0; margin: 0; }
+#exam .exam-voice__title { display: none; }
+#exam .exam-voice__time { font-size: 10px; }
+#exam .exam-voice__bar { flex: 1 1 0; min-width: 16px; width: 0; }
+#exam .exam-voice__speed-control .exam-voice__speed { min-width: 34px; min-height: 32px; padding: 0 3px 0 6px; font-size: 11px; }
+#exam .exam-voice__speeds summary { width: 18px; min-height: 32px; font-size: 11px; }
+#exam .exam-textsize { flex: none; gap: 2px; }
+#exam .exam-textsize__btn { width: 30px; height: 34px; font-size: 13px; border-radius: 10px; }
+#exam .exam-savebtn { width: 28px; height: 34px; border-radius: 10px; }
+@media (max-width: 400px) {
+  #exam .exam-voice__duration { display: none; }
+}
