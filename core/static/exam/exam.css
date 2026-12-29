@@ -1466,3 +1466,18 @@ img {
   background: var(--exam-accent);
   color: #fff;
 }
+
+/* Keep the explanation first in the question toolbar, before text size controls. */
+.exam-question-tools { flex-wrap: wrap; }
+.exam-voice-slot { flex: 1 1 280px; min-width: 0; }
+.exam-voice-slot[hidden] { display: none; }
+.exam-voice-slot .exam-voice { margin: 0; padding: 8px 10px; gap: 10px; }
+.exam-voice-slot .exam-voice__play { width: 38px; height: 38px; font-size: 19px; }
+.exam-voice-slot .exam-voice__head { flex-wrap: wrap; gap: 3px 8px; margin-bottom: 7px; }
+.exam-voice-slot .exam-voice__title { font-size: 12px; }
+.exam-voice__speed { flex: none; min-height: 38px; max-width: 80px; border: 1px solid var(--exam-border); border-radius: 8px; padding: 0 4px; background: var(--exam-panel-alt); color: var(--exam-text); font: inherit; font-size: 13px; cursor: pointer; }
+.exam-voice__speed:focus-visible { outline: 2px solid var(--exam-current); outline-offset: 2px; }
+@media (max-width: 640px) {
+  #exam .exam-voice-slot { flex: 1 1 100%; }
+  #exam .exam-voice-slot .exam-voice { margin: 0; padding: 8px 10px; }
+}

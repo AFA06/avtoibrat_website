@@ -34,11 +34,9 @@ AUDIO_TYPES = (".mp3", ".m4a", ".mp4", ".aac", ".ogg", ".oga", ".opus", ".webm",
 
 
 def validate_audio_duration(audio):
-    """A voice explanation is 10–15 seconds, so 2 MB is generous even for uncompressed audio."""
+    """Validate the audio format without imposing a recording duration or size cap."""
     if not audio.name.lower().endswith(AUDIO_TYPES):
         raise ValidationError("Audio MP3, M4A, OGG, WEBM yoki WAV formatida bo‘lishi kerak")
-    if audio.size > 2 * 1024 * 1024:
-        raise ValidationError("Audio hajmi 2 MB dan oshmasligi kerak (10–15 soniya uchun odatda 100–300 KB)")
 
 
 def validate_video_file(video):

@@ -19,6 +19,7 @@
     questionNum: document.getElementById("examQuestionNum"),
     imageBox: document.getElementById("examImageBox"),
     optionsBox: document.getElementById("examOptions"),
+    voiceSlot: document.getElementById("examVoiceSlot"),
     navGrid: document.getElementById("examNavGrid"),
     prevBtn: document.getElementById("prevBtn"),
     nextBtn: document.getElementById("nextBtn"),
@@ -65,6 +66,12 @@
   let autoAdvanceEnabled = true;
   let leaving = false; // set once the test is being finished, so leaving the page is no longer blocked
   const optionOrders = {};
+  const VOICE_RATES = [1, 1.25, 1.5, 1.75, 2];
+  let voiceRate = 1;
+  try {
+    const savedRate = Number(localStorage.getItem("avtoibrat.exam.voiceRate"));
+    if (VOICE_RATES.includes(savedRate)) voiceRate = savedRate;
+  } catch (error) { /* Storage can be unavailable in private browsing. */ }
   let currentVoice = null; // the explanation being played, stopped when the question changes
   let currentAnimation = null;
 
@@ -254,6 +261,8 @@
     }
 
     els.optionsBox.textContent = "";
+    els.voiceSlot.replaceChildren();
+    els.voiceSlot.hidden = true;
     if (currentVoice) { currentVoice.pause(); currentVoice = null; }
     const order = keepOrder ? orderInLanguage(question) : questionOptionOrder(question);
     const answersById = {};
@@ -300,7 +309,8 @@
     });
 
     if (result && !result.is_correct && content.has_explanation && practice) {
-      els.optionsBox.appendChild(explanationPlayer(question));
+      els.voiceSlot.appendChild(explanationPlayer(question));
+      els.voiceSlot.hidden = false;
     }
 
     renderCounter();
@@ -327,7 +337,12 @@
           <span class="exam-voice__time">0:00</span>
         </div>
         <input type="range" class="exam-voice__bar" min="0" max="1000" value="0" step="1" aria-label="${title}">
-      </div>`;
+      </div>
+      <select class="exam-voice__speed" aria-label="${config.animationStrings?.speed || "Tezlik"}">
+        ${VOICE_RATES.map((rate) => `<option value="${rate}">${rate}×</option>`).join("")}
+      </select>`;
+    const speed = card.querySelector(".exam-voice__speed");
+    speed.value = String(voiceRate);
     const play = card.querySelector(".exam-voice__play");
     const icon = play.querySelector("i");
     const time = card.querySelector(".exam-voice__time");
@@ -335,8 +350,19 @@
 
     const audio = new Audio(`${config.explanationUrl.replace(/0\/$/, `${question.id}/`)}?lang=${language}`);
     audio.preload = "metadata";
+    audio.defaultPlaybackRate = voiceRate;
+    audio.playbackRate = voiceRate;
+    audio.preservesPitch = true;
+    speed.addEventListener("change", () => {
+      const rate = Number(speed.value);
+      if (!VOICE_RATES.includes(rate)) return;
+      voiceRate = rate;
+      audio.defaultPlaybackRate = rate;
+      audio.playbackRate = rate;
+      try { localStorage.setItem("avtoibrat.exam.voiceRate", String(rate)); } catch (error) {}
+    });
     const paint = () => {
-      const duration = audio.duration || 0;
+      const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
       const fraction = duration ? audio.currentTime / duration : 0;
       bar.value = Math.round(fraction * 1000);
       bar.style.setProperty("--fill", `${fraction * 100}%`);
@@ -350,14 +376,16 @@
     play.addEventListener("click", () => {
       if (!audio.paused) { audio.pause(); return; }
       if (audio.ended) audio.currentTime = 0;
+      card.classList.remove("is-error");
       audio.play().catch(() => card.classList.add("is-error"));
     });
     bar.addEventListener("input", () => {
-      if (audio.duration) audio.currentTime = (bar.value / 1000) * audio.duration;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (bar.value / 1000) * audio.duration;
       paint();
     });
     audio.addEventListener("loadedmetadata", paint);
     audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("durationchange", paint);
     audio.addEventListener("play", () => setPlaying(true));
     audio.addEventListener("pause", () => setPlaying(false));
     audio.addEventListener("ended", () => { setPlaying(false); paint(); });

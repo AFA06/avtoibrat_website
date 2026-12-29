@@ -197,13 +197,13 @@
     refreshTopics();
   }
 
-  // --- Voice explanations: pick a file or record with the microphone (stops by itself after 20 s) ---
-  const MAX_SECONDS = 20;
+  // --- Voice explanations: record until the teacher presses stop. ---
   document.querySelectorAll("[data-voice]").forEach((box) => {
     const input = box.querySelector("[data-audio-input]");
     const player = box.querySelector("[data-voice-player]");
     const status = box.querySelector("[data-voice-status]");
     const recordButton = box.querySelector("[data-record]");
+    const elapsed = box.querySelector("[data-record-time]");
     const deleteButton = box.querySelector("[data-voice-delete]");
     const storedUrl = player.getAttribute("src");
     const show = (url, text) => {
@@ -268,36 +268,96 @@
     }
     let recorder = null;
     let timer = null;
-    const stop = () => { clearTimeout(timer); if (recorder && recorder.state !== "inactive") recorder.stop(); };
+    let startedAt = 0;
+    let stoppedSeconds = null;
+    let failed = false;
+    let previewUrl = null;
+    const seconds = () => Math.max(0, Math.floor((performance.now() - startedAt) / 1000));
+    const paintTime = () => { elapsed.textContent = `${stoppedSeconds ?? seconds()} soniya`; };
+    const stop = () => {
+      if (recorder && recorder.state !== "inactive") {
+        stoppedSeconds = seconds();
+        paintTime();
+        clearInterval(timer);
+        recordButton.disabled = true;
+        recorder.stop();
+      }
+    };
+    box.closest("form").addEventListener("submit", (event) => {
+      if (recordButton.disabled || (recorder && recorder.state !== "inactive")) {
+        event.preventDefault();
+        status.textContent = "Avval yozuvni to‘xtating, keyin saqlang.";
+      }
+    });
     recordButton.addEventListener("click", async () => {
       if (recorder && recorder.state === "recording") return stop();
+      recordButton.disabled = true;
       let stream;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const active = new MediaRecorder(stream);
+        recorder = active;
+        failed = false;
+        active.addEventListener("dataavailable", (event) => {
+          if (event.data.size) chunks.push(event.data);
+        });
+        active.addEventListener("error", () => {
+          failed = true;
+          stoppedSeconds = seconds();
+          clearInterval(timer);
+          stream.getTracks().forEach((track) => track.stop());
+          recordButton.disabled = false;
+          input.disabled = false;
+          deleteButton.disabled = false;
+          recordButton.classList.remove("is-recording");
+          recordButton.querySelector("span").textContent = "Ovoz yozish";
+          status.textContent = "Yozib bo‘lmadi. Qayta urinib ko‘ring.";
+        });
+        active.addEventListener("stop", () => {
+          clearInterval(timer);
+          paintTime();
+          stream.getTracks().forEach((track) => track.stop());
+          recordButton.disabled = false;
+          input.disabled = false;
+          deleteButton.disabled = false;
+          recordButton.classList.remove("is-recording");
+          recordButton.querySelector("span").textContent = "Ovoz yozish";
+          if (failed || !chunks.length) {
+            status.textContent = "Yozib bo‘lmadi. Qayta urinib ko‘ring.";
+            return;
+          }
+          const type = active.mimeType || "audio/webm";
+          const extension = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+          const file = new File(chunks, `tushuntirish.${extension}`, { type });
+          const transfer = new DataTransfer();
+          transfer.items.add(file);
+          input.files = transfer.files;
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(file);
+          show(previewUrl, `Yozildi (${elapsed.textContent}) — saqlash tugmasini bosing.`);
+        });
+        player.pause();
+        active.start(1000);
+        startedAt = performance.now();
+        stoppedSeconds = null;
+        elapsed.hidden = false;
+        paintTime();
+        timer = setInterval(paintTime, 200);
+        input.disabled = true;
+        deleteButton.disabled = true;
+        recordButton.classList.add("is-recording");
+        recordButton.querySelector("span").textContent = "To‘xtatish";
+        status.textContent = "Yozilmoqda… Tugatgach, to‘xtatish tugmasini bosing.";
       } catch (error) {
-        status.textContent = "Mikrofonga ruxsat berilmadi.";
-        return;
+        clearInterval(timer);
+        stream?.getTracks().forEach((track) => track.stop());
+        input.disabled = false;
+        deleteButton.disabled = false;
+        status.textContent = stream ? "Yozib bo‘lmadi. Qayta urinib ko‘ring." : "Mikrofonga ruxsat berilmadi.";
+      } finally {
+        recordButton.disabled = false;
       }
-      const chunks = [];
-      recorder = new MediaRecorder(stream);
-      recorder.addEventListener("dataavailable", (event) => chunks.push(event.data));
-      recorder.addEventListener("stop", () => {
-        stream.getTracks().forEach((track) => track.stop());
-        recordButton.classList.remove("is-recording");
-        recordButton.querySelector("span").textContent = "Ovoz yozish";
-        const type = recorder.mimeType || "audio/webm";
-        const extension = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
-        const file = new File(chunks, `tushuntirish.${extension}`, { type });
-        const transfer = new DataTransfer();
-        transfer.items.add(file);
-        input.files = transfer.files;
-        show(URL.createObjectURL(file), "Yozildi — saqlash tugmasini bosing.");
-      });
-      recorder.start();
-      recordButton.classList.add("is-recording");
-      recordButton.querySelector("span").textContent = "To‘xtatish";
-      status.textContent = `Yozilmoqda… (eng ko‘pi bilan ${MAX_SECONDS} soniya)`;
-      timer = setTimeout(stop, MAX_SECONDS * 1000);
     });
   });
 

@@ -5,6 +5,7 @@
     <label class="sd-btn sd-btn--ghost" for="{{ f.id_for_label }}"><i class="fas fa-upload"></i> Fayl tanlash</label>
     <button type="button" class="sd-btn sd-btn--ghost qs-voice__delete" data-voice-delete{% if not stored %} hidden{% endif %}><i class="fas fa-trash-alt"></i> <span>O‘chirish</span></button>
   </div>
+  <output data-record-time hidden style="margin-top:10px;font-variant-numeric:tabular-nums;font-weight:700" aria-label="Yozuv davomiyligi">0 soniya</output>
   <div class="sd-field" style="margin:0">{{ f }}</div>
   <audio controls preload="none" data-voice-player {% if stored %}src="{% url 'questions:audio' question.pk language %}"{% else %}hidden{% endif %}></audio>
   <p data-voice-status>{% if stored %}Saqlangan tushuntirish bor. Yangisini yozsangiz, almashadi.{% else %}Hali yo‘q.{% endif %}</p>

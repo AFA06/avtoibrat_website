@@ -106,7 +106,7 @@ class VoiceExplanationTests(TestCase):
         }
         bad = self.client.post(edit, {**data, "audio_uzb": SimpleUploadedFile("voice.exe", b"x")})
         self.assertContains(bad, "MP3, M4A, OGG, WEBM yoki WAV")
-        ok = self.client.post(edit, {**data, "audio_uzb": SimpleUploadedFile("uz.webm", b"voice")})
+        ok = self.client.post(edit, {**data, "audio_uzb": SimpleUploadedFile("uz.webm", b"voice" * (500 * 1024))})
         self.assertEqual(ok.status_code, 302)
         self.question.refresh_from_db()
         self.assertTrue(self.question.audio_uzb)
