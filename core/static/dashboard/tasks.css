@@ -75,3 +75,7 @@
 .tk-card.is-late { background: linear-gradient(135deg, rgba(249, 115, 22, .10), var(--tk-surface) 70%); }
 .tk-card.is-late .tk-badge { background: rgba(249, 115, 22, .14); color: #ea580c; }
 .tk-card.is-late .tk-progress i { background: #f97316; }
+
+.tk-item.is-locked { opacity: .7; }
+.tk-locked { display: inline-flex; align-items: center; gap: 6px; max-width: 180px; color: var(--tk-muted); font-size: 12px; }
+.tk-item.is-locked .tk-item__number { background: var(--tk-soft); color: var(--tk-muted); }

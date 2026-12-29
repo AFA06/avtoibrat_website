@@ -8,6 +8,7 @@ from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .assignments import progress, student_items
@@ -92,6 +93,9 @@ def start_task_item(request, pk, item_id):
                  if item["id"] == item_id and kind in (None, item["kind"])), None)
     if item is None:
         raise Http404
+    if item["locked"]:
+        messages.info(request, _("Avval oldingi testni to‘liq yakunlang."))
+        return redirect("task_detail", pk=assignment.pk)
     if not item["available"]:
         messages.error(request, "Bu test savollari hozir mavjud emas. O‘qituvchingizga murojaat qiling.")
         return redirect("task_detail", pk=assignment.pk)
@@ -108,24 +112,28 @@ def start_task_item(request, pk, item_id):
     return redirect("test_page", session_id=session.pk)
 
 
-STATE_ORDER = {"ongoing": 0, "todo": 1, "done": 2}
+STATE_ORDER = {"ongoing": 0, "todo": 1, "locked": 2, "done": 3}
 
 
-def assigned_map(user, content_type):
+def assigned_map(user, content_type, item_id=None):
     """Bilets ("bilet") or topics ("topic") the student must solve in their running tasks.
 
-    {item_id: {"state": "todo" | "ongoing" | "done", "assignment", "session", "end_date", "title"}}.
+    {item_id: {"state": "todo" | "ongoing" | "locked" | "done", "assignment", "session", "end_date", "title"}}.
     An item in several tasks shows the one that still needs work, the nearest deadline first.
     """
     today = timezone.localdate()
     found = {}
-    for assignment in tasks_for(user, today):
+    tasks = tasks_for(user, today) if item_id is None else addressed_tasks(user).filter(
+        start_date__lte=today, content_type__in=(content_type, "mixed"),
+        **{"topics__pk" if content_type == "topic" else "bilets__pk": item_id},
+    ).prefetch_related("bilets", "topics")
+    for assignment in tasks:
         if content_type not in assignment.content_kinds or not assignment.students().filter(pk=user.pk).exists():
             continue
         for item in student_items(assignment, user):
             if item["kind"] != content_type or not item["available"]:
                 continue
-            state = "done" if item["completion"] else ("ongoing" if item["ongoing"] else "todo")
+            state = "done" if item["completion"] else "locked" if item["locked"] else ("ongoing" if item["ongoing"] else "todo")
             entry = {"state": state, "assignment": assignment, "session": item["ongoing"],
                      "end_date": assignment.due_at, "title": assignment.title}
             current = found.get(item["id"])
@@ -142,9 +150,40 @@ def assigned_summary(found):
     return {"total": len(found), "done": done, "left": len(found) - done, "deadline": min(ends) if ends else None}
 
 
+class AssignmentSequenceLocked(Exception):
+    def __init__(self, assignment):
+        self.assignment_id = assignment.pk
+        super().__init__(_("Avval oldingi testni to‘liq yakunlang."))
+
+
+def ensure_assignment_order(user, kind, item_id):
+    entry = assigned_map(user, kind, item_id=item_id).get(item_id)
+    if entry is not None and entry["state"] == "locked":
+        raise AssignmentSequenceLocked(entry["assignment"])
+    return entry
+
+
+def ensure_session_order(user, session):
+    if session.test_kind != "shablon":
+        return
+    if session.source == "mavzu" and session.topic_id:
+        kind, item_id, relation = "topic", session.topic_id, "topics"
+    elif session.source == "shablon" and not session.topic_id:
+        kind, item_id, relation = "bilet", session.category_id, "bilets"
+    else:
+        return
+    # Most practice answers have no sequence to check. Avoid loading progress for all tasks.
+    ordered = addressed_tasks(user).filter(
+        start_date__lte=timezone.localdate(), content_type__in=(kind, "mixed"),
+        **{f"{relation}__pk": item_id},
+    ).exclude(selection_order=[])
+    if ordered.exists():
+        ensure_assignment_order(user, kind, item_id)
+
+
 def start_assigned(user, kind, item_id):
     """Resume or start the task attempt for an assigned, unfinished item; None when it is not assigned."""
-    entry = assigned_map(user, kind).get(item_id)
+    entry = ensure_assignment_order(user, kind, item_id)
     if entry is None or entry["state"] == "done":
         return None
     if entry["session"] is not None:

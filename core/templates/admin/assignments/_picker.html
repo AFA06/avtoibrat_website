@@ -7,7 +7,7 @@
   </div>
   {% for error in field.errors %}<p class="sd-error" role="alert">{{ error }}</p>{% endfor %}
   <div class="as-picker__list">
-    {% for checkbox in field %}<label class="as-pick" data-choice>{{ checkbox.tag }}<span>{{ checkbox.choice_label }}</span></label>
+    {% for checkbox in field %}<label class="as-pick" data-choice>{{ checkbox.tag }}<span data-choice-label>{{ checkbox.choice_label }}</span></label>
     {% empty %}<p class="sd-muted as-picker__empty">{{ empty_label }}</p>{% endfor %}
     <p class="sd-muted as-picker__empty" data-no-matches hidden>Qidiruv bo‘yicha hech narsa topilmadi.</p>
   </div>

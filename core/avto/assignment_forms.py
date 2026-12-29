@@ -45,6 +45,7 @@ class TopicChoices(forms.ModelMultipleChoiceField):
 
 
 class AssignmentForm(forms.ModelForm):
+    selection_order = forms.JSONField(required=False, widget=forms.HiddenInput)
     express_students = StudentChoices(queryset=User.objects.none(), required=False, label="Express talabalarini tanlang", widget=forms.CheckboxSelectMultiple)
     individual_students = StudentChoices(queryset=User.objects.none(), required=False, label="Talabalarni tanlang", widget=forms.CheckboxSelectMultiple)
     topics = TopicChoices(queryset=Topic.objects.none(), required=False, label="Mavzularni tanlang", widget=forms.CheckboxSelectMultiple)
@@ -57,7 +58,7 @@ class AssignmentForm(forms.ModelForm):
 
     class Meta:
         model = Assignment
-        fields = ("title", "audience", "group", "recipient_scope", "content_type", "bilets", "topics", "start_date", "note", "is_active")
+        fields = ("title", "audience", "group", "recipient_scope", "content_type", "bilets", "topics", "selection_order", "start_date", "note", "is_active")
         widgets = {
             **DATE_WIDGETS,
             "audience": forms.RadioSelect,
@@ -101,6 +102,9 @@ class AssignmentForm(forms.ModelForm):
         if self.instance.pk:
             recipient_ids = list(self.instance.recipients.values_list("pk", flat=True))
             self.initial["express_students"] = self.initial["individual_students"] = recipient_ids
+            if self.instance.is_selection:
+                from .assignments import selection_items
+                self.initial["selection_order"] = [item["key"] for item in selection_items(self.instance)]
 
     def clean(self):
         data = super().clean()
@@ -148,6 +152,22 @@ class AssignmentForm(forms.ModelForm):
             if not data.get("title"):
                 name = {"bilet": "Biletlar", "topic": "Mavzular", "mixed": "Biletlar va mavzular"}[data["content_type"]]
                 data["title"] = f"{name} · {bilets + topics} ta test"
+        selected = [f"{kind}:{item.pk}" for field, kind in (("bilets", "bilet"), ("topics", "topic")) for item in data.get(field, ())]
+        order = data.get("selection_order") or []
+        if "selection_order" not in self.data:
+            # Older API clients keep legacy tasks usable; the browser always sends this field.
+            existing = self.instance.selection_order if self.instance.pk else []
+            order = [key for key in existing if key in selected]
+            if existing:
+                order += [key for key in selected if key not in order]
+        elif not order:
+            order = selected
+        if not isinstance(order, list) or any(not isinstance(key, str) for key in order):
+            self.add_error("selection_order", "Testlar tartibini qaytadan belgilang.")
+        elif order and (len(order) != len(set(order)) or set(order) != set(selected)):
+            self.add_error("selection_order", "Tartibdagi testlar tanlangan testlar bilan bir xil bo‘lishi kerak.")
+        else:
+            data["selection_order"] = order
         return data
 
     def deadline_from(self, start_date, now=None):

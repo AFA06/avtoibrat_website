@@ -1049,6 +1049,12 @@ def start_shablon_test(request, category_id):
         aktiv=True,
         show_in_shablon=True
     )
+    from .task_views import ensure_assignment_order, AssignmentSequenceLocked
+    try:
+        ensure_assignment_order(request.user, "bilet", category.pk)
+    except AssignmentSequenceLocked as error:
+        messages.info(request, str(error))
+        return redirect("task_detail", pk=error.assignment_id)
     if request.GET.get("from") == "journey":
         # The road keeps its own runs, so it never resumes a task's attempt; a full run still counts toward
         # the task when it is finished (assignments.record_completion).
@@ -1062,7 +1068,11 @@ def start_shablon_test(request, category_id):
     with transaction.atomic():
         # An assigned bilet counts toward its task wherever the student opens it.
         User.objects.select_for_update().get(pk=request.user.pk)
-        session = start_assigned(request.user, "bilet", category.id)
+        try:
+            session = start_assigned(request.user, "bilet", category.id)
+        except AssignmentSequenceLocked as error:
+            messages.info(request, str(error))
+            return redirect("task_detail", pk=error.assignment_id)
     if session is None:
         session = _create_test_session(request.user, category, "shablon", "shablon")
     if session is None:
@@ -1074,6 +1084,12 @@ def start_shablon_test(request, category_id):
 def start_mavzu_test(request, topic_id):
     topic = get_object_or_404(Topic, id=topic_id, aktiv=True)
     mode = request.GET.get("mode", "quick")
+    from .task_views import ensure_assignment_order, AssignmentSequenceLocked
+    try:
+        ensure_assignment_order(request.user, "topic", topic.pk)
+    except AssignmentSequenceLocked as error:
+        messages.info(request, str(error))
+        return redirect("task_detail", pk=error.assignment_id)
     if mode == "all":
         # The whole topic is what a task asks for, so that attempt counts toward it.
         from .task_views import start_assigned
@@ -1081,6 +1097,9 @@ def start_mavzu_test(request, topic_id):
             User.objects.select_for_update().get(pk=request.user.pk)
             try:
                 session = start_assigned(request.user, "topic", topic.id)
+            except AssignmentSequenceLocked as error:
+                messages.info(request, str(error))
+                return redirect("task_detail", pk=error.assignment_id)
             except ValueError:
                 session = None
         if session is not None:
@@ -1155,6 +1174,12 @@ def test_page(request, session_id):
 
     if session.finished_at:
         return redirect("test_result", session_id=session.id)
+    from .task_views import ensure_session_order, AssignmentSequenceLocked
+    try:
+        ensure_session_order(request.user, session)
+    except AssignmentSequenceLocked as error:
+        messages.info(request, str(error))
+        return redirect("task_detail", pk=error.assignment_id)
 
     remaining = _remaining_seconds(session)
 
@@ -1260,6 +1285,12 @@ def submit_answer(request):
 
     if session.finished_at:
         return JsonResponse({"error": "finished"}, status=409)
+
+    from .task_views import ensure_session_order, AssignmentSequenceLocked
+    try:
+        ensure_session_order(request.user, session)
+    except AssignmentSequenceLocked as error:
+        return JsonResponse({"error": "assignment_order", "redirect": reverse("task_detail", args=[error.assignment_id])}, status=409)
 
     if session.is_paused:
         return JsonResponse({"error": "paused"}, status=409)

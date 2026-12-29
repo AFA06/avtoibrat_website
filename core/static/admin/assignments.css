@@ -77,3 +77,11 @@
 .as-tally .sd-status { font-size: 11.5px; }
 .as-due { margin-top: 3px; color: #0369a1; font-weight: 600; }
 .as-due.is-over { color: #dc2626; }
+
+.as-order-badge { flex: none; display: grid; place-items: center; min-width: 26px; height: 26px; margin-left: auto; padding: 0 5px; border-radius: 8px; background: var(--sd-brand); color: #fff; font-size: 12px; font-weight: 700; }
+.as-sequence { margin-top: 18px; padding: 16px; border: 1px solid var(--sd-line); border-radius: 12px; background: var(--sd-soft); }
+.as-sequence h3 { margin: 0 0 8px; font-size: 15px; }
+.as-sequence__list { display: grid; gap: 7px; margin: 10px 0 0; padding-left: 22px; }
+.as-sequence__list:empty { display: none; }
+.as-sequence__list li { padding-left: 3px; overflow-wrap: anywhere; font-size: 13px; }
+.as-sequence__list li::marker { color: var(--sd-brand); font-weight: 700; }

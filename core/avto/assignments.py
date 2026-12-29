@@ -123,7 +123,10 @@ def selection_items(assignment):
     if not assignment.is_selection:
         return []
     pickers = {"bilet": _bilet_items, "topic": _topic_items}
-    return [{**item, "kind": kind} for kind in assignment.content_kinds for item in pickers[kind](assignment)]
+    items = [{**item, "kind": kind} for kind in assignment.content_kinds for item in pickers[kind](assignment)]
+    by_key = {item["key"]: item for item in items}
+    order = dict.fromkeys(key for key in assignment.selection_order if isinstance(key, str) and key in by_key)
+    return [by_key[key] for key in order] + [item for item in items if item["key"] not in order]
 
 
 def _bilet_items(assignment):
@@ -191,16 +194,26 @@ def _full_run(session, item_count):
 def _complete(assignment, session, key, item_count):
     from .models import AssignmentCompletion
     if AssignmentCompletion.objects.filter(assignment=assignment, user_id=session.user_id, item_key=key).exists():
-        return
+        return True
     result = _full_run(session, item_count)
     if result is None:
-        return
+        return False
+    if assignment.selection_order:
+        keys = [item["key"] for item in selection_items(assignment)]
+        preceding = keys[:keys.index(key)] if key in keys else []
+        ready = AssignmentCompletion.objects.filter(
+            assignment=assignment, user_id=session.user_id, item_key__in=preceding,
+            completed_at__lte=session.started_at,
+        ).count()
+        if ready != len(preceding):
+            return False
     correct, total = result
     AssignmentCompletion.objects.get_or_create(
         assignment=assignment, user_id=session.user_id, item_key=key,
         defaults={"label": session.title, "session": session, "correct": correct, "total": total,
                   "completed_at": session.finished_at},
     )
+    return True
 
 
 def record_completion(session):
@@ -247,8 +260,8 @@ def sync_completions(assignment, user_ids, items=None):
     for session in candidates:
         key = session_item_key(session)
         if key in counts and (session.user_id, key) not in done:
-            _complete(assignment, session, key, counts[key])
-            done.add((session.user_id, key))
+            if _complete(assignment, session, key, counts[key]):
+                done.add((session.user_id, key))
 
 
 def student_items(assignment, user):
@@ -265,7 +278,11 @@ def student_items(assignment, user):
         key = session_item_key(session)
         if key not in ongoing and session.remaining_seconds > 0:
             ongoing[key] = session
-    for item in items:
+    preceding_done = True
+    for position, item in enumerate(items, 1):
         item["completion"] = completed.get(item["key"])
         item["ongoing"] = ongoing.get(item["key"])
+        item["position"] = position
+        item["locked"] = bool(assignment.selection_order and not preceding_done and not item["completion"])
+        preceding_done = preceding_done and bool(item["completion"])
     return items

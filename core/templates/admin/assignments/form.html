@@ -7,6 +7,7 @@
   <header class="sd-head"><div><span class="as-eyebrow">TALABALAR UCHUN VAZIFA</span><h1>{% if assignment %}Vazifani tahrirlash{% else %}Yangi vazifa{% endif %}</h1><p>Kimga berishni tanlang, kerakli testlarni belgilang va vazifani yuboring.</p></div></header>
   <form method="post" novalidate id="assignment-form">
     {% csrf_token %}
+    {{ form.selection_order }}
     {% if converting %}<p class="sd-flash">Vazifa aniq testlar ro‘yxatiga o‘tkaziladi. Avvalgi umumiy testlar soni bu tanlov uchun hisoblanmaydi.</p>{% endif %}
     {% if form.errors %}<div class="sd-flash sd-flash--error" id="form-errors" role="alert">Vazifa saqlanmadi. Belgilangan maydonlarni tekshiring.{% for e in form.non_field_errors %} {{ e }}{% endfor %}</div>{% endif %}
     <section class="sd-panel sd-card as-step">
@@ -32,6 +33,12 @@
       {% for e in form.content_type.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
       <div id="bilets-picker">{% include "admin/assignments/_picker.html" with field=form.bilets search_label="Bilet nomi yoki raqami…" empty_label="Savollari mavjud faol biletlar yo‘q." %}</div>
       <div id="topics-picker"><p class="sd-help">Tanlangan har bir mavzudagi barcha savollar vazifaga kiradi.</p>{% include "admin/assignments/_picker.html" with field=form.topics search_label="Mavzu yoki bo‘lim nomi…" empty_label="Savollari mavjud faol mavzular yo‘q." %}</div>
+      <div class="as-sequence">
+        <h3>Yechish ketma-ketligi</h3>
+        <p class="sd-help">Testlarni qaysi tartibda belgilasangiz, talaba shu tartibda yechadi. Keyingi test oldingisi to‘liq bajarilgach ochiladi. Belgini olib, qayta tanlasangiz — oxiriga o‘tadi.</p>
+        {% for error in form.selection_order.errors %}<p class="sd-error" role="alert">{{ error }}</p>{% endfor %}
+        <ol class="as-sequence__list" data-selection-preview aria-live="polite"></ol>
+      </div>
       <p class="as-selection-note"><i class="fas fa-check-circle" aria-hidden="true"></i> Talaba aynan siz belgilagan testlarni ko‘radi. Har birini bir marta to‘liq yechish kerak.</p>
     </section>
     <section class="sd-panel sd-card as-step">

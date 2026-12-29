@@ -5112,3 +5112,19 @@ msgstr "Увеличить изображение"
 #: templates/dashboard/_marathon_reset.html
 msgid "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi."
 msgstr "Прогресс всех разделов марафона, список ошибок и текущие попытки будут сброшены. Ваши баллы, место в рейтинге и результаты других тестов сохранятся."
+
+
+msgid "Avval oldingi testni yakunlang"
+msgstr "Сначала завершите предыдущий тест"
+
+
+msgid "Testlarni ko‘rsatilgan tartibda yeching. Keyingi test oldingisi tugagach ochiladi."
+msgstr "Проходите тесты в указанном порядке. Следующий откроется после завершения предыдущего."
+
+
+msgid "Vazifa · navbat kutilmoqda"
+msgstr "Задание · ожидает своей очереди"
+
+
+msgid "Avval oldingi testni to‘liq yakunlang."
+msgstr "Сначала полностью завершите предыдущий тест."

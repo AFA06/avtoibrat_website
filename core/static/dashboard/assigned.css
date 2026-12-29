@@ -73,3 +73,6 @@
 
 /* Started cards show % and time in the top corners: move them below the hanging tag. */
 .bilet-container > .topic-card.is-task .topic-card-meta { top: 30px; }
+
+.as-tag--locked { background: var(--ai-ink-2, #687d87); }
+.tp-card.is-task-locked, .topic-card.is-task-locked { opacity: .75; }

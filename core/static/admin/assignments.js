@@ -9,7 +9,43 @@
     el.hidden = !shown;
     el.querySelectorAll("input, select, textarea, button").forEach((input) => { input.disabled = !shown; });
   };
+  const orderInput = form.querySelector('[name="selection_order"]');
+  const previewOrder = form.querySelector("[data-selection-preview]");
+  let selectionOrder = [];
+  try { selectionOrder = JSON.parse(orderInput?.value || "[]"); } catch (error) {}
+  if (!Array.isArray(selectionOrder)) selectionOrder = [];
+  const testInputs = [...form.querySelectorAll('input[name="bilets"], input[name="topics"]')];
+  const selectionKey = (input) => input && ["bilets", "topics"].includes(input.name)
+    ? `${input.name === "bilets" ? "bilet" : "topic"}:${input.value}` : null;
+  const syncSelectionOrder = () => {
+    if (!orderInput) return;
+    const selected = new Map(testInputs.filter((input) => input.checked).map((input) => [selectionKey(input), input]));
+    selectionOrder = [...new Set(selectionOrder)].filter((key) => selected.has(key));
+    selected.forEach((input, key) => { if (!selectionOrder.includes(key)) selectionOrder.push(key); });
+    orderInput.value = JSON.stringify(selectionOrder);
+    testInputs.forEach((input) => {
+      const row = input.closest("[data-choice]");
+      let badge = row.querySelector("[data-selection-position]");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "as-order-badge";
+        badge.dataset.selectionPosition = "";
+        row.appendChild(badge);
+      }
+      badge.hidden = !input.checked;
+      badge.textContent = input.checked ? String(selectionOrder.indexOf(selectionKey(input)) + 1) : "";
+    });
+    if (previewOrder) {
+      previewOrder.replaceChildren(...selectionOrder.map((key) => {
+        const item = document.createElement("li");
+        item.dataset.selectionKey = key;
+        item.textContent = selected.get(key).closest("[data-choice]").querySelector("[data-choice-label]").textContent;
+        return item;
+      }));
+    }
+  };
   const sync = () => {
+    syncSelectionOrder();
     const audience = value("audience"), scope = value("recipient_scope"), kind = value("content_type");
     pane("group-field", audience === "group");
     if (!form.querySelector('[name="content_type"]')) return;
@@ -32,7 +68,7 @@
     const updateCount = () => { picker.querySelector("[data-picker-count]").textContent = `Tanlandi: ${picker.querySelectorAll('input[type="checkbox"]:checked').length}`; };
     search.addEventListener("input", () => {
       const query = search.value.trim().toLocaleLowerCase();
-      rows.forEach((row) => { row.hidden = !row.textContent.toLocaleLowerCase().includes(query); });
+      rows.forEach((row) => { row.hidden = !(row.querySelector("[data-choice-label]")?.textContent || row.textContent).toLocaleLowerCase().includes(query); });
       picker.querySelector("[data-no-matches]").hidden = !rows.length || rows.some((row) => !row.hidden);
     });
     picker.querySelector("[data-select-visible]").addEventListener("click", () => {
@@ -46,7 +82,12 @@
     picker.addEventListener("change", updateCount);
     updateCount();
   });
-  form.addEventListener("change", sync);
+  form.addEventListener("change", (event) => {
+    const key = selectionKey(event.target);
+    if (key && event.target.checked && !selectionOrder.includes(key)) selectionOrder.push(key);
+    sync();
+  });
+  form.addEventListener("submit", syncSelectionOrder);
   sync();
   // Deadline: presets fill the number and unit; the line under them says when the task will be due.
   const amount = form.querySelector("[name=deadline_amount]");

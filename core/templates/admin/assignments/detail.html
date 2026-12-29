@@ -36,7 +36,7 @@
     {% endif %}
   </section>
 
-  {% if assignment.is_selection %}<section class="sd-panel sd-card"><h2>Berilgan testlar</h2><p class="sd-muted">Har bir belgilangan testdagi barcha savollar yechilganda bajarilgan hisoblanadi.</p><div class="as-items">{% for item in items %}<span class="as-item">{{ item.label }}{% if not item.available %} · Hozir mavjud emas{% endif %}</span>{% endfor %}</div></section>{% endif %}
+  {% if assignment.is_selection %}<section class="sd-panel sd-card"><h2>Berilgan testlar</h2><p class="sd-muted">Har bir belgilangan testdagi barcha savollar yechilganda bajarilgan hisoblanadi.</p><div class="as-items">{% for item in items %}<span class="as-item">{% if assignment.selection_order %}{{ forloop.counter }}. {% endif %}{{ item.label }}{% if not item.available %} · Hozir mavjud emas{% endif %}</span>{% endfor %}</div></section>{% endif %}
   <section class="sd-panel">
     <table class="sd-table">
       <thead><tr><th>Talaba</th><th>Guruh</th><th>{% if assignment.is_selection %}Bajarilgan testlar{% else %}Bugun{% endif %}</th><th>{% if assignment.is_selection %}Natijalar{% else %}Bajarilgan kunlar{% endif %}</th></tr></thead>

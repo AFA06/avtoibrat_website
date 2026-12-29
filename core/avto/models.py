@@ -1242,6 +1242,7 @@ class Assignment(models.Model):
     content_type = models.CharField("Test turi", max_length=10, choices=CONTENT_CHOICES, default="daily", db_default="daily")
     bilets = models.ManyToManyField(TestCategory, blank=True, related_name="assigned_tasks")
     topics = models.ManyToManyField(Topic, blank=True, related_name="assigned_tasks")
+    selection_order = models.JSONField(default=list, blank=True, db_default=[])
     tests_per_day = models.PositiveSmallIntegerField(
         "Kuniga testlar soni", default=25,
         validators=[MinValueValidator(1), MaxValueValidator(200)],

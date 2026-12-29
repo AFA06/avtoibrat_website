@@ -5122,3 +5122,19 @@ msgstr "Расмни катталаштириш"
 #: templates/dashboard/_marathon_reset.html
 msgid "Barcha Marafon bo‘limlaridagi natijalar, xatolar va davom etayotgan urinishlar noldan boshlanadi. Ballaringiz, reytingdagi o‘rningiz va boshqa testlar natijalari saqlanadi."
 msgstr "Барча Марафон бўлимларидаги натижалар, хатолар ва давом этаётган уринишлар нолдан бошланади. Балларингиз, рейтингдаги ўрнингиз ва бошқа тестлар натижалари сақланади."
+
+
+msgid "Avval oldingi testni yakunlang"
+msgstr "Аввал олдинги тестни якунланг"
+
+
+msgid "Testlarni ko‘rsatilgan tartibda yeching. Keyingi test oldingisi tugagach ochiladi."
+msgstr "Тестларни кўрсатилган тартибда ечинг. Кейинги тест олдингиси тугагач очилади."
+
+
+msgid "Vazifa · navbat kutilmoqda"
+msgstr "Вазифа · навбат кутилмоқда"
+
+
+msgid "Avval oldingi testni to‘liq yakunlang."
+msgstr "Аввал олдинги тестни тўлиқ якунланг."
