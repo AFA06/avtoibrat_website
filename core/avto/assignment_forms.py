@@ -41,7 +41,9 @@ class StudentChoices(forms.ModelMultipleChoiceField):
 
 class TopicChoices(forms.ModelMultipleChoiceField):
     def label_from_instance(self, topic):
-        return f"{topic.group.nomi_uzb} — {topic.nomi_uzb}"
+        number = getattr(self, "numbers", {}).get(topic.pk)
+        prefix = f"{number}. " if number is not None else ""
+        return f"{prefix}{topic.group.nomi_uzb} — {topic.nomi_uzb}"
 
 
 class AssignmentForm(forms.ModelForm):
@@ -90,13 +92,14 @@ class AssignmentForm(forms.ModelForm):
         self.fields["express_students"].queryset = visible.filter(is_express=True)
         self.fields["individual_students"].queryset = visible.filter(group__isnull=True, is_express=False)
         self.fields["bilets"].queryset = TestCategory.objects.filter(
-            aktiv=True, show_in_shablon=True, question__is_archived=False,
+            aktiv=True, show_in_shablon=True, question__is_archived=False, question__use_in_bilet=True,
         ).distinct().order_by("tartib", "pk")
         self.fields["bilets"].label = "Biletlarni tanlang"
         self.fields["topics"].queryset = Topic.objects.filter(aktiv=True).filter(
-            Q(questions__is_archived=False, questions__kategoriya__aktiv=True)
-            | Q(extra_questions__is_archived=False, extra_questions__kategoriya__aktiv=True)
-        ).select_related("group").distinct().order_by("group__tartib", "tartib", "pk")
+            Q(questions__is_archived=False, questions__kategoriya__aktiv=True, questions__use_in_topics=True)
+            | Q(extra_questions__is_archived=False, extra_questions__kategoriya__aktiv=True, extra_questions__use_in_topics=True)
+        ).select_related("group").distinct().order_by("group__tartib", "group_id", "tartib", "pk")
+        self.fields["topics"].numbers = {topic.pk: number for number, topic in enumerate(self.fields["topics"].queryset, 1)}
         for field in ("express_students", "individual_students", "bilets", "topics"):
             self.fields[field].error_messages["invalid_choice"] = "Tanlangan yozuv mavjud emas yoki sizga ruxsat berilmagan. Ro‘yxatdan qayta tanlang."
         if self.instance.pk:

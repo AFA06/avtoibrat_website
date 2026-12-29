@@ -132,7 +132,7 @@ def selection_items(assignment):
 def _bilet_items(assignment):
     from .models import Question
     targets = list(assignment.bilets.all())
-    counts = dict(Question.objects.filter(kategoriya_id__in=[t.pk for t in targets], is_archived=False)
+    counts = dict(Question.objects.filter(kategoriya_id__in=[t.pk for t in targets], is_archived=False, use_in_bilet=True)
                   .values_list("kategoriya_id").annotate(n=Count("id")))
     return [{"id": t.pk, "key": f"bilet:{t.pk}", "label": t.nomi, "count": min(t.question_count, counts.get(t.pk, 0)),
              "available": t.aktiv and t.show_in_shablon and bool(counts.get(t.pk)) and t.question_count > 0} for t in targets]
@@ -142,7 +142,7 @@ def _topic_items(assignment):
     from .models import Question
     targets = list(assignment.topics.select_related("group"))
     ids = [t.pk for t in targets]
-    live = Question.objects.filter(is_archived=False, kategoriya__aktiv=True)
+    live = Question.objects.filter(is_archived=False, kategoriya__aktiv=True, use_in_topics=True)
     pairs = list(live.filter(mavzu_id__in=ids).values_list("mavzu_id", "id"))
     pairs += list(live.filter(extra_topics__in=ids).values_list("extra_topics", "id"))
     pools = {}

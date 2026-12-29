@@ -32,7 +32,7 @@
       <div class="as-content-types">{{ form.content_type }}</div>
       {% for e in form.content_type.errors %}<p class="sd-error">{{ e }}</p>{% endfor %}
       <div id="bilets-picker">{% include "admin/assignments/_picker.html" with field=form.bilets search_label="Bilet nomi yoki raqami…" empty_label="Savollari mavjud faol biletlar yo‘q." %}</div>
-      <div id="topics-picker"><p class="sd-help">Tanlangan har bir mavzudagi barcha savollar vazifaga kiradi.</p>{% include "admin/assignments/_picker.html" with field=form.topics search_label="Mavzu yoki bo‘lim nomi…" empty_label="Savollari mavjud faol mavzular yo‘q." %}</div>
+      <div id="topics-picker"><p class="sd-help">Mavzu raqami talabalar ro‘yxatidagi raqam bilan bir xil. Tanlangan har bir mavzudagi barcha savollar vazifaga kiradi. Yashil raqam — vazifadagi yechish navbati.</p>{% include "admin/assignments/_picker.html" with field=form.topics search_label="Mavzu yoki bo‘lim nomi…" empty_label="Savollari mavjud faol mavzular yo‘q." %}</div>
       <div class="as-sequence">
         <h3>Yechish ketma-ketligi</h3>
         <p class="sd-help">Testlarni qaysi tartibda belgilasangiz, talaba shu tartibda yechadi. Keyingi test oldingisi to‘liq bajarilgach ochiladi. Belgini olib, qayta tanlasangiz — oxiriga o‘tadi.</p>

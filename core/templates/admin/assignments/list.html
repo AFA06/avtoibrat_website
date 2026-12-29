@@ -43,9 +43,15 @@
             </div>{% endif %}
             {% else %}<span class="sd-muted">—</span>{% endif %}
           </td>
-          <td class="sd-row-actions">
+          <td class="sd-row-actions as-list-actions">
             <a class="sd-btn sd-btn--ghost" href="{% url 'assignments:detail' a.pk %}">Natijalar</a>
-            {% if can.tasks_manage %}<a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' a.pk %}">Tahrirlash</a>{% endif %}
+            {% if can.tasks_manage %}
+            <a class="sd-btn sd-btn--ghost" href="{% url 'assignments:edit' a.pk %}">Tahrirlash</a>
+            <form method="post" action="{% url 'assignments:delete' a.pk %}" data-assignment-delete data-confirm="«{{ a.title }}» vazifasi o‘chirilsinmi? Talabalarning test natijalari saqlanadi.">
+              {% csrf_token %}
+              <button type="submit" class="sd-btn sd-btn--ghost is-danger"><i class="fas fa-trash" aria-hidden="true"></i> O‘chirish</button>
+            </form>
+            {% endif %}
           </td>
         </tr>
       {% empty %}

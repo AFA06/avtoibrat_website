@@ -4,7 +4,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .assignments import progress, record_completion, selection_items, student_items, sync_completions
-from .models import Answer, Assignment, AssignmentCompletion, Question, TestCategory, TestSession, Topic, TopicGroup, User, UserAnswer
+from .models import Answer, Assignment, AssignmentCompletion, Question, TestCategory, TestSession, Topic, TopicGroup, User, UserAnswer, TeacherAccess
 from .test_assignments import AssignmentFixture
 
 
@@ -152,3 +152,52 @@ class OrderedAssignmentTests(AssignmentFixture):
             self.assertEqual(response.url, reverse("test_page", args=[session.pk]))
             self.finish(session)
         self.assertTrue(progress(task, [self.group_mate])[0].done_today)
+
+    def test_teacher_picker_numbers_match_the_students_topic_catalogue(self):
+        from .topic_tests import page_groups
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse("assignments:create"))
+        field = response.context["form"].fields["topics"]
+        expected = {topic["id"]: topic["number"] for group in page_groups(self.group_mate) for topic in group["topics"]}
+        self.assertEqual(field.numbers, expected)
+        for topic in field.queryset:
+            self.assertTrue(field.label_from_instance(topic).startswith(f"{expected[topic.pk]}. "))
+        question = self.topic_questions[self.topics[1].pk]
+        question.use_in_topics = False
+        question.save(update_fields=["use_in_topics"])
+        response = self.client.get(reverse("assignments:create"))
+        expected = {topic["id"]: topic["number"] for group in page_groups(self.group_mate) for topic in group["topics"]}
+        self.assertEqual(response.context["form"].fields["topics"].numbers, expected)
+
+    def test_delete_from_list_is_post_only_and_keeps_students_test_results(self):
+        task = self.create_task()
+        self.client.force_login(self.group_mate)
+        self.client.post(reverse("start_task_item", args=[task.pk, self.topics[0].pk]), {"kind": "topic"})
+        session = TestSession.objects.latest("pk")
+        self.finish(session)
+        answers = UserAnswer.objects.filter(session=session).count()
+        self.client.force_login(self.owner)
+        url = reverse("assignments:delete", args=[task.pk])
+        page = self.client.get(reverse("assignments:list"))
+        self.assertContains(page, f'action="{url}"')
+        self.assertContains(page, "data-assignment-delete")
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.assertRedirects(self.client.post(url), reverse("assignments:list"))
+        self.assertFalse(Assignment.objects.filter(pk=task.pk).exists())
+        session.refresh_from_db()
+        self.assertIsNone(session.assignment_id)
+        self.assertEqual(UserAnswer.objects.filter(session=session).count(), answers)
+
+    def test_read_only_teacher_sees_no_delete_action_and_cannot_delete(self):
+        task = self.create_task()
+        reader = User.objects.create_user(username="task-reader", is_staff=True, unlimited=True)
+        TeacherAccess.objects.create(user=reader, permissions=["tasks_view"])
+        self.group.teacher = reader
+        self.group.save(update_fields=["teacher"])
+        self.client.force_login(reader)
+        url = reverse("assignments:delete", args=[task.pk])
+        page = self.client.get(reverse("assignments:list"))
+        self.assertContains(page, task.title)
+        self.assertNotContains(page, f'action="{url}"')
+        self.assertRedirects(self.client.post(url), reverse("admin:index"), fetch_redirect_response=False)
+        self.assertTrue(Assignment.objects.filter(pk=task.pk).exists())

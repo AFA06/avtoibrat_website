@@ -85,3 +85,6 @@
 .as-sequence__list:empty { display: none; }
 .as-sequence__list li { padding-left: 3px; overflow-wrap: anywhere; font-size: 13px; }
 .as-sequence__list li::marker { color: var(--sd-brand); font-weight: 700; }
+
+.as-list-actions { flex-wrap: wrap; }
+.as-list-actions form { margin: 0; }
