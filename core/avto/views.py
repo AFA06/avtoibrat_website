@@ -1183,7 +1183,7 @@ def test_page(request, session_id):
                 lang: {
                     "text": q.get_text(lang),
                     "answers": [{"id": a.id, "text": a.get_text(lang)} for a in q.answers_for(lang)],
-                    # Only the fact that a voice explanation exists; the file itself is served after a mistake.
+                    # Only the fact that a voice explanation exists; the file is served after an answer.
                     "has_explanation": bool(q.explanation_for(lang)),
                 }
                 for lang in CONTENT_LANGUAGES
@@ -1450,10 +1450,10 @@ def _result_context(session):
 
 
 def _may_hear_explanation(user, question):
-    """Only a student who has answered this question wrongly (in a practice test, or in a finished exam)."""
+    """Only a student who has answered this question (in practice or in a finished exam)."""
     return UserAnswer.objects.filter(
         Q(session__test_kind="shablon") | Q(session__finished_at__isnull=False),
-        session__user=user, question=question, selected_answer__isnull=False, is_correct=False,
+        session__user=user, question=question, selected_answer__isnull=False,
     ).exists()
 
 

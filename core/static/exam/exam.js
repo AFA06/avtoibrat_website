@@ -318,7 +318,7 @@
       els.optionsBox.appendChild(row);
     });
 
-    if (result && !result.is_correct && content.has_explanation && practice) {
+    if (result && content.has_explanation && practice) {
       els.voiceSlot.appendChild(explanationPlayer(question));
       els.voiceSlot.hidden = false;
     }
@@ -327,7 +327,7 @@
     renderNav();
   }
 
-  // After a mistake: the teacher's short voice explanation. The server only serves it to a student who got it wrong.
+  // After any practice answer: the teacher's voice explanation.
   function formatVoiceTime(seconds) {
     const whole = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
     return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
@@ -815,8 +815,8 @@
           setTimeout(submitFinish, FEEDBACK_DELAY_MS);
           return;
         }
-        // Keep mistakes visible, including the last answer, until the student moves or finishes.
-        if (practice && !data.is_correct) return;
+        // Leave time to listen to an explanation after either a correct or wrong answer.
+        if (practice && (!data.is_correct || contentOf(question).has_explanation)) return;
         const advanceDelay = practice ? PRACTICE_ADVANCE_DELAY_MS : FEEDBACK_DELAY_MS;
         if (questions.every((q) => answered[q.id])) {
           // Everything is answered: offer to finish, same dialog as the Yakunlash button.

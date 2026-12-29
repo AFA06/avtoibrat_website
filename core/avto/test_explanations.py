@@ -40,26 +40,28 @@ class VoiceExplanationTests(TestCase):
             session=session, question=self.question, selected_answer=self.right if correct else self.wrong, is_correct=correct,
         )
 
-    def test_locked_until_the_student_makes_a_mistake(self):
+    def test_locked_until_the_student_answers_correctly(self):
         self.client.force_login(self.student)
         self.assertEqual(self.client.get(self.url).status_code, 404)
         self.answer(self.student, correct=True)
-        self.assertEqual(self.client.get(self.url).status_code, 404)
-        self.answer(self.student, correct=False)
         response = self.client.get(self.url)
         self.assertEqual((response.status_code, response.content), (200, b"0123456789"))
 
-    def test_someone_elses_mistake_does_not_unlock_it(self):
-        self.answer(self.student, correct=False)
+    def test_someone_elses_answer_does_not_unlock_it(self):
         self.client.force_login(self.russian)
-        self.assertEqual(self.client.get(self.url).status_code, 404)
+        for correct in (True, False):
+            self.answer(self.student, correct=correct)
+            self.assertEqual(self.client.get(self.url).status_code, 404)
 
     def test_a_running_real_exam_stays_silent_until_it_is_finished(self):
-        self.answer(self.student, correct=False, kind="real")
         self.client.force_login(self.student)
-        self.assertEqual(self.client.get(self.url).status_code, 404)
-        TestSession.objects.filter(test_kind="real").update(finished_at=timezone.now())
-        self.assertEqual(self.client.get(self.url).status_code, 200)
+        for correct in (True, False):
+            with self.subTest(correct=correct):
+                TestSession.objects.all().delete()
+                self.answer(self.student, correct=correct, kind="real")
+                self.assertEqual(self.client.get(self.url).status_code, 404)
+                TestSession.objects.filter(test_kind="real").update(finished_at=timezone.now())
+                self.assertEqual(self.client.get(self.url).status_code, 200)
 
     def test_the_students_language_decides_which_recording_plays(self):
         self.answer(self.russian, correct=False)
